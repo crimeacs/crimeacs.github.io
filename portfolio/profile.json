@@ -1,0 +1,150 @@
+{
+  "experience": [
+    {
+      "title": "Co-founder & CTO",
+      "organization": "Sweat AI",
+      "period": "2026",
+      "summary": "Co-founded the company and led engineering on evidence-backed business onboarding, including document checks, research, and case reports for human reviewers.",
+      "url": "https://getsweat.ai/"
+    },
+    {
+      "title": "Senior Machine Learning Engineer",
+      "organization": "Fi",
+      "period": "2026",
+      "summary": "Worked on machine learning for pet wearables, using motion sensors and video to recognize behavior in real-world settings.",
+      "url": "https://tryfi.com/"
+    },
+    {
+      "title": "Senior Machine Learning Engineer & Tech Lead",
+      "organization": "Stripe",
+      "period": "2024–2025",
+      "summary": "Led work on model training and evaluation infrastructure for applied ML and contributed to AI-assisted compliance review. Stripe reported a 26% reduction in median handling time and over 96% helpfulness ratings from reviewers.",
+      "url": "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
+    },
+    {
+      "title": "Founding Applied ML Engineer",
+      "organization": "Nooks",
+      "period": "2024",
+      "summary": "Built production audio classification and the pipeline from training data through live inference, evaluation, and monitoring.",
+      "url": "https://www.linkedin.com/posts/nooksapp_please-welcome-our-newest-applied-ml-engineer-activity-7170851123417866240-jJln"
+    },
+    {
+      "title": "Postdoctoral AI Researcher",
+      "organization": "Stanford University",
+      "period": "2022–2024",
+      "summary": "Developed PhaseHunter, an open-source system that estimates when seismic waves arrive and quantifies uncertainty in those estimates.",
+      "url": "https://earthquake.usgs.gov/contactus/menlo/seminars/1451"
+    },
+    {
+      "title": "Lecturer",
+      "organization": "Lomonosov Moscow State University",
+      "period": "2021–2022",
+      "summary": "Developed and taught a course on using neural networks for scientific research.",
+      "url": "https://t.me/nn_for_science"
+    },
+    {
+      "title": "Geoscientist",
+      "organization": "Lukoil Overseas North Shelf",
+      "period": "2017–2019",
+      "summary": "Worked in Oslo on quantitative seismic interpretation and geophysical analysis for offshore exploration."
+    }
+  ],
+  "education": [
+    {
+      "title": "PhD, Geophysics",
+      "organization": "University of Vienna",
+      "period": "2019–2022",
+      "summary": "Studied how thunder appears in seismic recordings and developed machine learning methods for overlapping and noisy waveforms.",
+      "url": "https://visess.univie.ac.at/doctoral-programme/public-presentation-at-the-faculty"
+    },
+    {
+      "title": "MSc, Petroleum Geoscience",
+      "organization": "Norwegian University of Science and Technology",
+      "period": "2015–2017",
+      "summary": "Specialized in geophysics.",
+      "url": "https://www.ntnu.edu/"
+    },
+    {
+      "title": "BSc, Geology",
+      "organization": "Lomonosov Moscow State University",
+      "period": "2011–2015",
+      "summary": "Studied geology, including sedimentary systems and geochemistry.",
+      "url": "https://www.msu.ru/en/"
+    }
+  ],
+  "otherTalks": [
+    {
+      "title": "Beyond Phase Picking",
+      "year": 2023,
+      "summary": "Introduced PhaseHunter and discussed applications of probabilistic regression to seismic waveform analysis.",
+      "venue": "USGS Earthquake Science Center",
+      "url": "https://earthquake.usgs.gov/contactus/menlo/seminars/1451",
+      "video": "https://earthquake.usgs.gov/contactus/menlo/seminars/data/2023/20231108.mp4"
+    },
+    {
+      "title": "From Echo to Epicenter",
+      "year": 2023,
+      "summary": "Explored how PhaseHunter and the GENIE phase-association system can work together to identify earthquakes beneath the Los Angeles Basin.",
+      "venue": "Statewide California Earthquake Center Annual Meeting",
+      "url": "https://central.scec.org/publication/13210"
+    },
+    {
+      "title": "Seismo-acoustic study of thunder using the AlpArray",
+      "year": 2021,
+      "summary": "Presented work joining seismic recordings and lightning observations to study thunder-induced ground motion.",
+      "venue": "AGU Fall Meeting",
+      "url": "https://ucrisportal.univie.ac.at/en/publications/seismo-acoustic-study-of-thunder-using-the-alparray-3/"
+    },
+    {
+      "title": "ThunderSeis: Seismic Analysis of Thunder Signals Recorded in Austria",
+      "year": 2021,
+      "summary": "Shared observations of thunder-induced ground motion and modeled how those signals propagated from nearby lightning.",
+      "venue": "European Geosciences Union General Assembly",
+      "url": "https://doi.org/10.5194/egusphere-egu21-7606"
+    },
+    {
+      "title": "ThunderSeis at Gaisberg Mountain",
+      "year": 2021,
+      "summary": "Presented measurements of thunder using seismic instruments alongside electrical and meteorological readings from a Salzburg radio tower.",
+      "venue": "EGU General Assembly and CTBT Science and Technology Conference",
+      "url": "https://meetingorganizer.copernicus.org/EGU21/EGU21-7606.html"
+    },
+    {
+      "title": "Source Separation of Seismically Induced Signals",
+      "year": 2020,
+      "summary": "Presented early work on separating overlapping seismic waveforms.",
+      "venue": "Summer of Machine Learning, Skoltech",
+      "url": "https://smiles.skoltech.ru/poster-presentations"
+    }
+  ],
+  "recognitions": [
+    {
+      "title": "Winner, Airtable Hyperagent Hackathon",
+      "year": 2026,
+      "summary": "Built a founder-specific outreach demo at New York Tech Week using a website audit as evidence.",
+      "venue": "Airtable Hyperagent at a16z Tech Week",
+      "url": "https://www.linkedin.com/posts/artemii-novoselov_just-won-an-airtable-hackathon-at-tech-week-activity-7467939860411232256-X5FU"
+    },
+    {
+      "title": "First place, AI for Understanding Earthquakes",
+      "year": 2023,
+      "summary": "Competed on Stanford's Not Our Fault team in a challenge to predict timing and displacement from lab earthquake data.",
+      "venue": "Boston University",
+      "url": "https://www.bu.edu/cise/ai-challenge/"
+    },
+    {
+      "title": "Third place, Falling Walls Lab Moscow",
+      "year": 2020,
+      "summary": "Presented a project on neural networks for noise suppression in magnetoencephalography.",
+      "venue": "Falling Walls Lab, hosted by Skoltech",
+      "url": "https://www.skoltech.ru/en/archived-news/winners-of-falling-walls-lab-moscow-2020-bet-big-on-grand-finale-in-berlin"
+    },
+    {
+      "title": "Second place, Ready2Order Hackathon",
+      "year": 2019,
+      "summary": "Placed second with a team at the Vienna hackathon.",
+      "venue": "University of Vienna",
+      "url": "https://vcm2015.univie.ac.at/uniview/uni-intern/detailansicht/artikel/preise-und-auszeichnungen-im-oktober-2019/"
+    }
+  ]
+}

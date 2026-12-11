@@ -1,0 +1,209 @@
+[
+  {
+    "slug": "sweat-ai",
+    "name": "Sweat AI",
+    "short": "Evidence-backed business onboarding, built for the people who make the final call.",
+    "description": "I co-founded Sweat AI and led engineering for business onboarding. The system collects and checks records, flags discrepancies, and organizes the evidence for a human reviewer. Our clay films told stories from the world the product works in.",
+    "cover": "/assets/sweat.webp",
+    "alt": "Clay characters at work in the Sweat AI office short",
+    "links": [
+      [
+        "Sweat AI",
+        "https://getsweat.ai/"
+      ],
+      [
+        "The films",
+        "/films/"
+      ],
+      [
+        "Making the clay shorts",
+        "/writing/twelve-ai-clay-films/"
+      ]
+    ]
+  },
+  {
+    "slug": "starling",
+    "name": "Starling",
+    "short": "An open-source way to run Claude Code, Codex, and Antigravity together on one job.",
+    "description": "Starling gives coding agents shared assignments, a live board, and a place to ask for help. It lets them explore independently, then share evidence and review each other’s changes. The public benchmark records show where coordination paid off and what it cost.",
+    "cover": "/assets/starling-board.webp",
+    "alt": "Interface from the Starling swarm film",
+    "links": [
+      [
+        "Starling on GitHub",
+        "https://github.com/crimeacs/starling"
+      ],
+      [
+        "Swarm riding",
+        "/writing/swarm-riding-for-dummies/"
+      ],
+      [
+        "Benchmark notes",
+        "/writing/starling-benchmarks/"
+      ]
+    ]
+  },
+  {
+    "slug": "openpetcam",
+    "name": "OpenPetCam",
+    "short": "A pet camera that goes looking for the dog, with a server you control.",
+    "description": "An inexpensive pan-and-tilt camera, open firmware, and a server you can run yourself. The camera moves until it finds the dog and lets you check in from a phone. A follow-up experiment paired a panorama with sound reflections to reconstruct an approximate room model.",
+    "cover": "/assets/dog.webp",
+    "alt": "OpenPetCam project hardware and its dog subject",
+    "links": [
+      [
+        "OpenPetCam",
+        "https://openpetcam.com/"
+      ],
+      [
+        "Source code",
+        "https://github.com/crimeacs/OpenPetCam"
+      ],
+      [
+        "The 4D room experiment",
+        "/writing/a-room-in-four-dimensions/"
+      ]
+    ]
+  },
+  {
+    "slug": "product-demo-director",
+    "name": "Product Demo Director",
+    "short": "An open-source editing workflow for source-backed software demos.",
+    "description": "An open-source workflow that lets a coding agent plan and edit a short demo from real footage. Speech timing determines the cuts. A final set of checks ties the published film to its narration and footage.",
+    "cover": "/assets/product-demo.webp",
+    "alt": "Still from the Product Demo Director motion-graphics film",
+    "links": [
+      [
+        "Product Demo Director on GitHub",
+        "https://github.com/crimeacs/product-demo-director"
+      ],
+      [
+        "Read the making-of",
+        "/writing/product-demo-director/"
+      ]
+    ]
+  },
+  {
+    "slug": "claude-note",
+    "name": "Claude Note",
+    "description": "Keeps searchable notes from coding sessions with enough source context to go back and verify what happened.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/claude-note"
+      ],
+      [
+        "Memory Engineering",
+        "/writing/memory-engineering/"
+      ]
+    ]
+  },
+  {
+    "slug": "auto-improve",
+    "name": "auto-improve",
+    "description": "Runs proposals and independent judgments against a rubric, keeping the winning edits in Git.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/auto-improve"
+      ],
+      [
+        "Design notes",
+        "/writing/auto-improve/"
+      ]
+    ]
+  },
+  {
+    "slug": "chappe",
+    "name": "Chappe",
+    "description": "A command-line tool for editorial agents working with Telegram channel history and feedback.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/chappe"
+      ],
+      [
+        "Project note",
+        "/writing/chappe/"
+      ]
+    ]
+  },
+  {
+    "slug": "phasehunter",
+    "name": "PhaseHunter",
+    "description": "Estimates the arrival time of a seismic phase, along with the uncertainty in that estimate.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/PhaseHunter"
+      ],
+      [
+        "Research",
+        "/research/"
+      ]
+    ]
+  },
+  {
+    "slug": "hacker-news-predictor",
+    "name": "Hacker News predictor",
+    "description": "Uses older submissions to estimate a draft’s prospects and records predictions alongside the actual outcomes.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/foresyn-hackernews"
+      ],
+      [
+        "Read the experiment",
+        "/writing/predicting-hacker-news/"
+      ]
+    ]
+  },
+  {
+    "slug": "seismic-augmentation",
+    "name": "Seismic Augmentation",
+    "description": "Composable PyTorch transforms for training models on seismic waveforms.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/seismic-augmentation"
+      ]
+    ]
+  },
+  {
+    "slug": "website-conversion-audit",
+    "name": "Website Conversion Audit",
+    "description": "Walks a live landing page and surfaces issues with forms, calls to action, and mobile usability.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/website-conversion-audit"
+      ]
+    ]
+  },
+  {
+    "slug": "ai-tells-validator",
+    "name": "AI Tells Validator",
+    "description": "Checks prose for recurring patterns cataloged by Wikipedia editors and suggests revisions.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/ai-tells-validator"
+      ]
+    ]
+  },
+  {
+    "slug": "meta-graph-cli",
+    "name": "Meta Graph CLI",
+    "description": "A small command-line client for Meta Graph API and Instagram Graph API requests.",
+    "links": [
+      [
+        "Source code",
+        "https://github.com/crimeacs/meta-graph-cli"
+      ],
+      [
+        "Original announcement (Russian)",
+        "https://t.me/nn_for_science/2655"
+      ]
+    ]
+  }
+]

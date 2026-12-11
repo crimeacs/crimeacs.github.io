@@ -1,0 +1,457 @@
+[
+  {
+    "slug": "star-tracker-centroids",
+    "title": "Artificial neural network for star tracker centroid computation",
+    "plainTitle": "Finding the center of a star to a fraction of a pixel",
+    "year": 2023,
+    "venue": "Advances in Space Research",
+    "authors": "P. R. Zapevalin, Artemii Novoselov, V. E. Zharov",
+    "summary": "A neural network found the centers of stars in real telescope images with an average error of 0.28 pixels on a held-out test set.",
+    "body": "<h2>Why the center of a star matters</h2><p>A spacecraft can work out which way it is pointing by comparing the stars in a camera image with a catalog. The camera sees a star as a small patch of light spread over several pixels. To use it as a reference, the spacecraft needs an estimate of the point at the center of that patch, often accurate to a fraction of one pixel. That estimate is called a centroid.</p>\n<h2>What the team built</h2><p>The authors assembled about 50,000 images of bright stars using ground-based observations from the Mellinger Optical Survey and positions from the Gaia catalog. The image shows the light pattern that a model has to interpret. The catalog supplies the precise position used to check its prediction. Starting with real telescope images also lets the dataset reflect noise and optical effects already present in the observations.</p><p>The team trained a neural network to estimate the two coordinates directly from an image crop. A classical center-of-gravity calculation weights each pixel by its brightness. The network learns from examples of how brightness is distributed around stars with known positions.</p>\n<h2>What the experiment showed</h2><p>On a test set of about 9,000 stars held out during training and validation, the network had an average centroid error of 0.28 pixels. The authors reported nearly an order-of-magnitude improvement over the classical center-of-gravity method on their benchmark. The dataset is a contribution in its own right. Other researchers can test their methods against the same images and coordinates.</p>\n<h2>What remains to test</h2><p>The experiment measured accuracy on stars drawn from the dataset. A flight test would also have to account for the specific sensor, optics, exposure, motion blur, and radiation effects of a spacecraft. The paper's result concerns locating stars in an image. Determining a spacecraft's orientation introduces additional steps, including identifying the stars and fitting the camera's orientation to their catalog positions.</p>",
+    "sources": [
+      [
+        "Journal article",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0273117722010456"
+      ],
+      [
+        "Coauthor's dissertation, Chapter 4",
+        "https://dissovet.msu.ru/file/dissovet-docs/f92eb942-8872-11ee-84ad-005056b96f20"
+      ],
+      [
+        "DOI",
+        "https://doi.org/10.1016/j.asr.2022.11.023"
+      ]
+    ],
+    "type": "Journal article"
+  },
+  {
+    "slug": "barents-sea-uplift-erosion",
+    "title": "Geological Uplift and Erosion - Impact on Reservoir Quality of Petroleum Systems in the Barents Sea",
+    "plainTitle": "Reading the burial history of the Barents Sea",
+    "year": 2018,
+    "venue": "EAGE Saint Petersburg 2018 Proceedings",
+    "authors": "Artemii Novoselov, E. Bykova, E. Henriksen",
+    "summary": "The authors combined well data from both sides of the Barents Sea to estimate how deeply reservoir rocks had once been buried, before uplift and erosion removed overlying material.",
+    "body": "<h2>The depth that matters</h2><p>A rock layer's depth today tells only part of its history. New layers can pile on top and bury it. Later, uplift can bring the basin upward and erosion can remove some of its cover. The layer can then sit closer to the surface while retaining changes that happened when it was deeper, hotter, and under greater pressure.</p>\n<h2>How the authors looked back</h2><p>The team brought together available data from the Norwegian and Russian sectors of the Barents Sea. They studied how porosity and temperature varied across different reservoirs. Porosity describes how much of a rock is made up of gaps. As sediment is buried, pressure can squeeze those gaps smaller. Comparing patterns from wells can help estimate the deepest point in a formation's burial history.</p><p>The goal was to map these trends regionally. That gives geologists a basis for comparing neighboring basins and estimating how much uplift and erosion may have affected each one.</p>\n<h2>Why the difference changes the interpretation</h2><p>Past burial affects two different parts of a petroleum system. Heat can help organic matter in a source rock form hydrocarbons. Pressure and changes in the minerals can also reduce the pore spaces available in the rocks that might store them. Later uplift and erosion can alter the structures that hold fluids in place. Since the magnitude of these processes varied across the Barents Sea, two areas at similar present-day depths can have different reservoir properties and histories.</p>\n<h2>What the public record supports</h2><p>The EAGE abstract describes the regional approach and the value of joining information across both sectors. It gives no basin-by-basin depth figures. Rock composition, temperature history, and available well measurements all affect how confidently a local trend can be used elsewhere, so the map is a guide to interpretation in sparsely measured areas.</p>",
+    "sources": [
+      [
+        "EAGE proceedings and abstract",
+        "https://www.earthdoc.org/content/papers/10.3997/2214-4609.201800330"
+      ],
+      [
+        "DOI",
+        "https://doi.org/10.3997/2214-4609.201800330"
+      ]
+    ],
+    "type": "Conference paper"
+  },
+  {
+    "slug": "fedynsky-high-seismic-echoes",
+    "title": "AVO Modelling and Attribute Analysis of the North-West Slope of the Fedynsky High in the Barents Sea",
+    "plainTitle": "Telling rock and fluid apart in Barents Sea seismic echoes",
+    "year": 2017,
+    "venue": "Norwegian University of Science and Technology",
+    "authors": "Artemii Novoselov",
+    "summary": "This master's thesis compared models with seismic observations to distinguish repeated echoes from a possible fluid-related signal beneath the Fedynsky High.",
+    "body": "<h2>Why a flat line can be misleading</h2><p>A seismic survey sends energy into the ground and records the echoes. A nearly flat reflection inside a curved rock structure can be a clue to a boundary between fluids. A wave can also bounce more than once and create an echo that lands in the wrong place on the seismic image. This thesis asked which explanation better fit several flat reflections on the north-west slope of the Fedynsky High, a geological structure in the eastern Barents Sea.</p>\n<h2>How the study checked</h2><p>The analysis compared modeled responses with seismic images made from groups of recordings at different distances between the source and receiver. The strength of an echo can change with that distance, a technique called amplitude variation with offset, or AVO. The thesis combined those comparisons with other signal characteristics, including amplitude, frequency, and phase, then asked which rock and fluid scenarios could reproduce the observed patterns.</p>\n<h2>One dome gave a stronger clue</h2><p>The outer dome's flat spots were interpreted as repeated reflections. The inner dome contained a prominent amplitude anomaly aligned with the flat reflection and a weaker signal on a fluid-sensitive measure. Several other measures gave no clear anomaly or were complicated by the repeated echo. The combined observations and model results supported the possibility of fluid-bearing sandstone in the interval between the base of the Hekkingen Formation and the top of the Fruholmen Formation.</p>\n<h2>How far the finding goes</h2><p>The result is a geological interpretation from seismic data and modeling. It identifies an interval worth investigating and gives reasons to treat the outer and inner reflections differently. It does not establish the fluid composition or how much is present. The university's public record includes a detailed abstract. Access to the thesis file is restricted.</p>",
+    "sources": [
+      [
+        "NTNU repository record",
+        "https://hdl.handle.net/11250/2615082"
+      ]
+    ],
+    "type": "Master’s thesis"
+  },
+  {
+    "slug": "barrandian-devonian-source-rocks",
+    "title": "Petroleum source-rock potential of Middle Devonian deposits in the Barrandian Synclinorium, Czechia",
+    "plainTitle": "What ancient sediments in Czechia reveal about organic-rich rocks",
+    "year": 2014,
+    "venue": "Lomonosov 2014 Proceedings, Geology",
+    "authors": "Artemii Novoselov",
+    "summary": "A study of field samples and geological evidence found conditions in the Barrandian favorable to the accumulation of organic-rich sediment.",
+    "body": "<h2>The question behind the samples</h2><p>Sedimentary rocks can retain organic material from the environments in which they formed. When buried and heated over geological time, some of these rocks can become sources of oil or gas. This study explored what deposits in the Barrandian Synclinorium, a folded rock basin in Czechia, could reveal about how organic-rich sediment accumulated during the Devonian period.</p>\n<h2>From outcrops to ancient environments</h2><p>Artemii Novoselov examined sedimentary rocks collected during geological fieldwork in Czechia. The study combined observations of exposed rock layers with the composition and chemistry of the samples. Those pieces of evidence were used to reconstruct past depositional settings and compare the local sequence with other places where rocks of similar origin became important petroleum sources.</p>\n<h2>What the study found</h2><p>The published abstract concludes that conditions were favorable for the accumulation of some rock types with elevated organic content. It discusses Early and Middle Devonian layers. Exposed layers are useful because they let geologists examine deposits directly and ask which features would be worth looking for in less accessible sedimentary basins.</p>\n<h2>What remains open</h2><p>The proceedings contribution reports conclusions about the environment in which the sediments formed. It does not provide a basin-wide resource estimate or a table of sample-by-sample results. Whether a source rock generated hydrocarbons later also depends on its burial and heating history and on where any fluids could move.</p>",
+    "sources": [
+      [
+        "Original Russian conference abstract",
+        "https://confhub.ru/archive/Lomonosov_2014/2510/2200_38502_b022cf.pdf"
+      ],
+      [
+        "Proceedings index",
+        "https://confhub.ru/archive/Lomonosov_2014/section_6_2510_doc_name.htm"
+      ]
+    ],
+    "type": "Conference abstract"
+  },
+  {
+    "slug": "thunder-and-lightning-alparray",
+    "title": "Seismoacoustic Study of Thunder and Lightning Using the AlpArray",
+    "plainTitle": "What thunder tells a seismometer about lightning",
+    "year": 2022,
+    "venue": "Seismological Research Letters",
+    "authors": "Artemii Novoselov, Manfred Dorninger, Gerhard Diendorfer, Goetz Bokelmann, and the AlpArray Working Group",
+    "summary": "Using 1,412 matched lightning events, the study found that stronger positive flashes to the ground tended to produce more ground motion after a simple distance adjustment.",
+    "body": "<h2>The question</h2>\n<p>Lightning sends a pressure wave through the air. When that wave reaches the ground, it can move the surface enough for a seismometer to notice. Since seismic stations are already deployed across large areas and run continuously, could their recordings tell us something about the lightning that made the thunder?</p>\n<h2>What the researchers did</h2>\n<p>The team compared recordings from 81 AlpArray stations in and near Austria with the Austrian Lightning Detection and Information System for 2016, 2017, and 2020. The lightning network supplied a time, a location, a flash type, and an estimate of peak electrical current. The authors selected single-stroke flashes within 30 kilometres of a station, kept records with a clear thunder signal and a single identifiable event, and checked each one by hand. This left 1,412 events, including 201 positive cloud-to-ground flashes. They measured how long the signal lasted and the largest displacement of the ground.</p>\n<h2>What they found</h2>\n<p>Positive flashes to the ground showed the clearest relationship between estimated peak current and ground motion. Dividing peak current by distance made the relationship easier to see. The relationship was weaker for the other types of lightning. Positive flashes within clouds also tended to produce longer signals. At some stations near Vienna, the researchers saw an impulse at the moment of the flash, before thunder could have reached the instruments. They attributed that early pulse to likely electrical interference in the recording system.</p>\n<h2>What to take from it</h2>\n<p>The results suggest that existing seismic networks can complement lightning networks. The timing and current estimates used to build and test the dataset still came from the lightning network. Requiring visibly clear signals favours stronger or nearer flashes, and local geology, station installation, and the atmosphere can all change the shaking a station measures. The study establishes a promising relationship for one flash category. Estimating the current of an unknown flash would require further calibration and independent testing.</p>",
+    "sources": [
+      [
+        "Publisher record and DOI",
+        "https://doi.org/10.1785/0220220064"
+      ],
+      [
+        "University of Vienna publication record",
+        "https://ucrisportal.univie.ac.at/en/publications/seismoacoustic-study-of-thunder-and-lightning-using-the-alparray/"
+      ],
+      [
+        "AlpArray seismic network and data",
+        "https://www.fdsn.org/networks/detail/Z3_2015/"
+      ],
+      [
+        "Analysis notebook and code",
+        "https://github.com/IMGW-univie/thunder-seis"
+      ],
+      [
+        "Earlier AGU conference abstract",
+        "https://ucrisportal.univie.ac.at/en/publications/seismo-acoustic-study-of-thunder-using-the-alparray-3/"
+      ]
+    ],
+    "type": "Journal article"
+  },
+  {
+    "slug": "sedenoss",
+    "title": "SEDENOSS: SEparating and DENOising Seismic Signals With Dual-Path Recurrent Neural Network Architecture",
+    "plainTitle": "Untangling two earthquakes on one recording",
+    "year": 2022,
+    "venue": "Journal of Geophysical Research: Solid Earth",
+    "authors": "Artemii Novoselov, Peter Balazs, and Götz Bokelmann",
+    "summary": "A neural network adapted from speech separation recovered earthquake signals from noisy mixtures and reconstructed two overlapping waves from one station’s vertical recording.",
+    "body": "<h2>The question</h2>\n<p>An earthquake recording can contain background noise and the signals from several events arriving almost together. A strong event can bury the opening moments of an aftershock, even though those arrivals help scientists locate it. A network of stations gives analysts multiple views. This paper asks what can be recovered with only one recorder and one direction of ground motion.</p>\n<h2>What the researchers did</h2>\n<p>They adapted a neural network originally developed to separate voices. The model reads the sequence of ground-motion samples and learns patterns both within short chunks and across chunks. It produces two new waveforms from one mixture. The authors trained it on earthquake and noise recordings from the Stanford Earthquake Dataset, using the vertical component. They made mixtures from real recordings so that the original contributing waveforms were available as answers for training and testing. One task paired an earthquake with background noise. The other asked the model to separate two earthquake signals.</p>\n<h2>What they found</h2>\n<p>On unseen test mixtures, the model improved earthquake signal quality beyond a simple high-pass filter. When given overlapping earthquakes, its two output waveforms generally followed the original events, although a trace of one sometimes remained in the other. The recovered shapes and clearer arrivals make this useful as a possible preprocessing step for phase picking, the task of marking when a seismic wave arrives.</p>\n<h2>What to take from it</h2>\n<p>The experiments demonstrate separation when the two contributing recordings are known and deliberately combined. Particularly tight overlaps remain difficult, and the tested model produces two tracks. Adapting it to more sources would require a different training setup. The preprocessing and loss also leave the absolute amplitude unresolved, so the recovered waveforms should not be used directly to estimate earthquake magnitude or other quantities that depend on physical amplitude. The paper shares the software and data workflow for further evaluation.</p>",
+    "sources": [
+      [
+        "Open-access journal article",
+        "https://doi.org/10.1029/2021JB023183"
+      ],
+      [
+        "Open university-repository copy",
+        "https://uscholar.univie.ac.at/detail/o%3A1625626.pdf"
+      ],
+      [
+        "SEDENOSS code and examples",
+        "https://github.com/crimeacs/source-separation"
+      ],
+      [
+        "Stanford Earthquake Dataset",
+        "https://github.com/smousavi05/STEAD"
+      ],
+      [
+        "Related AGU conference abstract",
+        "https://ui.adsabs.harvard.edu/abs/2020AGUFMS052.0007N/abstract"
+      ]
+    ],
+    "type": "Journal article"
+  },
+  {
+    "slug": "acoustic-ground-coupling",
+    "title": "Acoustic-to-seismic ground coupling: coupling efficiency and inferring near-surface properties",
+    "plainTitle": "How sound in the air can reveal the ground beneath it",
+    "year": 2020,
+    "venue": "Geophysical Journal International",
+    "authors": "Artemii Novoselov, Florian Fuchs, and Goetz Bokelmann",
+    "summary": "Paired air-pressure and seismic recordings showed how a small fraction of sound energy entered the ground and helped the researchers estimate the stiffness of very shallow soil.",
+    "body": "<h2>The question</h2>\n<p>When a pressure pulse travels through air, it can push on the ground below and make a seismometer register motion. The team asked two practical questions. How much energy crosses from the air into the ground, and can measurements of that transfer reveal what the top layers of soil are like?</p>\n<h2>What the researchers did</h2>\n<p>Near Austria’s Conrad Observatory, the researchers measured air pressure and ground motion side by side during a controlled experiment. They analysed 25 firecracker and five rocket events and also used hammer impacts in a separate test to help characterize the subsurface. Pairing the pressure and motion records let them associate an early motion with the direct air pulse and identify a later surface wave linked to the interaction between the air and ground.</p>\n<h2>What they found</h2>\n<p>For the tested sources and short distances, the estimated share of acoustic energy transferred to the ground was roughly 2%. The paper reports estimates of about 1.4% to 2.4% across the cases it tabulates. The ratio between pressure and ground motion also gave an estimate of the site’s elastic properties. The high-frequency results pointed to softer material close to the surface, consistent with the loose, water-saturated rock fragments at the site. Under the paper’s approximate depth model, the low-frequency measurement could respond to material down to about three metres, while the higher-frequency one was mainly sensitive within about half a metre.</p>\n<h2>What to take from it</h2>\n<p>A pressure sensor and a seismometer can do more together than either can alone. The first says how hard the air pushed. The second says how the surface responded. The efficiency and depth estimates depend on the local material, the distances, and modelling assumptions such as soil density. They describe this field experiment and do not give a universal conversion for sound striking any ground. The authors published both the waveform data and the code.</p>",
+    "sources": [
+      [
+        "Open-access journal article",
+        "https://doi.org/10.1093/gji/ggaa304"
+      ],
+      [
+        "Analysis repository",
+        "https://github.com/IMGW-univie/ground-coupling"
+      ],
+      [
+        "University of Vienna dataset description",
+        "https://phaidra.univie.ac.at/view/o:1079477"
+      ],
+      [
+        "Waveform dataset",
+        "https://doi.org/10.7914/SN/6A_2019"
+      ],
+      [
+        "Related EGU abstract",
+        "https://meetingorganizer.copernicus.org/EGU2020/EGU2020-7484.html"
+      ]
+    ],
+    "type": "Journal article"
+  },
+  {
+    "slug": "untangling-train-vibrations",
+    "title": "TraML: separation of seismically-induced ground-motion signals with Autoencoder architecture",
+    "plainTitle": "Can you untangle two trains from one ground recording?",
+    "year": 2020,
+    "venue": "EGU General Assembly",
+    "authors": "Artemii Novoselov, Gerrit Hein, Goetz Bokelmann, and Florian Fuchs",
+    "type": "Conference abstract",
+    "summary": "The researchers combined recordings of passing trains, then tested whether a neural network could recover the individual signals.",
+    "body": "<h2>One recorder hears everything at once</h2><p>Put a vibration sensor beside a railway and its trace records everything that shakes the ground. Two trains can overlap in time and produce a single messy curve. Looking at the frequencies can show which pitches are present, but both trains may use the same pitches. The team asked whether a model could learn to pull the two waveforms apart, like software that isolates instruments in a song.</p><h2>They mixed recordings with known answers</h2><p>A Raspberry Shake, a small ground-motion sensor, recorded trains near the University of Vienna. The team selected windows containing individual signals, paired them, and added them together. This gave the model a mixture as input and the original pair as the answer. The network compresses the mixture into a representation it can work with, then reconstructs two estimated waveforms. The slides show examples with little overlap and others where the trains are difficult to distinguish by eye.</p><h2>A first test with clear boundaries</h2><p>The examples show that a model can recover recognizable shapes in some mixtures and can be retrained for noise removal. The exercise used mixtures made from pairs of recordings near one station. The training objective also allowed the outputs to vary in strength, so recovering a shape did not give a calibrated estimate of how much the ground moved. The journal study on earthquake recordings picked up the same general idea with different data.</p>",
+    "sources": [
+      [
+        "Original EGU abstract",
+        "https://meetingorganizer.copernicus.org/EGU2020/EGU2020-1484.html"
+      ],
+      [
+        "Presentation and examples",
+        "https://presentations.copernicus.org/EGU2020/EGU2020-1484_presentation.pdf"
+      ]
+    ]
+  },
+  {
+    "slug": "seismic-noise-and-tram-schedules",
+    "title": "Matching seismic activity with potential sources using machine Learning",
+    "plainTitle": "What a tram schedule can tell a seismometer",
+    "year": 2020,
+    "venue": "EGU General Assembly",
+    "authors": "Gerrit Hein, Artemii Novoselov, Florian Fuchs, and Götz Bokelmann",
+    "type": "Conference abstract",
+    "summary": "A Vienna team used public transit data to begin labeling the waves that trains and trams leave in urban seismic recordings.",
+    "body": "<h2>City noise has a timetable</h2><p>A seismometer near the University of Vienna picks up tremors from passing vehicles as well as distant events. The team reported more than 4,000 strong accelerations a day at this site. Trains and trams run repeatedly and leave recognizable patterns. Their regularity gives researchers something unusual for this kind of recording: an independent clue about what was moving, where, and when.</p><h2>Give the machine examples with names</h2><p>The proposed method lines up more than a year of ground-motion data with records from Vienna’s transit operator. When a strong signal coincides with a nearby train, the match can become a candidate label. Those labels would teach a classifier to recognize details such as how much energy a train puts into different frequency bands. The project planned a comparison at a second nearby sensor. Seeing the same signal at two locations can help narrow down where it came from.</p><h2>The project was still building its training set</h2><p>The conference slides say the team was still extracting and matching good examples. They give no final accuracy figure. The immediate contribution was a way to turn repeated environmental activity into labeled data. If a system can reliably recognize that activity, researchers can spend more time examining the signals that are still unexplained. Finding small earthquakes or landslides was a possible later use.</p>",
+    "sources": [
+      [
+        "Original EGU abstract",
+        "https://meetingorganizer.copernicus.org/EGU2020/EGU2020-1519.html"
+      ],
+      [
+        "Presentation and project status",
+        "https://presentations.copernicus.org/EGU2020/EGU2020-1519_presentation.pdf"
+      ]
+    ]
+  },
+  {
+    "slug": "this-earthquake-doesnt-exist",
+    "title": "This Earthquake Doesn’t Exist",
+    "plainTitle": "Making realistic earthquake recordings from scratch",
+    "year": 2021,
+    "venue": "NeurIPS AI for Science: Mind the Gaps",
+    "authors": "Artemii Novoselov, Krisztina Sinkovics, and Götz Bokelmann",
+    "type": "Workshop paper",
+    "summary": "A generative model made plausible three-component seismograms that changed with the requested source distance or size. The paper demonstrated realism by inspection and left physical validation open.",
+    "body": "<h2>Can we generate a useful earthquake record?</h2>\n<p>Seismometers record continuously, but only some recordings are labeled with information such as the location and size of the source. Synthetic examples could help researchers test seismology tools in situations where suitable real records are rare. The question was whether a model could produce a plausible recording whose visible behavior actually changes when asked for a different kind of earthquake.</p>\n<h2>How they made the recordings</h2>\n<p>The researchers trained two neural networks together using the Stanford Earthquake Dataset. One generated recordings and the other learned to judge whether they looked real and belonged to the requested category. They worked directly with sequences of ground motion in three directions, one vertical and two horizontal. The experiments grouped quantities like distance and magnitude into categories with similar numbers of training examples.</p>\n<h2>What the examples showed</h2>\n<p>The generated first arrivals moved later in the recording window as the requested source distance increased. That follows the simple physical expectation that waves take longer to reach a more distant receiver. Examples in higher magnitude categories also tended to show motion spread over more of the record. The model generated background seismic noise as well as earthquake examples.</p>\n<h2>What still needed testing</h2>\n<p>Geophysicists judged the outputs visually. The study did not report a numerical test of physical realism or use generated samples to measure improvement in a downstream detection system. Scaling each example also removed the original absolute ground-motion amplitude, which prevents reading a generated trace as a prediction of actual shaking intensity. A stronger follow-up would check the synthetic waveforms against physical constraints and test them on a specific scientific task.</p>",
+    "sources": [
+      [
+        "Accepted paper and author listing",
+        "https://ai4sciencecommunity.github.io/neurips21/accepted.html"
+      ],
+      [
+        "Original workshop manuscript",
+        "https://openreview.net/pdf?id=YJnpUHXNtQf"
+      ],
+      [
+        "University of Vienna publication record",
+        "https://ucrisportal.univie.ac.at/en/publications/this-earthquake-doesnt-exist/"
+      ]
+    ]
+  },
+  {
+    "slug": "phasehunter-ssa-2023",
+    "title": "Phasehunter: Seismic Wave Onset Time Determination Through Probabilistic Deep Learning Regression",
+    "plainTitle": "Teaching a model when an earthquake wave arrived",
+    "year": 2023,
+    "venue": "Seismological Society of America Annual Meeting",
+    "authors": "Artemii Novoselov, Jesse Williams, Gregory C. Beroza, and John Pace",
+    "type": "Conference abstract",
+    "summary": "PhaseHunter estimates a continuous arrival time for seismic waves and reports its uncertainty. That gives a later earthquake-location system more information than a timestamp alone.",
+    "body": "<h2>Why the first instant matters</h2>\n<p>A seismometer records ground motion at regular time intervals. Finding where the earthquake started often begins by marking when different waves first reached each instrument. These marks are called phase picks. Humans can make them by inspecting each trace, but that work gets difficult when signals overlap or many events arrive in a short time.</p>\n<h2>From labels to continuous time</h2>\n<p>A common neural-network approach treats the samples in the record like a row of possible answers and chooses one. PhaseHunter predicts the arrival time as a number that can fall between recorded samples. If the record has enough information, this can locate the onset more finely than the time intervals at which the instrument sampled it. The model also estimates uncertainty around the onset time.</p>\n<h2>Why uncertainty belongs with the pick</h2>\n<p>An earthquake locator tries to reconcile arrival times across multiple instruments. An uncertain onset from an unclear trace can be treated with less confidence than an onset from a clear trace. That matters when assigning several recordings to a single earthquake and when estimating the location of its source. The same kind of onset information can be used in studies of underground structure or in early-warning research.</p>\n<h2>What the abstract establishes</h2>\n<p>The April 2023 abstract introduces the method and explains its potential for estimating times between samples. It gives no measured accuracy or uncertainty-calibration results. A follow-up evaluation would compare the predicted times and uncertainty against independent analyst picks across different instruments and noise conditions.</p>",
+    "sources": [
+      [
+        "Original published SSA abstract",
+        "https://seismosoc.secure-platform.com/a/gallery/rounds/31/details/9491"
+      ],
+      [
+        "SSA meeting program, page 9",
+        "https://2023.meetings.seismosoc.org/wp-content/uploads/2023/03/SSA-Program-2023-page-spreads.pdf#page=9"
+      ],
+      [
+        "PhaseHunter source code",
+        "https://github.com/crimeacs/PhaseHunter"
+      ]
+    ]
+  },
+  {
+    "slug": "phasehunter-aces-2023",
+    "title": "Deep Learning with Uncertainties for the phase onset time prediction",
+    "plainTitle": "How a timing error can send an earthquake to the wrong place",
+    "year": 2023,
+    "venue": "11th ACES International Workshop · Blenheim",
+    "authors": "Artemii Novoselov, John Pace, Jesse Williams, and Gregory C. Beroza",
+    "type": "Conference abstract",
+    "summary": "An early description of the PhaseHunter research explains why an automated seismic arrival time should say how uncertain it is.",
+    "body": "<h2>What a phase pick measures</h2>\n<p>A seismic record contains changes in ground motion from passing waves. A pick marks the earliest arrival of one type of wave. Analysts use these arrival times with information about the speed of waves through the subsurface to estimate how far the instrument was from the earthquake. Comparing many recordings helps locate the event.</p>\n<h2>What happens when the timing is wrong</h2>\n<p>In the simplified case described in this workshop abstract, an arrival marked too late implies a travel time that is too long, making the event look farther away. Mark it too early and the event can look closer. Location calculations depend on more than a single time measurement, but this example explains why the quality of each pick matters.</p>\n<h2>What the researchers proposed</h2>\n<p>The team described a deep-learning picker that returns an arrival and an estimate of how uncertain that arrival is. That allows downstream analysis to distinguish a clean onset from one that blends gradually into the background. The written abstract describes the method’s purpose and demonstration. It contains no numerical benchmark or comparison across stations.</p>",
+    "sources": [
+      [
+        "Original ACES workshop abstract, Oral-04-07, page 61",
+        "https://www.gns.cri.nz/assets/News-files/N-files/ACES-files/ACES-Abstracts.pdf#page=61"
+      ],
+      [
+        "Workshop session program",
+        "https://www.gns.cri.nz/assets/News-files/N-files/ACES-files/4-Agenda_Oral_04_p.pdf"
+      ]
+    ]
+  },
+  {
+    "slug": "phasehunter-genie-los-angeles",
+    "title": "From Echo to Epicenter: PhaseHunter’s Detection & GENIE’s Mapping of LA Basin’s Hidden Depths",
+    "plainTitle": "Following separate station readings back to one Los Angeles earthquake",
+    "year": 2023,
+    "venue": "SCEC Annual Meeting · Contribution 13210",
+    "authors": "Artemii Novoselov, Asaf Inbal, and Gregory C. Beroza",
+    "type": "Conference abstract",
+    "summary": "A Los Angeles Basin research poster describes pairing a model that marks when waves arrive with a second model that links station observations to a shared source.",
+    "body": "<h2>Two jobs that sound like one</h2>\n<p>Finding an earthquake involves both recognizing a wave arrival on a station recording and deciding which other recordings came from the same event. The Los Angeles Basin is a challenging setting for this process, particularly when looking for weak events below the shallow crust.</p>\n<h2>The first model reads the record</h2>\n<p>PhaseHunter examines ground motion and estimates a time at which a seismic wave arrived. It also supplies an uncertainty estimate, useful when the wave fades in gradually or the surrounding trace is noisy. Each pick is evidence from one instrument.</p>\n<h2>The second model looks across the network</h2>\n<p>GENIE uses a graph neural network to relate observations across stations and candidate earthquake sources. A graph represents connections among those inputs. The model learns which arrivals fit together and where a source that produced them might be located. The combination takes the reader from individual traces to a possible earthquake catalog.</p>\n<h2>What reached the public record</h2>\n<p>SCEC published the poster abstract as Contribution 13210. It outlines the proposed workflow and its motivation without giving a confirmed count of deep earthquakes or a depth distribution. The related Stanford project report describes experiments with a different associator, GaMMA, so it is a distinct written record.</p>",
+    "sources": [
+      [
+        "Original SCEC poster abstract",
+        "https://central.scec.org/publication/13210"
+      ],
+      [
+        "GENIE method and source code",
+        "https://github.com/imcbrearty/GENIE"
+      ]
+    ]
+  },
+  {
+    "slug": "separation-denoising-scec-2022",
+    "title": "Separation and Denoising of Seismic Sources",
+    "plainTitle": "Separating two earthquakes captured by one station",
+    "year": 2022,
+    "venue": "SCEC Annual Meeting · Contribution 12520",
+    "authors": "Artemii Novoselov",
+    "type": "Conference abstract",
+    "summary": "This poster abstract explains how a neural network trained on recorded waveforms recovered earthquake signals mixed with noise or with one another, even on one channel.",
+    "body": "<h2>Why the signals get tangled</h2>\n<p>A station can record an earthquake together with background ground motion, or waves from two events can arrive at nearly the same time. On a single trace that leaves one combined line. Multi-station methods have more observations to work with, so the difficult question here was how much could be recovered from one station and one recording direction.</p>\n<h2>How the model listens at two scales</h2>\n<p>The method uses a dual-path recurrent neural network on the recorded time series. One path examines short pieces of the waveform. The other connects information across those pieces. It learns from seismic examples taken from the Stanford Earthquake Dataset. The aim is to produce separate signals that can be more useful to an analyst than the original mixture.</p>\n<h2>What the poster reports</h2>\n<p>The author reports two demonstrations: reducing background noise around a signal and separating two earthquake waveforms from one another. The poster abstract summarizes the technical direction. The related SEDENOSS journal article describes the training and test corpus and provides the detailed evaluation. This poster and that journal article are two records of related research.</p>",
+    "sources": [
+      [
+        "Original SCEC poster abstract",
+        "https://central.scec.org/publication/12520"
+      ],
+      [
+        "Related SEDENOSS journal paper",
+        "https://doi.org/10.1029/2021JB023183"
+      ]
+    ]
+  },
+  {
+    "slug": "improved-la-seismic-monitoring-report",
+    "title": "Improved Urban Seismic Monitoring Under Metropolitan Los Angeles",
+    "plainTitle": "Investigating how deep earthquakes go under Los Angeles",
+    "year": 2024,
+    "venue": "Stanford University and Statewide California Earthquake Center · Grant 23199",
+    "authors": "Gregory C. Beroza and Artemii Novoselov",
+    "type": "Technical report",
+    "summary": "The project found many additional wave arrivals in Los Angeles-area records. Its report gives no confirmed count of deep earthquakes and records that the planned collaboration ended early.",
+    "body": "<h2>Why depth matters in Los Angeles</h2>\n<p>Earlier studies reached different conclusions about seismicity below the shallow crust in the Los Angeles region. The depth at which earthquakes still occur can help scientists understand how rock changes from breaking suddenly to deforming more gradually under the pressure and temperature of the deeper Earth. Finding convincing examples demands good arrival times and reliable links among multiple stations.</p>\n<h2>The pair of tools the team tested</h2>\n<p>PhaseHunter examined three directions of ground motion and predicted arrival times for two types of waves, generally faster P waves and slower S waves. The model uses related subnetworks that can give slightly different answers. Their agreement or disagreement gives a measure of how certain the arrival estimate is. The team passed the picks to GaMMA, an algorithm that groups observations into probable earthquake events and allows for ambiguous assignments.</p>\n<h2>What came out of the study</h2>\n<p>The team reported measuring many additional phases during the interval it examined. A phase is one wave arrival at a station, so several arrivals can belong to a single event. The short report does not give the number of new earthquakes confirmed at depth or resolve the earlier disagreement about how common such events are.</p>\n<h2>What cut the investigation short</h2>\n<p>The project ended before its planned external collaboration took effect. The report documents the method and the additional measurements. Confirming the depths of candidate events would require checking how well multiple stations agree and how sensitive the inferred depths are to assumptions about wave speeds.</p>",
+    "sources": [
+      [
+        "Original two-page Stanford report",
+        "https://files.scec.org/s3fs-public/reports/2023/23199_report.pdf"
+      ],
+      [
+        "SCEC award and report record",
+        "https://central.scec.org/proposal/report/23199"
+      ],
+      [
+        "Prior study revisiting Los Angeles mantle seismicity",
+        "https://doi.org/10.1126/sciadv.abf2862"
+      ]
+    ]
+  },
+  {
+    "slug": "the-shallow-and-the-deep-agu-2023",
+    "title": "The Shallow and the Deep: Machine Learning Unravels LA’s Perplexing Seismicity",
+    "plainTitle": "Refining earthquake locations below Los Angeles",
+    "year": 2023,
+    "venue": "AGU Fall Meeting · S43A-06",
+    "authors": "Artemii Novoselov, Asaf Inbal, and Gregory C. Beroza",
+    "type": "Conference abstract",
+    "summary": "The AGU team combined uncertainty-aware wave timing, association across stations, and relative relocation to study the complicated pattern of earthquakes beneath Los Angeles.",
+    "body": "<h2>Why location is difficult</h2>\n<p>A wave arrival at one station tells you a wave passed that station at a certain time. To place an earthquake below Los Angeles, researchers need many such arrivals, a way to decide which belong to the same event, and a model of how fast waves travel underground. Small timing differences matter when comparing nearby sources.</p>\n<h2>From first arrival to refined location</h2>\n<p>PhaseHunter estimates wave arrival times and their uncertainty. GENIE links arrivals across instruments to possible earthquakes. The conference study then applies HypoDD, a double-difference relocation tool. It compares the arrival times of signals from nearby events recorded at common stations. Because some of those paths pass through similar parts of the Earth, comparing them can reduce the influence of errors shared along the path.</p>\n<h2>What the authors reported</h2>\n<p>The abstract reports that PhaseHunter can pick times between the recorded samples and describes its uncertainty estimates as helpful for association and relocation. This expands the September SCEC poster’s scope by naming a final, relative-relocation stage.</p>\n<h2>What remains open</h2>\n<p>The conference abstract does not report numerical timing errors, location uncertainties, or the number of confidently located deep events. A later SCEC report used GaMMA for a separate association experiment and reported more wave arrivals, without a verified catalog of deep events. The different records show how the team investigated the problem with several methods.</p>",
+    "sources": [
+      [
+        "Original AGU23 abstract and plain-language summary",
+        "https://agu.confex.com/agu/fm23/meetingapp.cgi/Paper/1431135"
+      ],
+      [
+        "Earlier SCEC poster abstract",
+        "https://central.scec.org/publication/13210"
+      ],
+      [
+        "Later project report",
+        "https://central.scec.org/proposal/report/23199"
+      ]
+    ]
+  },
+  {
+    "slug": "thunderseis-gaisberg",
+    "title": "ThunderSeis: Seismic analysis of thunder signals recorded at the Gaisberg mountain, Austria",
+    "plainTitle": "How a lightning tower helps test models of thunder",
+    "year": 2021,
+    "venue": "EGU General Assembly and CTBT Science and Technology Conference",
+    "authors": "Artemii Novoselov, Florian Fuchs, Manfred Dorninger, and Goetz Bokelmann",
+    "summary": "A pilot study paired five thunder recordings near Salzburg with direct electrical measurements from a lightning instrument on a mountaintop radio tower.",
+    "body": "<h2>The question</h2>\n<p>When thunder is picked up by a seismometer, there is usually some uncertainty about the lightning that caused it. The Gaisberg radio tower offers an unusual direct comparison. When lightning strikes its top, electrical instruments record the current at the strike point. Can that measurement and nearby ground motion be used together to test a model of thunder?</p>\n<h2>What the researchers did</h2>\n<p>In October 2020, several seismic sensors, each recording movement in one direction, registered five thunder signals. The tower supplied direct electrical measurements and its weather station supplied local atmospheric observations. The researchers used those observations to model how the sound travelled from the lightning to the seismic sensors, then compared the model with the recorded signals.</p>\n<h2>What to take from it</h2>\n<p>The conference report describes matching the modelling to these observed strikes. This is a small field study at one instrumented site. The station is valuable because it helps anchor the cause of the sound to a measured lightning current. The public abstract gives no numerical measure of the agreement and does not establish how well the same approach would work for other storms, terrain or types of lightning.</p>",
+    "sources": [
+      [
+        "Original EGU abstract",
+        "https://meetingorganizer.copernicus.org/EGU21/EGU21-7606.html"
+      ]
+    ],
+    "type": "Conference abstract"
+  },
+  {
+    "slug": "thunderseis-infrasound",
+    "title": "ThunderSeis: Seismic analysis of thunder infrasound",
+    "plainTitle": "Using ground sensors to follow a thunderstorm",
+    "year": 2019,
+    "venue": "CTBT Science and Technology Conference",
+    "authors": "Artemii Novoselov",
+    "summary": "Early ThunderSeis observations showed that AlpArray stations could pick up ground motion associated with thunder during a severe storm near Vienna.",
+    "body": "<h2>The question</h2>\n<p>Large thunderstorms make sound below the range of human hearing as well as audible thunder. Dedicated infrasound stations can detect these low-frequency pressure waves. The early ThunderSeis project asked whether a network of seismometers, which measures ground motion, could provide another way to observe the same storm.</p>\n<h2>What the poster reported</h2>\n<p>Artemii reported strong thunder signals in AlpArray recordings during a severe weather event around Vienna on 2 May 2018. It was a field example of the connection between an event in the atmosphere and a signal in the ground. The poster proposed using the Austrian lightning database to match events to many more seismic records across multiple years.</p>\n<h2>What to take from it</h2>\n<p>The abstract establishes an observation and a direction for follow-up. It does not report a multi-event estimate of lightning current or the proportion of storms the array could detect. The later journal study used a larger collection of matched lightning events to examine specific relationships.</p>",
+    "sources": [
+      [
+        "Original conference abstract",
+        "https://conferences-test.ctbto.org/event/15/contributions/2129/"
+      ],
+      [
+        "Later AlpArray journal article",
+        "https://doi.org/10.1785/0220220064"
+      ]
+    ],
+    "type": "Conference abstract"
+  },
+  {
+    "slug": "thunderseis-doctoral-thesis",
+    "title": "ThunderSeis: Seismic analysis of thunder signals",
+    "plainTitle": "Doctoral research on how thunder moves the ground",
+    "year": 2022,
+    "venue": "University of Vienna",
+    "authors": "Artemii Novoselov",
+    "summary": "Doctoral work on seismic records of thunder, defended on 7 June 2022 at the University of Vienna.",
+    "body": "<h2>The doctoral research</h2>\n<p>The University of Vienna records Artemii Novoselov’s defence of <em>ThunderSeis: Seismic analysis of thunder signals</em> on 7 June 2022. The institute lists Götz Bokelmann as supervisor. The broader research programme studied how sound in the atmosphere generates ground movement, using controlled sources as well as recorded thunderstorms.</p>\n<h2>Where to read the findings</h2>\n<p>The institute links a repository record for the dissertation. The public defence listing verifies the title and date. The available journal articles explain the paired pressure and ground-motion experiment and the subsequent study of thunder across AlpArray. The findings linked below come from those journal articles.</p>",
+    "sources": [
+      [
+        "University of Vienna defence record",
+        "https://visess.univie.ac.at/doctoral-programme/public-presentation-at-the-faculty"
+      ],
+      [
+        "Institute’s PhD thesis list",
+        "https://img.univie.ac.at/studium/phd-theses"
+      ],
+      [
+        "Thunder and lightning journal paper",
+        "https://doi.org/10.1785/0220220064"
+      ],
+      [
+        "Ground coupling journal paper",
+        "https://doi.org/10.1093/gji/ggaa304"
+      ]
+    ],
+    "type": "Doctoral thesis"
+  }
+]
