@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running an AI puppet-film studio on rented GPUs · Artemii Novoselov</title>
+<meta name="description" content="An open-weight model made it cheaper to try another shot. A visual critic helped find defects, and the final cut still needed an editor.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/our-puppet-studio-on-modal/">
+<meta property="og:title" content="Running an AI puppet-film studio on rented GPUs · Artemii Novoselov">
+<meta property="og:description" content="An open-weight model made it cheaper to try another shot. A visual critic helped find defects, and the final cut still needed an editor.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/our-puppet-studio-on-modal/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Running an AI puppet-film studio on rented GPUs", "url": "https://crimeacs.github.io/writing/our-puppet-studio-on-modal/", "datePublished": "2026-10-08"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Film</p><h1>Running an AI puppet-film studio on rented GPUs</h1>
+<p class="standfirst">An open-weight model made it cheaper to try another shot. A visual critic helped find defects, and the final cut still needed an editor.</p>
+<div class="meta"><span>Adapted from Artemii’s Sweat AI write-up</span><time datetime="2026-10-08">2026-10-08</time></div>
+</header>
+
+<div class="article-body"><p>The clay shorts paid for each request, including shots left on the cutting-room floor. The next experiment kept an agent in the director’s seat and moved generation to NVIDIA Cosmos 3 on GPUs rented through Modal. A measured five-second portrait take cost about $0.57 at October 2026 list rates before model loading and idle time. Startup credits covered the GPU bill at the time. Voice, images, and editorial time were separate.</p>
+<h2>Generate options, then screen for defects</h2>
+<p>A shot starts with a keyframe and one intended action. Generate multiple takes with different seeds. Motion checks flag abrupt jumps, and a vision-language critic looks for changing hands, disappearing props, and other visible defects. A separate pass ranks technically usable candidates.</p>
+<p>The critic can reject a broken take, and its sparse frame sample can miss a continuity error. A technically clean shot can also get the acting wrong. The team reviewed the selected take in the actual edit, where timing, narration, and the cut determine whether it works.</p>
+<h2>Account for the cost of waiting</h2>
+<p>Loading model weights and keeping an idle worker alive both cost money. Batching several similar shots on one loaded worker spreads that overhead. The measured request is useful for budgeting retries, with variation across clips and worker configurations.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2724">Artemii’s public production note and companion video (Russian)</a></li><li><a href="https://getsweat.ai/blog/making-our-claymation-ad/">The first claymation ad</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/twelve-ai-clay-films/">Twelve AI clay films in five days, for $184</a></li><li><a href="/writing/making-our-claymation-ad/">Our First Cut Was Adorable, but It Said Nothing</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>

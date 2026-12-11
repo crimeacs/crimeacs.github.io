@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding the center of a star to a fraction of a pixel · Artemii Novoselov</title>
+<meta name="description" content="A neural network found the centers of stars in real telescope images with an average error of 0.28 pixels on a held-out test set.">
+<link rel="canonical" href="https://crimeacs.github.io/research/star-tracker-centroids/">
+<meta property="og:title" content="Finding the center of a star to a fraction of a pixel · Artemii Novoselov">
+<meta property="og:description" content="A neural network found the centers of stars in real telescope images with an average error of 0.28 pixels on a held-out test set.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimeacs.github.io/research/star-tracker-centroids/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/research/" aria-current="page">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry paper">
+<header class="entry-head">
+<a class="entry-back no-print" href="/research/">All research</a>
+<p class="topic">2023 · Journal article · Advances in Space Research</p>
+<h1>Finding the center of a star to a fraction of a pixel</h1>
+<p class="standfirst">A neural network found the centers of stars in real telescope images with an average error of 0.28 pixels on a held-out test set.</p>
+<div class="paper-reference">
+<cite>Artificial neural network for star tracker centroid computation</cite>
+<p>P. R. Zapevalin, Artemii Novoselov, V. E. Zharov</p>
+</div>
+<button class="print-action no-print" type="button" hidden>Print one-pager</button>
+</header>
+<div class="article-body"><h2>Why the center of a star matters</h2><p>A spacecraft can work out which way it is pointing by comparing the stars in a camera image with a catalog. The camera sees a star as a small patch of light spread over several pixels. To use it as a reference, the spacecraft needs an estimate of the point at the center of that patch, often accurate to a fraction of one pixel. That estimate is called a centroid.</p>
+<h2>What the team built</h2><p>The authors assembled about 50,000 images of bright stars using ground-based observations from the Mellinger Optical Survey and positions from the Gaia catalog. The image shows the light pattern that a model has to interpret. The catalog supplies the precise position used to check its prediction. Starting with real telescope images also lets the dataset reflect noise and optical effects already present in the observations.</p><p>The team trained a neural network to estimate the two coordinates directly from an image crop. A classical center-of-gravity calculation weights each pixel by its brightness. The network learns from examples of how brightness is distributed around stars with known positions.</p>
+<h2>What the experiment showed</h2><p>On a test set of about 9,000 stars held out during training and validation, the network had an average centroid error of 0.28 pixels. The authors reported nearly an order-of-magnitude improvement over the classical center-of-gravity method on their benchmark. The dataset is a contribution in its own right. Other researchers can test their methods against the same images and coordinates.</p>
+<h2>What remains to test</h2><p>The experiment measured accuracy on stars drawn from the dataset. A flight test would also have to account for the specific sensor, optics, exposure, motion blur, and radiation effects of a spacecraft. The paper's result concerns locating stars in an image. Determining a spacecraft's orientation introduces additional steps, including identifying the stars and fitting the camera's orientation to their catalog positions.</p>
+<section class="entry-end"><h2>Original sources</h2><ul><li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0273117722010456">Journal article</a></li><li><a href="https://dissovet.msu.ru/file/dissovet-docs/f92eb942-8872-11ee-84ad-005056b96f20">Coauthor&#x27;s dissertation, Chapter 4</a></li><li><a href="https://doi.org/10.1016/j.asr.2022.11.023">DOI</a></li></ul></section>
+</div></article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+<script src="/assets/print.js" defer></script>
+</body>
+</html>

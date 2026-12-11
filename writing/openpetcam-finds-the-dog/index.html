@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pet camera that goes looking for the dog · Artemii Novoselov</title>
+<meta name="description" content="OpenPetCam combines an inexpensive pan-and-tilt camera with open firmware, a server you control, and a detector that learns the difference between a pet and a plush toy.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/openpetcam-finds-the-dog/">
+<meta property="og:title" content="A pet camera that goes looking for the dog · Artemii Novoselov">
+<meta property="og:description" content="OpenPetCam combines an inexpensive pan-and-tilt camera with open firmware, a server you control, and a detector that learns the difference between a pet and a plush toy.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/openpetcam-finds-the-dog/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/dog.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A pet camera that goes looking for the dog", "url": "https://crimeacs.github.io/writing/openpetcam-finds-the-dog/", "datePublished": "2026-11-03"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Product</p><h1>A pet camera that goes looking for the dog</h1>
+<p class="standfirst">OpenPetCam combines an inexpensive pan-and-tilt camera with open firmware, a server you control, and a detector that learns the difference between a pet and a plush toy.</p>
+<div class="meta"><span>Portfolio notes</span><time datetime="2026-11-03">2026-11-03</time></div>
+</header>
+<figure class="entry-lead"><img src="/assets/dog.webp" alt="OpenPetCam camera and its dog subject." ><figcaption class="caption">From the OpenPetCam project.</figcaption></figure>
+<div class="article-body"><p>A camera can stream an empty rug perfectly. The useful question was whether it could find the dog after she left the frame. OpenPetCam pairs a pan-and-tilt camera running Thingino firmware with a server under the user's control. The camera connects out over WireGuard. The server gives a phone a live WebRTC view and runs the model that decides when to follow, wait or search.</p>
+<h2>Make a second model check what the first one saw</h2>
+<p>The first dog detector sometimes put a box around a plush toy. OpenPetCam passes each crop through a second model tuned on images from the reference camera. In the original launch tests, a fixed 0.5 threshold accepted 12 of 25 nighttime lookalikes. A threshold calibrated against weak photos of the target dog rejected all 25 held-out lookalikes. During a search, two of four still frames must agree before it reports a find.</p>
+<p>If the dog goes missing from the picture, the camera checks saved directions before scanning its wider range. The reference setup showed that the models and live stream could run on an inexpensive VPS. It also exposed a physical limit: the dog could lie close enough to the mount that her head was outside the frame, leaving too little evidence for the models.</p>
+<p>The site has a short film, setup guides, and the source for the camera, server and app. The earliest public announcement records the original trade-offs and the held-out detector check.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="/films/openpetcam-launch/">Watch the OpenPetCam film</a></li><li><a href="https://openpetcam.com/">OpenPetCam and project film</a></li><li><a href="https://news.ycombinator.com/item?id=50360077">Show HN announcement</a></li><li><a href="https://t.me/nn_for_science/2733">Original launch post and video (Russian)</a></li><li><a href="https://github.com/themactep/thingino-firmware/discussions/1914">Thingino discussion</a></li><li><a href="https://openpetcam.com/guide/thingino-pet-camera.html">Build a pet camera with Thingino</a></li><li><a href="https://openpetcam.com/guide/open-pet-cam.html">DIY pet cam guide</a></li><li><a href="https://openpetcam.com/guide/pet-camera-without-subscription.html">What a self-hosted camera costs to run</a></li><li><a href="https://github.com/crimeacs/OpenPetCam">Project source</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/from-mobbin-to-a-working-dashboard/">How I used AI agents to design a video analytics dashboard</a></li><li><a href="/writing/conversion-audit/">Traffic but no leads? Audit the path to the form</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>

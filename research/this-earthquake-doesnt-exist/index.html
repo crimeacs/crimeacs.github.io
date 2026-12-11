@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Making realistic earthquake recordings from scratch · Artemii Novoselov</title>
+<meta name="description" content="A generative model made plausible three-component seismograms that changed with the requested source distance or size. The paper demonstrated realism by inspection and left physical validation open.">
+<link rel="canonical" href="https://crimeacs.github.io/research/this-earthquake-doesnt-exist/">
+<meta property="og:title" content="Making realistic earthquake recordings from scratch · Artemii Novoselov">
+<meta property="og:description" content="A generative model made plausible three-component seismograms that changed with the requested source distance or size. The paper demonstrated realism by inspection and left physical validation open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimeacs.github.io/research/this-earthquake-doesnt-exist/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/research/" aria-current="page">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry paper">
+<header class="entry-head">
+<a class="entry-back no-print" href="/research/">All research</a>
+<p class="topic">2021 · Workshop paper · NeurIPS AI for Science: Mind the Gaps</p>
+<h1>Making realistic earthquake recordings from scratch</h1>
+<p class="standfirst">A generative model made plausible three-component seismograms that changed with the requested source distance or size. The paper demonstrated realism by inspection and left physical validation open.</p>
+<div class="paper-reference">
+<cite>This Earthquake Doesn’t Exist</cite>
+<p>Artemii Novoselov, Krisztina Sinkovics, and Götz Bokelmann</p>
+</div>
+<button class="print-action no-print" type="button" hidden>Print one-pager</button>
+</header>
+<div class="article-body"><h2>Can we generate a useful earthquake record?</h2>
+<p>Seismometers record continuously, but only some recordings are labeled with information such as the location and size of the source. Synthetic examples could help researchers test seismology tools in situations where suitable real records are rare. The question was whether a model could produce a plausible recording whose visible behavior actually changes when asked for a different kind of earthquake.</p>
+<h2>How they made the recordings</h2>
+<p>The researchers trained two neural networks together using the Stanford Earthquake Dataset. One generated recordings and the other learned to judge whether they looked real and belonged to the requested category. They worked directly with sequences of ground motion in three directions, one vertical and two horizontal. The experiments grouped quantities like distance and magnitude into categories with similar numbers of training examples.</p>
+<h2>What the examples showed</h2>
+<p>The generated first arrivals moved later in the recording window as the requested source distance increased. That follows the simple physical expectation that waves take longer to reach a more distant receiver. Examples in higher magnitude categories also tended to show motion spread over more of the record. The model generated background seismic noise as well as earthquake examples.</p>
+<h2>What still needed testing</h2>
+<p>Geophysicists judged the outputs visually. The study did not report a numerical test of physical realism or use generated samples to measure improvement in a downstream detection system. Scaling each example also removed the original absolute ground-motion amplitude, which prevents reading a generated trace as a prediction of actual shaking intensity. A stronger follow-up would check the synthetic waveforms against physical constraints and test them on a specific scientific task.</p>
+<section class="entry-end"><h2>Original sources</h2><ul><li><a href="https://ai4sciencecommunity.github.io/neurips21/accepted.html">Accepted paper and author listing</a></li><li><a href="https://openreview.net/pdf?id=YJnpUHXNtQf">Original workshop manuscript</a></li><li><a href="https://ucrisportal.univie.ac.at/en/publications/this-earthquake-doesnt-exist/">University of Vienna publication record</a></li></ul></section>
+</div></article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+<script src="/assets/print.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do coding agents work better in a swarm? · Artemii Novoselov</title>
+<meta name="description" content="Two small Starling experiments compared a solo agent, native subagents, and a coordinated swarm. The simplest setup that could explore in parallel held up well.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/starling-benchmarks/">
+<meta property="og:title" content="Do coding agents work better in a swarm? · Artemii Novoselov">
+<meta property="og:description" content="Two small Starling experiments compared a solo agent, native subagents, and a coordinated swarm. The simplest setup that could explore in parallel held up well.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/starling-benchmarks/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Do coding agents work better in a swarm?", "url": "https://crimeacs.github.io/writing/starling-benchmarks/", "datePublished": "2026-12-06"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Engineering</p><h1>Do coding agents work better in a swarm?</h1>
+<p class="standfirst">Two small Starling experiments compared a solo agent, native subagents, and a coordinated swarm. The simplest setup that could explore in parallel held up well.</p>
+<div class="meta"><span>Portfolio notes</span><time datetime="2026-12-06">2026-12-06</time></div>
+</header>
+
+<div class="article-body"><p>The first Starling benchmark was practically over before a swarm could distinguish itself. Asked to rebuild two small Python libraries, the solo agent passed 347 of 349 withheld reference tests. Native subagents and the Starling swarm each passed 349. The swarm used about 3.9 times the solo run's measured billable-equivalent tokens, with some cross-provider work outside that count.</p>
+<p>An outside reviewer also wrote five additional probes from the libraries' documented behavior. The swarm passed five, while the other arms and the reference libraries each passed one. The reviewer selected those probes after the exercise and proposed code changes, so the result describes what this review caught on this task. It gives no independent estimate of the improvement another team should expect.</p>
+<h2>A score with room to move</h2>
+<p>The next test gave each setup about 15 minutes to get the cycle count down on Anthropic's performance exercise. The starter took 147,734 cycles. Three solo runs reached 1,304–1,329. Native subagents reached 1,124 and Starling reached 1,131. Both beat the best solo run by roughly 13%. The subagent setup used about 42% fewer measured tokens than the swarm, including the swarm's separate judge.</p>
+<p>The two team setups ran once each, and the seven-cycle difference was smaller than the spread across solo runs. These were also unequal token budgets. For a single-file task with a fast, complete checker, the result makes a concrete case for trying native subagents first. The open question for Starling is whether shared evidence and outside review pay off when the work crosses tools or the checks leave important behavior unspecified.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">Results, raw records and limitations</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-plan.md">Benchmark plan</a></li><li><a href="https://github.com/anthropics/original_performance_takehome">Anthropic performance exercise</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>

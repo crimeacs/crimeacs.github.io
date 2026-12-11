@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a 4B model learned from risk labels · Artemii Novoselov</title>
+<meta name="description" content="Stripe tested whether supervised fine-tuning on domain labels could improve an open-weight model&#x27;s precision on reviewed accounts.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/fine-tuning-for-risk-assessment/">
+<meta property="og:title" content="What a 4B model learned from risk labels · Artemii Novoselov">
+<meta property="og:description" content="Stripe tested whether supervised fine-tuning on domain labels could improve an open-weight model&#x27;s precision on reviewed accounts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/fine-tuning-for-risk-assessment/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What a 4B model learned from risk labels", "url": "https://crimeacs.github.io/writing/fine-tuning-for-risk-assessment/", "datePublished": "2026-10-13"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Research</p><h1>What a 4B model learned from risk labels</h1>
+<p class="standfirst">Stripe tested whether supervised fine-tuning on domain labels could improve an open-weight model&#x27;s precision on reviewed accounts.</p>
+<div class="meta"><span>Portfolio notes</span><time datetime="2026-10-13">2026-10-13</time></div>
+</header>
+
+<div class="article-body"><p>A large model can read a business record assembled from text, payments and account activity. In Stripe's reported benchmark, prompting it with domain knowledge improved precision, but still fell short of human review at the same recall. The next experiment trained an open-weight 4B-parameter model directly on historical review labels.</p>
+<p>The fine-tuned model produced a risk score from the probabilities of the two labels. On the selected review cohort it achieved about 24% higher average precision than domain-guided prompting. Linear probes also found that evidence associated with legitimate businesses became easier to recover from the model after training. The published measurements are for the cohort selected for review.</p>
+<p>Artemii contributed to the work and shared the result when the Stripe team published its write-up. The article connects the performance curves to a concrete question: what kinds of evidence did the smaller model learn to distinguish?</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://www.linkedin.com/posts/artemii-novoselov_fine-tuning-llms-for-risk-assessment-activity-7515819740825591808-NBb8">Artemii&#x27;s note on the published work</a></li><li><a href="https://stripe.dev/blog/training-llms-for-risk-assessment">Stripe Engineering case study</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/a-robot-that-picks-up-toys/">Can the vacuum put the toys back?</a></li><li><a href="/writing/a-room-in-four-dimensions/">A 4D model of the room from a stationary $12 camera</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the tap land? · Artemii Novoselov</title>
+<meta name="description" content="Three accelerometers on a tabletop made a familiar seismology problem small enough to prototype over a weekend.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/localizing-a-tap/">
+<meta property="og:title" content="Where did the tap land? · Artemii Novoselov">
+<meta property="og:description" content="Three accelerometers on a tabletop made a familiar seismology problem small enough to prototype over a weekend.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/localizing-a-tap/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Where did the tap land?", "url": "https://crimeacs.github.io/writing/localizing-a-tap/", "datePublished": "2026-08-23"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Research</p><h1>Where did the tap land?</h1>
+<p class="standfirst">Three accelerometers on a tabletop made a familiar seismology problem small enough to prototype over a weekend.</p>
+<div class="meta"><span>Portfolio notes</span><time datetime="2026-08-23">2026-08-23</time></div>
+</header>
+
+<div class="article-body"><p>Tap a table and a wave carries the disturbance outward. Three accelerometers can feel it. Where on the table did the tap land? The setup puts the same basic inverse problem as an earthquake location on a surface small enough to hit with a fingertip.</p>
+<p>The first idea was to use the motion's polarization to infer direction, but most of the measured energy was in vertical motion. The next approach estimated when the wave reached each sensor. A finite-element simulator provided training data for the phase picker, and real taps supplied calibration. With only three sensors, the resulting locations were still imprecise.</p>
+<p>The final experiment trained a neural model to estimate the location directly from the sensor signals. Artemii reported roughly twice the localization accuracy of his physics-based baseline in this setup. The comparison came from a weekend prototype. Its enduring question is how much more a simulation can teach when every prediction can be checked against a real sensor.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2714">Original experiment (Russian)</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/a-robot-that-picks-up-toys/">Can the vacuum put the toys back?</a></li><li><a href="/writing/a-room-in-four-dimensions/">A 4D model of the room from a stationary $12 camera</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>

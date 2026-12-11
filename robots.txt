@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /api
+Allow: /
+Sitemap: https://crimeacs.github.io/sitemap.xml

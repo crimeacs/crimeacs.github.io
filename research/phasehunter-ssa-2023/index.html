@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching a model when an earthquake wave arrived · Artemii Novoselov</title>
+<meta name="description" content="PhaseHunter estimates a continuous arrival time for seismic waves and reports its uncertainty. That gives a later earthquake-location system more information than a timestamp alone.">
+<link rel="canonical" href="https://crimeacs.github.io/research/phasehunter-ssa-2023/">
+<meta property="og:title" content="Teaching a model when an earthquake wave arrived · Artemii Novoselov">
+<meta property="og:description" content="PhaseHunter estimates a continuous arrival time for seismic waves and reports its uncertainty. That gives a later earthquake-location system more information than a timestamp alone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimeacs.github.io/research/phasehunter-ssa-2023/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/research/" aria-current="page">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry paper">
+<header class="entry-head">
+<a class="entry-back no-print" href="/research/">All research</a>
+<p class="topic">2023 · Conference abstract · Seismological Society of America Annual Meeting</p>
+<h1>Teaching a model when an earthquake wave arrived</h1>
+<p class="standfirst">PhaseHunter estimates a continuous arrival time for seismic waves and reports its uncertainty. That gives a later earthquake-location system more information than a timestamp alone.</p>
+<div class="paper-reference">
+<cite>Phasehunter: Seismic Wave Onset Time Determination Through Probabilistic Deep Learning Regression</cite>
+<p>Artemii Novoselov, Jesse Williams, Gregory C. Beroza, and John Pace</p>
+</div>
+<button class="print-action no-print" type="button" hidden>Print one-pager</button>
+</header>
+<div class="article-body"><h2>Why the first instant matters</h2>
+<p>A seismometer records ground motion at regular time intervals. Finding where the earthquake started often begins by marking when different waves first reached each instrument. These marks are called phase picks. Humans can make them by inspecting each trace, but that work gets difficult when signals overlap or many events arrive in a short time.</p>
+<h2>From labels to continuous time</h2>
+<p>A common neural-network approach treats the samples in the record like a row of possible answers and chooses one. PhaseHunter predicts the arrival time as a number that can fall between recorded samples. If the record has enough information, this can locate the onset more finely than the time intervals at which the instrument sampled it. The model also estimates uncertainty around the onset time.</p>
+<h2>Why uncertainty belongs with the pick</h2>
+<p>An earthquake locator tries to reconcile arrival times across multiple instruments. An uncertain onset from an unclear trace can be treated with less confidence than an onset from a clear trace. That matters when assigning several recordings to a single earthquake and when estimating the location of its source. The same kind of onset information can be used in studies of underground structure or in early-warning research.</p>
+<h2>What the abstract establishes</h2>
+<p>The April 2023 abstract introduces the method and explains its potential for estimating times between samples. It gives no measured accuracy or uncertainty-calibration results. A follow-up evaluation would compare the predicted times and uncertainty against independent analyst picks across different instruments and noise conditions.</p>
+<section class="entry-end"><h2>Original sources</h2><ul><li><a href="https://seismosoc.secure-platform.com/a/gallery/rounds/31/details/9491">Original published SSA abstract</a></li><li><a href="https://2023.meetings.seismosoc.org/wp-content/uploads/2023/03/SSA-Program-2023-page-spreads.pdf#page=9">SSA meeting program, page 9</a></li><li><a href="https://github.com/crimeacs/PhaseHunter">PhaseHunter source code</a></li></ul></section>
+</div></article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+<script src="/assets/print.js" defer></script>
+</body>
+</html>

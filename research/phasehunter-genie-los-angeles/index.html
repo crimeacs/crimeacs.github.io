@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Following separate station readings back to one Los Angeles earthquake · Artemii Novoselov</title>
+<meta name="description" content="A Los Angeles Basin research poster describes pairing a model that marks when waves arrive with a second model that links station observations to a shared source.">
+<link rel="canonical" href="https://crimeacs.github.io/research/phasehunter-genie-los-angeles/">
+<meta property="og:title" content="Following separate station readings back to one Los Angeles earthquake · Artemii Novoselov">
+<meta property="og:description" content="A Los Angeles Basin research poster describes pairing a model that marks when waves arrive with a second model that links station observations to a shared source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimeacs.github.io/research/phasehunter-genie-los-angeles/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/research/" aria-current="page">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry paper">
+<header class="entry-head">
+<a class="entry-back no-print" href="/research/">All research</a>
+<p class="topic">2023 · Conference abstract · SCEC Annual Meeting · Contribution 13210</p>
+<h1>Following separate station readings back to one Los Angeles earthquake</h1>
+<p class="standfirst">A Los Angeles Basin research poster describes pairing a model that marks when waves arrive with a second model that links station observations to a shared source.</p>
+<div class="paper-reference">
+<cite>From Echo to Epicenter: PhaseHunter’s Detection &amp; GENIE’s Mapping of LA Basin’s Hidden Depths</cite>
+<p>Artemii Novoselov, Asaf Inbal, and Gregory C. Beroza</p>
+</div>
+<button class="print-action no-print" type="button" hidden>Print one-pager</button>
+</header>
+<div class="article-body"><h2>Two jobs that sound like one</h2>
+<p>Finding an earthquake involves both recognizing a wave arrival on a station recording and deciding which other recordings came from the same event. The Los Angeles Basin is a challenging setting for this process, particularly when looking for weak events below the shallow crust.</p>
+<h2>The first model reads the record</h2>
+<p>PhaseHunter examines ground motion and estimates a time at which a seismic wave arrived. It also supplies an uncertainty estimate, useful when the wave fades in gradually or the surrounding trace is noisy. Each pick is evidence from one instrument.</p>
+<h2>The second model looks across the network</h2>
+<p>GENIE uses a graph neural network to relate observations across stations and candidate earthquake sources. A graph represents connections among those inputs. The model learns which arrivals fit together and where a source that produced them might be located. The combination takes the reader from individual traces to a possible earthquake catalog.</p>
+<h2>What reached the public record</h2>
+<p>SCEC published the poster abstract as Contribution 13210. It outlines the proposed workflow and its motivation without giving a confirmed count of deep earthquakes or a depth distribution. The related Stanford project report describes experiments with a different associator, GaMMA, so it is a distinct written record.</p>
+<section class="entry-end"><h2>Original sources</h2><ul><li><a href="https://central.scec.org/publication/13210">Original SCEC poster abstract</a></li><li><a href="https://github.com/imcbrearty/GENIE">GENIE method and source code</a></li></ul></section>
+</div></article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+<script src="/assets/print.js" defer></script>
+</body>
+</html>

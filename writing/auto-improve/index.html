@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the edit only when it wins · Artemii Novoselov</title>
+<meta name="description" content="auto-improve gives text revisions separate writers and judges, compares each candidate in both orders, and keeps the winning changes in Git.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/auto-improve/">
+<meta property="og:title" content="Keep the edit only when it wins · Artemii Novoselov">
+<meta property="og:description" content="auto-improve gives text revisions separate writers and judges, compares each candidate in both orders, and keeps the winning changes in Git.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/auto-improve/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Keep the edit only when it wins", "url": "https://crimeacs.github.io/writing/auto-improve/", "datePublished": "2026-06-01"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Engineering</p><h1>Keep the edit only when it wins</h1>
+<p class="standfirst">auto-improve gives text revisions separate writers and judges, compares each candidate in both orders, and keeps the winning changes in Git.</p>
+<div class="meta"><span>Portfolio notes</span><time datetime="2026-06-01">2026-06-01</time></div>
+</header>
+
+<div class="article-body"><p>Ask an AI to polish a paragraph five times and you'll get five confident versions. To tell whether any of them is better, you need criteria that stay put while the words move. auto-improve puts a text artifact and a rubric under a repeated, reviewable experiment.</p>
+<h2>Give the writer and judge different jobs</h2>
+<p>In each round a writer proposes small edits. A separate judging call grades candidates against the rubric, then compares the strongest with the current version. The comparison runs with the two answers in both orders to reduce position bias. A tie means keep the current version. A win goes into Git, where the diff shows what changed and the previous version is still available.</p>
+<p>That makes the rubric the thing to inspect when the loop starts rewarding the wrong behavior. A clear objective such as preserving a factual claim and making it easier to verify is easier to evaluate than a request for a more confident tone. The first public release includes a small worked example and leaves a branch of accepted edits to review.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a></li><li><a href="https://github.com/crimeacs/auto-improve/releases/tag/v0.1.0">First public release</a></li><li><a href="https://t.me/nn_for_science/2674">Original release post (Russian)</a></li><li><a href="https://t.me/nn_for_science/2681">Follow-up (Russian)</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>

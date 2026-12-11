@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many agents does this job need? · Artemii Novoselov</title>
+<meta name="description" content="Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/starling-flock-sizing/">
+<meta property="og:title" content="How many agents does this job need? · Artemii Novoselov">
+<meta property="og:description" content="Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/starling-flock-sizing/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How many agents does this job need?", "url": "https://crimeacs.github.io/writing/starling-flock-sizing/", "datePublished": "2026-12-10"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Engineering</p><h1>How many agents does this job need?</h1>
+<p class="standfirst">Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.</p>
+<div class="meta"><span>Portfolio notes</span><time datetime="2026-12-10">2026-12-10</time></div>
+</header>
+
+<div class="article-body"><p>Eight reports can be reviewed in parallel as soon as eight workers have the reports and a common brief. An open-ended bug investigation has a different shape. You might have one reliable reproduction, and until somebody understands it, a room full of agents will mostly investigate the same thing. The useful number to count is the number of assignments that can actually start.</p>
+<h2>Start small while the plan is still taking shape</h2>
+<p>Starling v0.3.0 can use an explicit count in the goal. A request to review eight reports in parallel asks for eight workers. A goal with no clear split starts with two. Once the lead has written the work as independently claimable cards, it can ask Starling to read the live queue and fill the shortfall. The lead can repeat that as blocked work becomes available.</p>
+<p>The scheduler accounts for workers already attached to that swarm and spreads additional assignments across available Claude Code and Codex providers. It still supports manual provider counts and a separate Antigravity peer. When a worker hits a confirmed quota limit, an eligible peer can pick up its request. When delivery is uncertain, the claim stays reserved until the lead reconciles it.</p>
+<p>The release ships the scheduling behavior. Throughput and spend for larger swarms are open measurement questions. A short queue of specific cards with observable acceptance checks gives the lead a better basis for adding sessions than a large target written into a prompt.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/releases/tag/v0.3.0">Starling v0.3.0 release notes</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/swarm-work.md">Help and backlog</a></li><li><a href="https://github.com/crimeacs/starling">Project and live-board demo</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/starling-benchmarks/">Do coding agents work better in a swarm?</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>

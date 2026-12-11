@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 4D model of the room from a stationary $12 camera · Artemii Novoselov</title>
+<meta name="description" content="A panorama gave every pixel a direction. Neural depth suggested a shape. The camera&#x27;s own speaker and microphone supplied an approximate ruler.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/a-room-in-four-dimensions/">
+<meta property="og:title" content="A 4D model of the room from a stationary $12 camera · Artemii Novoselov">
+<meta property="og:description" content="A panorama gave every pixel a direction. Neural depth suggested a shape. The camera&#x27;s own speaker and microphone supplied an approximate ruler.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/a-room-in-four-dimensions/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/openpetcam.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A 4D model of the room from a stationary $12 camera", "url": "https://crimeacs.github.io/writing/a-room-in-four-dimensions/", "datePublished": "2026-11-05"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Research</p><h1>A 4D model of the room from a stationary $12 camera</h1>
+<p class="standfirst">A panorama gave every pixel a direction. Neural depth suggested a shape. The camera&#x27;s own speaker and microphone supplied an approximate ruler.</p>
+<div class="meta"><span>Portfolio notes</span><time datetime="2026-11-05">2026-11-05</time></div>
+</header>
+<figure class="entry-lead"><img src="/assets/openpetcam.webp" alt="A dog’s tracked positions placed inside a reconstructed room." ><figcaption class="caption">A week of camera sightings, plotted inside the approximate room model.</figcaption></figure>
+<div class="article-body"><p>OpenPetCam began as a way to find a dog indoors. It also made a good instrument for a different question. How much of a room can you reconstruct from a camera that stays bolted in one spot? The $12 Cinnado D1 could turn in two directions, take pictures, play a sound and listen. In combination, those were enough for a rough room model.</p>
+<h2>Give the panorama a ruler</h2>
+<p>A sweep of overlapping views produces a panorama. Repeated corners help calibrate the lens and the motor's angle, giving each pixel a bearing. Because the camera mostly rotates around one mount, it has little useful stereo baseline. Depth Anything 3 estimates the shape of the room from individual views. The same image could come from a larger room at the same relative proportions, so the panorama and depth map still need an independent scale.</p>
+<p>The camera's speaker played a sweep and its microphone recorded the response. Deconvolving the recording revealed a recurring peak near 4.7 milliseconds that was treated as a candidate floor echo. With the path and timing assumptions of this build, that placed the lens roughly 0.8 metres above the floor. The tape measure read 31 inches, or 0.79 metres. That single check is a useful anchor for this setup. The floor-echo interpretation and the depth estimates both carry uncertainty.</p>
+<h2>Put the observations somewhere</h2>
+<p>Use the estimated floor height to scale visible floor points, then combine the distance and direction for each pixel into a point cloud. Fusing overlapping views leaves gaps and displaced edges, but it gives recorded detections a place to land. Play the sightings back over a day or accumulate them across a week. The heat reflects both where the dog spent time and where the camera happened to be looking.</p>
+<p>The original illustrated write-up includes the audio response, panorama-to-depth wipe and recorded day. It also sketches a next experiment where disagreements between visual, depth and acoustic layers help the model choose which measurement to repeat.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="/films/openpetcam-4d-room/">Watch the experiment on this site</a></li><li><a href="https://openpetcam.com/blog/room-in-4d.html">Original illustrated article</a></li><li><a href="https://openpetcam.com/media/openpetcam-4d-room.mp4">One-minute room reconstruction film</a></li><li><a href="https://github.com/crimeacs/OpenPetCam/tree/main/sim/world">Room model implementation</a></li><li><a href="https://t.me/nn_for_science/2735">Original launch film post (Russian)</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/a-robot-that-picks-up-toys/">Can the vacuum put the toys back?</a></li><li><a href="/writing/fine-tuning-for-risk-assessment/">What a 4B model learned from risk labels</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>
