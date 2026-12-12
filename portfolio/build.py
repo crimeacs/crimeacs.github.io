@@ -52,7 +52,7 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
     extra = ""
     if route == "/research/":
         extra = f'<link rel="stylesheet" href="{versioned("/assets/research.css")}">'
-    for marker, part in [('class="lab-slot"', 'lab'), ('class="b2"', 'beat')]:
+    for marker, part in [('class="lab-slot"', 'lab'), ('class="b2"', 'beat'), ('id="route-replay"', 'routes')]:
         if marker in main:
             css, js = [versioned(f"/assets/lab/{part}.{ext}") for ext in ("css", "js")]
             extra += f'<link rel="stylesheet" href="{css}">\n<script src="{js}" defer></script>'
@@ -167,6 +167,8 @@ def article(entry, related):
     body = (SOURCE / "stories" / (entry["slug"] + ".html")).read_text()
     if "<!-- experiment:" in body:
         body = re.sub(r'<!-- experiment:(swarm|tabletop|ridgecrest) -->', lambda m: signals(m.group(1)), body)
+    if "<!-- route-block -->" in body:
+        body = body.replace("<!-- route-block -->", json.dumps(load("assets/lab/route-block.json"), separators=(",", ":")).replace("<", "\\u003c"))
     source_links = entry.get("sources", [])
     guide = next(((pr,g) for pr,g in discovery.GUIDES.items()
                   if any(row["href"].split("#")[0] == article_url(entry) for row in g["entries"])), None)
@@ -489,6 +491,9 @@ def signals(only=None):
 
 def homepage():
     features = [
+        ("two-losing-plans", "Two losing plans beat all 32 entries",
+         "I asked what a swarm throws away when it picks a winner. Try removing either of the two losing plans.",
+         "/assets/lab/route-preview.png", "Two disjoint sets of routes highlighted on a delivery map", "Starling research"),
         ("twelve-ai-clay-films", "Twelve AI clay films in five days, for $184",
          "Why did people stop scrolling for a man printing his own money, but skip the man who sold the Eiffel Tower?",
          "/assets/editions/sweat/blog/media/claymation/styled-shot.webp", "Clay figures in the Sweat office", "Sweat AI"),
@@ -578,7 +583,7 @@ def main():
     page("Writing", "/writing/", journal_desc, journal, script="/assets/journal.js")
     by_slug = {entry["slug"]:entry for entry in articles}
     groups = [
-        ["swarm-riding-for-dummies", "swarm-riding-for-dummies-deep-dive", "starling-benchmarks", "starling-flock-sizing"],
+        ["swarm-riding-for-dummies", "swarm-riding-for-dummies-deep-dive", "starling-benchmarks", "starling-flock-sizing", "two-losing-plans"],
         ["openpetcam-finds-the-dog", "a-room-in-four-dimensions", "a-robot-that-picks-up-toys"],
         ["product-demo-director", "making-our-claymation-ad", "our-puppet-studio-on-modal"],
         ["source-linked-knowledge-graphs","memory-engineering","auto-improve","the-validator-flagged-its-own-announcement"],

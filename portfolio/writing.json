@@ -7,6 +7,61 @@
   ],
   "articles": [
     {
+      "slug": "two-losing-plans",
+      "title": "Two losing plans beat all 32 entries",
+      "date": "2026-12-12",
+      "topic": "Research",
+      "summary": "I found a shorter route inside two rejected plans. Then I tried the same idea on two failed code repairs. Both combinations passed all 5,483 checks.",
+      "credit": "Artemii Novoselov · Starling experiments",
+      "links": [
+        [
+          "Explore the combinations",
+          "#route-replay"
+        ],
+        [
+          "Starling on GitHub",
+          "https://github.com/crimeacs/starling"
+        ],
+        [
+          "Reproduce the study",
+          "https://github.com/crimeacs/starling/blob/main/bench/route-exchange/REPRODUCE.md"
+        ]
+      ],
+      "sources": [
+        [
+          "All 32 submitted plans and the original routes",
+          "https://github.com/crimeacs/starling/blob/main/bench/route-exchange/evidence/example.json"
+        ],
+        [
+          "Six-file live experiment, grades and replay",
+          "https://github.com/crimeacs/starling/tree/main/bench/recovery/live"
+        ],
+        [
+          "50-program replay, split checks and failure analysis",
+          "https://github.com/crimeacs/starling/tree/main/bench/recovery/composition"
+        ],
+        [
+          "X instances by Uchoa and colleagues, CVRPLIB",
+          "https://galgos.inf.puc-rio.br/cvrplib/en/cvrp/instances"
+        ],
+        [
+          "DIMACS rules for capacitated vehicle routing",
+          "https://dimacs.rutgers.edu/programs/implementation-challenges/vehicle-routing/implementation-challenge-vehicle-routing/capacitated-vrp/"
+        ],
+        [
+          "Prior work on recombination and local search, Thibaut Vidal",
+          "https://www.sciencedirect.com/science/article/pii/S030505482100349X"
+        ],
+        [
+          "EvalPlus code evaluation and datasets",
+          "https://github.com/evalplus/evalplus"
+        ]
+      ],
+      "keywords": "Starling swarm multi-agent Codex Claude optimization CVRP routing delivery HumanEval+ test recovery plan composition",
+      "social": "/assets/lab/route-preview.png",
+      "words": 1556
+    },
+    {
       "slug": "beat2bit",
       "title": "Playing my MacBook like a drum",
       "date": "2026-12-12",
