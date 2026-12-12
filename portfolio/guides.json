@@ -1,0 +1,277 @@
+[
+  {
+    "slug": "foundation-models",
+    "title": "What a language model learns from fraud reviews",
+    "summary": "At Stripe I worked on a question that sounds backwards. When we fine-tune a language model to spot fraud, does it get better at recognizing a legitimate business?",
+    "entries": [
+      {
+        "href": "/about/#models",
+        "title": "What I worked on at Stripe",
+        "text": "I co-designed a tokenizer, fine-tuned models at different scales and built tools to compare them on the same cases. The case matters. An unusual payment can look perfectly ordinary once you know what the business sells."
+      },
+      {
+        "href": "/writing/fine-tuning-for-risk-assessment/",
+        "title": "What changed inside a 4B language model?",
+        "text": "On the accounts we evaluated, fine-tuning on past reviews gave us about 24% higher average precision than prompting with domain guidance. We froze the model and trained simple classifiers to read out 44 concepts. One thing they could now spot more easily was a consistent business description. That still leaves open how much the model relied on it in any one decision."
+      },
+      {
+        "href": "/writing/stripe-compliance-agents/",
+        "title": "Which answer does the next agent get?",
+        "text": "If an agent misunderstands what a merchant sells, it can spend the rest of the review explaining perfectly sensible payments as suspicious. In the compliance workflow at Stripe, the reviewer could correct an answer before another agent used it. Stripe reported a 26% reduction in median handling time."
+      },
+      {
+        "href": "/writing/source-linked-knowledge-graphs/",
+        "title": "Trace a claim back to its source",
+        "text": "In a separate research demo I asked what it costs to review a flagged stablecoin transaction. A price for one automated check and a price for a whole investigation can both sound convincing. I wanted to see the exact claims and source documents that made it into the next prompt."
+      }
+    ],
+    "date": "2026-12-12",
+    "label": "Training models for risk",
+    "image": "/assets/editions/profile/stripe-precision-at-matched-recall.webp",
+    "description": "How Stripe compared prompting with fine-tuning a 4B model for risk assessment, and what 44 probes revealed about signs of legitimate businesses.",
+    "links": [
+      "My work at Stripe",
+      "The 4B model experiment",
+      "How human review works",
+      "The source graph demo"
+    ],
+    "sources": [
+      [
+        "Stripe’s published results",
+        "https://stripe.dev/blog/training-llms-for-risk-assessment"
+      ],
+      [
+        "Experience and education",
+        "/cv/"
+      ]
+    ],
+    "table": [
+      [
+        "Approach",
+        "Precision"
+      ],
+      [
+        "Zero-shot prompt",
+        "48.7%"
+      ],
+      [
+        "Prompt with domain guidance",
+        "70.6%"
+      ],
+      [
+        "Human review",
+        "79.0%"
+      ]
+    ],
+    "tableNote": "Precision at the human reviewers’ recall on Stripe’s selected accounts. Average precision, used below, measures ranking quality across many thresholds.",
+    "lesson": "Suppose a change cuts the review queue in half. Did it learn to recognize good businesses or did it simply start missing bad ones? Holding recall fixed rules out that second explanation for the comparison. It also leaves a gap you can measure. Giving the model domain guidance closed 21.9 percentage points of the 30.3-point precision gap between a zero-shot prompt and a human."
+  },
+  {
+    "slug": "coding-agent-swarms",
+    "title": "When do coding agents work better together?",
+    "summary": "In one 15-minute programming race, a lead agent with two helpers beat the Starling swarm by seven processor cycles and used 42% fewer tokens. The three solo runs varied by 25 cycles. I’d pay more attention to the cost.",
+    "entries": [
+      {
+        "href": "/writing/starling-benchmarks/#race",
+        "title": "Replay the Starling benchmark",
+        "text": "Watch the shared file between minutes three and six. It jumps from the starter to 1,198 cycles. By the end, both teams had beaten the best solo result by more than 170 cycles. We ran each team setup once, so I wouldn’t rank two team designs on a seven-cycle difference."
+      },
+      {
+        "href": "/writing/swarm-riding-for-dummies/",
+        "title": "When I let the agents talk",
+        "text": "I call this swarm riding. I give the builders time to try different ideas before they see each other’s drafts. When one finds a bug, I want the others to get a failing test they can run."
+      },
+      {
+        "href": "/writing/starling-flock-sizing/#worker-count",
+        "title": "Count the work twice",
+        "text": "Eight people checking one broken total can end up repeating the same arithmetic. Find out that the total came from eight separate spreadsheets and suddenly you have eight jobs. Try both cases in the worker counter."
+      },
+      {
+        "href": "/writing/auto-improve/",
+        "title": "Would the judge pick the same winner twice?",
+        "text": "I use a cheap check when an agent judges a rewrite. I show it the same two drafts in reverse order. If the winning paragraph changes when I swap the drafts, I keep the original."
+      }
+    ],
+    "date": "2026-12-12",
+    "label": "Coding agent benchmarks",
+    "image": "/assets/starling-board.webp",
+    "description": "Compare a solo agent, two subagents and the Starling swarm on the same programming task. Replay all 79 calls and inspect the cycle and token counts.",
+    "links": [
+      "The 15-minute replay",
+      "Swarm Riding for Dummies",
+      "The worker counter",
+      "How the judge works"
+    ],
+    "sources": [
+      [
+        "Benchmark results on GitHub",
+        "https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md"
+      ],
+      [
+        "Replay data",
+        "/assets/lab/starling.json"
+      ]
+    ],
+    "table": [
+      [
+        "Setup",
+        "Cycles",
+        "Tokens"
+      ],
+      [
+        "Solo, best of three",
+        "1,304",
+        "459,619"
+      ],
+      [
+        "One lead, two helpers",
+        "1,124",
+        "306,177"
+      ],
+      [
+        "Starling and judge",
+        "1,131",
+        "528,916"
+      ]
+    ],
+    "tableNote": "One 15-minute run per team setup. Lower cycle counts mean faster programs. Token totals include fresh inputs, cache writes and outputs across all attempts, including the judge.",
+    "lesson": "If you stopped reading at the score, you might put the most effort into getting those last seven cycles. I’d look at the handoff first. At the opening checkpoint one builder had cut the starter from 147,734 cycles to 1,416. The shared file would still have scored 147,734. There were two different answers to “How fast is our program?”"
+  },
+  {
+    "slug": "seismology-and-motion-sensors",
+    "title": "From seismic waves to a MacBook’s motion sensors",
+    "summary": "A seismometer gives me three traces of ground motion. The accelerometer in my laptop gives me three traces too. I wanted to see how much of what I learned from earthquakes would work on a desk.",
+    "entries": [
+      {
+        "href": "/writing/phasehunter/#ridgecrest",
+        "title": "Pick two wave arrivals at Ridgecrest",
+        "text": "On this recording, PhaseHunter and the analyst put the first wave at 5.20 seconds. For the second, all 128 model estimates clustered more than half a second late. Try turning off a channel. You can see how tightly the estimates agree with one another and how far they are from the analyst’s mark."
+      },
+      {
+        "href": "/writing/localizing-a-tap/#pretraining",
+        "title": "Pre-training on simulated taps",
+        "text": "I could generate as many waves as I liked in a simulation. For the real ones, I had to stand at the counter and tap. I pre-trained a network to predict the coordinates of a tap, fine-tuned it on recordings and held out entire locations. Otherwise the model could have seen the same spot twice before I tested it a third time."
+      },
+      {
+        "href": "/writing/localizing-a-tap/#tabletop",
+        "title": "Try eight blind taps",
+        "text": "For one tap, the sensor nearly 25 cm away recorded almost twice the jolt of the sensor beside my finger. See if you can place it. Your opponent here is a simple waveform matcher. I left every recording from the target location out of its reference set."
+      },
+      {
+        "href": "/writing/beat2bit/#play",
+        "title": "Play Beat2Bit",
+        "text": "The accelerometer told me which way the MacBook moved. That gave me an axis with two possible directions. When the twist was strong enough, I used the gyroscope to tell left from right. The browser instrument lets you play the six pitches with taps or keys and save your loop as MIDI."
+      }
+    ],
+    "date": "2026-12-12",
+    "label": "Seismology and motion sensors",
+    "image": "/assets/editions/profile/tap-three-sensor-timing.webp",
+    "description": "How seismic phase picking and polarization help locate taps on a countertop and let a MacBook’s accelerometer and gyroscope play six notes.",
+    "links": [
+      "The Ridgecrest recording",
+      "Training on simulated waves",
+      "The blind tap experiment",
+      "The Beat2Bit instrument"
+    ],
+    "sources": [
+      [
+        "PhaseHunter on GitHub",
+        "https://github.com/crimeacs/PhaseHunter"
+      ],
+      [
+        "The model estimates",
+        "/assets/lab/phasehunter-estimates.json"
+      ],
+      [
+        "Reproduce the experiment",
+        "/assets/lab/reproduce.py"
+      ]
+    ],
+    "table": [
+      [
+        "Arrival",
+        "Analyst",
+        "PhaseHunter"
+      ],
+      [
+        "P wave",
+        "5.20 s",
+        "5.20 s"
+      ],
+      [
+        "S wave",
+        "12.76 s",
+        "13.35 s"
+      ]
+    ],
+    "tableNote": "Seconds from the start of the Ridgecrest recording at CI.WBS on July 4, 2019. The model used all three components. The analyst used higher-rate channels at the same station.",
+    "lesson": "The first place I looked was the delay between the two waves. Using the unrounded times, the analyst got 7.56 seconds. The model got 8.15. A location algorithm downstream would have to live with that extra 0.59 seconds, even though the first pick looked excellent."
+  },
+  {
+    "slug": "ai-filmmaking",
+    "title": "What it cost to make twelve AI clay films",
+    "summary": "At Sweat AI we made twelve short films in five days. We spent $184 on generation that week. To understand what it would cost to repeat the experiment, you need to know who paid for the voices, the agents and the takes we threw away.",
+    "entries": [
+      {
+        "href": "/writing/twelve-ai-clay-films/",
+        "title": "Read the production ledger",
+        "text": "Our $184 bill included rejected takes and other experiments. An ElevenLabs grant covered the audio and the first three films’ images and video. We already paid for the coding agents. At API rates, their tokens alone would have added about $268."
+      },
+      {
+        "href": "/writing/making-our-claymation-ad/",
+        "title": "Why we scrapped our first cut",
+        "text": "The clay analysts looked lovely sitting at their desks. You could watch the whole ad and still have no idea what they did. We rebuilt it around one case, a missing detail and an analyst handing back the finished review."
+      },
+      {
+        "href": "/writing/our-puppet-studio-on-modal/",
+        "title": "What an automated film critic missed",
+        "text": "Startup credits covered our rented GPUs. More takes meant more footage to check. A shot could earn a quality score of 99.6 and leave one question unanswered. Did the characters actually hug?"
+      },
+      {
+        "href": "/writing/product-demo-director/",
+        "title": "Where to cut a product demo",
+        "text": "Try watching the demo with the sound off. If I cut just as the cursor clicks Export, all you’ve seen is a click. Hold for another beat and you can see whether the file arrived."
+      }
+    ],
+    "date": "2026-12-12",
+    "label": "Making AI films",
+    "image": "/assets/editions/sweat/blog/media/clay-week/holmes-cast.webp",
+    "description": "Sweat AI made twelve short films in five days. What $184 paid for, what credits covered, and how we checked the takes.",
+    "links": [
+      "The original production diary",
+      "The first cut and the final ad",
+      "Inside the studio",
+      "Product Demo Director"
+    ],
+    "sources": [
+      [
+        "Watch the films",
+        "/films/"
+      ],
+      [
+        "Fraud Files",
+        "/films/#fraud-files"
+      ]
+    ],
+    "table": [
+      [
+        "Cost",
+        "How we paid"
+      ],
+      [
+        "Generation during the five days",
+        "$184 out of pocket"
+      ],
+      [
+        "Voices and early footage",
+        "ElevenLabs grant"
+      ],
+      [
+        "Coding agent tokens",
+        "Existing subscriptions"
+      ]
+    ],
+    "tableNote": "The five-day production run. Credits and subscriptions change what another team would have to budget.",
+    "lesson": "Dividing $184 by twelve gives $15.33 per film. It’s a useful number for reconciling my card statement. To quote the next job, I’d first count how many lines need fresh voices, how often a shot needs another take, and how many of those takes a person has to watch."
+  }
+]

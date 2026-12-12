@@ -1,6 +1,18 @@
 # Artemii Novoselov
 
-[Live website](https://crimeacs.github.io/) · [Current site source and build instructions](./portfolio/)
+[Personal site](https://crimeacs.github.io/) · [Writing](https://crimeacs.github.io/writing/) · [Research](https://crimeacs.github.io/research/) · [Site source and build instructions](./portfolio/)
+
+I work on foundation models, coding agents and signal processing. Here are a few experiments you can try in a browser.
+
+- [Replay a 15-minute coding agent benchmark](https://crimeacs.github.io/writing/starling-benchmarks/#race) and see when the fastest attempt made it into the shared file.
+- [Compare your picks with PhaseHunter](https://crimeacs.github.io/writing/phasehunter/#ridgecrest) on the Ridgecrest earthquake.
+- [Locate a tap from three accelerometers](https://crimeacs.github.io/writing/localizing-a-tap/#tabletop) and see why picking the loudest sensor fails.
+- [Play Beat2Bit](https://crimeacs.github.io/writing/beat2bit/#play) and export a bar of music as MIDI.
+
+The current static site builds from `portfolio/` and deploys to `gh-pages`.
+
+<details>
+<summary>Previous site template, credits and documentation</summary>
 
 ## Previous website
 
@@ -60,3 +72,5 @@ To statically export the site without deploying to github pages, delete or disab
 * Template based on [Future Imperfect](https://html5up.net/future-imperfect) by [@ajlkn](https://github.com/ajlkn) for [HTML5 UP](html5up.net).
 * Special thanks to [@typpo](https://github.com/typpo) for tirelessly answering all of my node.js and react questions.
 * [@notrueblood](https://github.com/notrueblood)[<sup>[1]</sup>](https://github.com/mldangelo/personal-site/pull/218) and [@sjhsieh](https://github.com/sjhsieh)[<sup>[2]</sup>](https://github.com/mldangelo/personal-site/issues/168) for keeping my ego in check.
+
+</details>

@@ -200,6 +200,10 @@
       [
         "Presentation and examples",
         "https://presentations.copernicus.org/EGU2020/EGU2020-1484_presentation.pdf"
+      ],
+      [
+        "DOI",
+        "https://doi.org/10.5194/egusphere-egu2020-1484"
       ]
     ]
   },
@@ -221,6 +225,10 @@
       [
         "Presentation and project status",
         "https://presentations.copernicus.org/EGU2020/EGU2020-1519_presentation.pdf"
+      ],
+      [
+        "DOI",
+        "https://doi.org/10.5194/egusphere-egu2020-1519"
       ]
     ]
   },
@@ -400,6 +408,10 @@
       [
         "Original EGU abstract",
         "https://meetingorganizer.copernicus.org/EGU21/EGU21-7606.html"
+      ],
+      [
+        "DOI",
+        "https://doi.org/10.5194/egusphere-egu21-7606"
       ]
     ],
     "type": "Conference abstract"
@@ -416,7 +428,7 @@
     "sources": [
       [
         "Original conference abstract",
-        "https://conferences-test.ctbto.org/event/15/contributions/2129/"
+        "https://conferences.ctbto.org/event/17/contributions/3442/"
       ],
       [
         "Later AlpArray journal article",

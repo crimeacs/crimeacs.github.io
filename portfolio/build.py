@@ -6,6 +6,7 @@ from pathlib import Path
 from shutil import copy2, copytree
 from sys import argv
 import json
+import discovery
 import re
 import xml.etree.ElementTree as ET
 
@@ -39,17 +40,13 @@ def links(items):
 def img(src, alt="", attrs=""):
     return f'<img src="{escape(src)}" alt="{escape(alt)}" {attrs}>'
 
-def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind="website", schema=None):
-    full_title = f"{title} · {NAME}" if title else NAME
+def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind="website"):
+    full_title, search_tags, lang = discovery.metadata(route, title, desc, image, kind)
     active = active or route
     nav = "".join(
         f'<a href="{href}"' + (' aria-current="page"' if href == active else '') + f'>{label}</a>'
         for label, href in NAV
     )
-    social_image = URL + image if image.startswith("/") else image
-    card = "summary" if image.startswith("/assets/research/") else "summary_large_image"
-    serialized = json.dumps(schema).replace("<", "\\u003c")
-    structured = f'<script type="application/ld+json">{serialized}</script>' if schema else ""
     name = "" if route == "/" else f'<span>{NAME}</span>'
     brand = f'<a href="/" aria-label="{NAME}, home" class="wordmark"><img src="{versioned("/assets/icon.svg")}" width="44" height="28" alt="">{name}</a>'
     extra = ""
@@ -62,25 +59,18 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
     if "data-queue" in main or "data-validator" in main:
         extra += f'<link rel="stylesheet" href="{versioned("/assets/lab/extras.css")}">'
     document = f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(full_title)}</title>
 <meta name="description" content="{escape(desc)}">
-<link rel="canonical" href="{URL}{route}">
-<meta property="og:title" content="{escape(full_title)}">
-<meta property="og:description" content="{escape(desc)}">
-<meta property="og:type" content="{kind}">
-<meta property="og:url" content="{URL}{route}">
-<meta property="og:image" content="{escape(social_image)}">
-<meta name="twitter:card" content="{card}">
+{search_tags}
 <link rel="icon" href="{versioned("/assets/icon.svg")}" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="{versioned("/assets/site.css")}">
 {extra}
 <link rel="alternate" type="application/atom+xml" title="{NAME} · Writing" href="/feed.xml">
-{structured}
 </head>
 <body class="{'front' if route == '/' else 'inside'}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -175,28 +165,34 @@ def article(entry, related):
     if "<!-- experiment:" in body:
         body = re.sub(r'<!-- experiment:(swarm|tabletop|ridgecrest) -->', lambda m: signals(m.group(1)), body)
     source_links = entry.get("sources", [])
+    guide = next(((pr,g) for pr,g in discovery.GUIDES.items()
+                  if any(row["href"].split("#")[0] == article_url(entry) for row in g["entries"])), None)
     notes = '<div class="entry-end"><h2>Sources and further reading</h2><ul>' + "".join(
         f'<li>{link(label, href)}</li>' for label, href in source_links
     ) + '</ul></div>' if source_links else ""
     more = '<div class="entry-end"><h2>Keep reading</h2><ul>' + "".join(
         f'<li>{link(item["title"], article_url(item))}</li>' for item in related
     ) + '</ul></div>' if related else ""
+    if guide:
+        more += '<p class="caption">Reading guide · ' + link(guide[1]["title"],guide[0]) + '</p>'
     time = f'<time datetime="{entry["date"]}">{entry["date"]}</time>' if entry.get("date") else ""
-    byline = entry.get("credit", NAME)
+    byline = escape(entry.get("credit", NAME))
+    author = discovery.byline(article_url(entry))
+    if author and author["name"] == NAME:
+        byline = byline.replace(NAME,link(NAME,"/about/"),1) if NAME in byline else link(NAME,"/about/") + " · " + byline
+    elif author and author["name"] == "Starling team":
+        byline = byline.replace("Starling team",link("Starling team", GITHUB+"/starling"),1)
     main = f"""<article class="wrap entry story">
 <header class="entry-head">
 {link("All writing", "/writing/", "entry-back")}
 <p class="topic">{escape(entry["topic"])}</p><h1>{escape(entry["title"])}</h1>
 <p class="standfirst">{escape(entry["summary"])}</p>
-<div class="meta"><span>{escape(byline)}</span>{time}<span>{max(1,round(entry['words']/220))} min read</span></div>
+<div class="meta"><span>{byline}</span>{time}<span>{max(1,round(entry['words']/220))} min read</span></div>
 {links(entry['links'])}
 </header>
 <div class="article-body">{body}{notes}{more}</div>
 </article>"""
-    data = {"@context": "https://schema.org", "@type": "Article", "headline": entry["title"], "url": URL + article_url(entry)}
-    if entry.get("date"):
-        data["datePublished"] = entry["date"]
-    page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=entry.get("social",PORTRAIT), schema=data, script="/assets/stories.js" if "data-queue" in main or "data-validator" in main else "")
+    page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=("/assets/beat2bit-preview.png" if entry["slug"]=="beat2bit" else entry.get("social",PORTRAIT)), script="/assets/stories.js" if "data-queue" in main or "data-validator" in main else "")
 
 def paper_url(paper):
     return f'/research/{paper["slug"]}/'
@@ -290,6 +286,7 @@ def film_page(film, story):
     page(film["title"], f'/films/{film["slug"]}/', film["summary"], f"""
     <div class="wrap entry"><div class="entry-head">{link("All films", "/films/", "entry-back")}
     <h1>{escape(film["title"])}</h1><p class="standfirst">{escape(film["summary"])}</p>
+    <div class="meta"><time datetime="{discovery.VIDEOS[film['slug']]['uploadDate']}">{discovery.VIDEOS[film['slug']]['uploadDate']}</time></div>
     {links(actions)}</div>
     <figure class="entry-lead">
     <video controls playsinline preload="none" {'poster="' + escape(film["poster"]) + '"' if film.get("poster") else ""} aria-label="{escape(film["title"])}">
@@ -306,7 +303,7 @@ def aliases():
         "/msu.ai/": ("/about/#experience", "Teaching and experience"), "/blog/": ("/writing/", "Writing"),
         "/200.html": ("/", NAME),
     }.items():
-        write(old, f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{label} · {NAME}</title><link rel="canonical" href="{URL}{new}"><meta http-equiv="refresh" content="0; url={new}"><link rel="stylesheet" href="{versioned("/assets/site.css")}"></head><body><main class="wrap page-intro"><h1>{label}</h1><p>{link("Continue to " + label, new)}</p></main></body></html>''')
+        write(old, f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{label} · {NAME}</title><link rel="canonical" href="{URL}{new.split('#')[0]}"><meta http-equiv="refresh" content="0; url={new}"><link rel="stylesheet" href="{versioned("/assets/site.css")}"></head><body><main class="wrap page-intro"><h1>{label}</h1><p>{link("Continue to " + label, new)}</p></main></body></html>''')
 
 def feeds(articles):
     atom = "http://www.w3.org/2005/Atom"
@@ -327,12 +324,105 @@ def feeds(articles):
         tag(node, "title", entry["title"])
         tag(node, "updated", entry["date"] + "T12:00:00Z")
         tag(node, "summary", entry["summary"])
+        author = discovery.byline(article_url(entry))
+        if entry["slug"] in {"making-our-claymation-ad","a-room-in-four-dimensions","from-geophysics-to-ai"}:
+            credit = {"making-our-claymation-ad":"Sweat AI","a-room-in-four-dimensions":"OpenPetCam contributors","from-geophysics-to-ai":"Pattern of Success in IT"}[entry["slug"]]
+        else:
+            credit = author["name"]
+        tag(ET.SubElement(node, f"{{{atom}}}author"), "name", credit)
         ET.SubElement(node, f"{{{atom}}}link", {"href": article_href})
     ET.ElementTree(feed).write(OUT / "feed.xml", encoding="utf-8", xml_declaration=True)
-    write("/sitemap.xml", '<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
-        f"<url><loc>{URL}{route}</loc></url>" for route in ROUTES if route != "/404.html"
-    ) + "</urlset>")
+    discovery_files()
+
+def guide_links():
+    return section("Reading guides", links([(g["label"], route) for route,g in discovery.GUIDES.items()]), anchor="guides")
+
+def guide_pages():
+    for route,guide in discovery.GUIDES.items():
+        title = guide["title"]
+        headings,*rows = guide["table"]
+        cols = "".join(f'<th scope="col">{escape(n)}</th>' for n in headings)
+        facts = "".join("<tr>"+"".join(f"<td>{escape(v)}</td>" for v in row)+"</tr>" for row in rows)
+        follow = "".join(f'<li>{link(g["label"], p)}</li>' for p,g in discovery.GUIDES.items() if p != route)
+        paragraphs = "".join(f"""<section id="step-{i}">
+<h2>{escape(e["title"])}</h2>
+<p>{escape(e["text"])} {link(text,e["href"])}</p>
+</section>""" for i,(e,text) in enumerate(zip(guide["entries"],guide["links"],strict=True),1))
+        main = f"""<article class="wrap entry story">
+<header class="entry-head">{link("All guides","/writing/#guides","entry-back")}
+<h1>{escape(title)}</h1><p class="standfirst">{escape(guide["summary"])}</p>
+<div class="meta">{link(NAME,"/about/")} <time datetime="{guide["date"]}">{guide["date"]}</time></div></header>
+<div class="article-body">
+<div class="table-scroll" tabindex="0" role="region" aria-label="{escape(guide["label"])}">
+<table aria-describedby="guide-note"><thead><tr>{cols}</tr></thead><tbody>{facts}</tbody></table></div>
+<p id="guide-note" class="caption">{escape(guide["tableNote"])}</p>
+<p>{escape(guide["lesson"])}</p>
+{paragraphs}
+<section class="entry-end"><h2>Sources and examples</h2>{links(guide["sources"])}</section>
+<section class="entry-end"><h2>More guides</h2><ul>{follow}</ul></section></div>
+</article>"""
+        page(title,route,guide["description"],main,active="/writing/",kind="article",image=guide["image"])
+
+def discovery_files():
+    """Only link original canonical pages. No fake modification dates or tracking IDs."""
+    routes = [r for r in ROUTES if discovery.indexable(r)]
+    assert len(routes)==len(set(routes))
+    write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          ''.join(f'  <url><loc>{escape(URL+r)}</loc></url>\n' for r in routes) + "</urlset>\n")
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
+    # This is a public ownership file, required by the IndexNow protocol.
+    key=(SOURCE/"indexnow.txt").read_text().strip()
+    assert re.fullmatch(r"[a-f0-9]{32}",key)
+    write(f"/{key}.txt",key)
+
+    def listing(items):
+        return "\n".join(f"- [{label}]({URL + path})" for label,path in items)
+
+    guide_list = listing((g["title"],p) for p,g in discovery.GUIDES.items())
+    papers = listing((p["plainTitle"],route) for route,p in discovery.PAPERS.items())
+    articles = listing((entry["title"],route) for route,entry in discovery.ARTICLES.items() if route in routes)
+    write("/llms.txt", f"""# {NAME}
+
+> {PROFILE}
+
+## Background
+
+- [Profile and experience]({URL}/about/)
+- [CV]({URL}/cv/)
+- [Projects and source code]({URL}/work/)
+- [GitHub]({GITHUB})
+- [ORCID]({discovery.ORCID})
+
+## Guides
+
+{guide_list}
+
+## Experiments and data
+
+- [Starling benchmark]({URL}/writing/starling-benchmarks/#race) and [model call counts and checkpoints]({URL}/assets/lab/starling.json)
+- [Locating taps]({URL}/writing/localizing-a-tap/#tabletop) and [held-out examples]({URL}/assets/lab/rounds.json)
+- [PhaseHunter]({URL}/writing/phasehunter/#ridgecrest), [Ridgecrest recording]({URL}/assets/ridgecrest-ci-wbs.json) and [model estimates]({URL}/assets/lab/phasehunter-estimates.json)
+- [Playable Beat2Bit instrument]({URL}/writing/beat2bit/#play)
+
+## Writing
+
+{articles}
+
+## Research
+
+These articles explain published work. Each includes the bibliographic record, original authors and source links.
+
+{papers}
+
+## Archives
+
+- [Films and transcripts]({URL}/films/)
+- [Writing]({URL}/writing/)
+- [Publications and talks]({URL}/research/)
+- [Atom feed]({URL}/feed.xml)
+- [Sitemap]({URL}/sitemap.xml)
+""")
+
 
 def signals(only=None):
     """Provide meaningful source links and inline data so no external service is needed."""
@@ -343,11 +433,16 @@ def signals(only=None):
     }
     if only:
         specs = {only:specs[only]}
+    fallback = {
+        "swarm": "Starling’s three builders and judge made 79 model calls in 15 minutes. The swarm reached 1,131 cycles, seven more than a lead agent with two helpers.",
+        "tabletop": "Compare recordings from three accelerometers. Eight held-out taps test a waveform matcher on locations it has never seen.",
+        "ridgecrest": "On the Ridgecrest recording, PhaseHunter put the first arrival at 5.20 seconds and the second at 13.35 seconds. The analyst’s second pick was 12.76 seconds.",
+    }
     tabs, displays, payload = [], [], {}
     for key,(name, label, href, assets) in specs.items():
         tabs.append(f'<a href="#{key}" aria-controls="{key}">{name}</a>')
         payload[key] = [load(f"assets/{path}.json") for path in assets]
-        displays.append(f'<section id="{key}" aria-label="{name}" class="experiment"><p><a href="{href}">{label}</a></p></section>')
+        displays.append(f'<section id="{key}" aria-label="{name}" class="experiment"><p>{fallback[key]} <a href="{href}">{label}</a></p></section>')
     names = ''.join(tabs) if not only else f'<strong>{specs[only][0]}</strong>'
     data = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace("<","\\u003c")
     return f"""<div class="lab-slot"><section class="lab" aria-label="Interactive experiments">
@@ -409,6 +504,7 @@ def homepage():
     <section class="reading"><div class="section-heading"><h2>Selected writing</h2>{link("All writing","/writing/")}</div><ul>{readings}</ul></section>
     <section class="home-projects"><div class="section-heading"><h2>Open source</h2>{link("All projects","/work/")}</div>
     <ul>{tools}</ul></section>
+    {guide_links()}
     </div>"""
 
 
@@ -428,10 +524,8 @@ def main():
     assert all(re.fullmatch(r"[a-z0-9-]+", item["slug"]) for item in [*articles, *films])
 
     movie = films[0]
-    person = {"@context": "https://schema.org", "@type": "Person", "name": NAME, "url": URL,
-              "description": PROFILE, "image": URL + PORTRAIT,
-              "sameAs": [GITHUB, LINKEDIN, TELEGRAM, "https://orcid.org/0000-0002-4079-0807"]}
-    page("", "/", PROFILE, homepage(), schema=person, script="/assets/seismogram.js")
+    page("", "/", PROFILE, homepage(), script="/assets/seismogram.js")
+    guide_pages()
 
     tabs = ["All", "Engineering", "Product", "Film", "Research"]
     filters = "".join(f'<button type="button" data-topic="{topic}" aria-pressed="{str(topic == "All").lower()}">{topic}</button>' for topic in tabs)
@@ -440,12 +534,12 @@ def main():
     <label class="search"><span class="sr-only">Search writing</span><input type="search" placeholder="Search writing"><span class="search-icon" aria-hidden="true"></span></label>
     </div><p class="sr-only" data-status role="status"></p>"""
     journal_desc = "Notes on training models, working with agents, making films and picking signals out of noise."
-    journal = '<div class="wrap">' + intro("Writing", journal_desc, links([("GitHub", GITHUB), ("Telegram in Russian", TELEGRAM), ("RSS", "/feed.xml")])) + controls + index(articles)
+    journal = '<div class="wrap">' + intro("Writing", journal_desc, links([("GitHub", GITHUB), ("Telegram in Russian", TELEGRAM), ("RSS", "/feed.xml"), ("Reading guides", "#guides")])) + controls + index(articles)
     journal += '<p class="empty" data-empty hidden>No entries match your search.</p>'
     if archive.get("elsewhere"):
         external = '<ul>' + "".join(f'<li>{link(label, href)}</li>' for label, href in archive["elsewhere"]) + '</ul>'
         journal += section("More from the archive", external, css="archive-elsewhere")
-    journal += "</div>"
+    journal += guide_links() + "</div>"
     page("Writing", "/writing/", journal_desc, journal, script="/assets/journal.js")
     by_slug = {entry["slug"]:entry for entry in articles}
     groups = [
@@ -463,7 +557,7 @@ def main():
         related = [by_slug[key] for key in dict.fromkeys(neighbors)][:3]
         article(entry, related)
 
-    work_desc = "A few things I’ve built, from tools for AI agents to a musical instrument you play by tapping a laptop."
+    work_desc = "Explore Starling, OpenPetCam, PhaseHunter and the tools I built for coding agents, motion sensors and video editing. Includes code and demos."
     featured_projects, other_projects = works[:4], works[4:]
     tiles = []
     for item in featured_projects:
@@ -481,7 +575,7 @@ def main():
     notes = "".join(row_gallery(name, desc, None, url, [(label, more)], heading="h3") for name, desc, url, label, more in lab_notes)
     work += section("Models and sensors", '<div class="gallery compact">' + notes + '</div>', anchor="models-and-sensors")
     work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>') + '</div>'
-    page("Work", "/work/", work_desc, work)
+    page("Projects", "/work/", work_desc, work, image="/assets/starling-board.webp")
 
     film_desc = "Project films, Sweat AI’s claymation experiments, and the complete Fraud Files series."
     film_main = '<div class="wrap">' + intro("Films", film_desc, links([("Film write-ups", "/writing/?topic=Film"), ("Fraud Files episodes", "#fraud-files")]))
@@ -516,7 +610,7 @@ def main():
         paper_page(paper)
     research += section("Talks", presentation_rows(profile["otherTalks"]), anchor="talks")
     research += section("Recognition", presentation_rows(profile["recognitions"])) + "</div>"
-    page("Research", "/research/", desc, research)
+    page("Research", "/research/", desc, research, image=research_cover("star-tracker-centroids"))
 
     about = f"""<div class="wrap">{intro(NAME, "")}
     <div class="bio"><div class="bio-copy">
@@ -538,7 +632,7 @@ def main():
     <div id="contact">{links([("See the CV", "/cv/"), ("GitHub", GITHUB), ("LinkedIn", LINKEDIN), ("Telegram DM", "https://t.me/crimeacs")])}</div>
     </div>{img(PORTRAIT, "Artemii Novoselov", 'class="portrait" width="1254" height="1254"')}</div>
     <div id="experience" class="bio-experience">{section("Experience", role_rows(profile["experience"]))}</div></div>"""
-    page("About", "/about/", PROFILE, about, image=PORTRAIT)
+    page("About", "/about/", "My work on language models at Stripe, how I built Starling for coding agents, and what earthquake research taught me about motion sensors.", about, image=PORTRAIT)
 
     cv_links = '<div class="no-print">' + links([("Download PDF", "/assets/artemii-novoselov-cv.pdf"), ("Research and publications", "/research/")]) + '</div>'
     cv_links += '<div class="cv-print-links"><a href="' + URL + '">' + URL + '</a> · <a href="' + LINKEDIN + '">LinkedIn</a> · <a href="' + GITHUB + '">GitHub</a></div>'
@@ -546,7 +640,7 @@ def main():
     cv += section("Experience", role_rows(profile["experience"]))
     cv += section("Education", role_rows(profile["education"]))
     cv += '</div>'
-    page("CV", "/cv/", "Experience and education for Artemii Novoselov.", cv, active="/about/")
+    page("CV", "/cv/", "Artemii Novoselov’s experience in foundation models, machine learning and scientific research, with a downloadable CV and links to publications.", cv, active="/about/")
 
     page("Page not found", "/404.html", "The requested page could not be found.", '<div class="wrap">' + intro("Page not found", "Try the writing archive or return to the home page.", links([("Home", "/"), ("Writing", "/writing/")])) + '</div>')
     aliases()

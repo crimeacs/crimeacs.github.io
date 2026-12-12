@@ -1,0 +1,42 @@
+{
+  "sweat-claymation-ad": {
+    "uploadDate": "2026-09-24",
+    "duration": "PT30S"
+  },
+  "starling-short": {
+    "uploadDate": "2026-12-07",
+    "duration": "PT17.998333S"
+  },
+  "openpetcam-launch": {
+    "uploadDate": "2026-11-03",
+    "duration": "PT1M1.013S"
+  },
+  "openpetcam-4d-room": {
+    "uploadDate": "2026-11-05",
+    "duration": "PT1M0.309S"
+  },
+  "product-demo-director-launch": {
+    "uploadDate": "2026-07-23",
+    "duration": "PT1M"
+  },
+  "claude-note-companion": {
+    "uploadDate": "2026-10-12",
+    "duration": "PT2M32.298S"
+  },
+  "ai-film-studio-companion": {
+    "uploadDate": "2026-10-09",
+    "duration": "PT48.64S"
+  },
+  "product-demo-director-film": {
+    "uploadDate": "2026-09-24",
+    "duration": "PT30.1S"
+  },
+  "starling-guide": {
+    "uploadDate": "2026-12-12",
+    "duration": "PT57.877S"
+  },
+  "hn-predictor": {
+    "uploadDate": "2026-05-10",
+    "duration": "PT1M29.866667S"
+  }
+}

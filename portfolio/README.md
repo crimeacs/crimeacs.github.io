@@ -32,3 +32,12 @@ The homepage and three articles use the same instruments in `assets/lab/lab.js`.
 For each nonempty channel combination, `assets/lab/phasehunter-estimates.json` holds 128 model outputs per phase and the peak of their smoothed distribution. The browser switches between precomputed estimates. `assets/lab/reproduce.py` includes instructions and checksums to reproduce the data with the [published STEAD weights](https://huggingface.co/crimeacs/PhaseHunter/tree/main/ckpts). All seven runs use one recording. Agreement among ensemble members alone does not establish calibration.
 
 Credit to the [Southern California Seismic Network (Caltech/USGS)](https://doi.org/10.7914/SN/CI) and [Southern California Earthquake Data Center](https://doi.org/10.7909/C3WD3xH1).
+
+## Search and sharing
+
+Run `python3 audit.py /path/to/new-output` after the build. The audit uses Beautiful Soup 4 to check links, canonical URLs, the sitemap, feed, crawler access and structured data. The build itself uses the Python standard library.
+
+- `discovery.py` generates page identity, breadcrumbs, profile, article, video and collection metadata. `scholar.py` gives the original publication and its summary separate IDs. Credit team work and external publishers in the visible byline too.
+- `guides.json` contains the four reading guides and the links to the primary experiments. Update the comparison tables and caveats together. The refreshed archive appears under [writing](https://crimeacs.github.io/writing/#guides).
+- `videos.json` holds release dates and measured lengths of hosted films. Add a row when publishing a video. Keep the first publication date distinct from the date of a later blog post.
+- Keep the public Google verification tag in the homepage head and the public `indexnow.txt` ownership key in the build. The sitemap excludes redirects, the error page and two editions that credit other domains as canonical. Only notify IndexNow of changed public URLs after deployment. `llms.txt` is a human-readable directory of public links.
