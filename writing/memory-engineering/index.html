@@ -177,7 +177,8 @@
     .cn-w-pane.inspect{outline:2px solid #a7340b;outline-offset:-2px}
     @media(max-width:560px){.cn-routes{display:grid;grid-template-columns:1fr 1fr}.cn-routes a{padding:10px 12px}.cn-w-status{padding:12px}}
   </style>
-<link href="/assets/editions/sweat/edition.css" rel="stylesheet"/><style>@media(max-width:390px){.cn-map-stage{width:100%;min-height:0}}</style></head>
+<link href="/assets/editions/sweat/edition.css" rel="stylesheet"/><style>@media(max-width:390px){.cn-map-stage{width:100%;min-height:0}}</style><link rel="stylesheet" href="/assets/reading.css?v=138a813193">
+<script src="/assets/reading.js?v=611132bcc5" defer></script></head>
 <body data-article-id="claude-note-recall" data-article-revision="2026-10-13-reading-1">
 <a class="skip" href="#main">Skip to article</a>
 <div class="shell">
@@ -331,6 +332,26 @@
 
 </div>
 <script id="cn-lab-notes" type="application/json">[{"file":"anthropic-credits-exhausted.md","title":"API credits exhausted: reroute bulk calls, never retry","type":"gotcha","body":"\"credit balance is too low\" fails every call after it. Stop the batch, run one canary on the other funded backend, then continue there. Retrying the identical call only burns time."},{"file":"google-oauth-new-scope-needs-reconsent.md","title":"Google OAuth: a new scope needs a fresh consent","type":"gotcha","body":"Adding a scope in the Cloud Console does not upgrade tokens you already hold. Gmail and Calendar calls keep failing with `403 insufficientPermissions` and re-running the login silently returns the old cached token. **Fix:** delete the stored token (every cache: token.json, the DB row, localStorage), then run the consent flow once with `prompt=consent` and ALL scopes, old and new. Incremental scope grants do not work. **Verify:** `getTokenInfo(accessToken)` lists the new scope before you retry the real call."},{"file":"idempotency-key-once-per-operation.md","title":"Mint the idempotency key once per operation","type":"pattern","body":"A lost response is an unknown outcome, not a failure. Create the key before the retry loop and reuse it on every attempt, and enforce uniqueness on the server, or a retry charges twice."},{"file":"macos-screen-recording-permission.md","title":"macOS screen recording permission attaches to the built binary","type":"gotcha","body":"ScreenCaptureKit fails with OSStatus -3801 until a person enables Screen Recording in System Settings for the exact binary that runs. Every rebuild produces a new binary that must be granted again. There is no programmatic fix; stop and tell the user which toggle to flip."},{"file":"memory-cap-claude-code.md","title":"Claude Code loads only the first 200 lines of MEMORY.md","type":"gotcha","body":"Past 200 lines or 25 KB the rest is dropped silently, newest entries first. Keep MEMORY.md an index of topics and put the detail in topic files."},{"file":"never-build-on-a-small-box.md","title":"Never run the production build on the 4 GB box","type":"decision","body":"`npm run build` on the t3.medium runs out of memory and takes the web app down with it. Build on a laptop and ship the standalone artifact; the box only swaps a symlink and restarts."},{"file":"public-env-vars-are-baked-at-build.md","title":"NEXT_PUBLIC_ variables are baked in at build time","type":"gotcha","body":"Editing the env file on the server and restarting changes nothing the browser sees. Change the value where the build runs, rebuild and redeploy, then check `/api/health` echoes it."},{"file":"qmd-keyword-search-is-conjunctive.md","title":"Keyword search is conjunctive: one rare word zeroes the query","type":"gotcha","body":"\"how should I organise obsidian note types and the graph view\" returned 0 hits; \"obsidian note types graph view\" returned 7. Strip stopwords, drop paths and dates, split hyphenated words, and narrow the query before concluding nothing is known."},{"file":"recall-misses-must-be-announced.md","title":"A recall hook must say when it found nothing","type":"decision","body":"A hook that prints nothing on a miss looks exactly like a hook that never ran, and agents read the silence as \"nothing is known\". Announce every miss with the query that was tried."},{"file":"socket-timeout-is-not-a-deadline.md","title":"A socket timeout is not a deadline","type":"gotcha","body":"`urlopen(timeout=2)` bounds each read, not the whole call. A server that dribbles one byte per second kept a \"2 second\" request alive for 20 seconds. For anything unattended, run the call on a daemon thread and `join(deadline)`, or wrap the process in `timeout -k`."}]</script>
-</body>
+<aside class="reading-tools no-print" lang="en" aria-label="Follow and share"
+  data-reading-tools="https://crimeacs.github.io/writing/memory-engineering/" data-post-title="Memory Engineering 101: our approach to building a company brain.">
+  <div class="reading-row">
+    <div>
+      <strong>Follow Artemii</strong>
+      <div class="reading-links">
+        <a href="/feed.xml" data-feed>RSS feed</a>
+        <button type="button" hidden data-copy-feed aria-label="Copy feed address" title="Copy feed address">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+        </button>
+        <a href="https://t.me/nn_for_science">Telegram in Russian</a>
+      </div>
+    </div>
+    <div class="reading-actions" hidden>
+      <button type="button" data-share hidden>Share</button>
+      <button type="button" data-copy>Copy article link</button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true"></div>
+  <input type="text" readonly hidden aria-label="Link to copy">
+</aside></body>
 </html>
 

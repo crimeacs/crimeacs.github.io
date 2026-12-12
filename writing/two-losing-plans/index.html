@@ -21,7 +21,8 @@
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
-<link rel="stylesheet" href="/assets/lab/routes.css?v=e54fd632c4">
+<link rel="stylesheet" href="/assets/reading.css?v=138a813193">
+<script src="/assets/reading.js?v=611132bcc5" defer></script><link rel="stylesheet" href="/assets/lab/routes.css?v=e54fd632c4">
 <script src="/assets/lab/routes.js?v=731524ed6d" defer></script>
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
 </head>
@@ -129,7 +130,27 @@ assert file_name_check("éxample.exe") == "No"</code></pre>
 <p>Remove B8. The best result gets worse by only six units, because another plan can save 59 of B8’s 65. The <a href="https://github.com/crimeacs/starling/blob/main/bench/route-exchange/exhaustive.mjs">checker</a> tries all 512 subsets of nine improvements. Only 28 avoid replacing a route twice. Just one reaches 95,884.</p>
 <p>I chose that round after seeing the data. Across <a href="https://github.com/crimeacs/starling/tree/main/bench/route-exchange/confirmation">120 fresh synthetic cases</a>, combining changes saved 0.017% on average over choosing a single winner. The 95% interval ranged from a 0.002% increase to a 0.035% saving. A local improvement can change what the search tries next, so winning one round doesn’t guarantee a shorter trip in the end.</p>
 </details>
-<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/tree/main/bench/recovery/live">Six-file live experiment, grades and replay</a></li><li><a href="https://github.com/crimeacs/starling/tree/main/bench/recovery/composition">50-program replay, split checks and failure analysis</a></li><li><a href="https://github.com/evalplus/humanevalplus_release/releases/tag/v0.1.10">HumanEval+ v0.1.10 inputs and reference programs</a></li><li><a href="https://github.com/crimeacs/starling/tree/main/bench/route-exchange">Routing experiment and full results</a></li><li><a href="https://galgos.inf.puc-rio.br/cvrplib/en/cvrp/instances">X instances by Uchoa and colleagues, CVRPLIB</a></li><li><a href="https://dimacs.rutgers.edu/programs/implementation-challenges/vehicle-routing/implementation-challenge-vehicle-routing/capacitated-vrp/">DIMACS rules for capacitated vehicle routing</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/swarm-riding-for-dummies-deep-dive/">Swarm Riding for Dummies · The full essay</a></li><li><a href="/writing/starling-benchmarks/">Agentic swarms: when they help and when they hurt</a></li></ul></div></div>
+<aside class="reading-tools no-print" lang="en" aria-label="Follow and share"
+  data-reading-tools="/writing/two-losing-plans/" data-post-title="The four tests Codex was right to fail">
+  <div class="reading-row">
+    <div>
+      <strong>Follow my next experiment</strong>
+      <div class="reading-links">
+        <a href="/feed.xml" data-feed>RSS feed</a>
+        <button type="button" hidden data-copy-feed aria-label="Copy feed address" title="Copy feed address">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+        </button>
+        <a href="https://t.me/nn_for_science">Telegram in Russian</a>
+      </div>
+    </div>
+    <div class="reading-actions" hidden>
+      <button type="button" data-share hidden>Share</button>
+      <button type="button" data-copy>Copy article link</button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true"></div>
+  <input type="text" readonly hidden aria-label="Link to copy">
+</aside><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/tree/main/bench/recovery/live">Six-file live experiment, grades and replay</a></li><li><a href="https://github.com/crimeacs/starling/tree/main/bench/recovery/composition">50-program replay, split checks and failure analysis</a></li><li><a href="https://github.com/evalplus/humanevalplus_release/releases/tag/v0.1.10">HumanEval+ v0.1.10 inputs and reference programs</a></li><li><a href="https://github.com/crimeacs/starling/tree/main/bench/route-exchange">Routing experiment and full results</a></li><li><a href="https://galgos.inf.puc-rio.br/cvrplib/en/cvrp/instances">X instances by Uchoa and colleagues, CVRPLIB</a></li><li><a href="https://dimacs.rutgers.edu/programs/implementation-challenges/vehicle-routing/implementation-challenge-vehicle-routing/capacitated-vrp/">DIMACS rules for capacitated vehicle routing</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/swarm-riding-for-dummies-deep-dive/">Swarm Riding for Dummies · The full essay</a></li><li><a href="/writing/starling-benchmarks/">Agentic swarms: when they help and when they hurt</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">

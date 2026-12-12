@@ -21,7 +21,8 @@
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
-<link rel="stylesheet" href="/assets/lab/extras.css?v=0f552e9d2b">
+<link rel="stylesheet" href="/assets/reading.css?v=138a813193">
+<script src="/assets/reading.js?v=611132bcc5" defer></script><link rel="stylesheet" href="/assets/lab/extras.css?v=0f552e9d2b">
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
 </head>
 <body class="inside">
@@ -52,7 +53,27 @@
 <p>The source I wanted was already being maintained by people who encounter this writing every day. Wikipedia editors collect recurring words, phrases and constructions on a page about signs of AI writing. The skill fetches that catalog, reuses a recent copy for an hour and parses the lists. A second set of rules in the repository covers pitch language and familiar email openers.</p>
 <p>This has a practical consequence. A draft can pass on Monday and fail on Friday without changing a character. When comparing two drafts, check them against the same version of the rules. The validator returns structured findings, so you can see which rule fired and where.</p>
 <p>The rewrite command can ask Claude to try again, up to three attempts by default. I’d look at the diff even on a clean run. A finding identifies something to read twice. It tells you very little about who wrote it. You can see how easily a person with a favorite punctuation mark can set the whole thing off in the original announcement below.</p><section class="original" id="post-2661"><h2>Original post</h2><p class="caption"><a href="https://t.me/nn_for_science/2661">AI для Всех · 17 May 2026</a> · Русский</p><div lang="ru"><b>🪞 Я написал пост про новый Claude Skill, который ловит «ИИ-палевы» в тексте.</b> И пропустил пост через сам скилл.<br/><br/>Скилл нашёл 6 нарушений в собственном анонсе. Главное нарушение: длинное тире, шесть штук. ChatGPT ставит его на каждом шаге рассуждения. Живые люди ставят его раз в неделю. Я попался на том самом тэлле, ради которого писал инструмент.<br/><br/><b>Откуда правила </b><br/>У Wikipedia есть открытая страница про признаки ИИ-текста, которую коммьюнити обновляет быстрее, чем любой локальный rule-list. Сейчас там ~50 слов, ~80 фраз, и десяток паттернов: типичные глаголы делового английского, риторический контраст в духе «не просто A, а B», тройные  перечисления через запятую, штампованные первые строчки писем.<br/><br/>Я взял эту страницу и сделал из неё Claude Skill: <b>ai-tells-validator</b>. Каждый запуск тянет свежую версию (час mtime-кэша), парсит её, режет  ваш драфт по живому каталогу.<br/><br/><b>Две команды:</b><br/> 🔍 <b>validate</b>, найти все тэллы в драфте<br/> ✍️ <b>rewrite</b>, позвать Claude и переписывать, пока валидатор не загорится зелёным (до 3 попыток)<br/><br/><b>Реальный кейс<br/></b>Батч из 44 холодных писем для outbound. По зрительному прогону казалось, что нужно поправить 6-7. Валидатор завернул 38. Почти все на одном или двух длинных тире. Без скилла этот батч ушёл бы в почту руководителям, и каждый прочитал бы первый абзац как «о, это ИИ написал».<br/><br/>Главная фишка не в правилах, их можно скопипастить с любого блога. Главная фишка в источнике правил, потому что он живой. Коммьюнити ловит новые тэллы быстрее, чем кто-либо из нас успевает их заметить.<br/><br/> 🔗 Скилл тут: <a href="https://github.com/crimeacs/ai-tells-validator">github.com/crimeacs/ai-tells-validator</a><br/> 📚 каталог: <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing</a></div></section>
-<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2661">Original post and worked example (Russian)</a></li><li><a href="https://github.com/crimeacs/ai-tells-validator">ai-tells-validator on GitHub</a></li><li><a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Source catalog</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/source-linked-knowledge-graphs/">Make an agent show which facts it used</a></li><li><a href="/writing/memory-engineering/">Memory Engineering 101: our approach to building a company brain.</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li></ul></div></div>
+<aside class="reading-tools no-print" lang="en" aria-label="Follow and share"
+  data-reading-tools="/writing/the-validator-flagged-its-own-announcement/" data-post-title="The validator flagged its own announcement">
+  <div class="reading-row">
+    <div>
+      <strong>Follow my next experiment</strong>
+      <div class="reading-links">
+        <a href="/feed.xml" data-feed>RSS feed</a>
+        <button type="button" hidden data-copy-feed aria-label="Copy feed address" title="Copy feed address">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+        </button>
+        <a href="https://t.me/nn_for_science">Telegram in Russian</a>
+      </div>
+    </div>
+    <div class="reading-actions" hidden>
+      <button type="button" data-share hidden>Share</button>
+      <button type="button" data-copy>Copy article link</button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true"></div>
+  <input type="text" readonly hidden aria-label="Link to copy">
+</aside><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2661">Original post and worked example (Russian)</a></li><li><a href="https://github.com/crimeacs/ai-tells-validator">ai-tells-validator on GitHub</a></li><li><a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Source catalog</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/source-linked-knowledge-graphs/">Make an agent show which facts it used</a></li><li><a href="/writing/memory-engineering/">Memory Engineering 101: our approach to building a company brain.</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">

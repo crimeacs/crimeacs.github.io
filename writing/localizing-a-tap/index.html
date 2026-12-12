@@ -21,8 +21,9 @@
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=ffc34b4a2a">
-<script src="/assets/lab/lab.js?v=b6acbbe93e" defer></script>
+<link rel="stylesheet" href="/assets/reading.css?v=138a813193">
+<script src="/assets/reading.js?v=611132bcc5" defer></script><link rel="stylesheet" href="/assets/lab/lab.css?v=ffc34b4a2a">
+<script src="/assets/lab/lab.js?v=c415e77499" defer></script>
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
 </head>
 <body class="inside">
@@ -38,7 +39,7 @@
 <p class="topic">Research</p><h1>Where did the tap land?</h1>
 <p class="standfirst">Three accelerometers, a wave simulator, and a learned model turned a table into a small test for something seismologists do at a much larger scale.</p>
 <div class="meta"><span><a href="/about/">Artemii Novoselov</a> · Field note with new measurements and original Telegram post</span><time datetime="2026-08-23">2026-08-23</time><span>4 min read</span></div>
-<div class="link-row"><a href="/#tabletop">Explore three real taps</a><a href="https://t.me/nn_for_science/2714">Open the original tabletop demo</a><a href="https://github.com/crimeacs/Seismic_Forward_Modeling">Related public seismic modeling code on GitHub</a><a href="#original">Original · Русский</a></div>
+<div class="link-row"><a href="/play/tap/">Play Hidden tap</a><a href="/ru/play/tap/">Играть по-русски</a><a href="/#tabletop">Explore three real taps</a><a href="https://t.me/nn_for_science/2714">Open the original tabletop demo</a><a href="https://github.com/crimeacs/Seismic_Forward_Modeling">Related public seismic modeling code on GitHub</a><a href="#original">Original · Русский</a></div>
 </header>
 <div class="article-body"><p>A finger tapping a table sends a vibration through the surface. At three sensors, you can see three versions of the same little event. The weekend project asked whether those recordings contain enough information to tell where the finger landed.</p>
 <h2>Three approaches, each with a different assumption</h2>
@@ -70,7 +71,27 @@
   <figcaption>The tabletop setup from my original video. <a href="https://t.me/nn_for_science/2714">Watch the 82-second demo in Telegram</a>.</figcaption>
 </figure>
 <details open class="author-original" id="original"><summary>Original Telegram post in Russian</summary><div lang="ru"><p><b>Tap-tap Manager</b><br/><br/>Хочу поделиться с вами моим проектом выходного дня. Когда-то раньше, я занимался волновой физикой (акустика, сейсмика и тп). Пришла в голову идея - если разместить 3 акселерометра на столе (или любом другом плоском объекте), то можно локализовать любые взаимодействия с этой поверхностью. <br/><br/>Сначала попробовал использовать явление <a href="https://pubs.geoscienceworld.org/ssa/bssa/article-abstract/112/4/1787/613988/Low-Frequency-Marsquakes-and-Where-to-Find-Them?redirectedFrom=fulltext">поляризации волн</a>, но оказалось что вертикальные колебания ответственны за 95% энергии и метод хорошо работать не будет. <br/><br/>Затем попробовал использовать свойства сети (array) - для того что бы триангулировать сигнал. Для этого надо четко ловить первую фазу прихода волны (phase picking). Ок, не проблема, сделали с Клодом полный finite element method для решение волнового уравнения, на симулятор обучили модель для phase picking - сделали трансфер на реальные данные, чуть откалибровали и работает. Ура! Точность все равно была не очень, потому что разрешающая способность моей сети не очень. <br/><br/>А что если вообще забить на физику и просто обучить нейросеть для локализации? И по заветам Саттона (<a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">bitter lesson</a>) - все получилось и результаты на видео! Точность локализации получилась примерно в 2 раза выше, чем при использовании физики.<br/><br/>Я думаю вообще такие системы: симулятор физики, плюс реальные сенсоры и актуаторы (в моем случае стучание по столу) + мощный ИИ (Fable 5) = next frontier of science.</p></div></details>
-<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2714">Artemii’s original experiment and video in Russian</a></li><li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson, cited in the original</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/beat2bit/">Playing my MacBook like a drum</a></li><li><a href="/writing/phasehunter/">PhaseHunter and the first motion of an earthquake</a></li><li><a href="/writing/how-i-started-with-python/">How to start with Python: The easy way</a></li></ul></div><p class="caption">Reading guide · <a href="/guides/seismology-and-motion-sensors/">From seismic waves to a MacBook’s motion sensors</a></p></div>
+<aside class="reading-tools no-print" lang="en" aria-label="Follow and share"
+  data-reading-tools="/writing/localizing-a-tap/" data-post-title="Where did the tap land?">
+  <div class="reading-row">
+    <div>
+      <strong>Follow my next experiment</strong>
+      <div class="reading-links">
+        <a href="/feed.xml" data-feed>RSS feed</a>
+        <button type="button" hidden data-copy-feed aria-label="Copy feed address" title="Copy feed address">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+        </button>
+        <a href="https://t.me/nn_for_science">Telegram in Russian</a>
+      </div>
+    </div>
+    <div class="reading-actions" hidden>
+      <button type="button" data-share hidden>Share</button>
+      <button type="button" data-copy>Copy article link</button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true"></div>
+  <input type="text" readonly hidden aria-label="Link to copy">
+</aside><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2714">Artemii’s original experiment and video in Russian</a></li><li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson, cited in the original</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/beat2bit/">Playing my MacBook like a drum</a></li><li><a href="/writing/phasehunter/">PhaseHunter and the first motion of an earthquake</a></li><li><a href="/writing/how-i-started-with-python/">How to start with Python: The easy way</a></li></ul></div><p class="caption">Reading guide · <a href="/guides/seismology-and-motion-sensors/">From seismic waves to a MacBook’s motion sensors</a></p></div>
 </article>
 </main>
 <footer class="site-footer wrap">

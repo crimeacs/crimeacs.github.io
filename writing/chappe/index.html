@@ -21,7 +21,8 @@
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
-
+<link rel="stylesheet" href="/assets/reading.css?v=138a813193">
+<script src="/assets/reading.js?v=611132bcc5" defer></script>
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
 </head>
 <body class="inside">
@@ -60,7 +61,27 @@ chappe draft preview draft_123
 </code></pre>
 <p>Replace <code>draft_123</code> with the identifier returned by the first command. The separation is deliberate. The person who asked for research may be delighted to find a draft waiting for them and horrified to discover it’s already been sent to the channel.</p>
 <p>Chappe keeps publication behind an explicit policy. For this assignment the last thing I’d ask the agent to return is the preview, the post IDs behind the idea and one sentence about the holes in its data. That’s enough to decide whether there’s a real follow-up worth writing.</p><section class="original" id="post-2665"><h2>Introducing Chappe</h2><p class="caption"><a href="https://t.me/nn_for_science/2665">AI для Всех · 20 May 2026</a> · Русский</p><div lang="ru"><b>📡 Я сделал Chappe - CLI для Telegram-каналов, которую могут использовать Claude Code, Codex, OpenClaw и другие агенты.</b><br/><br/>Смысл простой: агенту мало уметь “написать пост”.<br/>Чтобы реально растить канал, ему нужны суперсилы:<br/><br/>— видеть историю постов<br/>— понимать, что форвардят<br/>— находить темы, которые дают reach<br/>— читать комменты как research-инбокс<br/>— вытаскивать вопросы аудитории<br/>— сравнивать канал с другими<br/>— предлагать следующие посты не из головы, а из данных<br/>— публиковать только через явную policy, чтобы не устроить пожар<br/><br/>Chappe даёт агентам доступ к этому слою.<br/><br/>Chappe - command-line поверхность для канала: локальная SQLite-память, TDLib-синк, JSON для агентов, briefing, top posts, comments mining, draft/lint/preview/publish.<br/><br/>То есть Claude - это такая маленькая редакция:<br/><br/><b>data scientist</b> - смотрит на цифры<br/><b>head of growth</b> - ищет, что разносится<br/><b>editor</b> - предлагает темы и точки зрения<br/><b>operator</b> - готовит черновики и соблюдает правила публикации<br/><br/>Главный герой проекта - Chappie, маленький смотритель сигнальной башни. Он сидит над каналом и показывает агенту, где настоящий сигнал.<br/><br/>Open-source:<br/>→ <a href="https://github.com/crimeacs/chappe">github.com/crimeacs/chappe</a><br/><br/>Поставить в один клик (просто вставь это в Claude/Codex/OpenClaw/Hermes):<br/><pre>Install Chappe if needed with `curl -LsSf https://raw.githubusercontent.com/crimeacs/chappe/main/scripts/install.sh | CHAPPE_CHANNEL=@your_channel sh`, then run, ask me only for required Telegram values, sync 100 recent posts with comments after auth is ready, and produce a channel briefing with post ids, metrics, audience questions, growth experiments, and data-quality notes. If Chappe itself fails, patch locally only to unblock, then move the fix into https://github.com/crimeacs/chappe and propose a PR. Replace @your_channel with my Telegram channel handle.</pre></div></section>
-<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/chappe">Chappe source code</a></li><li><a href="https://t.me/nn_for_science/2665">Artemii’s original announcement (Russian)</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/meta-graph-cli/">🤖 Научил Claude постить в Instagram</a></li><li><a href="/writing/predicting-hacker-news/">A model for the Hacker News front page</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li></ul></div></div>
+<aside class="reading-tools no-print" lang="en" aria-label="Follow and share"
+  data-reading-tools="/writing/chappe/" data-post-title="Chappe: a command line for Telegram channel agents">
+  <div class="reading-row">
+    <div>
+      <strong>Follow my next experiment</strong>
+      <div class="reading-links">
+        <a href="/feed.xml" data-feed>RSS feed</a>
+        <button type="button" hidden data-copy-feed aria-label="Copy feed address" title="Copy feed address">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+        </button>
+        <a href="https://t.me/nn_for_science">Telegram in Russian</a>
+      </div>
+    </div>
+    <div class="reading-actions" hidden>
+      <button type="button" data-share hidden>Share</button>
+      <button type="button" data-copy>Copy article link</button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true"></div>
+  <input type="text" readonly hidden aria-label="Link to copy">
+</aside><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/chappe">Chappe source code</a></li><li><a href="https://t.me/nn_for_science/2665">Artemii’s original announcement (Russian)</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/meta-graph-cli/">🤖 Научил Claude постить в Instagram</a></li><li><a href="/writing/predicting-hacker-news/">A model for the Hacker News front page</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">

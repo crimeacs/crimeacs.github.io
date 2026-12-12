@@ -21,7 +21,8 @@
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
-
+<link rel="stylesheet" href="/assets/reading.css?v=138a813193">
+<script src="/assets/reading.js?v=611132bcc5" defer></script>
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
 </head>
 <body class="inside">
@@ -74,7 +75,27 @@ meta ig accounts
 <p>The second response pairs a page name and ID with the corresponding Instagram user ID. That gives the agent a specific account to query. Because the output is structured, a script can carry the ID into the next request without trying to read it out of a formatted browser page.</p>
 <p>For the question above, I’d want the answer to link back to individual posts and distinguish questions from replies. Otherwise the most active conversation can easily be mistaken for the one with the most people asking for help. The <a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/reference.md">command reference</a> shows what the CLI exposes. The <a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/cookbook.md">cookbook</a> ties the calls together.</p>
 <p><a href="/writing/chappe/">Chappe</a> picks up a similar idea for Telegram and adds local history, a way to mine comments and a separate preview step for a draft.</p>
-<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2655">Original announcement (Russian)</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli">Meta Graph CLI on GitHub</a></li><li><a href="https://pypi.org/project/meta-graph-cli/">Python package on PyPI</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/auth.md">Authentication notes</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/reference.md">Command reference</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/chappe/">Chappe: a command line for Telegram channel agents</a></li><li><a href="/writing/predicting-hacker-news/">A model for the Hacker News front page</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li></ul></div></div>
+<aside class="reading-tools no-print" lang="en" aria-label="Follow and share"
+  data-reading-tools="/writing/meta-graph-cli/" data-post-title="🤖 Научил Claude постить в Instagram">
+  <div class="reading-row">
+    <div>
+      <strong>Follow my next experiment</strong>
+      <div class="reading-links">
+        <a href="/feed.xml" data-feed>RSS feed</a>
+        <button type="button" hidden data-copy-feed aria-label="Copy feed address" title="Copy feed address">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+        </button>
+        <a href="https://t.me/nn_for_science">Telegram in Russian</a>
+      </div>
+    </div>
+    <div class="reading-actions" hidden>
+      <button type="button" data-share hidden>Share</button>
+      <button type="button" data-copy>Copy article link</button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true"></div>
+  <input type="text" readonly hidden aria-label="Link to copy">
+</aside><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2655">Original announcement (Russian)</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli">Meta Graph CLI on GitHub</a></li><li><a href="https://pypi.org/project/meta-graph-cli/">Python package on PyPI</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/auth.md">Authentication notes</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/reference.md">Command reference</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/chappe/">Chappe: a command line for Telegram channel agents</a></li><li><a href="/writing/predicting-hacker-news/">A model for the Hacker News front page</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">
