@@ -19,6 +19,8 @@
 
 ## Experiments and data
 
+- [Starlings puzzle](https://crimeacs.github.io/#flock), [hidden tap](https://crimeacs.github.io/#tabletop), [earthquake picks](https://crimeacs.github.io/#ridgecrest) and [melody memory](https://crimeacs.github.io/#echo)
+
 - [Starling benchmark](https://crimeacs.github.io/writing/starling-benchmarks/#race) and [model call counts and checkpoints](https://crimeacs.github.io/assets/lab/starling.json)
 - [Locating taps](https://crimeacs.github.io/writing/localizing-a-tap/#tabletop) and [held-out examples](https://crimeacs.github.io/assets/lab/rounds.json)
 - [PhaseHunter](https://crimeacs.github.io/writing/phasehunter/#ridgecrest), [Ridgecrest recording](https://crimeacs.github.io/assets/ridgecrest-ci-wbs.json) and [model estimates](https://crimeacs.github.io/assets/lab/phasehunter-estimates.json)
