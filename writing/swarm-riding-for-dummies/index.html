@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Swarm Riding for Dummies · Artemii Novoselov</title>
-<meta name="description" content="A practical way to run Claude Code, Codex and Antigravity on the same job without collapsing everyone onto the first plausible answer.">
+<meta name="description" content="When do you leave a group of agents alone, and when do you let them see one another’s work? A short guide from the team behind Starling.">
 <link rel="canonical" href="https://crimeacs.github.io/writing/swarm-riding-for-dummies/">
 <meta property="og:title" content="Swarm Riding for Dummies · Artemii Novoselov">
-<meta property="og:description" content="A practical way to run Claude Code, Codex and Antigravity on the same job without collapsing everyone onto the first plausible answer.">
+<meta property="og:description" content="When do you leave a group of agents alone, and when do you let them see one another’s work? A short guide from the team behind Starling.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crimeacs.github.io/writing/swarm-riding-for-dummies/">
-<meta property="og:image" content="https://crimeacs.github.io/assets/starling-board.webp">
+<meta property="og:image" content="https://crimeacs.github.io/assets/journal/starling-launch.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -21,29 +21,71 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
 <a class="wordmark" href="/">Artemii Novoselov</a>
-<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
 </header>
 <main id="main">
-<article class="wrap entry">
+<article class="wrap entry story">
 <header class="entry-head">
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Engineering</p><h1>Swarm Riding for Dummies</h1>
-<p class="standfirst">A practical way to run Claude Code, Codex and Antigravity on the same job without collapsing everyone onto the first plausible answer.</p>
-<div class="meta"><span>Portfolio notes</span><time datetime="2026-12-07">2026-12-07</time></div>
+<p class="standfirst">When do you leave a group of agents alone, and when do you let them see one another’s work? A short guide from the team behind Starling.</p>
+<div class="meta"><span>Starling team · Short manuscript</span><time datetime="2026-12-07">2026-12-07</time><span>4 min read</span></div>
+<div class="link-row"><a href="https://github.com/crimeacs/starling">Starling on GitHub</a><a href="/writing/swarm-riding-for-dummies-deep-dive/">Full essay</a><a href="#post-2757">Launch post · Русский</a></div>
 </header>
-<figure class="entry-lead"><img src="/assets/starling-board.webp" alt="Starling’s shared board with several agents assigned to the same goal." ><figcaption class="caption">Starling project preview.</figcaption></figure>
-<div class="article-body"><p>A coding agent can write a patch, write the test for its patch, and report that everything passed. Open a second session and you can give it the original problem and ask it to try to break the answer. Open a third and you can ask for a different approach before either one sees a patch. Starling is an open-source way to run those sessions together, see who owns each piece of work, and bring the results back into one repository.</p>
-<h2>Explore apart, then share evidence</h2>
-<p>Consider a notes app that duplicates edits after a laptop reconnects. One agent can investigate duplicate listeners while another checks whether the replay handler processes the same event twice. Let them explore separately at first. The evidence worth sharing is a fixture or a reproduction that another agent can run. A teammate can test it against a different explanation before the lead picks a fix.</p>
-<h2>Give the review its own session</h2>
-<p>The lead records what passing means before work starts. A reviewer who did not build the change checks that behavior and can ask for another pass. When the work is isolated in a Git worktree, Starling can record approval against the exact commit that was reviewed. The help board gives blocked workers somewhere to ask for evidence or a second pair of eyes and routes decisions outside their scope back to the lead.</p>
-<p>The short Russian launch film explains the six steps on the board. The interactive demo in the repository replays a scripted swarm on the actual interface, without a login. It shows a goal becoming cards, a worker asking for help, a peer answering, and a separate reviewer deciding whether the work is ready.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2757">Original Starling project film</a></li><li><a href="https://github.com/crimeacs/starling">Starling on GitHub</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/riding-a-swarm.md">Riding a swarm</a></li><li><a href="https://agent-sciences.org/blog/ams/">Agent Management Science</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li><li><a href="/writing/starling-benchmarks/">Do coding agents work better in a swarm?</a></li></ul></div></div>
+<div class="article-body"><p>You've seen this. The agent says it's done. The tests pass. Then you run the thing yourself, and it doesn't work.</p>
+<p>Look closer and the reason is almost funny. The agent wrote the code. Then it wrote the tests.</p>
+<p>Of course the code is right. It wrote it. It was marking its own homework.</p>
+<p>The fix everyone reaches for is a second agent. One writes, the other checks. This works.</p>
+<p>In our own swarms, about one review in three sent the work back. Some of the bugs they caught had passed every
+test the author ran.</p>
+<figure class="piece " id="film-starling-launch"><video controls playsinline preload="none" poster="/assets/journal/starling-launch.jpg" aria-label="The original 18-second board animation from the launch post. This is a scripted replay." src="/assets/journal/starling-launch.mp4"></video><figcaption>The original 18-second board animation from the launch post. This is a scripted replay.</figcaption></figure>
+<p>So you add a third agent, and a fourth. You put them all in one chat so they can help each other. And then
+something odd happens. They start to agree.</p>
+<p>Agents are agreeable. One posts a plausible idea. The others read it. Now it's everyone's idea.</p>
+<p>One study measured this. When agents read each other's work at every step, the pairs that settled on the same
+wrong answer went from 11% to 33%.</p>
+<p>You wanted five opinions. You got one opinion, five times.</p>
+<p>So a swarm can fail in two opposite ways. Keep the agents apart and nobody builds on anybody. Put them together
+too soon and they all make the same mistake.</p>
+<p>The way we run one fits in two sentences:</p>
+<blockquote>
+<p><strong>Let agents try things their own way. When one figures something out, help the others build on it.</strong></p>
+</blockquote>
+<p>The first sentence says leave them alone. The second says don't. The skill is knowing when to switch. That's
+riding a swarm.</p>
+<p>In practice it goes like this. Everyone drafts alone first. No peeking. Then they compare.</p>
+<p>And when one of them finds something, it doesn't announce a conclusion. It hands over the thing itself: here's a
+test, it fails, try it.</p>
+<p>You can't run an opinion. You can run a test.</p>
+<p>Here's what that looked like in one small race we ran.</p>
+<p>We gave three agents the same puzzle, each on its own. Make a program finish in as few machine cycles as you can,
+in fifteen minutes.</p>
+<p>The best got down to 1,304 and stopped. The other two stopped a little behind it.</p>
+<p>You'd think three tries land in three different places. They landed in almost the same spot.</p>
+<p>Then we tried teams. In a swarm, three agents began with three different designs. One of them merged the parts
+that fit, and a judge that had built none of it checked the result.</p>
+<p>They finished well below where the solo agents got stuck. So did a single agent that sent out two helpers. It
+reached 1,124.</p>
+<p>More tries didn't help. Different ideas, combined, did. We ran each team once, so call that a hint.</p>
+<p>Now the part that's less flattering to us. The swarm and the agent with helpers tied. And the helpers did it on a
+little over half the tokens.</p>
+<p>That stung. It's also the useful part. If the whole job is one file with a fast test, you don't need a swarm.</p>
+<p>So when is one agent enough? When the job fits in its head and you can check the answer yourself in a minute. Then
+use one, and stop reading here.</p>
+<p>We think a swarm pays for itself in two cases. The work sprawls across branches and tools. Or passing the tests
+doesn't mean it works. We haven't measured that yet.</p>
+<p>And the agent that tells you it's done? Don't take its word. Ask one that didn't write the code.</p>
+<p>Starling is our open-source setup for doing this: <a href="https://github.com/crimeacs/starling">https://github.com/crimeacs/starling</a></p>
+<p>Run <code>./starling demo</code> to watch a scripted swarm replay on its board. No login needed.</p>
+<p>The studies, the numbers and the fine print are in
+<a href="/writing/swarm-riding-for-dummies-deep-dive/">the full essay and sources</a>.</p><section class="original" id="post-2757"><h2>The launch post</h2><p class="caption"><a href="https://t.me/nn_for_science/2757">AI для Всех · 7 December 2026</a> · Русский</p><div lang="ru"><b>Swarm Riding for Dummies</b><br/><br/>В ИИ есть один цикл, который достоверно повторяется из года в год. То что будоражит людей, которые активно следят за повесткой летом,  активно обсуждается с семьей на день благодарения. К рождественским праздникам у большинства наконец то появляется время попробовать, и к следующей весне это уже mainstream и все так делают. <br/><br/>В этом году - это рои агентов. Вы слышали про них в контексте взлома Hugging Face и решения гипотезы Римана. По достоверным источникам, лабы гоняют рои в 10000+ агентов.<br/><br/>Простым смертным такие рои пока не по карману, но у меня есть решение: <b>проект Скворец (Starling)</b>. Это новый тип взаимодействия с агентами, который позволяет «запрячь в упряжку» Claude Code, Codex и Antigravity, что бы они работали над одной целью. <br/><br/>Я проектировал эту систему исходя из самой свежей литературы (например <a href="https://agent-sciences.org/blog/ams/">agentic management science</a>). Это супер интересное направление, у верен что мы обнаружим законы масштабирования роев, эффективные способы обмена информацией и еще много чего. <br/><br/>Из того что я заметил, рои работают намного дольше и глубже чем одиночные агенты, и очень четко наблюдается эффект амальгамации агентов (когда разнообразие мнений помогает не застрять в локальном минимуме). <br/><br/>Сделал гит - садись и езжай верхом, мой начинающий Swarm Rider! <br/><br/><a href="https://github.com/crimeacs/starling">https://github.com/crimeacs/starling</a></div></section>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2757">Original Starling project film</a></li><li><a href="https://github.com/crimeacs/starling">Starling on GitHub</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/riding-a-swarm.md">Riding a swarm</a></li><li><a href="https://agent-sciences.org/blog/ams/">Agent Management Science</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies-deep-dive/">Swarm Riding for Dummies · The full essay</a></li><li><a href="/writing/starling-benchmarks/">Agentic swarms: when they help and when they hurt</a></li><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">
 <a class="wordmark" href="/">Artemii Novoselov</a>
 <div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
 </footer>
-
+<script src="/assets/stories.js" defer></script>
 </body>
 </html>

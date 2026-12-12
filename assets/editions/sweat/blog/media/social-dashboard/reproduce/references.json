@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "record_kind": "sanitized historical reference index",
+  "research_date": "2026-10-23",
+  "research_method": "Authenticated read-only Mobbin MCP screenshot searches",
+  "scope_note": "These are observed screenshot patterns, not verification of the reference products' interactions or usability outcomes. Search results and access may change; use canonical screen links to identify the historical references.",
+  "image_generation": {
+    "recorded_tool": "built-in ImageGen",
+    "recorded_model_name": null,
+    "recorded_model_version": null,
+    "recorded_seed": null,
+    "initial_requested_canvas_pixels": [1440, 1024],
+    "revision_requested_canvas_pixels": [1487, 1058],
+    "saved_output_pixels": [1487, 1058],
+    "note": "The five original prompt text files are verbatim copies. Image attachments are mapped separately in attachments.md. Substitute images and another generation run do not guarantee identical pixels. All concept performance data is illustrative."
+  },
+  "references": [
+    {
+      "id": "vimeo-video-report",
+      "app_name": "Vimeo",
+      "platform": "web",
+      "canonical_url": "https://mobbin.com/screens/fc739e8a-8b38-48cd-ba94-1df73fddece0",
+      "observed_pattern": "A prominent report chart followed by identifiable video rows.",
+      "recorded_search_queries": [
+        {
+          "phase": "initial visual research",
+          "query": "social media analytics dashboard video performance"
+        },
+        {
+          "phase": "later metric-drilldown research",
+          "query": "video analytics traffic sources report"
+        }
+      ],
+      "original_prompt_attachment_roles": [
+        {
+          "prompt": "01-editorial-performance-prompt.txt",
+          "attachment_number": 2
+        }
+      ]
+    },
+    {
+      "id": "loom-video-library",
+      "app_name": "Loom",
+      "platform": "web",
+      "canonical_url": "https://mobbin.com/screens/9e8909a2-43b5-4007-b72d-05475a8c0af4",
+      "observed_pattern": "Recognizable media previews and scannable video titles in a library.",
+      "recorded_search_queries": [
+        {
+          "phase": "initial visual research",
+          "query": "video content library with thumbnails and performance metrics"
+        }
+      ],
+      "original_prompt_attachment_roles": [
+        {
+          "prompt": "02-film-contact-sheet-prompt.txt",
+          "attachment_number": 2
+        }
+      ]
+    },
+    {
+      "id": "tiktok-retention",
+      "app_name": "TikTok",
+      "platform": "web",
+      "canonical_url": "https://mobbin.com/screens/5e145ee3-0bfa-448d-9abd-5fb16660bd9d",
+      "observed_pattern": "An exact-time retention cursor beside playback and source-status information.",
+      "recorded_search_queries": [
+        {
+          "phase": "initial visual research",
+          "query": "social media analytics dashboard video performance"
+        },
+        {
+          "phase": "later metric-drilldown research",
+          "query": "video analytics audience retention report"
+        }
+      ],
+      "original_prompt_attachment_roles": [
+        {
+          "prompt": "03-screening-desk-prompt.txt",
+          "attachment_number": 2
+        }
+      ]
+    },
+    {
+      "id": "later-detailed-post-performance",
+      "app_name": "Later",
+      "platform": "web",
+      "canonical_url": "https://mobbin.com/screens/cace2ad1-d70b-4734-84c8-f4c15d32c9ca",
+      "observed_pattern": "Individual post measurements in aligned columns rather than a composite grade.",
+      "recorded_search_queries": [
+        {
+          "phase": "later metric-drilldown research",
+          "query": "social media analytics engagement report"
+        }
+      ],
+      "original_prompt_attachment_roles": [],
+      "note": "A later research reference, not an image attachment to the five original prompts in this appendix."
+    }
+  ],
+  "official_setup_and_reference_links": [
+    {
+      "title": "Mobbin MCP connection and setup",
+      "url": "https://mobbin.com/mcp",
+      "purpose": "Connect your own supported client and consult current access requirements."
+    },
+    {
+      "title": "Mobbin MCP introduction and authorization",
+      "url": "https://docs.mobbin.com/mcp/introduction",
+      "purpose": "Official explanation of the MCP service and its authorization flow."
+    },
+    {
+      "title": "Mobbin supported-client setup",
+      "url": "https://docs.mobbin.com/mcp/clients/overview",
+      "purpose": "Choose current instructions for your client rather than copying an unverified historical configuration."
+    },
+    {
+      "title": "Scientific Visualization: Python + Matplotlib",
+      "url": "https://github.com/rougier/scientific-visualization-book",
+      "purpose": "Nicolas P. Rougier's source repository; a presentation reference, not validation of the example's statistical methods.",
+      "revision_read_in_the_design_session": "62fa569f30333c817c13e4dc757877c1192fd15a"
+    }
+  ]
+}

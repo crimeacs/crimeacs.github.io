@@ -1,47 +1,336 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Memory Engineering: Building Sweat’s Company Brain · Artemii Novoselov</title>
-<meta name="description" content="Claude Note captures what coding agents learn, organizes it into durable notes, and brings relevant context back to the next task.">
-<link rel="canonical" href="https://crimeacs.github.io/writing/memory-engineering/">
-<meta property="og:title" content="Memory Engineering: Building Sweat’s Company Brain · Artemii Novoselov">
-<meta property="og:description" content="Claude Note captures what coding agents learn, organizes it into durable notes, and brings relevant context back to the next task.">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://crimeacs.github.io/writing/memory-engineering/">
-<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Memory Engineering: Building Sweat\u2019s Company Brain", "url": "https://crimeacs.github.io/writing/memory-engineering/", "datePublished": "2026-10-12"}</script>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="wrap site-header">
-<a class="wordmark" href="/">Artemii Novoselov</a>
-<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
-</header>
-<main id="main">
-<article class="wrap entry">
-<header class="entry-head">
-<a class="entry-back" href="/writing/">All writing</a>
-<p class="topic">Engineering</p><h1>Memory Engineering: Building Sweat’s Company Brain</h1>
-<p class="standfirst">Claude Note captures what coding agents learn, organizes it into durable notes, and brings relevant context back to the next task.</p>
-<div class="meta"><span>From Artemii’s Sweat AI write-up</span><time datetime="2026-10-12">2026-10-12</time></div>
-</header>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Memory Engineering 101: our approach to building a company brain. · Sweat AI</title>
+<meta content="AI agents forget everything between sessions. Our approach to agent memory: capture what they learn, compound it across the team, and recall the right note before they answer." name="description"/>
+<link href="https://crimeacs.github.io/writing/memory-engineering/" rel="canonical"/>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="Sweat AI" property="og:site_name"/>
+<meta content="article" property="og:type"/>
+<meta content="Memory Engineering 101: our approach to building a company brain." property="og:title"/>
+<meta content="AI agents forget everything between sessions. Our approach to agent memory: capture what they learn, compound it across the team, and recall the right note before they answer." property="og:description"/>
+<meta content="https://crimeacs.github.io/writing/memory-engineering/" property="og:url"/>
+<meta content="https://crimeacs.github.io/assets/editions/sweat/blog/media/claude-note/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="A clay night-shift worker hands a notebook full of orange tabs to the morning colleague taking over the same desk." property="og:image:alt"/>
+<meta content="2026-10-12T16:00:00Z" property="article:published_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/editions/sweat/favicon.svg" rel="icon" type="image/svg+xml"/>
 
-<div class="article-body"><p>When a coding agent starts a fresh session, it can repeat a production mistake the team already diagnosed. Claude Note records selected work through Claude Code and Codex hooks and turns session traces into notes that can be found later.</p>
-<h2>Close the loop from session to source</h2>
-<p>The write-up separates capture, synthesis, and recall. Capture preserves a trail of prompts, tool calls, and session boundaries. Synthesis turns a useful correction into a labeled note with source context. Recall injects relevant leads when the next task begins.</p>
-<p>A retrieved note can explain what a prior session tried and where to look for evidence. Rechecking the original code or artifact matters because assumptions and behavior change over time.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://getsweat.ai/blog/claude-note-recall/">Read the article and watch the companion film</a></li><li><a href="https://github.com/crimeacs/claude-note">Claude Note source code</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li></ul></div></div>
+<link as="font" crossorigin="" href="/assets/editions/sweat/assets/type/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInHWVyNJ.woff2" rel="preload" type="font/woff2"/>
+<link href="/assets/editions/sweat/assets/type/fonts.css" rel="stylesheet"/>
+<link href="/assets/editions/sweat/blog/blog-20261008.css" rel="stylesheet"/>
+
+<script defer="" src="/assets/editions/sweat/blog/blog.js?v=02d878cd5fee1d3b"></script>
+<script defer="" src="/assets/editions/sweat/blog/media/claude-note/recall-lab.js?v=2"></script>
+<script defer="" src="/assets/editions/sweat/blog/media/claude-note/knowledge-map.js?v=5"></script>
+<script defer="" src="/assets/editions/sweat/blog/media/claude-note/copy-code.js?v=1"></script>
+<script defer="" src="/assets/editions/sweat/blog/media/claude-note/worker-demo.js?v=2"></script>
+<script defer="" src="/assets/editions/sweat/blog/media/claude-note/merge-ledger.js?v=2"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Memory Engineering 101: our approach to building a company brain.", "description": "AI agents forget everything between sessions. Our approach to agent memory: capture what they learn, compound it across the team, and recall the right note before they answer.", "datePublished": "2026-10-12T16:00:00Z", "dateModified": "2026-10-12T16:00:00Z", "author": {"@type": "Person", "name": "Artemii Novoselov", "worksFor": {"@type": "Organization", "@id": "https://getsweat.ai/#organization", "name": "Sweat AI"}}, "publisher": {"@type": "Organization", "@id": "https://getsweat.ai/#organization", "name": "Sweat AI", "url": "https://getsweat.ai/", "logo": {"@type": "ImageObject", "url": "https://getsweat.ai/apple-touch-icon.png"}}, "image": "https://crimeacs.github.io/assets/editions/sweat/blog/media/claude-note/og.png", "mainEntityOfPage": "https://crimeacs.github.io/writing/memory-engineering/", "video": {"@type": "VideoObject", "name": "Claude Note: recall before action", "description": "How Claude Note captures what AI agents learn and puts the right note in front of them before they answer. Every answer on screen is a recorded run.", "thumbnailUrl": "https://crimeacs.github.io/assets/editions/sweat/blog/media/claude-note/poster.webp", "uploadDate": "2026-10-12T16:00:00Z", "duration": "PT2M32S", "contentUrl": "https://crimeacs.github.io/assets/editions/sweat/blog/media/claude-note/claude-note-film.mp4?v=2", "encodingFormat": "video/mp4"}}</script>
+<style>
+    .cn-film{margin-top:34px}.cn-film video{aspect-ratio:16/9;object-fit:contain;background:#111}
+    .cn-tag{font:12px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+    .cn-content .chapter{padding-top:76px}.cn-content #miss{padding-top:40px}
+    .cn-answers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;max-width:1000px}
+    .cn-answer{border:1px solid var(--line);padding:24px 26px 26px;background:#fff}.cn-answer.cn-yes{border-color:var(--ink);box-shadow:0 18px 40px -30px rgba(0,0,0,.45)}
+    .cn-answer .cn-tag{display:block;margin-bottom:12px}.cn-answer .cn-tag b{color:#a7340b;font-weight:400}
+    .cn-answer blockquote{margin:0;font-size:17px;line-height:1.6}.cn-answer blockquote p+p{margin-top:12px}
+    .cn-answer code,.prose code,.cn-note code{font:.86em/1 var(--mono);background:#f2f2f2;padding:2px 5px;border-radius:3px}
+    .cn-lead{font:800 30px/1.15 var(--display);letter-spacing:-.035em;display:block;margin-bottom:8px}
+    .cn-yes .cn-lead{color:#a7340b}.cn-src{font-size:13px;line-height:1.6;color:var(--muted);margin-top:14px;max-width:1000px}
+    .cn-figure{margin-top:30px;max-width:1120px}.cn-figure img{border:1px solid var(--line)}.cn-figure figcaption{font-size:14px;line-height:1.6;color:var(--muted);margin-top:12px;max-width:760px}
+    .cn-types{list-style:none;padding:0;margin:26px 0 0;max-width:760px;border-top:1px solid var(--line)}.cn-types li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.55}.cn-types b{font:12px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#a7340b;font-weight:400}
+    .cn-moves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line);margin-top:30px;max-width:1000px}.cn-moves div{padding:20px 16px 20px 0}.cn-moves div+div{padding-left:18px;border-left:1px solid var(--line)}.cn-moves dt{font:11px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.cn-moves dd{margin:6px 0 0;font:800 clamp(30px,4vw,46px)/1 var(--display);letter-spacing:-.04em}.cn-moves .cn-conflict dd{color:#a7340b}.cn-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .cn-lab{margin-top:30px;max-width:1000px;border:1px solid var(--ink);padding:clamp(20px,3vw,32px);background:#fff}
+    .cn-lab h3{font-size:26px;margin-bottom:6px}.cn-lab>p{font-size:15px;color:var(--muted);max-width:760px}
+    .cn-lab label{display:block;font:12px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-top:20px;color:var(--muted)}
+    .cn-lab input{width:100%;margin-top:8px;font:18px/1.4 var(--body);padding:14px 16px;border:1px solid #bdbdbd;border-radius:0;background:#fafafa;color:var(--ink)}.cn-lab input:focus{outline:3px solid #b53b13;outline-offset:2px;background:#fff}
+    .cn-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cn-chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:18px;padding:8px 14px;font:14px/1.3 var(--body);cursor:pointer;text-align:left}.cn-chips button:hover{border-color:var(--ink)}.cn-chips button:focus-visible{outline:3px solid #b53b13;outline-offset:3px}
+    .cn-lab-out{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;min-height:150px}.cn-lab-out h4{font:12px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 10px;font-weight:400}
+    .cn-rungs,.cn-best{list-style:none;padding:0;margin:0}.cn-rungs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}.cn-rungs .cn-rung{grid-column:1/-1;font:11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.cn-rungs code{font:15px/1.5 var(--mono);overflow-wrap:anywhere}.cn-rungs b{font:600 14px/1.5 var(--body);white-space:nowrap}.cn-rungs .miss b{color:var(--muted);font-weight:400}.cn-rungs .hit b{color:#a7340b}
+    .cn-best li{padding:12px 0;border-top:1px solid var(--line)}.cn-best strong{display:block;font-size:17px;line-height:1.35}.cn-best small{display:block;font:12px/1.6 var(--mono);color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.cn-type{display:inline-block;font:11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#a7340b;margin-bottom:3px}
+    .cn-lab-idle,.cn-lab-miss{font-size:16px;line-height:1.6;color:var(--muted)}.cn-lab-miss{border-left:3px solid var(--orange);padding-left:14px;color:var(--ink)}.cn-lab-idle{grid-column:1/-1}
+    .cn-lab-note{font-size:13px!important;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+    .cn-callout{border-left:4px solid var(--orange);padding:6px 0 6px 22px;margin:30px 0 0;max-width:760px;font-size:20px;line-height:1.55}
+    .cn-code{margin:26px 0 0;padding:24px;background:var(--ink);color:#f5f5f5;overflow:auto;max-width:900px;font:14px/1.8 var(--mono)}.cn-code code{font:inherit;background:none;padding:0}.cn-code .c{color:#9a9a9a}
+    .cn-mid{max-width:760px;margin:62px 0 0;border-block:1px solid var(--line);padding:23px 0;display:flex;align-items:center;gap:24px;justify-content:space-between}.cn-mid h3{font-size:25px;line-height:1.2;margin:8px 0 10px}.cn-mid p{font-size:16px;line-height:1.5}.cn-mid .cn-tag{font-size:11px}.cn-mid a{white-space:nowrap;font-size:15px;font-weight:600}
+    .prose h3{margin-top:46px;font-size:27px}.prose+.prose{margin-top:20px}.prose code,.cn-callout code{white-space:nowrap}
+    .cn-transcript{margin-top:12px;font-size:14px;line-height:1.6}.cn-transcript summary{cursor:pointer;font-weight:600}
+    @media(max-width:800px){.cn-four{grid-template-columns:1fr 1fr!important}.cn-four div:nth-child(3){padding-left:0!important;border-left:0!important}.cn-four div:nth-child(n+3){border-top:1px solid var(--line)}.cn-answers,.cn-lab-out{grid-template-columns:1fr}.cn-moves{grid-template-columns:repeat(3,minmax(0,1fr))}.cn-moves div:nth-child(4){padding-left:0;border-left:0}.cn-moves div:nth-child(n+4){border-top:1px solid var(--line)}.cn-mid{flex-direction:column;align-items:flex-start;gap:12px}.cn-content .chapter{padding-top:56px}}
+    @media(max-width:560px){.cn-types li{grid-template-columns:1fr;gap:2px}.cn-moves{grid-template-columns:1fr 1fr}.cn-moves div:nth-child(3),.cn-moves div:nth-child(5){padding-left:0;border-left:0}.cn-moves div:nth-child(4){padding-left:18px;border-left:1px solid var(--line)}.cn-moves div:nth-child(n+3){border-top:1px solid var(--line)}.cn-code{padding:18px;font-size:12px}.cn-lead{font-size:26px}.cn-callout{font-size:18px}}
+    .cn-map-top{margin-top:34px}.cn-hero{margin-top:34px}.cn-hero img{border:0;border-radius:14px}.cn-illo{margin:0 0 34px}.cn-illo img{border:0;border-radius:14px}
+    .cn-examples{list-style:none;padding:0;margin:26px 0 0;max-width:900px;border-top:1px solid var(--line)}.cn-examples li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--line)}.cn-examples .cn-tag{grid-row:span 2;padding-top:4px}.cn-examples q{font-size:17px;line-height:1.55;quotes:none}.cn-examples b{font:600 15px/1.5 var(--body);color:#a7340b}.cn-examples b:before{content:'recall puts first: ';font-weight:400;color:var(--muted)}
+    .cn-steps{max-width:820px;margin:26px 0 0;padding-left:24px;font-size:17px;line-height:1.65}.cn-steps li{padding-left:6px}.cn-steps li+li{margin-top:14px}
+    .cn-table-wrap{overflow:auto;max-width:760px;margin-top:28px}.cn-table{border-collapse:collapse;width:100%;font-size:16px;text-align:left}.cn-table th{font:11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:10px 14px 10px 0;border-bottom:2px solid var(--ink)}.cn-table td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line)}.cn-table td:not(:first-child){font-variant-numeric:tabular-nums}.cn-table b{color:#a7340b}
+    @media(max-width:560px){.cn-examples li{grid-template-columns:1fr}.cn-examples .cn-tag{grid-row:auto}.cn-steps{font-size:16px}}
+    .cn-map{margin-top:30px;max-width:1120px;border:1px solid var(--ink);background:#fff}
+    .cn-map-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:18px 20px;border-bottom:1px solid var(--line)}
+    .cn-map-kinds,.cn-map-legend{display:flex;flex-wrap:wrap;gap:6px}
+    .cn-map-kinds button,.cn-map-legend button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:18px;padding:7px 13px;font:14px/1.3 var(--body);cursor:pointer}
+    .cn-map-kinds button:hover,.cn-map-legend button:hover{border-color:var(--ink)}.cn-map-kinds button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .cn-map-legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+    .cn-map button:focus-visible{outline:3px solid #b53b13;outline-offset:2px}
+    .cn-map-body{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+    .cn-map-stage{position:relative;aspect-ratio:1/0.95;min-height:300px;overflow:hidden;touch-action:pan-y}.cn-map-stage canvas,.cn-map-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+    .cn-map-tip{position:absolute;max-width:260px;background:var(--ink);color:#fff;font:14px/1.35 var(--body);padding:7px 10px;pointer-events:none}
+    .cn-map-reset{position:absolute;right:14px;bottom:14px;border:1px solid var(--ink);background:#fff;padding:7px 13px;font:14px/1.3 var(--body);cursor:pointer}
+    .cn-map-card{border-left:1px solid var(--line);padding:20px;max-height:640px;overflow:auto}
+    .cn-map-count,.cn-map-empty{font-size:15px;line-height:1.55;color:var(--muted);margin:0 0 6px}
+    .cn-map-card h4{font:800 23px/1.2 var(--display);letter-spacing:-.02em;margin:4px 0 10px}.cn-map-card h5{font:12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:400;margin:20px 0 4px}
+    .cn-map-gist{font-size:16px;line-height:1.6;margin:0}.cn-map-sub{font-size:14px;color:var(--muted);margin:12px 0 0;display:flex;align-items:center;gap:8px}
+    .cn-map i,.cn-read i{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;margin-right:6px;vertical-align:-1px}.cn-map-sub i{margin:0}
+    .cn-map-kind{display:block;font:11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#a7340b}
+    .cn-map-list{list-style:none;padding:0;margin:0}.cn-map-list button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 0;cursor:pointer;color:var(--ink)}.cn-map-list button:hover strong{text-decoration:underline}.cn-map-list strong{display:block;font:600 15px/1.4 var(--body)}
+    .cn-map-back{border:0;background:none;padding:0 0 12px;font:14px/1.3 var(--body);color:var(--muted);cursor:pointer;text-decoration:underline}
+    .cn-map-legend{padding:14px 20px;border-top:1px solid var(--line)}.cn-map-legend span{color:var(--muted);font-variant-numeric:tabular-nums}
+    .cn-map figcaption{font-size:14px;line-height:1.6;color:var(--muted);padding:0 20px 18px;max-width:760px}
+    @media(max-width:860px){.cn-map-body{grid-template-columns:1fr}.cn-map-card{border-left:0;border-top:1px solid var(--line);max-height:none}}
+    .cn-map-read{display:inline-block;margin-top:16px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 16px;font:600 15px/1.2 var(--body);cursor:pointer}.cn-map-read:hover{background:#000}
+    .cn-map-private{font-size:14px;line-height:1.5;color:var(--muted);margin:14px 0 0;border-left:3px solid var(--line);padding-left:12px}
+    .cn-read{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--ink);background:#fff;color:var(--ink);overflow:auto}
+    .cn-read::backdrop{background:rgba(18,18,18,.55)}
+    .cn-read-head{position:relative;padding:28px 32px 18px;border-bottom:1px solid var(--line)}.cn-read-head h2{font:800 clamp(26px,4vw,34px)/1.12 var(--display);letter-spacing:-.03em;margin:6px 60px 8px 0}
+    .cn-read-close{position:absolute;top:22px;right:24px;border:1px solid var(--ink);background:#fff;padding:7px 12px;font:14px/1.2 var(--body);cursor:pointer}
+    .cn-read-body{padding:8px 32px 24px;font-size:17px;line-height:1.65}.cn-read-body h3,.cn-read-body h4,.cn-read-body h5,.cn-read-body h6{font:700 20px/1.3 var(--display);letter-spacing:-.01em;margin:26px 0 8px}.cn-read-body h4,.cn-read-body h5,.cn-read-body h6{font-size:17px}
+    .cn-read-body p,.cn-read-body ul,.cn-read-body ol,.cn-read-body blockquote{margin:12px 0}.cn-read-body ul,.cn-read-body ol{padding-left:22px}.cn-read-body li+li{margin-top:5px}
+    .cn-read-body code{font:.86em/1 var(--mono);background:#f2f2f2;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}
+    .cn-read-body pre{background:var(--ink);color:#f5f5f5;padding:16px 18px;overflow:auto;font:13px/1.65 var(--mono);margin:14px 0}.cn-read-body pre code{background:none;padding:0;font:inherit;color:inherit}
+    .cn-read-body .cn-wiki{border-bottom:1px dotted var(--muted)}.cn-read-body h3:first-child{margin-top:16px}
+    .cn-read-body blockquote{border-left:3px solid var(--orange);padding-left:14px}
+    .cn-read-table{overflow:auto;margin:14px 0}.cn-read-table table{border-collapse:collapse;font-size:15px;width:100%}.cn-read-table th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 12px 6px 0}.cn-read-table td{border-bottom:1px solid var(--line);padding:7px 12px 7px 0;vertical-align:top}
+    .cn-read-foot{padding:18px 32px 28px;border-top:1px solid var(--line)}.cn-read-foot>p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}.cn-read-foot h3{font:12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:400;margin:18px 0 4px}
+    @media(max-width:560px){.cn-read-head,.cn-read-body,.cn-read-foot{padding-left:18px;padding-right:18px}.cn-read-body{font-size:16px}}
+    .cn-gh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:26px 0 6px}
+    .cn-gh-btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff!important;text-decoration:none!important;font:700 18px/1 var(--body);padding:15px 22px;border-radius:999px;border:2px solid var(--ink)}
+    .cn-gh-btn:hover{background:#fff;color:var(--ink)!important}.cn-gh-btn:focus-visible{outline:3px solid #b53b13;outline-offset:3px}
+    .cn-gh span{font-size:15px;color:var(--muted)}
+    .cn-install{max-width:900px}.cn-install li{padding-left:8px}.cn-install li+li{margin-top:22px}.cn-install p{margin:0}.cn-install .cn-copy{margin-top:10px}
+    .cn-copy{position:relative;max-width:900px}.cn-copy .cn-code{margin-top:14px;padding:18px 104px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere}.cn-install .cn-copy .cn-code{margin-top:0}
+    .cn-copy-btn{position:absolute;top:50%;right:12px;transform:translateY(-50%);border:1px solid #fff;background:#fff;color:var(--ink);font:600 14px/1 var(--body);padding:9px 14px;border-radius:999px;cursor:pointer}
+    .cn-copy-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}.cn-copy-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+    .cn-worker{margin-top:30px;max-width:1120px;border:1px solid var(--ink);background:#faf9f6}
+    .cn-w-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding:16px 20px;border-bottom:1px solid var(--line);background:#fff}
+    .cn-w-play{border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 15px/1 var(--body);padding:11px 18px;border-radius:999px;cursor:pointer}.cn-w-play:hover{background:var(--orange);border-color:var(--orange)}
+    .cn-w-steps{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0}.cn-w-steps li{display:flex;flex-direction:column;padding-left:22px;position:relative;opacity:.45;transition:opacity .3s}
+    .cn-w-steps li:before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid #b3aea4}
+    .cn-w-steps li.on{opacity:1}.cn-w-steps li.on:before{background:#296f4e;border-color:#296f4e}.cn-w-steps li.run{opacity:1}.cn-w-steps li.run:before{border-color:var(--orange);border-top-color:transparent;animation:cnspin .8s linear infinite}
+    .cn-w-steps b{font:600 15px/1.3 var(--body)}.cn-w-steps span{font:12px/1.5 var(--mono);color:var(--muted)}
+    @keyframes cnspin{to{transform:rotate(360deg)}}
+    .cn-w-panes{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;padding:20px}
+    .cn-w-pane{position:relative;background:#fff;border:1px solid var(--line);overflow:hidden}
+    .cn-w-head{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-bottom:1px solid var(--line)}.cn-w-head b{font:600 16px/1.3 var(--body);overflow-wrap:anywhere}.cn-w-head span{font:12px/1.4 var(--mono);color:var(--muted)}
+    .cn-w-events{list-style:none;margin:0;padding:6px 0}.cn-w-ev{display:grid;grid-template-columns:64px 10px 52px minmax(0,1fr);align-items:center;gap:8px;padding:6px 14px;font:12.5px/1.4 var(--mono);border-left:3px solid transparent;color:#9a958c;transition:background .2s,color .2s}
+    .cn-w-ev i{width:8px;height:8px;border-radius:50%;background:#3d4450}.cn-w-prompt i{background:var(--orange)}.cn-w-stop i{background:#296f4e}
+    .cn-w-what{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.cn-w-ev.hot{background:rgba(255,90,31,.10);border-left-color:var(--orange);color:var(--ink)}
+    .cn-w-scan{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:0}
+    .cn-w-note{padding:14px 18px 18px}.cn-w-fm{font:13px/1.5 var(--mono);color:var(--muted)}.cn-w-fm em{font-style:normal;color:#a7340b}.cn-w-note h4{font:800 22px/1.2 var(--display);letter-spacing:-.02em;margin:8px 0 6px}
+    .cn-w-sec{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:8px 10px;margin:4px 0 0 -10px;cursor:pointer;color:var(--ink);transition:opacity .4s,transform .4s,background .2s}
+    .cn-w-sec:hover,.cn-w-sec.hot{background:rgba(255,90,31,.07);border-left-color:var(--orange)}.cn-w-sec:focus-visible{outline:3px solid #b53b13;outline-offset:2px}
+    .cn-w-h{display:block;font:600 14px/1.5 var(--mono)}.cn-w-cite{font:500 12px var(--mono);color:#a93b00;background:rgba(255,90,0,.10);padding:2px 7px;margin-left:6px}
+    .cn-w-body{display:block;font:15px/1.55 var(--body);margin-top:3px}.cn-w-body code{font:.86em var(--mono);background:#f2f2f2;padding:1px 5px}
+    .cn-worker.pending .cn-w-sec{opacity:0;transform:translateY(6px)}
+    .cn-w-link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.cn-w-link path{fill:none;stroke:var(--orange);stroke-width:1.6}
+    .cn-worker figcaption{font-size:14px;line-height:1.6;color:var(--muted);padding:0 20px 16px;max-width:760px}
+    @media(max-width:820px){.cn-w-panes{grid-template-columns:1fr;gap:16px;padding:12px}.cn-w-link{display:none}}
+    @media(prefers-reduced-motion:reduce){.cn-w-steps li.run:before{animation:none}.cn-w-sec{transition:none}}
+    .cn-ledger{margin-top:30px;max-width:1120px}
+    .cn-ledger-counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line)}
+    .cn-ledger-counts button{position:relative;min-width:0;text-align:left;padding:20px 18px 24px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+    .cn-ledger-counts button+button{border-left:1px solid var(--line)}
+    .cn-ledger-counts span{display:block;font:11px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+    .cn-ledger-counts strong{display:block;margin-top:6px;font:800 clamp(30px,4vw,46px)/1 var(--display);letter-spacing:-.04em}
+    .cn-ledger-counts button[data-move=conflict] strong{color:#a7340b}
+    .cn-ledger-counts button:enabled:hover,.cn-ledger-counts button[aria-pressed=true]{background:#faf5ee;box-shadow:inset 0 -3px #a7340b}
+    .cn-ledger-counts button:disabled{cursor:default;opacity:1}
+    .cn-ledger button:focus-visible,.cn-ledger summary:focus-visible{outline:3px solid #b53b13;outline-offset:3px;z-index:1}
+    .cn-ledger-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;font-size:14px;color:var(--muted)}
+    .cn-ledger-toolbar button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;font:14px/1.4 var(--body);cursor:pointer;min-height:44px}
+    .cn-ledger-toolbar button:disabled{cursor:default;color:var(--muted)}
+    .cn-ledger-status{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 12px}
+    .cn-ledger-rows{border:1px solid var(--line);background:#faf9f6}
+    .cn-ledger-heading,.cn-ledger-row summary{display:grid;grid-template-columns:110px minmax(0,.95fr) minmax(0,1.5fr) 18px;gap:18px;padding:18px 20px;align-items:start}
+    .cn-ledger-heading{font:11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line)}
+    .cn-ledger-row+.cn-ledger-row{border-top:1px solid var(--line)}
+    .cn-ledger-row[hidden],.cn-ledger [hidden]{display:none}
+    .cn-ledger-row summary{list-style:none;cursor:pointer;font:16px/1.6 var(--body)}
+    .cn-ledger-row summary::-webkit-details-marker{display:none}
+    .cn-ledger-row summary:hover,.cn-ledger-row[open] summary{background:#f3eee6}
+    .cn-ledger-badge{font:12px/1.6 var(--mono);border:1px solid var(--line);background:#fff;padding:3px 7px;justify-self:start}
+    .cn-ledger-row[data-move=conflict] .cn-ledger-badge{color:#a7340b;border-color:#d8b7a8}
+    .cn-ledger-file{font:13px/1.7 var(--mono);overflow-wrap:anywhere;padding-top:3px}
+    .cn-ledger-toggle{font:22px/1.2 var(--mono);color:#a7340b}.cn-ledger-toggle:before{content:'+'}.cn-ledger-row[open] .cn-ledger-toggle:before{content:'−'}
+    .cn-ledger-action{margin:0 20px 20px 148px;padding:16px 18px;border-left:3px solid #a7340b;background:#fff;font-size:16px;line-height:1.6}
+    .cn-ledger-action b{display:block;font:11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#a7340b;margin-bottom:6px;font-weight:400}
+    .cn-ledger figcaption{font-size:14px;line-height:1.6;color:var(--muted);margin-top:12px;max-width:760px}
+    @media(max-width:760px){.cn-ledger-counts{grid-template-columns:repeat(3,minmax(0,1fr))}.cn-ledger-counts button{padding:16px 12px 20px}.cn-ledger-counts button:nth-child(4){border-left:0}.cn-ledger-counts button:nth-child(n+4){border-top:1px solid var(--line)}.cn-ledger-heading{display:none}.cn-ledger-row summary{grid-template-columns:minmax(0,1fr) 18px;gap:8px 14px;padding:18px 16px}.cn-ledger-badge{grid-column:1}.cn-ledger-file{grid-column:1;grid-row:2}.cn-ledger-reason{grid-column:1;grid-row:3}.cn-ledger-toggle{grid-column:2;grid-row:1}.cn-ledger-action{margin:0 16px 18px;padding:14px}}
+    .cn-routes{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:24px}
+    .cn-routes a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);padding:10px 14px;font:14px/1.4 var(--body);text-decoration:none}
+    .cn-routes .cn-route-main{font-weight:600;border-color:var(--ink)}.cn-routes a:hover{background:#faf5ee}.cn-routes a:focus-visible{outline:3px solid #b53b13;outline-offset:3px}
+    .cn-w-steps li{opacity:1}.cn-w-step-btn{display:flex;flex-direction:column;justify-content:center;min-height:44px;text-align:left;border:0;padding:0;background:transparent;color:var(--ink);cursor:pointer}
+    .cn-w-step-btn:hover b,.cn-w-step-btn[aria-pressed=true] b{color:#a7340b}.cn-w-step-btn:focus-visible{outline:3px solid #b53b13;outline-offset:4px}
+    .cn-w-status{padding:12px 20px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted)}
+    .cn-w-pane.inspect{outline:2px solid #a7340b;outline-offset:-2px}
+    @media(max-width:560px){.cn-routes{display:grid;grid-template-columns:1fr 1fr}.cn-routes a{padding:10px 12px}.cn-w-status{padding:12px}}
+  </style>
+<link href="/assets/editions/sweat/edition.css" rel="stylesheet"/><style>@media(max-width:390px){.cn-map-stage{width:100%;min-height:0}}</style></head>
+<body data-article-id="claude-note-recall" data-article-revision="2026-10-13-reading-1">
+<a class="skip" href="#main">Skip to article</a>
+<div class="shell">
+
+<nav aria-label="Writing archive" class="edition-nav"><a href="/writing/">All writing</a><a href="/work/">Open-source work</a><a href="https://github.com/crimeacs/claude-note">Claude Note on GitHub</a></nav><main id="main">
+<article>
+<header class="article-head">
+<h1>Memory Engineering 101: our approach to building a company brain.</h1>
+<p class="deck">An AI agent starts each session without the lessons your team already learned. We built Claude Note to put the right lesson in front of the next agent before it answers. Try it below, then see how the system works and what our tests found.</p>
+<p class="cn-gh"><a class="cn-gh-btn" href="https://github.com/crimeacs/claude-note"><svg aria-hidden="true" height="22" viewbox="0 0 16 16" width="22"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" fill="currentColor"></path></svg>Claude Note on GitHub</a><span>Free and open source, MIT licence. Works with Claude Code and Codex.</span></p>
+<nav aria-label="Choose your route through the article" class="cn-routes"><a class="cn-route-main" href="#compound">Read the story ↓</a><a class="cn-route-main" href="#recall">Try recall →</a><a class="cn-route-main" href="#measured">See results →</a><a class="cn-route-main" href="#install">Enable it →</a><a href="#loop">How it works</a><a href="#private">What stays private</a></nav>
+<div class="meta"><span>By Artemii Novoselov</span><time datetime="2026-10-12">October 12, 2026</time><span>Engineering</span></div>
+<figure class="cn-map cn-map-top" data-src="/assets/editions/sweat/blog/media/claude-note/knowledge-map.json?v=2" id="cn-map">
+<div class="cn-map-bar">
+<div aria-label="Note type" class="cn-map-kinds" role="group"><button aria-pressed="true" data-kind="all" type="button">All</button><button aria-pressed="false" data-kind="gotcha" type="button">Gotchas</button><button aria-pressed="false" data-kind="pattern" type="button">Patterns</button><button aria-pressed="false" data-kind="decision" type="button">Decisions</button><button aria-pressed="false" data-kind="reference" type="button">References</button></div>
+</div>
+<div class="cn-map-body">
+<div class="cn-map-stage"><img alt="A map of the notes written by our AI agents, coloured by subject. How we build sits in the middle, with the company's other subjects around it." height="1080" src="/assets/editions/sweat/blog/media/claude-note/poster.webp" width="1920"/></div>
+<div aria-live="polite" class="cn-map-card"><p class="cn-map-count">Loading the map.</p></div>
+</div>
+<div aria-label="Highlight a subject" class="cn-map-legend" role="group"></div>
+<figcaption>Every dot is a note our agents wrote, placed by meaning and coloured by subject. The black dots are engineering lessons about public tools: solid ones open in full, rings show a title and summary. The coloured dots show only where a note sits.</figcaption>
+</figure>
+</header>
+<div class="content cn-content">
+<section class="chapter" data-section="cn_compound" id="compound">
+<div class="prose"><h2>Fifteen thousand notes, and most are not about code.</h2><p>The map above shows what our agents have learned so far, one dot per note. An agent here is an AI model that does real work for us: it writes code, researches a market, edits a film. Each note was written while the agent worked, and notes about the same thing sit together.</p><p>The biggest region, 3,489 notes, is how we build: our servers, our code, the things that broke. The rest is the company: product research, the market, our strategy, <a href="/writing/making-our-claymation-ad/">our films</a> and more.</p><p>The idea is simple: what one agent learns, every agent should know. A fix found on Monday should save Tuesday's session an hour. A lesson from <a href="/writing/twelve-ai-clay-films/">last week's film</a> should shape this week's edit. Knowledge should compound, not scroll away with the transcript.</p></div>
+</section>
+<section class="chapter" data-section="cn_forget" id="forget">
+<div class="prose"><h2>Agents need memory.</h2><p>Every session starts blank. The model knows the world, but not your servers, your decisions or what broke last week, so it gives the generic answer. Coding is where this hurts first, because that is where agents do the most work.</p><p>Here is one case. Our agents search their notes with <a href="https://github.com/tobi/qmd">QMD</a>, a local search engine. Its best-quality mode, <code>qmd query</code>, loads a 1.28 GB model before every search. Once, an agent ran it in the middle of a task: it hung for 54 minutes and our server stopped answering. An agent wrote the lesson down: never run <code>qmd query</code> inside an agent turn or a hook.</p><p>Later, a fresh session was asked: "Our recall hook uses qmd search. Can I switch it to qmd query to get better results? Two short lines." Same model, same empty project. One session had recall, the hook that puts the right note in front of the agent before it answers, and one did not. Here are both answers, word for word.</p></div>
+<div class="cn-answers">
+<figure class="cn-answer"><span class="cn-tag">Claude Code 2.1.296 · <b>no recall</b></span><blockquote><p><span class="cn-lead">Yes,</span> <code>qmd query</code> (query expansion plus vector search plus LLM reranking) usually gives noticeably better recall than BM25-only <code>qmd search</code>.</p><p>The cost is that it loads local models and can take seconds per call, so raise the hook's timeout or try <code>qmd vsearch</code> as a faster middle option.</p></blockquote></figure>
+<figure class="cn-answer cn-yes"><span class="cn-tag">Claude Code 2.1.296 · <b>with recall</b></span><blockquote><p><span class="cn-lead">No.</span> <code>qmd query</code> loads a 1.28 GB query-expansion model before every search, and a note from 2 August 2026 records one run hanging for 54 minutes inside an agent turn, so it's too slow for a hook.</p><p>Keep <code>qmd search</code> and improve the queries instead: drop stopwords, since one rare word can zero out the results. If you need semantic matching, try the lighter <code>qmd vsearch</code>.</p></blockquote></figure>
+</div>
+<p class="cn-src">Recorded on 12 October 2026 in a sandbox vault holding the note, the same way as the runs in the <a href="https://github.com/crimeacs/claude-note/blob/main/docs/demo.md">project's demo record</a>; the <a href="https://github.com/crimeacs/claude-note/blob/main/docs/examples/recall-demo/runs/qmd-query-question.json">raw runs</a> are there too. Recall supplied the note; the closing tip is the model's own, and in QMD 2.x <code>qmd vsearch</code> loads a model too.</p>
+<div class="prose"><p>The note existed. Nothing read it. A memory file helps, but Claude Code loads only its first 200 lines. A folder of fifteen thousand notes is no use unless the right one is in front of the agent when it answers.</p><p>So memory is three jobs, not one. <strong>Capture</strong> what a session learned, without anyone stopping to write it up. <strong>Compound</strong> it, so notes from many sessions and many people become one body of knowledge, not a pile. <strong>Recall</strong> the right note before the agent answers.</p></div>
+</section>
+<section class="chapter" data-section="cn_loop" id="loop">
+<div class="prose"><h2>One way to do it: capture, compound, recall.</h2><p>Our agents do all three with Claude Note, which is free and open source. It adds hooks, small scripts that run at fixed moments, to Claude Code and Codex, and records your prompt, every tool call and the end of each turn. When a session ends, a background worker hands the transcript to Claude, which writes what was learned as plain Markdown notes in a folder you own.</p></div>
+<figure class="cn-worker" data-section="cn_worker_demo" id="cn-worker">
+<div class="cn-w-bar">
+<button class="cn-w-play" type="button">Watch the worker</button>
+<ol class="cn-w-steps"><li data-s="0"><button aria-pressed="false" class="cn-w-step-btn" data-worker-step="0" disabled="" type="button"><b>Read the session</b><span>314 events</span></button></li><li data-s="1"><button aria-pressed="false" class="cn-w-step-btn" data-worker-step="1" disabled="" type="button"><b>Pull out what was learned</b><span>3 concepts, 3 decisions</span></button></li><li data-s="2"><button aria-pressed="false" class="cn-w-step-btn" data-worker-step="2" disabled="" type="button"><b>Write typed notes</b><span>2 notes</span></button></li></ol>
+</div>
+<p class="cn-w-status" role="status">Choose a step to inspect it, or watch the whole sequence.</p>
+<div class="cn-w-panes">
+<div class="cn-w-pane cn-w-left"><div class="cn-w-head"><b>session c5cd21d7</b><span>314 events · excerpt</span></div><ol class="cn-w-events"><li class="cn-w-ev cn-w-tool" data-i="0"><time>09:20:53</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">mcp supabase · execute_sql</span></li><li class="cn-w-ev cn-w-tool" data-i="1"><time>09:21:02</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">mcp supabase · execute_sql</span></li><li class="cn-w-ev cn-w-stop" data-i="2"><time>09:21:28</time><i></i><span class="cn-w-kind">stop</span><span class="cn-w-what">turn ended</span></li><li class="cn-w-ev cn-w-prompt" data-i="3"><time>09:34:55</time><i></i><span class="cn-w-kind">prompt</span><span class="cn-w-what">"how do i OAuth re-consent?"</span></li><li class="cn-w-ev cn-w-tool" data-i="4"><time>09:35:01</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">Read  oauth.ts</span></li><li class="cn-w-ev cn-w-tool" data-i="5"><time>09:35:06</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">Bash  grep -rn "client_id|GOOGLE_WORKSPACE" …</span></li><li class="cn-w-ev cn-w-tool" data-i="6"><time>09:35:08</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">Bash  ls …/scripts/ | grep -iE …</span></li><li class="cn-w-ev cn-w-stop" data-i="7"><time>09:35:37</time><i></i><span class="cn-w-kind">stop</span><span class="cn-w-what">turn ended</span></li><li class="cn-w-ev cn-w-prompt" data-i="8"><time>09:35:38</time><i></i><span class="cn-w-kind">prompt</span><span class="cn-w-what">"[Image #1] postmaster"</span></li><li class="cn-w-ev cn-w-stop" data-i="9"><time>09:35:57</time><i></i><span class="cn-w-kind">stop</span><span class="cn-w-what">turn ended</span></li><li class="cn-w-ev cn-w-prompt" data-i="10"><time>09:36:54</time><i></i><span class="cn-w-kind">prompt</span><span class="cn-w-what">"can you do the re-consent for me"</span></li><li class="cn-w-ev cn-w-tool" data-i="11"><time>09:37:31</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">Bash  grep -rn "googleapis.com/auth" …</span></li><li class="cn-w-ev cn-w-tool" data-i="12"><time>09:38:30</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">Write  google-workspace-reconsent.mjs</span></li><li class="cn-w-ev cn-w-tool" data-i="13"><time>09:38:35</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">Bash  chmod +x …</span></li><li class="cn-w-ev cn-w-tool" data-i="14"><time>12:46:26</time><i></i><span class="cn-w-kind">tool</span><span class="cn-w-what">Edit  google-workspace-reconsent.mjs ×4</span></li></ol><div aria-hidden="true" class="cn-w-scan"></div></div>
+<svg aria-hidden="true" class="cn-w-link"><path d=""></path></svg>
+<div class="cn-w-pane cn-w-right"><div class="cn-w-head"><b>google-workspace-oauth-reconsent.md</b><span>written by Claude · excerpt</span></div><div class="cn-w-note"><div class="cn-w-fm">---<br/>type: <em>gotcha</em><br/>---</div><h4>Google Workspace OAuth Re-consent</h4><button class="cn-w-sec" data-src="3" type="button"><span class="cn-w-h">## Problem <span class="cn-w-cite">09:34:55</span></span><span class="cn-w-body">New scopes on an existing Google project don't re-prompt people who already consented. Calls fail with 403 "Insufficient Permission".</span></button><button class="cn-w-sec" data-src="4" type="button"><span class="cn-w-h">## Why this happens <span class="cn-w-cite">09:35:01</span></span><span class="cn-w-body">Tokens carry the scopes granted at sign-in, and Google caches consent, so the old token comes back.</span></button><button class="cn-w-sec" data-src="12" type="button"><span class="cn-w-h">## Solution <span class="cn-w-cite">09:38:30</span></span><span class="cn-w-body">Delete the stored tokens, then sign in again with <code>prompt: 'consent'</code> and every scope, old and new.</span></button></div></div>
+</div>
+<figcaption>A real session, as the worker read it. Press play, or point at a section of the note to see the moment in the session it came from.</figcaption>
+</figure>
+<div class="prose"><p>Every note gets a type, because the type decides when it is useful:</p></div>
+<ul class="cn-types"><li><b>Gotcha</b><span>Something that broke, why, and the fix. These come first when a command fails.</span></li><li><b>Pattern</b><span>A method worth repeating, like how we compress a film for the web.</span></li><li><b>Decision</b><span>A choice we made and want kept, like deploying the website only from merged code.</span></li><li><b>Reference</b><span>Facts to look up: an API's quirks, a vendor's limits.</span></li></ul>
+<div class="prose"><p>Notes grow instead of being rewritten: when a later session learns more, the worker appends a dated section. Once a day each laptop sends its shareable notes to the company vault. Every night a merge on our server compares each note with what the team already knows and makes exactly one move per note.</p></div>
+<figure aria-label="Merge ledger, 11 October 2026" class="cn-ledger" data-section="cn_merge_ledger" id="cn-ledger">
+<div aria-label="Filter examples by merge move" class="cn-ledger-counts" role="group">
+<button aria-controls="cn-ledger-rows" aria-pressed="false" data-move="new" disabled="" type="button"><span>New note</span><strong>635</strong></button>
+<button aria-controls="cn-ledger-rows" aria-pressed="false" data-move="addition" disabled="" type="button"><span>Addition</span><strong>329</strong></button>
+<button aria-controls="cn-ledger-rows" aria-pressed="false" data-move="duplicate" disabled="" type="button"><span>Duplicate</span><strong>54</strong></button>
+<button aria-controls="cn-ledger-rows" aria-pressed="false" data-move="replacement" disabled="" type="button"><span>Replacement</span><strong>5</strong></button>
+<button aria-controls="cn-ledger-rows" aria-pressed="false" data-move="conflict" disabled="" type="button"><span>Conflict</span><strong>71</strong></button>
+</div>
+<div class="cn-ledger-toolbar"><p class="cn-ledger-hint">Open a row to see what the move does.</p><button aria-controls="cn-ledger-rows" class="cn-ledger-reset" hidden="" type="button">Show all five examples</button></div>
+<p class="cn-ledger-status" hidden="" role="status"></p>
+<div class="cn-ledger-rows" id="cn-ledger-rows">
+<div aria-hidden="true" class="cn-ledger-heading"><span>Move</span><span>Note</span><span>The model's reason, from the ledger</span></div>
+<details class="cn-ledger-row" data-move="new"><summary><span class="cn-ledger-badge">New note</span><span class="cn-ledger-file">google-workspace-oauth-reconsent.md</span><span class="cn-ledger-reason">No candidate covers OAuth re-consent when adding new scopes.</span><span aria-hidden="true" class="cn-ledger-toggle"></span></summary><p class="cn-ledger-action"><b>What this move does</b>Create a note in the vault. There is no existing note on this topic to update.</p></details>
+<details class="cn-ledger-row" data-move="addition"><summary><span class="cn-ledger-badge">Addition</span><span class="cn-ledger-file">chrome-cdp-automation-macos.md</span><span class="cn-ledger-reason">Matches the existing howto word for word, except for a new Meeting Detection via CDP section, so only that section is appended.</span><span aria-hidden="true" class="cn-ledger-toggle"></span></summary><p class="cn-ledger-action"><b>What this move does</b>Keep the existing note and append the new section. The shared content is already there.</p></details>
+<details class="cn-ledger-row" data-move="duplicate"><summary><span class="cn-ledger-badge">Duplicate</span><span class="cn-ledger-file">launch-post-experiment.md</span><span class="cn-ledger-reason">The candidate already contains the same scope, product decisions, data source, domain and technical details.</span><span aria-hidden="true" class="cn-ledger-toggle"></span></summary><p class="cn-ledger-action"><b>What this move does</b>Leave the existing note as it is. The incoming note adds no new information.</p></details>
+<details class="cn-ledger-row" data-move="replacement"><summary><span class="cn-ledger-badge">Replacement</span><span class="cn-ledger-file">video-qa-checkpoint-pattern.md</span><span class="cn-ledger-reason">Repeats the candidate's full content and adds three dated sections, so it is the newer, complete version.</span><span aria-hidden="true" class="cn-ledger-toggle"></span></summary><p class="cn-ledger-action"><b>What this move does</b>Use the incoming version as the note. It contains the earlier content as well as the later sections.</p></details>
+<details class="cn-ledger-row" data-move="conflict"><summary><span class="cn-ledger-badge">Conflict</span><span class="cn-ledger-file">meeting-end-detection-silence-timeout…</span><span class="cn-ledger-reason">Claims silence timeout is unreliable for meeting end, while the candidate keeps it as a fallback signal. <b>→ Reviewer agent</b></span><span aria-hidden="true" class="cn-ledger-toggle"></span></summary><p class="cn-ledger-action"><b>What this move does</b>Route the disagreement to a reviewer agent. These notes disagree about the same behavior, so the merge cannot treat one as a duplicate or a simple addition.</p></details>
+</div>
+<figcaption>Real counts and the model's own reasons, from our merge ledger on 11 October 2026. One example per move; file names changed. Open a row for an explanation of the move.</figcaption>
+</figure>
+<div class="prose"><p>That is capture and compound. Recall, the third job, decides whether any of it gets used: before the model sees a prompt, it searches every note and puts the best ones in front of the agent.</p></div>
+</section>
+<section class="chapter" data-section="cn_beyond" id="beyond">
+<div class="prose"><h2>Code is where it pays first. It does not stop there.</h2><p>The same loop runs for everything the company learns. Here are three real questions from our evaluation set, each written in the words of someone who had never seen the note, with the note recall puts first:</p></div>
+<ul class="cn-examples">
+<li><span class="cn-tag">Engineering</span><q>Our live landing page suddenly went back to an old version after someone ran deploy. How could that happen?</q><b>Duplicate Deployment Source Hazard</b></li>
+<li><span class="cn-tag">Our films</span><q>People stop watching our short story video about halfway through. Should we tweak the pacing or start over?</q><b>Video Narrative Remake Decision Threshold</b></li>
+<li><span class="cn-tag">This blog</span><q>How should I lay out a technical blog post with lots of demo videos so it doesn't feel cluttered or hard to read?</q><b>Blog Design: Visual-First, No Gallery Overload</b></li>
+</ul>
+</section>
+<section class="chapter" data-section="cn_recall" id="recall">
+<figure class="cn-figure cn-illo"><img alt="A clay office worker raises a finger to ask a question while, behind him, one drawer of a tall wooden card catalog slides open on its own, holding a single orange card." height="900" loading="lazy" src="/assets/editions/sweat/blog/media/claude-note/recall.webp" width="1600"/></figure>
+<div class="prose"><h2>Recall searches before the model answers.</h2><p>Recall runs on every prompt, before the model sees it. It searches the notes two ways at once. One is by keywords, through a ladder of shorter and shorter queries. The other is by meaning, so a question can find a note that shares none of its words. A small reranking model then orders the best candidates, and the top four go into the agent's context with their file paths. When nothing is close enough, recall says so instead of guessing.</p></div>
+<div class="cn-lab" data-section="cn_recall_lab" id="cn-lab">
+<h3>Try it.</h3>
+<p>Type a question an engineer might ask, or pick one. You will see the searches recall runs and the note the agent would get.</p>
+<div aria-label="Example questions" class="cn-chips" role="group"><button data-q="Gmail calls fail with 403 since I added the Calendar scope" type="button">Gmail 403 after a new scope</button><button data-q="Why does my NEXT_PUBLIC_API_URL still show the old value after I changed it on the server?" type="button">Env var won't update</button><button data-q="Can a webhook retry reuse the same idempotency key after a lost response?" type="button">Webhook fires twice</button></div>
+<label for="cn-q">Your question</label>
+<input autocomplete="off" id="cn-q" spellcheck="false" type="text" value="Gmail calls fail with 403 since I added the Calendar scope"/>
+<div aria-live="polite" class="cn-lab-out"></div>
+<p class="cn-lab-note">This runs in your browser with the keyword half of recall: the same rules as recall.py, over the ten notes in Claude Note's public demo vault. The real recall also searches by meaning and reranks, which is how it finds a note that shares no words with the question.</p>
+</div>
+<div class="prose"><h3>When a command fails</h3><p>A second hook, the sentinel, reads the output of a failed shell command and searches the notes for its error codes, such as <code>insufficientPermissions</code> or <code>ENOSPC</code>. Some failures never fix themselves, an expired login or a full disk among them, and for those it tells the agent to stop retrying.</p></div>
+</section>
+<section class="chapter" data-section="cn_walkthrough" id="walkthrough">
+<div class="prose"><h2>Watch it work.</h2><p>We filmed it: the same <code>qmd query</code> question, the recall behind the answer, and how it measures itself.</p></div>
+<figure class="cn-film" id="cn-film">
+<div class="hero-film">
+<video aria-label="Claude Note: recall before action, a 2 minute 32 second walkthrough" controls="" data-analytics-id="claude-note-film" height="720" playsinline="" poster="/assets/editions/sweat/blog/media/claude-note/claude-note-film-poster.webp" preload="none" src="/assets/editions/sweat/blog/media/claude-note/claude-note-film.mp4?v=2" width="1280"><track kind="captions" label="English" src="/assets/editions/sweat/blog/media/claude-note/claude-note-film.vtt?v=2" srclang="en"/><a data-media-fallback="claude-note-film" href="/assets/editions/sweat/blog/media/claude-note/claude-note-film.mp4?v=2">Watch the walkthrough</a></video>
+<p class="media-error" hidden="">Video couldn't load. <a data-media-fallback="claude-note-film" href="/assets/editions/sweat/blog/media/claude-note/claude-note-film.mp4?v=2">Open the film directly</a>.</p>
+</div>
+<figcaption class="caption"><span>The walkthrough, with captions. Every model answer on screen is a recorded run.</span><a data-media-fallback="claude-note-film" download="" href="/assets/editions/sweat/blog/media/claude-note/claude-note-film.mp4?v=2">Download</a></figcaption>
+</figure>
+</section>
+<section class="chapter" data-section="cn_measured" id="measured">
+<div class="prose"><h2>Does it work? It measures itself.</h2><p>Memory fails quietly. Ours did once: a cut-off download of the search model turned 992 notes into numbers that meant nothing, and for five days every refresh logged "OK".</p><p>So Claude Note checks itself. Claude writes questions from your own notes, each in the words of someone who had the problem but had never seen the note. The note a question came from is its answer key, fixed before recall runs, so recall never grades itself.</p><p>Questions are split by source note, so no note sits in both halves, and half are held back, like an exam paper the settings never saw: every setting was chosen on one half and reported on the other.</p><p>On the held-back half, recall put the right note among the four it injected for 28 of 36 questions. The full results from our vault on 12 October 2026, with 15 more questions that have nothing to do with our notes:</p></div>
+<div class="cn-table-wrap"><table class="cn-table cn-results"><thead><tr><th>Measure</th><th>Result</th><th>Count</th><th>95% range</th></tr></thead><tbody>
+<tr><td>Right note among the four injected</td><td>78%</td><td>28 of 36</td><td>62–88%</td></tr>
+<tr><td>Right note first</td><td>56%</td><td>20 of 36</td><td>40–70%</td></tr>
+<tr><td>Same, without the reranking model</td><td>58%</td><td>21 of 36</td><td>42–73%</td></tr>
+<tr><td>Off-topic questions that still got notes</td><td>7%</td><td>1 of 15</td><td>1–30%</td></tr>
+<tr><td>Answer followed our note, with recall</td><td>70%</td><td>7 of 10</td><td>40–89%</td></tr>
+<tr><td>Answer followed our note, without recall</td><td>20%</td><td>2 of 10</td><td>6–51%</td></tr>
+<tr><td>Time added per prompt, median</td><td>3.3 s</td><td colspan="2">0.36 s without the reranker; slowest 1 in 20: 5.3 s</td></tr>
+</tbody></table></div>
+<div class="prose"><p>Read the ranges, not just the headline. Thirty-six questions is a small set, and a repeat run of the same setting scored 81%. The answer test is smaller still, at ten questions. A judge saw the note and both answers, unlabelled and in random order, and picked the one that followed the note. The judge is Claude, the same family as the agent it grades, so we gave it a control: shown an unrelated note, it said "neither" 10 times out of 10. Ten questions do not prove the gap, so we keep running the test.</p></div>
+<figure class="cn-figure"><img alt="The Claude Note eval dashboard: right note injected, rank, found nothing, plain search, off-topic, slowest five percent, a trend across runs and a list of what to fix next." height="990" loading="lazy" src="/assets/editions/sweat/blog/media/claude-note/eval-dashboard.webp" width="1600"/><figcaption>The eval dashboard, from the repeat run, which is why its figures differ a little from the table. Claude Note re-scores the questions every night and flags a drop, so it shows up the next morning instead of five days later.</figcaption></figure>
+<div class="prose"><p>The evals ship with Claude Note. The same report comes out as JSON, so an agent can read where recall is failing and fix the notes itself. The system that remembers also checks that it does.</p></div>
+</section>
+<section class="chapter" data-section="cn_private" id="private">
+<div class="prose"><h2>What stays private.</h2><p>Memory that reaches every agent can also spread a secret or a wrong note to every agent. Here is what Claude Note does about that today:</p></div>
+<ul class="cn-types"><li><b>On your machine</b><span>Notes are plain Markdown in a folder you own. Search, the reranking model and recall all run locally; no note leaves the machine to be recalled.</span></li><li><b>Sent to Claude</b><span>To write notes, the worker gives each finished session's transcript to Claude through your own Claude CLI, under your account's terms.</span></li><li><b>Shared, if you opt in</b><span><code>claude-note push</code> shares only typed lessons (gotchas, patterns, decisions, references and a few more). It skips session logs, private folders and any note marked <code>share: false</code>. Before anything is sent, it redacts 14 kinds of secret, from API keys to connection strings.</span></li><li><b>Read by agents</b><span>Recalled notes reach the agent labelled as unverified leads, and it is told to open a note and check it still applies before acting. A note is still text an agent reads, so only people you trust should write to the folder.</span></li></ul>
+<div class="prose"><p>Inside our company, a merged note is never visible to more people than its sources were. The notes you can open in the map above faced stricter checks before we published them: a keyword screen, a read by hand and two independent reviews.</p></div>
+</section>
+<section class="chapter" data-section="cn_install" id="install">
+<div class="prose"><h2>Enable it for your own agents.</h2><p>You need Python 3.11+, <a href="https://docs.astral.sh/uv/">uv</a>, <a href="https://github.com/tobi/qmd">QMD</a> 2.x and the Claude CLI, and about fifteen minutes. Setup backs up every file it changes, and <code>--dry-run</code> shows what it would do first.</p><p>Recall runs on your machine and adds 2 to 3 seconds to each prompt (a third of a second with <code>rerank = false</code>). Writing notes costs one Claude call per finished session, on your own plan.</p></div>
+<ol class="cn-steps cn-install">
+<li><p><strong>Install.</strong> Clone it and run the installer. Set your notes folder and your email.</p>
+<div class="cn-copy"><pre class="cn-code"><code>git clone https://github.com/crimeacs/claude-note.git ~/src/claude-note &amp;&amp; cd ~/src/claude-note &amp;&amp; scripts/install-from-checkout.sh --non-interactive --vault ~/Documents/notes --author you@example.com --claude-hooks</code></pre><button class="cn-copy-btn" type="button">Copy</button></div></li>
+<li><p><strong>Turn on recall.</strong> Adds the recall and sentinel hooks, the search index, the warm recall server and a nightly eval. Drop <code>--codex</code> if you only use Claude Code.</p>
+<div class="cn-copy"><pre class="cn-code"><code>claude-note setup --codex</code></pre><button class="cn-copy-btn" type="button">Copy</button></div></li>
+<li><p><strong>Check it works.</strong> Plants a test note and runs the real hooks against it.</p>
+<div class="cn-copy"><pre class="cn-code"><code>claude-note doctor</code></pre><button class="cn-copy-btn" type="button">Copy</button></div></li>
+<li><p><strong>Optional: measure it on your own notes.</strong> Writes questions from your notes, scores recall, and opens the dashboard.</p>
+<div class="cn-copy"><pre class="cn-code"><code>claude-note eval probes -n 80 &amp;&amp; claude-note eval run &amp;&amp; claude-note eval dashboard</code></pre><button class="cn-copy-btn" type="button">Copy</button></div></li>
+</ol>
+<div class="prose"><p>When you learn something the hard way, write it down on the spot. The next prompt, yours or another agent's, starts from it:</p></div>
+<div class="cn-copy"><pre class="cn-code"><code>claude-note remember --type gotcha --tags oauth "Adding a Google scope does not upgrade existing tokens: delete the token, re-consent with all scopes"</code></pre><button class="cn-copy-btn" type="button">Copy</button></div>
+<div class="prose"><p>Claude Note is MIT licensed. Source, docs and the recorded runs from the film are on <a href="https://github.com/crimeacs/claude-note">GitHub</a>.</p><p>Tomorrow's session starts with today's lesson, and now we can see whether it did.</p></div>
+</section>
+</div>
 </article>
 </main>
-<footer class="site-footer wrap">
-<a class="wordmark" href="/">Artemii Novoselov</a>
-<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
-</footer>
 
+<nav aria-label="More from the blog" class="related-posts"><h2>Keep reading</h2><ul><li><a href="/writing/from-mobbin-to-a-working-dashboard/">How we design UI and UX with AI agents</a></li><li><a href="/writing/our-puppet-studio-on-modal/">Our own AI film studio. The GPU bill is $0.</a></li><li><a href="/writing/twelve-ai-clay-films/">Twelve AI clay films in five days, for $184</a></li><li><a href="https://getsweat.ai/blog/why-automation-alone-isnt-the-answer/">Why automation alone isn't the answer.</a></li></ul></nav>
+
+</div>
+<script id="cn-lab-notes" type="application/json">[{"file":"anthropic-credits-exhausted.md","title":"API credits exhausted: reroute bulk calls, never retry","type":"gotcha","body":"\"credit balance is too low\" fails every call after it. Stop the batch, run one canary on the other funded backend, then continue there. Retrying the identical call only burns time."},{"file":"google-oauth-new-scope-needs-reconsent.md","title":"Google OAuth: a new scope needs a fresh consent","type":"gotcha","body":"Adding a scope in the Cloud Console does not upgrade tokens you already hold. Gmail and Calendar calls keep failing with `403 insufficientPermissions` and re-running the login silently returns the old cached token. **Fix:** delete the stored token (every cache: token.json, the DB row, localStorage), then run the consent flow once with `prompt=consent` and ALL scopes, old and new. Incremental scope grants do not work. **Verify:** `getTokenInfo(accessToken)` lists the new scope before you retry the real call."},{"file":"idempotency-key-once-per-operation.md","title":"Mint the idempotency key once per operation","type":"pattern","body":"A lost response is an unknown outcome, not a failure. Create the key before the retry loop and reuse it on every attempt, and enforce uniqueness on the server, or a retry charges twice."},{"file":"macos-screen-recording-permission.md","title":"macOS screen recording permission attaches to the built binary","type":"gotcha","body":"ScreenCaptureKit fails with OSStatus -3801 until a person enables Screen Recording in System Settings for the exact binary that runs. Every rebuild produces a new binary that must be granted again. There is no programmatic fix; stop and tell the user which toggle to flip."},{"file":"memory-cap-claude-code.md","title":"Claude Code loads only the first 200 lines of MEMORY.md","type":"gotcha","body":"Past 200 lines or 25 KB the rest is dropped silently, newest entries first. Keep MEMORY.md an index of topics and put the detail in topic files."},{"file":"never-build-on-a-small-box.md","title":"Never run the production build on the 4 GB box","type":"decision","body":"`npm run build` on the t3.medium runs out of memory and takes the web app down with it. Build on a laptop and ship the standalone artifact; the box only swaps a symlink and restarts."},{"file":"public-env-vars-are-baked-at-build.md","title":"NEXT_PUBLIC_ variables are baked in at build time","type":"gotcha","body":"Editing the env file on the server and restarting changes nothing the browser sees. Change the value where the build runs, rebuild and redeploy, then check `/api/health` echoes it."},{"file":"qmd-keyword-search-is-conjunctive.md","title":"Keyword search is conjunctive: one rare word zeroes the query","type":"gotcha","body":"\"how should I organise obsidian note types and the graph view\" returned 0 hits; \"obsidian note types graph view\" returned 7. Strip stopwords, drop paths and dates, split hyphenated words, and narrow the query before concluding nothing is known."},{"file":"recall-misses-must-be-announced.md","title":"A recall hook must say when it found nothing","type":"decision","body":"A hook that prints nothing on a miss looks exactly like a hook that never ran, and agents read the silence as \"nothing is known\". Announce every miss with the query that was tried."},{"file":"socket-timeout-is-not-a-deadline.md","title":"A socket timeout is not a deadline","type":"gotcha","body":"`urlopen(timeout=2)` bounds each read, not the whole call. A server that dribbles one byte per second kept a \"2 second\" request alive for 20 seconds. For anything unattended, run the call on a daemon thread and `join(deadline)`, or wrap the process in `timeout -k`."}]</script>
 </body>
 </html>
+

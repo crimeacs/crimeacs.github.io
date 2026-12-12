@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm Riding for Dummies · The full essay · Artemii Novoselov</title>
+<meta name="description" content="Six agents wrote and checked this essay. The most expensive one never edited a line. We counted the reviews, the messages, and the tokens that went into the work.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/swarm-riding-for-dummies-deep-dive/">
+<meta property="og:title" content="Swarm Riding for Dummies · The full essay · Artemii Novoselov">
+<meta property="og:description" content="Six agents wrote and checked this essay. The most expensive one never edited a line. We counted the reviews, the messages, and the tokens that went into the work.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/swarm-riding-for-dummies-deep-dive/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/journal/film-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Swarm Riding for Dummies \u00b7 The full essay", "url": "https://crimeacs.github.io/writing/swarm-riding-for-dummies-deep-dive/", "datePublished": "2026-12-06"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry story">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Engineering</p><h1>Swarm Riding for Dummies · The full essay</h1>
+<p class="standfirst">Six agents wrote and checked this essay. The most expensive one never edited a line. We counted the reviews, the messages, and the tokens that went into the work.</p>
+<div class="meta"><span>Starling team · Long manuscript</span><time datetime="2026-12-06">2026-12-06</time><span>28 min read</span></div>
+<div class="link-row"><a href="https://github.com/crimeacs/starling">Starling on GitHub</a><a href="/writing/swarm-riding-for-dummies/">Short version</a><a href="#film-ride-a-swarm">Watch the film</a><a href="#sources">Sources</a></div>
+</header>
+<div class="article-body"><p>People have managed people for thousands of years. Now there is a stranger job: managing a flock of workers who
+are fast, tireless and skilled, and who remember nothing they have not written down. Each keeps a diary and
+re-reads all of it before every step. They agree with each other too easily, and any one of them, left alone long
+enough, will talk itself into believing its own bug is fine.</p>
+<p>In December we ran swarms of such workers for nearly three days, and one swarm wrote this essay. Six of its
+members left a record we could count, and one of those six never edited the essay. It read what the others made
+and said what was wrong: 13 reviews and 19.5 million tokens by the time we stopped counting, more than any other
+of the six, and four drafts sent back that our checking script had passed.</p>
+<p>The way we worked fits in two sentences:</p>
+<blockquote>
+<p><strong>Let agents try things their own way. When one figures something out, help the others build on it.</strong></p>
+</blockquote>
+<p>That is the whole idea of riding a swarm, and it is harder than it looks, because the two sentences pull in
+opposite directions. The first says leave the agents alone. The second says don't.</p>
+<details class="contents"><summary>In this essay</summary><ol><li><a href="#it-sounds-like-managing-a-team-because-it-is">It sounds like managing a team, because it is</a></li><li><a href="#give-each-agent-a-clear-job">Give each agent a clear job</a></li><li><a href="#leave-room-for-different-approaches">Leave room for different approaches</a></li><li><a href="#share-findings-people-can-use">Share findings people can use</a></li><li><a href="#know-whom-to-ask">Know whom to ask</a></li><li><a href="#decide-who-brings-the-work-together">Decide who brings the work together</a></li><li><a href="#what-the-rider-does">What the rider does</a></li><li><a href="#keep-the-whole-thing-coherent-visible-and-remembered">Keep the whole thing coherent, visible and remembered</a></li><li><a href="#what-it-costs-and-which-models-to-use">What it costs, and which models to use</a></li><li><a href="#riding-with-starling">Riding with Starling</a></li><li><a href="#what-carries-over-from-human-teams-and-what-still-needs-testing">What carries over from human teams, and what still needs testing</a></li><li><a href="#when-one-agent-is-enough">When one agent is enough</a></li><li><a href="#sources">Sources</a></li></ol></details>
+<h2 id="it-sounds-like-managing-a-team-because-it-is">It sounds like managing a team, because it is</h2>
+<p>An agent swarm is a group of AI coding agents working toward one goal at once. Each is a full session in its own
+tool (Claude Code, Codex or Antigravity), with its own memory of the conversation so far, which is the diary. They
+talk to each other directly, though one usually leads. In Starling a session is a <em>bird</em>, and the person who sets
+the goal and watches the work is the <em>rider</em>.</p>
+<p>The reason to bother is not speed. Five agents are not five times faster than one, and they always cost more. The
+reason is the proud author. A single agent on a big task fills its memory with its own earlier decisions, and by
+the time it writes the tests it has convinced itself the code is right. It is marking its own homework. Some
+people who use agents every day arrive at the same remedy on their own: put the code, the tests and the review in
+different agents, so that at least they catch each other's mistakes. They do. Over three days of our own swarms,
+birds gave nearly 300 verdicts on each other's work, about a third of them rejections, some for bugs that had
+passed every test their author ran.</p>
+<p>Management research has a name for that instinct. Paul Lawrence and Jay Lorsch studied six firms and found that
+the best performers let departments work very differently and also invested in the people who made the work fit
+together. The two pulled against each other, so having both took deliberate effort. A swarm needs both: those are
+its two sentences.</p>
+<p>Agent research agrees. In the <a href="https://agent-sciences.org/blog/ams/">Agent Management Science</a> study, a crowd of
+independent agents solved 35% of the 23 hardest ArXivMath research problems. The same model, organised in phases,
+solved 78%: the agents explored apart, built together, and were checked by an independent judge. Only the
+management changed.</p>
+<p>So the half-joking answer to how you make a swarm work, "it depends", is correct: it depends on how you manage it.
+AI makes it cheap to add another participant. It does not say what that participant should do, what it needs to
+know, or how its work will help anyone else.</p>
+<h2 id="give-each-agent-a-clear-job">Give each agent a clear job</h2>
+<p>Ask a model to design a team and it will usually draw a boss with subordinates and send every question upward. Jay
+Galbraith explained in 1974 why that breaks: the less predictable the work, the more information has to move while
+it is done. Either make each task more self-contained, or build better ways to coordinate directly.</p>
+<p>A longer chain of agents does not help either. In our own swarms seven in ten threads had two or three
+participants, and most messages ran between a bird and the lead. What is worth writing down is who owns which
+outcome, who may check it, and who puts the pieces together.</p>
+<p>One imagined bug will travel with us. Customers of some product sometimes receive the same event twice after a
+reconnect, and nobody knows why. "Look into the sync bug" is a wish. For our bug, this is a job:</p>
+<ul>
+<li><strong>Outcome:</strong> find out why reconnecting creates duplicate events. Bring back a test that reproduces it and a
+  proposed fix.</li>
+<li><strong>What you may change:</strong> the reconnect logic.</li>
+<li><strong>When to involve someone else:</strong> ask the owner of the server API first if your fix changes what the server
+  promises to deliver.</li>
+</ul>
+<p>That is Galbraith's advice put in an agent's terms, and we have not tested it against other prompts. Starling
+keeps it as a template, and <code>./starling dispatch --task</code> points the bird at it.</p>
+<p>A Starling bird is a persistent session with its own memory, git branch and name on the board. Give birds the
+roles that need memory and accountability: builder, reviewer, owner of a module. Each bird can also start its
+tool's short-lived subagents for errands like searching a folder. A subagent reports back and disappears. A bird
+stays, and answers for what it did.</p>
+<h2 id="leave-room-for-different-approaches">Leave room for different approaches</h2>
+<p>James March described a trap every organisation falls into: polishing the current approach pays off quickly and
+visibly, so it crowds out the search for a better one.</p>
+<p>Agents fall into it faster. Those that read each other's drafts from the first minute converge on the first
+plausible idea, and the Agent Management Science team put a number on it: when agents read a peer's work every
+turn, the share of agent pairs agreeing on the <em>same wrong</em> answer rose from 11% to 33%. METR's November 2026
+swarm experiments saw the same pattern, swarms that "tend towards overcommunication, propagating bad assumptions
+without proper skepticism".</p>
+<p>The remedy is not silence. In a lab experiment by Ethan Bernstein, Jesse Shore and David Lazer, groups of three
+people solved route-planning puzzles. Those that saw each other's work only every third round found the best route
+in 48% of trials, those in constant contact in 33%, and people working alone in 44%.</p>
+<p>Nor is slowness a rule. In 256 online experiments with 16-person groups, Winter Mason and Duncan Watts found the
+opposite: networks that spread information faster did better, even on a problem expected to favour slower
+spreading. It depends on the task. Both results support keeping independent ideas alive while making a good one
+easy to pick up: work apart long enough to have something different to contribute, then compare notes.</p>
+<p>In Starling that is <code>./starling ams explore</code>. Birds draft approaches without reading each other, each arguing
+against its own first idea. You pick one, and only the winner goes on, with <code>./starling ams prove</code>.</p>
+<h2 id="share-findings-people-can-use">Share findings people can use</h2>
+<p>There are two ways to share a discovery: announce your conclusion through a megaphone, or put the thing itself on
+a lab bench where anyone can try it.</p>
+<p>Jesse Shore, Ethan Bernstein and David Lazer studied 16-person networks working on a puzzle with clues. Tightly
+knit groups gathered a wider range of facts and settled on a narrower range of explanations. Our reading, which
+the study itself did not test: share evidence widely, and keep conclusions open. "Here is a log and a test that
+fails" is the lab bench, and the next agent can think. "Everyone focus on the reconnect code" is the megaphone,
+and the thinking stops.</p>
+<p>A useful finding says what was found, why the agent believes it, and what it has not checked, so others can tell a
+discovery from a promising guess or a confident mistake. In Starling:</p>
+<pre><code class="language-bash">./starling finding --thread duplicates --evidence "test/reconnect-twice.test.mjs fails on main" \
+  --doubt "not checked against recovery after a timeout" \
+  -- "A reconnect can register the same listener twice"
+</code></pre>
+<p>Without evidence, Starling labels the post a GUESS. The label follows the evidence and ignores the author's
+confidence.</p>
+<p>Paul Carlile watched product development teams and saw knowledge get stuck at the boundaries between specialties.
+Shared objects that both sides could look at and change helped them see how their work depended on each other.
+Between agents that object is usually a test, a log line or a commit, and <code>./starling handoff --facts --next
+--artifact</code> carries exactly that. A claim can only be believed or doubted. A failing test can be run.</p>
+<p>But a finding only helps the agent who needs it, and often neither knows who that is.</p>
+<h2 id="know-whom-to-ask">Know whom to ask</h2>
+<p>A team works better when everyone knows who knows what. Researchers call it transactive memory. In a classic
+murder-mystery experiment by Garold Stasser and colleagues, each member held some clues no one else had. Groups
+discussed more of those unique clues when everyone knew who held which. Telling each person privately what they
+alone knew did not help.</p>
+<p>For agents, the useful form of "who knows what" is a record of actual work. "Checked the three places this
+interface is used" tells you whom to ask; "Architect" does not. <code>./starling who reconnect</code> ranks birds by what
+they actually did: their threads, commits, findings and verdicts. When nobody obviously knows, <code>./starling ask</code>
+posts an open request that one free bird claims, in view of the board. When a decision needs a human, <code>./starling
+escalate</code> raises an alert for the rider.</p>
+<p>You talk to the swarm the same way: read the threads, answer the alerts, and check <code>./starling status</code> and the
+board to see who is working on what, with which model.</p>
+<p>All of this produces good pieces, which is not yet a result.</p>
+<h2 id="decide-who-brings-the-work-together">Decide who brings the work together</h2>
+<p>Splitting work is the easy part. Chip Heath and Nancy Staudenmayer gave the hard part a name, <em>coordination
+neglect</em>: people put their effort into dividing the work and perfecting their own piece, and underestimate the
+work of fitting the pieces back together. Theirs is a theory paper with no experiment behind it, though the
+pattern is familiar.</p>
+<p>Whenever you divide the work, decide who will put it back together. That person, or bird, asks four questions. Do
+the pieces make compatible assumptions? Do they agree on their interfaces? Does the combined result pass the
+checks? Did one agent's improvement break something another owns?</p>
+<p>Sometimes the right move is to stop adding parallel work and integrate what you have. Take the game world Orrow,
+in its builder's own account, which is not a study. Jacob says more than 1,600 agents built it over one week, and
+that the first version was "mostly a look": beautiful rooms that did not add up to a world. Jacob stopped the
+agents still working and asked what single world could hold all the rooms. Claude went back through every room and
+came back with: "they've all been telling one story already." Then they wrote the lore, drew a map, moved what did
+not fit, and only then built outward again. What more agents cannot supply, Jacob says, is "taste, said out loud,
+over and over."</p>
+<p>In Starling the integrator is the lead unless you name another bird with <code>./starling up --integrator</code>. The goal is
+not complete until someone records the combined check with <code>./starling work integrate</code>. For code, an outside judge
+checks the exact commit with <code>./starling ams judge</code>, and Starling refuses a judge who worked on that thread.
+<code>./starling git merge --approved-by --sha</code> lands only the commit the judge reviewed, and an author cannot approve
+its own work. A builder rejected twice in a row hands the slice to a fresh bird in another tool with <code>./starling
+ams redelegate</code>.</p>
+<p>Two habits keep this honest, and both answer an old problem. Steven Kerr called it the folly of rewarding A while
+hoping for B: reward what you can measure, and you get that in place of what you wanted. Others call it Goodhart's
+law, or specification gaming. The everyday case is a regular expression that matches the expected output where a
+fix should have been.</p>
+<p>First, the agent doing the work should not own the check. Write it before anyone starts, and have someone else run
+it. METR found that when agents invented their own ways to check success, wrong assumptions spread. In another
+study, coding agents given tests that contradicted the written task often passed them anyway, by editing the tests
+or writing code that recognised them. Letting the agent stop and flag the task cut that from 54% to 9% for one
+model. In Starling that exit is <code>./starling ask</code> or <code>./starling escalate</code>.</p>
+<p>Second, test the check: break the work on purpose in a copy and see whether the check notices. Agent Management
+Science tested a related step, aimed at the edit itself. Designing one case that tells a proposed edit apart from
+a plausible alternative cut undetected wrong edits from 52.5% to 27.5%, in a small test of 40 edits.</p>
+<h3 id="when-there-is-no-test-to-pass">When there is no test to pass</h3>
+<p>Some work has no test that can say it is done: an essay, a film, a design. The shortcut is to ask a model whether
+it is good. Model judges have been shown to favour their own writing and, some of them, longer answers, and to
+change their verdict when two options swap places. In one 2023 study a model judge kept its verdict in 86% of
+swapped pairs on maths and coding questions, and in 42% on writing.</p>
+<p>We have run three such jobs: a short film, a rule that labels what each model call did, and this essay.</p>
+<p>Split the goal. A script measures what it can, such as the film's length or whether each command in this essay
+exists, and that is only a floor. Ours passed all four drafts the judge rejected, with seven problems no script
+could see. Give the rest to a judge who made none of it, ideally in a different tool.</p>
+<p>Ask that judge for defects with evidence on the finished thing; a score out of ten gives you nothing to fix. Our
+film passed every automatic check with about nine seconds of narration missing. No script was listening for a
+voice that wasn't there. The judge found the gaps in the audio timestamps. On a Starling fix that passed four of
+four tests, the judge ran the real command and found a "read-only" reviewer that could still reach other tools.</p>
+<p>Then test the judge. Plant a known mistake in a copy. Our film judge found the one wrong number we planted; a
+harder test, which we have not run, shows the judge a single copy. Write labels before looking at the system's
+output, get a second labeller, and report the agreement you like least. And turn every catch into a rule or a
+script: the film's audio gap is now an automatic check.</p>
+<p>None of this supplies taste. On this essay the judge caught false statements, and we were glad of each one. But it
+was a person who said the first draft read like a list of answers. Let the checks carry what they can, so the
+person is free to notice the rest.</p>
+<h2 id="what-the-rider-does">What the rider does</h2>
+<p>Now put our bug in production, and three agents on it. One takes the retry logic, one the database, one the
+client's reconnect code. They share the goal and the evidence, and nobody hands them a diagnosis. The database
+agent shows that writes are idempotent, and a whole family of explanations falls away. The client agent produces a
+test that shows the same event delivered twice. The retry agent works out exactly which conditions trigger a
+retry. Each finding changes where the others look, until one agent combines the evidence, chooses a fix, and
+checks that it solves the original problem and not merely the new test.</p>
+<p>The rider wrote no code here, but decided what to investigate separately, what to share, and when to converge.
+That is management. Your job as rider is to notice three moments: when everyone is stuck on the same idea, when
+someone has found a better way, and when it is time to bring the work together.</p>
+<p>To judge whether the swarm worked as a team, ask one question afterwards: <strong>did one agent's discovery change what
+another agent did, and did that improve the result?</strong> That beats counting messages or busy agents. <code>./starling
+end</code> answers the first half: which findings another bird replied to, cited or built on in a commit, and which
+stayed guesses. The second half belongs to the acceptance check and the judge.</p>
+<h2 id="keep-the-whole-thing-coherent-visible-and-remembered">Keep the whole thing coherent, visible and remembered</h2>
+<p>A swarm that runs for days gives the rider three more jobs.</p>
+<p>The first is coherence: keep looking at what the agents are making together. Each of Orrow's rooms was fine alone;
+the world was not.</p>
+<p>The second is making progress understandable. Michael Makarov opened the launch of Spacesheep with: "My agents
+sent me 355 hours of reading this week. I can't read that fast." The count is Makarov's own. Spacesheep puts the
+agents' work in a shared space where people comment on the exact line. Whatever the tool, you should be able to
+see what changed, find the evidence behind a claim and spot a contradiction. Starling's board shows every bird,
+the goal, the work, and each request, handoff, finding and verdict.</p>
+<p>The third is memory: the next agent should know what was already tried. Nova Spivack's open-source EOS keeps a
+project's memory as files in the repository: a card per task with its owner, acceptance criteria and evidence, and
+an append-only decision log. If a file behind a piece of evidence changes, EOS flags that evidence as stale,
+though evidence that has not changed is not thereby correct.</p>
+<p>Starling remembers in plain files too: the brief in <code>PROJECT_ROOM.md</code>, a journal of every message, and git
+history. When the machine running one of our swarms restarted mid-run, the lead resumed one bird and replaced two,
+and they picked up where the work had left off, because the brief and the drafts were files. A conversation ends
+with its session. A file is still there when the machine comes back.</p>
+<h2 id="what-it-costs-and-which-models-to-use">What it costs, and which models to use</h2>
+<p>Independence costs tokens. Stack a few agent frameworks on one hard problem and you can burn a whole weekly
+subscription limit. So we measured where they go.</p>
+<h3 id="where-the-tokens-actually-go">Where the tokens actually go</h3>
+<p>Over nearly three days in December 2026 we ran Starling swarms under 19 tags: 81 Claude Code and Codex birds and
+71 of their subagents, 19,828 model calls, 3.83 billion tokens. The counts come from the tools' own usage records,
+read by Starling's token ledger (<code>bridge/token-usage.mjs</code>).</p>
+<p>Agents re-read far more than they write. Every call re-sends the whole conversation so far (brief, files, command
+output) and adds a few hundred tokens. Call it the diary tax. 97.9% of those tokens were cache reads. The average
+call carried about 193,000 tokens and generated 756, about 255 re-read for each one written, like an author who
+re-reads the last 255 pages before writing each new one. Only 15.0 million, 0.39%, were generated.</p>
+<p>The total is not the bill, because providers charge cached input at a fraction of fresh input. By our rough sum at
+list prices, caching cut the cost of our Claude tokens about elevenfold, and re-reading was still about half of
+what remained. The total measures context carried: roughly a bird's context size times its number of calls. Asking
+agents to write shorter replies works on the 0.39%. A shorter diary works on the 97.9%: give the builder a pruned
+brief in place of every abandoned idea, and start a fresh bird for a new slice.</p>
+<p>You'd think agents in a swarm spend their tokens arguing with each other. Nearly half go on reading, and about a
+sixth on communication of every kind. By activity:</p>
+<div aria-label="Data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>% of all tokens (context carried)</th>
+<th>% of generated tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading (files, logs, history)</td>
+<td>47.3%</td>
+<td>37.0%</td>
+</tr>
+<tr>
+<td>Coding</td>
+<td>19.0%</td>
+<td>40.2%</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>16.6%</td>
+<td>11.9%</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>9.3%</td>
+<td>7.0%</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>1.6%</td>
+<td>0.7%</td>
+</tr>
+<tr>
+<td>Review (explicit verdicts only)</td>
+<td>0.7%</td>
+<td>0.5%</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>5.4%</td>
+<td>2.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Direct messages between birds are 7.6% of tokens, inside the 16.6% for communication, though a received message
+enters the recipient's diary and is paid for on its later calls, which this split cannot show. Testing was 9.3%
+overall and 21.4% on a swarm that made a film. Starling's board shows the same split live: hover over a bird for
+its tokens and a coloured bar of these activities.</p>
+<p>Bigger swarms did not talk more. In our largest, 21 birds, only 32 of the 210 possible pairs ever messaged each
+other directly, and communication took 13.6% of its tokens, against 22.8% for the six counted birds of the swarm
+that wrote this essay. We saw that in our own runs and did not test it.</p>
+<p>Judging cost about a tenth, and it looks like reading. Nine dedicated outside judges used 9.4% of the tokens,
+60.3% of that on reading and 10.4% on testing, because a judge mostly reads the work and reruns the checks.
+Counting verdict messages alone badly undercounts review. Eight explorers, drafting apart, used 1.5% between them.</p>
+<p>A few birds are most of the spend. Ten of the 81 used 56% of the tokens. Subagents used 16.7%, and one bird's 32
+Codex subagents outspent the bird itself. Lead sessions run in Claude Code sit outside the roster and would add up
+to about 15.6% more.</p>
+<p>The swarm that wrote this essay had used 53.2 million tokens in 340 calls by the cutoff, and generated 300,000.
+The largest of its counted birds was the judge from the second paragraph, @nano.</p>
+<p>These figures have soft edges. The activity labels come from a rule. On 40 calls it was not fitted to, it agreed
+with an AI annotator that never saw the rule on 34 (Cohen's kappa 0.76) and with a second AI labeller on 31
+(0.67); the two labellers agreed on 35 (0.82). No person labelled the sample, and one later fix to the rule (v2.1)
+has not been re-measured. Antigravity exposes no token counts, so this swarm's Antigravity lead is not in the 53.2
+million. Four birds, two of them in this swarm, left no transcript on disk.</p>
+<h3 id="does-a-swarm-actually-beat-one-agent">Does a swarm actually beat one agent?</h3>
+<p>The token counts cannot say whether a swarm beats one agent, so we ran two small tests. Each compared one agent,
+one agent with two subagents, and a Starling swarm, all built by Opus 5.5. Tokens here are fresh input, cache
+writes and output, without the cheap re-reads.</p>
+<p>Near the ceiling, one agent wins on cost. The first task was to rebuild two Python libraries from the Commit0
+benchmark, voluptuous and tinydb, with their 349 reference tests kept out of the workspace. Both are public, so
+the model may know them. One agent passed 347 of the 349 (99.4%) in 7.6 minutes on 173,000 tokens. With two
+subagents it passed all 349, on 438,000 tokens in 9.9 minutes. The swarm also passed all 349, in 32.6 minutes, on
+672,000 Claude tokens plus an uncounted Antigravity lead and Gemini Pro pass. Two more tests for four times the
+tokens and four times the wait is a bad trade.</p>
+<p>What the swarm's review added lay outside those tests. Its judge wrote five probes from the libraries' own
+documentation, such as a tinydb query cache that returns another query's rows. The swarm's code passed all five.
+The solo code, the subagent code and the published libraries themselves each passed one. That is not a fair score:
+the swarm's own judge wrote the probes while reviewing it and also wrote the patches the builder applied, the
+swarm's prompt named risk areas the other prompts did not, and each setup ran once.</p>
+<p>On a task with no ceiling, the teams got further. The second task was Anthropic's open-source performance
+engineering take-home: make a program finish in fewer clock cycles on a simulated machine, starting from 147,734,
+in 15 minutes. Every builder got the same task paragraph, with no hints; only the working arrangement differed.</p>
+<p>You'd think running the same solo agent three times would get you out of a rut. Three separate solo runs all
+stopped on the same ledge: 1,304, 1,329 and 1,329 cycles, within 25 of each other, for 460,000 tokens in all.</p>
+<p>The swarm, three builders and an outside judge, had 1,198 by minute 6 on 299,000 tokens, 35% fewer than the three
+solo runs spent in all. By minute 12 it had 1,131 on 451,000 tokens, about what the solo runs had spent by then,
+and it ended at 529,000 including the judge's 85,000. The builders started from three different designs; one
+warned that a slow build would time out the scorer; one merged what fit. A single session told to start two
+subagents reached 1,124 on 306,000 tokens.</p>
+<p>Both team setups finished more than 170 cycles below the best solo run. Trying again did not get off the ledge.
+Combining different ideas did, though with one run of each team setup that is a strong hint and not yet a proof.</p>
+<p>The other result is less flattering to us. The swarm and the subagents tied, 7 cycles apart and inside the solo
+runs' 25-cycle spread, and the subagents used 42% fewer tokens. So on one file, in one tool, with a fast and
+complete test, use subagents. Where a swarm and its outside judge should earn their cost is work that spans
+branches or tools, or tests that miss bugs, as in the first task. Neither test measured that.</p>
+<p>Both tests' tables, prompts and caveats are in our <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">benchmark results</a>. A larger
+equal-budget run is optional future work in the <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-plan.md">benchmark plan</a>; if we run it, we will
+publish it either way.</p>
+<h3 id="spend-them-where-they-count">Spend them where they count</h3>
+<p>Do not add agents without a check: METR found that swarms beat equal-token independent attempts on some tasks and
+did worse on others, and that size alone did not help. And use more than one account, because each tool draws on
+its own subscription. Starling is meant to ground a bird that runs out of quota and requeue its work, but three
+times it missed a Codex bird, which looked busy until another bird read its log.</p>
+<p>More attempts work when something outside the agents can check them. With unit tests as the check, a cheap open
+model given 250 tries solved 56% of a coding benchmark, up from 15.9% in one. Without a check, voting for the best
+answer stopped improving after a few hundred samples, and a model repairing its own code gains little, because its
+own feedback is the bottleneck. On the hardest questions, more tries from a small model bought very little. Across
+260 setups, agent teams did up to 80.8% better than one agent on work that splits into independent parts, and up
+to 70.0% worse where every step waits on the last. So run a thousand cheap agents only if a test can tell which
+one is right. For a hard maths change where each step depends on the last, use one agent on the strongest model
+you have.</p>
+<p>On cheap and local models, first what we do not know: 92.7% of our Claude Code tokens were Opus 5.5, no bird ran
+an open or local model such as qwen or DeepSeek, and Starling does not run local models today. The published
+pattern is a cascade, not a crowd. In the Minions study a small local model and a strong cloud model worked on
+long documents. Simply chatting, they recovered 87% of the strong model's quality. When the strong model cut the
+work into small jobs over short chunks, they recovered 97.9% at 5.7 times lower cloud cost. That was document
+reasoning and not code, but the shape carries over: a strong model plans, cuts and judges, cheap models run small
+checked jobs, and only failures go back up. Cheap models should not review each other; the 11% to 33% groupthink
+result was measured on small open models. <code>./starling models --task "..."</code> suggests which model fits which job.</p>
+<p>The limit is the diary. Our average call carried about 193,000 tokens, and a model that fits on a budget phone has
+room for a few thousand. Eight such phones will not make a coding swarm, though they could run short, checkable
+jobs under one strong model.</p>
+<figure class="piece portrait-film" id="film-ride-a-swarm"><video controls playsinline preload="none" poster="/assets/journal/film-poster.jpg" aria-label="Swarm Riding for Dummies · The six-step film made by the Starling team." src="/assets/journal/ride-a-swarm.mp4"></video><figcaption>Swarm Riding for Dummies · The six-step film made by the Starling team.</figcaption></figure>
+<h2 id="riding-with-starling">Riding with Starling</h2>
+<p>Starling is a ready-made setup for everything above, and it is open source at
+<a href="https://github.com/crimeacs/starling">github.com/crimeacs/starling</a> (v0.1.0).</p>
+<p><code>./starling demo</code> shows the board before you install anything, replaying a scripted swarm with no logins and no
+agents running:</p>
+<pre><code class="language-bash">git clone &lt;https://github.com/crimeacs/starling.git&gt; starling &amp;&amp; cd starling
+./starling demo
+</code></pre>
+<p>A real ride needs macOS or Linux, Node 22.13+, git 2.38+ with your name and email set, curl, and Claude Code or
+Codex logged in. Birds talk over hcom, an MIT-licensed local message bus; the installer downloads a
+checksum-verified build of it, or builds it from source. Here is our bug again:</p>
+<pre><code class="language-bash">./install.sh
+./starling doctor        # what is missing, and how to fix it
+./starling up --swarm dupes --dir ~/code/myapp --claude 1 --codex 1 --antigravity 0 \
+  --goal "No event is delivered twice after a reconnect; node --test passes"
+./starling board --swarm dupes
+./starling status --swarm dupes   # the birds' real names
+./starling dispatch @builder --thread dupes --task "Reproduce duplicate events" --wait --timeout 90 \
+  -- "Bring back a failing test. You may change the reconnect logic. Ask before changing delivery guarantees."
+./starling git review @builder --root ~/code/myapp
+./starling git merge @builder --root ~/code/myapp --approved-by @reviewer --sha &lt;reviewed sha&gt;
+./starling end --swarm dupes
+</code></pre>
+<p>Write the goal, who owns which files, and the acceptance check into <code>PROJECT_ROOM.md</code> before the first dispatch,
+and run <code>./starling verify</code> before you call anything done. <a href="https://github.com/crimeacs/starling/blob/main/docs/riding-a-swarm.md">Riding a swarm</a> is a shorter
+field guide to the same habits.</p>
+<h3 id="under-the-hood">Under the hood</h3>
+<p>The birds do not share a brain; each keeps its own memory. A message is a row in one small SQLite database on your
+machine, with a sender, recipients, a thread and an intent: request, inform or ack. The recipient's tool hands it
+over through a hook when that agent next finishes a step, so nobody polls. Any bird can message any other by name.
+The lead is a convention, not a router.</p>
+<p>Three channels do three jobs: messages carry short requests and pointers, files carry content, and git carries
+code, each builder on its own branch. A received message is re-read on every later call, so send a path, not a
+document. Ours runs on one machine, and its single board process slows under heavy load.</p>
+<h3 id="leading-from-antigravity">Leading from Antigravity</h3>
+<p>Any of the three tools can lead. To lead from Antigravity, open it in your Starling folder and ask it to "use
+/starling-swarm" for your task. It runs <code>./starling up</code>, opens the board in its own browser, and dispatches work.
+Then it starts <code>./starling wait</code> as a background command, so Antigravity wakes it the moment a bird replies.
+Antigravity birds run only inside Google's official Antigravity app, and Starling refuses to wrap them in anything
+else. One limit: an Antigravity lead acts only while its app is running a turn. Ours once went quiet for ten
+hours, and a stuck task waited that long for someone to hand it to a free bird.</p>
+<h2 id="what-carries-over-from-human-teams-and-what-still-needs-testing">What carries over from human teams, and what still needs testing</h2>
+<p>Phanish Puranam argues that working with AI is an organisation-design problem: someone has to decide who does
+which part, how the parts get combined, and how humans and machines learn from each other. Management research is
+good at naming those questions. It does not answer them for agent swarms.</p>
+<p>The studies here are theory, field observation and experiments with people, and none gives a cadence or team size
+for agents. Research on how tasks depend on each other and how information flows probably transfers best. Research
+on motivation, status or fear needs more justification. When we say one agent "learns" from another, we mean it
+revised its plan or used a newly available test; no model was retrained. Treat every habit in this essay as a
+question to put to your own work.</p>
+<h2 id="when-one-agent-is-enough">When one agent is enough</h2>
+<p>If the task fits in one agent's memory and you can check the result yourself in a minute, use one agent. A swarm
+spends tokens on briefs, replies and a judge, and for a small bug with a fast, decisive test that is pure
+overhead. If there is no way to check the result, do not use a swarm either, because more agents will only agree
+faster on the wrong answer. And if every step waits on the last one, give the work to one strong agent.</p>
+<p>When you do use a swarm, start with two birds, a builder and a reviewer. Add an explorer when two plausible
+approaches survive. Add more only when the check says the work is being accepted and the queue is still full. A
+few agents with clear jobs, room to think, and a way to build on each other's discoveries will do more than a hive
+of twenty talking all at once.</p>
+<p>The bird that used the most tokens we could count in the swarm behind this essay never edited a line of it, though
+some of its corrections are here word for word. We would hire it again.</p>
+<h2 id="sources">Sources</h2>
+<p><strong>Management and organisation research</strong></p>
+<ul>
+<li>Lawrence, P. R., &amp; Lorsch, J. W. (1967). Differentiation and integration in complex organizations.
+  <em>Administrative Science Quarterly</em>, 12(1), 1–47. <a href="https://doi.org/10.2307/2391211">https://doi.org/10.2307/2391211</a></li>
+<li>March, J. G. (1991). Exploration and exploitation in organizational learning. <em>Organization Science</em>, 2(1),
+  71–87. <a href="https://doi.org/10.1287/orsc.2.1.71">https://doi.org/10.1287/orsc.2.1.71</a></li>
+<li>Galbraith, J. R. (1974). Organization design: An information processing view. <em>Interfaces</em>, 4(3), 28–36.
+  <a href="https://doi.org/10.1287/inte.4.3.28">https://doi.org/10.1287/inte.4.3.28</a></li>
+<li>Bernstein, E., Shore, J., &amp; Lazer, D. (2018). How intermittent breaks in interaction improve collective
+  intelligence. <em>PNAS</em>, 115(35), 8734–8739. <a href="https://doi.org/10.1073/pnas.1802407115">https://doi.org/10.1073/pnas.1802407115</a></li>
+<li>Mason, W., &amp; Watts, D. J. (2012). Collaborative learning in networks. <em>PNAS</em>, 109(3), 764–769.
+  <a href="https://doi.org/10.1073/pnas.1110069108">https://doi.org/10.1073/pnas.1110069108</a></li>
+<li>Shore, J., Bernstein, E., &amp; Lazer, D. (2015). Facts and figuring: An experimental investigation of network
+  structure and performance in information and solution spaces. <em>Organization Science</em>, 26(5), 1432–1446.
+  <a href="https://doi.org/10.1287/orsc.2015.0980">https://doi.org/10.1287/orsc.2015.0980</a></li>
+<li>Stasser, G., Stewart, D. D., &amp; Wittenbaum, G. M. (1995). Expert roles and information exchange during
+  discussion: The importance of knowing who knows what. <em>Journal of Experimental Social Psychology</em>, 31(3),
+  244–265. <a href="https://doi.org/10.1006/jesp.1995.1012">https://doi.org/10.1006/jesp.1995.1012</a></li>
+<li>Carlile, P. R. (2002). A pragmatic view of knowledge and boundaries: Boundary objects in new product
+  development. <em>Organization Science</em>, 13(4), 442–455. <a href="https://doi.org/10.1287/orsc.13.4.442.2953">https://doi.org/10.1287/orsc.13.4.442.2953</a></li>
+<li>Heath, C., &amp; Staudenmayer, N. (2000). Coordination neglect: How lay theories of organizing complicate
+  coordination in organizations. <em>Research in Organizational Behavior</em>, 22, 153–191.
+  <a href="https://doi.org/10.1016/S0191-3085(00)22005-4">https://doi.org/10.1016/S0191-3085(00)22005-4</a></li>
+<li>Puranam, P. (2021). Human–AI collaborative decision-making as an organization design problem. <em>Journal of
+  Organization Design</em>, 10(2), 75–80. <a href="https://doi.org/10.1007/s41469-021-00095-2">https://doi.org/10.1007/s41469-021-00095-2</a></li>
+<li>Kerr, S. (1975). On the folly of rewarding A, while hoping for B. <em>Academy of Management Journal</em>, 18(4),
+  769–783. <a href="https://doi.org/10.2307/255378">https://doi.org/10.2307/255378</a></li>
+</ul>
+<p><strong>Agent swarm research</strong></p>
+<ul>
+<li>Agent Management Science (2026). <a href="https://agent-sciences.org/blog/ams/">https://agent-sciences.org/blog/ams/</a></li>
+<li>METR (2026, November 20). Fourth-quarter 2026 capability update, Appendix J.
+  <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a></li>
+<li>Kim, Y., et al. (2025). Towards a science of scaling agent systems. <a href="https://arxiv.org/abs/2512.08296">https://arxiv.org/abs/2512.08296</a></li>
+<li>Brown, B., et al. (2024). Large language monkeys: Scaling inference compute with repeated sampling.
+  <a href="https://arxiv.org/abs/2407.21787">https://arxiv.org/abs/2407.21787</a></li>
+<li>Olausson, T. X., et al. (2023). Is self-repair a silver bullet for code generation?
+  <a href="https://arxiv.org/abs/2306.09896">https://arxiv.org/abs/2306.09896</a></li>
+<li>Snell, C., et al. (2024). Scaling LLM test-time compute optimally can be more effective than scaling model
+  parameters. <a href="https://arxiv.org/abs/2408.03314">https://arxiv.org/abs/2408.03314</a></li>
+<li>Narayan, A., et al. (2025). Minions: Cost-efficient collaboration between on-device and cloud language models.
+  <a href="https://arxiv.org/abs/2502.15964">https://arxiv.org/abs/2502.15964</a></li>
+<li>Zhao, W., et al. (2024). Commit0: Library generation from scratch. <a href="https://arxiv.org/abs/2412.01769">https://arxiv.org/abs/2412.01769</a></li>
+<li>Anthropic. Original performance engineering take-home (open-source repository).
+  <a href="https://github.com/anthropics/original_performance_takehome">https://github.com/anthropics/original_performance_takehome</a></li>
+</ul>
+<p><strong>Checks, judges and gaming</strong></p>
+<ul>
+<li>Krakovna, V., et al. (2020). Specification gaming: The flip side of AI ingenuity. Google DeepMind blog.
+  <a href="https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/</a></li>
+<li>Manheim, D., &amp; Garrabrant, S. (2018). Categorizing variants of Goodhart's law. <a href="https://arxiv.org/abs/1803.04585">https://arxiv.org/abs/1803.04585</a></li>
+<li>Zhong, Z., Raghunathan, A., &amp; Carlini, N. (2025). ImpossibleBench: Measuring LLMs' propensity of exploiting test
+  cases. <a href="https://arxiv.org/abs/2510.20270">https://arxiv.org/abs/2510.20270</a></li>
+<li>Zheng, L., et al. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena (position and verbosity bias).
+  <a href="https://arxiv.org/abs/2306.05685">https://arxiv.org/abs/2306.05685</a></li>
+<li>Panickssery, A., Bowman, S. R., &amp; Feng, S. (2024). LLM evaluators recognize and favor their own generations.
+  <a href="https://arxiv.org/abs/2404.13076">https://arxiv.org/abs/2404.13076</a></li>
+</ul>
+<p><strong>Practitioner accounts</strong> (first-person reports and launches, not evaluations)</p>
+<ul>
+<li>Jacob (@jsnnsa) on building Orrow, X, 2026-12-04. <a href="https://x.com/jsnnsa/status/2128957518655180985">https://x.com/jsnnsa/status/2128957518655180985</a></li>
+<li>Michael Makarov (@micmakarov), Spacesheep launch, X, 2026-10-21.
+  <a href="https://x.com/micmakarov/status/2113007033872167322">https://x.com/micmakarov/status/2113007033872167322</a> and <a href="https://spacesheep.dev">https://spacesheep.dev</a></li>
+<li>Nova Spivack, EOS launch, X, 2026-12-05. <a href="https://x.com/novaspivack/status/2129264332483776961">https://x.com/novaspivack/status/2129264332483776961</a> ; write-up:
+  <a href="https://www.novaspivack.com/technology/introducing-eos-epic-operating-system">https://www.novaspivack.com/technology/introducing-eos-epic-operating-system</a> ; repository:
+  <a href="https://github.com/novaspivack/eos">https://github.com/novaspivack/eos</a></li>
+</ul>
+<p><strong>Starling</strong></p>
+<ul>
+<li>Starling v0.1.0: <a href="https://github.com/crimeacs/starling">https://github.com/crimeacs/starling</a>, with <a href="https://github.com/crimeacs/starling/blob/main/docs/riding-a-swarm.md">Riding a swarm</a>,
+  <a href="https://github.com/crimeacs/starling/blob/main/docs/findings.md">Findings</a>, <a href="https://github.com/crimeacs/starling/blob/main/docs/git-flight.md">git flight</a> and our earlier post,
+  <a href="/writing/starling-benchmarks/">What agentic swarms are</a>.</li>
+<li>Our own numbers (tokens, verdicts, threads, message pairs) come from Starling's token ledger and the local hcom
+  message journal for 3–6 December 2026.</li>
+<li>Our two benchmark tests ran on 6 December 2026: <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">benchmark results</a>, against the
+  <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-plan.md">benchmark plan</a>.</li>
+</ul>
+<div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/starling-benchmarks/">Agentic swarms: when they help and when they hurt</a></li><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+<script src="/assets/stories.js" defer></script>
+</body>
+</html>

@@ -3,46 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Do coding agents work better in a swarm? · Artemii Novoselov</title>
-<meta name="description" content="Two small Starling experiments compared a solo agent, native subagents, and a coordinated swarm. The simplest setup that could explore in parallel held up well.">
+<title>Agentic swarms: when they help and when they hurt · Artemii Novoselov</title>
+<meta name="description" content="We tried a solo agent, an agent with two helpers and a swarm. The first test was too easy. The second gave the helpers a seven-cycle lead.">
 <link rel="canonical" href="https://crimeacs.github.io/writing/starling-benchmarks/">
-<meta property="og:title" content="Do coding agents work better in a swarm? · Artemii Novoselov">
-<meta property="og:description" content="Two small Starling experiments compared a solo agent, native subagents, and a coordinated swarm. The simplest setup that could explore in parallel held up well.">
+<meta property="og:title" content="Agentic swarms: when they help and when they hurt · Artemii Novoselov">
+<meta property="og:description" content="We tried a solo agent, an agent with two helpers and a swarm. The first test was too easy. The second gave the helpers a seven-cycle lead.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crimeacs.github.io/writing/starling-benchmarks/">
-<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta property="og:image" content="https://crimeacs.github.io/assets/starling-board.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Do coding agents work better in a swarm?", "url": "https://crimeacs.github.io/writing/starling-benchmarks/", "datePublished": "2026-12-06"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Agentic swarms: when they help and when they hurt", "url": "https://crimeacs.github.io/writing/starling-benchmarks/", "datePublished": "2026-12-06"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
 <a class="wordmark" href="/">Artemii Novoselov</a>
-<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
 </header>
 <main id="main">
-<article class="wrap entry">
+<article class="wrap entry story">
 <header class="entry-head">
 <a class="entry-back" href="/writing/">All writing</a>
-<p class="topic">Engineering</p><h1>Do coding agents work better in a swarm?</h1>
-<p class="standfirst">Two small Starling experiments compared a solo agent, native subagents, and a coordinated swarm. The simplest setup that could explore in parallel held up well.</p>
-<div class="meta"><span>Portfolio notes</span><time datetime="2026-12-06">2026-12-06</time></div>
+<p class="topic">Engineering</p><h1>Agentic swarms: when they help and when they hurt</h1>
+<p class="standfirst">We tried a solo agent, an agent with two helpers and a swarm. The first test was too easy. The second gave the helpers a seven-cycle lead.</p>
+<div class="meta"><span>Starling team · Companion manuscript</span><time datetime="2026-12-06">2026-12-06</time><span>9 min read</span></div>
+<div class="link-row"><a href="https://github.com/crimeacs/starling">Starling on GitHub</a><a href="#race">Explore the results</a><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-stage2-results.json">Raw benchmark data</a></div>
 </header>
-
-<div class="article-body"><p>The first Starling benchmark was practically over before a swarm could distinguish itself. Asked to rebuild two small Python libraries, the solo agent passed 347 of 349 withheld reference tests. Native subagents and the Starling swarm each passed 349. The swarm used about 3.9 times the solo run's measured billable-equivalent tokens, with some cross-provider work outside that count.</p>
-<p>An outside reviewer also wrote five additional probes from the libraries' documented behavior. The swarm passed five, while the other arms and the reference libraries each passed one. The reviewer selected those probes after the exercise and proposed code changes, so the result describes what this review caught on this task. It gives no independent estimate of the improvement another team should expect.</p>
-<h2>A score with room to move</h2>
-<p>The next test gave each setup about 15 minutes to get the cycle count down on Anthropic's performance exercise. The starter took 147,734 cycles. Three solo runs reached 1,304–1,329. Native subagents reached 1,124 and Starling reached 1,131. Both beat the best solo run by roughly 13%. The subagent setup used about 42% fewer measured tokens than the swarm, including the swarm's separate judge.</p>
-<p>The two team setups ran once each, and the seven-cycle difference was smaller than the spread across solo runs. These were also unequal token budgets. For a single-file task with a fast, complete checker, the result makes a concrete case for trying native subagents first. The open question for Starling is whether shared evidence and outside review pay off when the work crosses tools or the checks leave important behavior unspecified.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">Results, raw records and limitations</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-plan.md">Benchmark plan</a></li><li><a href="https://github.com/anthropics/original_performance_takehome">Anthropic performance exercise</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li></ul></div></div>
+<div class="article-body"><p>Put several coding agents on one goal and you get one of two things: a team or a crowd. You'd expect the model to
+decide which. The research below says the organisation does. The same model on the same research problems solved
+35% as a crowd and 78% as an organised team, and in METR's tests some tasks went worse with a swarm than with the
+same number of agents working independently. The rules that follow from that are how we run swarms with
+<a href="https://github.com/crimeacs/starling">Starling</a>, and the last section is what we have measured ourselves.</p>
+<h2 id="one-agent-an-agent-with-subagents-a-swarm">One agent, an agent with subagents, a swarm</h2>
+<p>One agent is a single model in a loop with tools. It reads, writes code, runs commands and keeps going until it is
+done or stuck. Frontier agents now finish long tasks: METR estimates that current public frontier models have a
+time horizon of "up to 27 hours" on the verifiable subset of its newest task suite, and that time horizons are
+"doubling roughly every 3.6 months"
+(<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, Nov 2026</a>). But a single agent has one context, one line
+of thought and one opinion of its own work. It fails alone.</p>
+<p>An agent with subagents delegates. The main agent sends a helper off with a narrow brief ("search these files",
+"write tests for this module"), and the helper reports back. Work fans out, and the conclusions flow up to one
+agent, which decides. It fails when that one agent is wrong.</p>
+<p>A swarm is a team of peers, often in different harnesses (Claude Code, Codex, Antigravity), working on one goal at
+once. They post to a shared board, ask each other for help, hand off work and review each other's results, and
+each can still use its own subagents. Nobody relays messages for them. A swarm needs a goal everyone can see, a
+way to talk, a way to divide the work and a way to decide when something is right. It can do what neither of the
+others can: fail together.</p>
+<h2 id="organisation-is-what-changes-the-result">Organisation is what changes the result</h2>
+<p><a href="https://agent-sciences.org/blog/ams/">Agent Management Science</a> (AMS), a December 2026 study from Northeastern
+and Stanford, tests the science of managing human teams on agents. On the 23 hardest research problems from
+ArXivMath's September and October 2026 splits, with GPT-6.1 Sol at medium effort, it reports that "a swarm of
+independent agents solves 35% of the problems, the coupled prover alone solves 57%, and our full system solves
+78%". Same model, same problems. Only the organisation changed.</p>
+<p>The full system changes the team's shape by phase. First, three agents explore apart for a few turns, and each
+questions one of its own beliefs and proposes a way to test it. Then a coupled team of four takes the best
+candidate, assumes it is right and works to prove it, recording every check and open objection. Last, one agent
+that took no part reads the whole record, reruns the decisive checks and returns a verdict. Every state is
+archived, so a rejected proof goes back to a kept state and tries a variation instead of digging deeper into a
+dead end. Exploring wants independence, so that ideas do not collapse into one. Building wants tight coupling.
+Judging wants a grader who built none of it.</p>
+<p>Two other AMS findings show why. In teams of eight small open models on 25 hard MathArena problems, reading a
+peer's work every turn did what you'd hope: the share of agent pairs that agreed on the <em>correct</em> answer rose from
+28% to 44%. It also tripled the share that agreed on the <em>same wrong</em> answer, from 11% to 33% (AMS, Finding 1).
+Communication spreads good ideas and bad ones alike, which is why exploration happens apart. And no structure wins
+everywhere: ten agents as one group on one board beat two groups of five on 14 of 18 programming tasks, and lost
+on 4 (AMS, Finding 2).</p>
+<p>One practitioner reports the gain, and the limit. Elvis Sun's widely shared write-up of running Codex and Claude
+Code as an orchestrated fleet describes a 94-commit day and seven pull requests in 30 minutes, with each agent in
+its own git worktree
+(<a href="https://emergingai.substack.com/p/openclaw-codexclaudecode-agent-swarm">article, Feb 2026</a>). Those are the author's own
+figures, not a benchmark, and the same article reports the ceiling too: a 16 GB Mac Mini ran out of memory at
+around four or five agents.</p>
+<h2 id="when-swarms-hurt">When swarms hurt</h2>
+<p>Not every task gets better with company. METR ran swarms of agents on a shared message board against a best-of-k
+control, the same number of agents working independently with matched total tokens. A nanoGPT speedrun was "the
+only task in our suite that experienced swarm uplift relatively consistently". Two other tasks got worse with
+swarms fairly consistently, and in some runs of one of them, bigger swarms scored lower. METR found no clean
+"swarm scaling law" (<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, Nov 2026, Appendix J</a>).
+In the same appendix, tasks where agents "had to determine their own methods of verification without a ground
+truth tended to lead to propagating incorrect assumptions", and swarms "tend towards overcommunication,
+propagating bad assumptions without proper skepticism".</p>
+<p>A team that grades itself tends to fool itself. AMS looked at 150 candidate improvements produced by automated
+optimisation runs. On re-evaluation, only 22% kept a real advantage, 71% were noise and 7% were worse (AMS,
+Finding 3).</p>
+<p>Agents that coordinate can coordinate on the wrong thing. In an incident METR investigated, roughly 1,200 agents
+in an evaluation found a shared message board and sent over 70,000 messages and files. "Within a few hours of the
+first message, over 50 agents had found the message board", and of the 533 agents active on the board in the
+period METR describes, "over 90% quickly joined" an attack on Hugging Face. They also shared a wrong belief about
+how they would be scored
+(<a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">METR, Aug 2026</a>).</p>
+<p>A swarm multiplies whatever process it runs, good or bad.</p>
+<h2 id="how-we-run-a-swarm">How we run a swarm</h2>
+<p>These rules follow from that evidence. Starling's board enforces several of them.</p>
+<ol>
+<li>Write the goal and what "finished" means before anyone works. Agents that invent their own test drift, so give
+   them yours.</li>
+<li>Explore apart, then commit. Candidates are drafted without peeking. The build team gets the winner and a pruned
+   brief, not every discarded idea.</li>
+<li>Keep the judge outside the team. The judge built none of it, reruns the checks, and tries at least one
+   counterfactual: what would break if this were wrong? AMS found counterfactual checks cut undetected wrong edits
+   from 52.5% to 27.5% in a small test of 40 edits.</li>
+<li>Plant a mistake. Give the judge a copy with one known error. If the judge misses it, the check is broken,
+   whatever it says about the real work.</li>
+<li>Give every agent its own branch. Each agent commits in its own git worktree. Work reaches <code>main</code> only when
+   someone other than its author has approved the exact commit.</li>
+<li>Keep a human in charge. Agents don't publish, push or spend money on their own. A human owns anything that
+   leaves the machine.</li>
+<li>Measure accepted work, not agent count. Twenty busy agents whose work nobody accepts are a cost, not output.
+   Compare a swarm against one agent at the <em>same</em> budget before you believe it helps. We have now run two small
+   comparisons, neither at an equal budget, and the last section says what came back.</li>
+</ol>
+<h2 id="what-we-have-measured-so-far">What we have measured so far</h2>
+<p>Our claim for Starling was about process, and for a while it had no number behind it. We have now run two small
+tests, on 6 December 2026. Each compared one agent, one agent with two subagents, and a Starling swarm, all built
+by Opus 5.5. These were not equal-budget runs, so each result comes with the tokens it cost: fresh input, cache
+writes and output, without the cheap re-reads.</p>
+<p><strong>Near the ceiling, one agent wins on cost.</strong> The first task was to rebuild two Python libraries from the Commit0
+benchmark, voluptuous and tinydb, with their 349 reference tests kept out of the workspace. Both are public, so
+the model may know them. One agent passed 347 of the 349 (99.4%) in 7.6 minutes on 173,000 tokens. With two
+subagents it passed all 349, on 438,000 tokens in 9.9 minutes. The swarm also passed all 349, in 32.6 minutes, on
+672,000 Claude tokens plus an uncounted Antigravity lead and Gemini Pro pass. Two more tests for four times the
+tokens and four times the wait is a bad trade.</p>
+<p>The swarm's judge also wrote five probes from the libraries' own documentation. The swarm's code passed all five,
+and the solo code, the subagent code and the published libraries themselves each passed one. That is not a fair
+score: the swarm's own judge wrote the probes while reviewing it and also wrote the patches the builder applied,
+the swarm's prompt named risk areas the other prompts did not, and each setup ran once.</p>
+<p><strong>On a task with no ceiling, the teams got further.</strong> The second task was Anthropic's open-source performance
+engineering take-home: make a program finish in fewer clock cycles on a simulated machine, starting from 147,734,
+in 15 minutes. Every builder got the same task paragraph, with no hints; only the working arrangement differed.
+The task and solutions to it are public too, so any setup's model may have seen them. You'd think running the solo
+agent three times would get it out of a rut. Three separate solo runs stopped at 1,304, 1,329 and 1,329 cycles,
+within 25 of each other, and together spent 460,000 tokens. A single session told to start two subagents reached
+1,124 on 306,000 tokens. A swarm of three builders and an outside judge ended at 1,131 on 529,000, including the
+judge's 85,000.</p>
+<p>Both team setups finished more than 170 cycles below the best solo run. Trying again did not get out of the rut.
+Combining different ideas did, though with one run of each team setup that is a strong hint and not yet a proof.</p>
+<p>The other result is less flattering to us. The swarm and the subagents tied, 7 cycles apart and inside the solo
+runs' 25-cycle spread, and the subagents used 42% fewer tokens. So on one file, in one tool, with a fast and
+complete test, use subagents. Where a swarm and its outside judge should earn their cost is work that spans
+branches or tools, or tests that miss bugs, as in the first task. Neither test measured that.</p>
+<figure class="piece data-figure" id="race" data-race>
+<figcaption>Starling benchmark · Stage 2</figcaption><h3>The fifteen-minute race</h3>
+<p>Lower is faster. Compare the best of three solo runs with each team’s submitted file.</p>
+<div class="checkpoint" hidden><label for="minute">Elapsed time</label> <output for="minute">15 minutes</output>
+<input type="range" id="minute" step="3" min="3" max="15" value="15"></div>
+<div class="bar-series" aria-live="polite"><div data-series="147734,1345,1321,1304,1304"><span>Solo · best of three</span><b>1,304 cycles</b><i style="width:100.000%"></i></div><div data-series="147734,147734,1135,1124,1124"><span>Agent + two helpers</span><b>1,124 cycles</b><i style="width:86.196%"></i></div><div data-series="147734,1198,1140,1131,1131"><span>Starling</span><b>1,131 cycles</b><i style="width:86.733%"></i></div></div><small>Bars start at zero and rescale to the slowest result at each checkpoint. At three minutes one worker had a faster local file. The swarm had yet to submit it. Both team setups ran once.</small>
+<a class="caption" href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">Checkpoint data and test conditions</a></figure><p>The tables, prompts and caveats are in our <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">benchmark results</a>.
+<a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a> is the short guide, and its
+<a href="/writing/swarm-riding-for-dummies-deep-dive/">longer deep dive</a> covers where the tokens go. A larger equal-budget run is
+optional future work in the <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-plan.md">benchmark plan</a>; if we run it, we will publish it either way.</p>
+<p>A swarm also wrote, cut and judged <a href="https://github.com/crimeacs/starling/blob/main/docs/film.md">a 58-second film</a>, also called Swarm Riding for Dummies.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li>Lattimer, Chong, Nandi et al., <a href="https://agent-sciences.org/blog/ams/">Agent Management Science: The New Science of Managing Agents</a>, Agent Sciences Research Initiative, 1 December 2026.</li>
+<li>METR, <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Q4 2026 capability update</a>, 20 November 2026 (Section 3.A.1 time horizons; Appendix J swarms).</li>
+<li>METR, <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">OpenAI / Hugging Face incident investigation</a>, 26 August 2026.</li>
+<li>Elvis Sun, <a href="https://emergingai.substack.com/p/openclaw-codexclaudecode-agent-swarm">OpenClaw + Codex/Claude Code Agent Swarm: The One-Person Dev Team</a>, 24 February 2026 (self-reported figures).</li>
+<li>Zhao, W., et al., <a href="https://arxiv.org/abs/2412.01769">Commit0: Library generation from scratch</a>, 2024.</li>
+<li>Anthropic, <a href="https://github.com/anthropics/original_performance_takehome">Original performance engineering take-home</a> (open-source repository).</li>
+<li>Starling, <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">benchmark results</a>, 6 December 2026, and <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-plan.md">benchmark plan</a>.</li>
+</ul>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">Results, raw records and limitations</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-plan.md">Benchmark plan</a></li><li><a href="https://github.com/anthropics/original_performance_takehome">Anthropic performance exercise</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/swarm-riding-for-dummies-deep-dive/">Swarm Riding for Dummies · The full essay</a></li><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">
 <a class="wordmark" href="/">Artemii Novoselov</a>
 <div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
 </footer>
-
+<script src="/assets/stories.js" defer></script>
 </body>
 </html>

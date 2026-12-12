@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>From geophysics to the AI boom · Artemii Novoselov</title>
-<meta name="description" content="A Russian-language interview on moving from academic research to applied ML and building with AI agents.">
+<meta name="description" content="In a Russian-language interview, Artemii traces his route from geology and the physics of waves to ML research at Stanford and applied AI.">
 <link rel="canonical" href="https://crimeacs.github.io/writing/from-geophysics-to-ai/">
 <meta property="og:title" content="From geophysics to the AI boom · Artemii Novoselov">
-<meta property="og:description" content="A Russian-language interview on moving from academic research to applied ML and building with AI agents.">
+<meta property="og:description" content="In a Russian-language interview, Artemii traces his route from geology and the physics of waves to ML research at Stanford and applied AI.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crimeacs.github.io/writing/from-geophysics-to-ai/">
-<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta property="og:image" content="https://crimeacs.github.io/assets/geophysics-interview.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -21,24 +21,37 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
 <a class="wordmark" href="/">Artemii Novoselov</a>
-<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
 </header>
 <main id="main">
-<article class="wrap entry">
+<article class="wrap entry story">
 <header class="entry-head">
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Film</p><h1>From geophysics to the AI boom</h1>
-<p class="standfirst">A Russian-language interview on moving from academic research to applied ML and building with AI agents.</p>
-<div class="meta"><span>Portfolio notes</span><time datetime="2026-07-28">2026-07-28</time></div>
+<p class="standfirst">In a Russian-language interview, Artemii traces his route from geology and the physics of waves to ML research at Stanford and applied AI.</p>
+<div class="meta"><span>Interview with Artemii Novoselov · Pattern of Success in IT</span><time datetime="2026-07-28">2026-07-28</time><span>2 min read</span></div>
+<div class="link-row"><a href="https://www.youtube.com/watch?v=7mJAzOLEqbU">Watch the interview on YouTube</a><a href="https://github.com/crimeacs/PhaseHunter">PhaseHunter on GitHub</a><a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/">The Stripe compliance engineering write-up</a><a href="#original">Original · Русский</a></div>
 </header>
-
-<div class="article-body"><p>Artemii joined the Pattern of Success in IT podcast to talk about the route from physics and geology to Stanford and the applied AI work that followed. The conversation covers the difference between academic research and engineering at a large technology company, how language models and agents change the work, and what he would consider when choosing a career in AI.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://www.youtube.com/watch?v=7mJAzOLEqbU">Watch the interview (Russian)</a></li><li><a href="https://t.me/nn_for_science/2708">Artemii&#x27;s episode announcement</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/our-puppet-studio-on-modal/">Running an AI puppet-film studio on rented GPUs</a></li><li><a href="/writing/twelve-ai-clay-films/">Twelve AI clay films in five days, for $184</a></li></ul></div></div>
+<div class="article-body"><p>Before working on language models and agents, Artemii spent years trying to infer things he couldn’t see directly. In geoscience that meant reading traces left by moving ground and sound. That problem eventually led to a Stanford postdoc and to machine learning jobs where noisy evidence and uncertain decisions were also part of the work.</p>
+<figure>
+  <iframe src="https://www.youtube-nocookie.com/embed/7mJAzOLEqbU" width="800" height="450" title="Pattern of Success in IT interview with Artemii Novoselov, in Russian" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  <figcaption>Watch the original Russian interview. <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU">Open on YouTube</a>.</figcaption>
+</figure>
+<h2>From rocks to noisy signals</h2>
+<p>At <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=200s">3:20</a>, the conversation moves to his geophysics degree in Norway. The <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=818s">13:38 chapter</a> picks up the PhD in Vienna and the problem of using instruments intended for ground motion to study thunder. The <a href="/research/thunder-and-lightning-alparray/">AlpArray paper</a> explains how the research paired seismic recordings with separately measured lightning events. That pairing gave the team an independent reference for interpreting what appeared in the waveforms.</p>
+<h2>From the research notebook to production</h2>
+<p>At <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=2310s">38:30</a>, Artemii describes detecting earthquakes at Stanford. The recording then turns to what it would take to predict one at <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=2719s">45:19</a>. His open-source <a href="/writing/phasehunter/">PhaseHunter work</a> estimates wave arrivals after instruments record ground motion. It provides uncertainty about the timing, which is useful in tracing observations back to a possible earthquake.</p>
+<p>The tech startup chapters start with audio classification around <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=3232s">53:52</a>, then take up risk review at Stripe around <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=3440s">57:20</a>. The <a href="/writing/stripe-compliance-agents/">Stripe engineering case study</a> is a companion to the interview: it follows how research tasks and their supporting records reach a human reviewer.</p>
+<h2>The bottleneck moves to review</h2>
+<p>At <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=4875s">1:21:15</a>, the interviewer and Artemii turn to reviewing code written by agents. They return to the question of how far that review can itself be automated at <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=5592s">1:33:12</a>. For someone deciding what to study next, the career discussion starts at <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=5225s">1:27:05</a>, followed by specialization at <a href="https://www.youtube.com/watch?v=7mJAzOLEqbU&amp;t=5446s">1:30:46</a>.</p>
+<details open class="author-original" id="original"><summary>Original Telegram post in Russian</summary><div lang="ru"><p><b>Выступил в подкасте Паттерн Успеха в IT</b><br/><br/>Рассказывал про физику и геологию от МГУ до Стэнфорда. Как оказался в центре ИИ бума в Кремниевой долине и куда меня это завело.<br/><br/>В этом выпуске:<br/>• Как попасть в Стэнфорд?<br/>• Чем исследования отличаются от работы в Big Tech?<br/>• Как создаются современные AI-модели<br/>• Что происходит с LLM и AI-агентами прямо сейчас<br/>• Каким будет мир через 5–10 лет<br/>• Почему AI меняет индустрию быстрее, чем большинство людей успевает это осознать<br/>• Стоит ли сегодня строить карьеру в AI<br/><br/><a href="https://www.youtube.com/watch?v=7mJAzOLEqbU">Послушать можно тут</a></p></div></details>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2708">Artemii’s original announcement</a></li><li><a href="https://www.youtube.com/watch?v=7mJAzOLEqbU">Full interview hosted by Pattern of Success in IT</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/stripe-compliance-agents/">What Stripe’s compliance agents do before the human review</a></li><li><a href="/writing/fine-tuning-for-risk-assessment/">What a 4B model learned from risk labels</a></li><li><a href="/writing/localizing-a-tap/">Where did the tap land?</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">
 <a class="wordmark" href="/">Artemii Novoselov</a>
 <div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
 </footer>
-
+<script src="/assets/stories.js" defer></script>
 </body>
 </html>

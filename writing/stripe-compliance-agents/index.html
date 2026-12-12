@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What Stripe’s compliance agents do before the human review · Artemii Novoselov</title>
-<meta name="description" content="Stripe’s team reduced typical handling time by 26% while reviewers scored agent output above 96% on helpfulness and retained the final decision.">
+<meta name="description" content="Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.">
 <link rel="canonical" href="https://crimeacs.github.io/writing/stripe-compliance-agents/">
 <meta property="og:title" content="What Stripe’s compliance agents do before the human review · Artemii Novoselov">
-<meta property="og:description" content="Stripe’s team reduced typical handling time by 26% while reviewers scored agent output above 96% on helpfulness and retained the final decision.">
+<meta property="og:description" content="Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crimeacs.github.io/writing/stripe-compliance-agents/">
 <meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
@@ -21,25 +21,41 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
 <a class="wordmark" href="/">Artemii Novoselov</a>
-<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
 </header>
 <main id="main">
-<article class="wrap entry">
+<article class="wrap entry story">
 <header class="entry-head">
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Engineering</p><h1>What Stripe’s compliance agents do before the human review</h1>
-<p class="standfirst">Stripe’s team reduced typical handling time by 26% while reviewers scored agent output above 96% on helpfulness and retained the final decision.</p>
-<div class="meta"><span>Portfolio notes</span><time datetime="2026-07-02">2026-07-02</time></div>
+<p class="standfirst">Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.</p>
+<div class="meta"><span>Artemii Novoselov · LinkedIn post</span><time datetime="2026-07-02">2026-07-02</time><span>3 min read</span></div>
+<div class="link-row"><a href="/writing/fine-tuning-for-risk-assessment/">How Stripe fine-tuned a 4B model on risk labels</a><a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/">Read the published engineering account</a><a href="#original">Original post</a></div>
 </header>
-
-<div class="article-body"><p>Artemii contributed to Stripe’s compliance-agent system. The team split a complex case into bounded questions with explicit dependencies. Agents gathered evidence for those questions and supplied their work to expert reviewers. The reviewer’s answer became context for subsequent questions.</p>
-<p>Stripe and AWS reported a 26% reduction in review handling time and a helpfulness rating above 96%. The system retained audit records for actions and evidence. Expert reviewers owned decisions, and evaluation was used to establish which questions were suitable for agent assistance.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9">Artemii’s note on his contribution</a></li><li><a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/">Stripe and AWS engineering write-up</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li></ul></div></div>
+<div class="article-body"><p>Compliance reviewers often need to assemble a trail of facts from several systems before they can ask the next useful question. Stripe’s approach put software to work on that evidence gathering. A reviewer could use the results without handing over the decision.</p>
+<h2>How a case moves through the system</h2>
+<p>Consider a review that hinges on what a business sells and whether its payments fit that activity. The system can research the business first. Later questions can use the response that the reviewer accepted about its business model as context. The order matters because a mistaken premise about the business would distort an assessment of every transaction that followed.</p>
+<figure><div role="region" aria-label="Compliance review steps" class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">What the reviewer can inspect</th></tr></thead><tbody><tr><th scope="row">Prepare</th><td>Break the review into questions and dependencies</td><td>The question being answered and its inputs</td></tr><tr><th scope="row">Investigate</th><td>The agent calls tools and proposes evidence-backed findings</td><td>Actions, observations, and rationale recorded for the run</td></tr><tr><th scope="row">Review</th><td>A person evaluates the findings and enters the answer</td><td>Evidence considered and the reviewer&#x27;s decision</td></tr><tr><th scope="row">Continue</th><td>The accepted answer becomes context for later questions</td><td>How the next step used earlier answers</td></tr></tbody></table></div><figcaption>An illustrative sequence based on the public Stripe and AWS engineering account.</figcaption></figure>
+<h2>Why this needed its own service</h2>
+<p>A fraud model that scores a transaction can spend most of its time computing a prediction. A research agent spends much of its time waiting on network calls, then needs to resume with its observations intact. Stripe built a dedicated asynchronous agent service so several investigations could be in progress at once. Shared instructions could also be reused across turns through prompt caching. The published architecture attributes a 60% reduction in token-related costs to caching.</p>
+<p>There are two records to keep straight. The agent’s run records what it did and what came back. The reviewer records the answer that the case should carry forward. If the agent found two conflicting descriptions of a business, for example, a reviewer could inspect both and decide which answer to use. The next check then starts from that reviewed interpretation.</p>
+<h2>Test the questions before expanding the workflow</h2>
+<p>Small tasks give the team something precise to evaluate. They can test how often an agent finds the right evidence for a given question and identify where it tends to miss context. The system can then put vetted questions into a real review while tracking time saved and how useful the answers were to experts.</p>
+<p>Stripe reported a 26% reduction in median handling time and more than 96% reviewer helpfulness. Helpfulness measures whether the work assists a reviewer. The ability to reconstruct which source and action produced each finding is a different requirement, addressed through the audit trail.</p>
+<details open class="author-original" id="original"><summary>Original LinkedIn post by Artemii Novoselov</summary><div lang="en"><p>Some work I contributed to at Stripe is now public!</p>
+<p>We built production-grade AI agents for financial compliance review, and the most important design choice was not “let the agent decide.” It was the opposite.</p>
+<p>- Keep humans in control.<br>- Break complex reviews into bounded sub-questions.<br>- Let agents gather evidence through tools.<br>- Log every action, observation, and rationale.<br>- Use agent outputs as reviewer support, not autonomous judgment.<br>- Measure quality before expanding scope.</p>
+<p>That architecture helped reduce median review handling time by 26% while maintaining &gt;96% reviewer helpfulness, with expert reviewers still owning final decisions.</p>
+<p>The lesson I took from this: the future of AI in regulated work is supervised workflow engineering: clear rails, auditability, human release, and systems that make expert judgment faster without increasing risk tolerance.</p>
+<p>Proud to have contributed to this work at Stripe, and excited to see the pattern becoming more legible across financial services.</p>
+<p><a href="https://lnkd.in/gcUPBAdB?trk=public_post-text">https://lnkd.in/gcUPBAdB</a></p></div></details>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9">Artemii’s original post</a></li><li><a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/">Stripe and AWS engineering article</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/fine-tuning-for-risk-assessment/">What a 4B model learned from risk labels</a></li><li><a href="/writing/from-geophysics-to-ai/">From geophysics to the AI boom</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">
 <a class="wordmark" href="/">Artemii Novoselov</a>
 <div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
 </footer>
-
+<script src="/assets/stories.js" defer></script>
 </body>
 </html>

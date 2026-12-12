@@ -10,7 +10,7 @@
 <meta property="og:description" content="Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crimeacs.github.io/writing/starling-flock-sizing/">
-<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta property="og:image" content="https://crimeacs.github.io/assets/starling.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -21,28 +21,48 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
 <a class="wordmark" href="/">Artemii Novoselov</a>
-<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
 </header>
 <main id="main">
-<article class="wrap entry">
+<article class="wrap entry story">
 <header class="entry-head">
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Engineering</p><h1>How many agents does this job need?</h1>
 <p class="standfirst">Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.</p>
-<div class="meta"><span>Portfolio notes</span><time datetime="2026-12-10">2026-12-10</time></div>
+<div class="meta"><span>Engineering notes · Starling v0.3.0</span><time datetime="2026-12-10">2026-12-10</time><span>3 min read</span></div>
+<div class="link-row"><a href="https://github.com/crimeacs/starling">Starling on GitHub</a><a href="https://github.com/crimeacs/starling/releases/tag/v0.3.0">Release v0.3.0</a><a href="#worker-count">Try the example</a></div>
 </header>
-
-<div class="article-body"><p>Eight reports can be reviewed in parallel as soon as eight workers have the reports and a common brief. An open-ended bug investigation has a different shape. You might have one reliable reproduction, and until somebody understands it, a room full of agents will mostly investigate the same thing. The useful number to count is the number of assignments that can actually start.</p>
-<h2>Start small while the plan is still taking shape</h2>
-<p>Starling v0.3.0 can use an explicit count in the goal. A request to review eight reports in parallel asks for eight workers. A goal with no clear split starts with two. Once the lead has written the work as independently claimable cards, it can ask Starling to read the live queue and fill the shortfall. The lead can repeat that as blocked work becomes available.</p>
-<p>The scheduler accounts for workers already attached to that swarm and spreads additional assignments across available Claude Code and Codex providers. It still supports manual provider counts and a separate Antigravity peer. When a worker hits a confirmed quota limit, an eligible peer can pick up its request. When delivery is uncertain, the claim stays reserved until the lead reconciles it.</p>
-<p>The release ships the scheduling behavior. Throughput and spend for larger swarms are open measurement questions. A short queue of specific cards with observable acceptance checks gives the lead a better basis for adding sessions than a large target written into a prompt.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/releases/tag/v0.3.0">Starling v0.3.0 release notes</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/swarm-work.md">Help and backlog</a></li><li><a href="https://github.com/crimeacs/starling">Project and live-board demo</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/starling-benchmarks/">Do coding agents work better in a swarm?</a></li></ul></div></div>
+<div class="article-body"><p>Give eight people eight reports and have them check the arithmetic. You can lay the reports out on a table, point to one apiece, and leave the room.</p>
+<p>Now give them a single report and say, “Somewhere in here the numbers stopped adding up.” All eight people can open the file. Chances are you’ve just paid for eight copies of the same first ten minutes.</p>
+<p>Those two requests look remarkably similar in a chat box. I wanted the Starling board to behave differently when it got them.</p>
+<figure class="piece "><a href="/assets/journal/board.gif" aria-label="Open full size · Animated Starling board showing tasks, replies and independent review."><img alt="Animated Starling board showing tasks, replies and independent review." src="/assets/journal/board.gif" loading="lazy"></a><figcaption>The board in the Starling repository. This scripted replay illustrates how assignments move between workers.</figcaption></figure><h2 id="the-first-count-is-a-guess">The first count is a guess</h2>
+<p>In v0.3.0 a goal like “review 8 reports in parallel” asks for eight workers. If the request gives the lead no obvious way to divide the job, Starling starts with two. One can reproduce the problem while the other checks the assumptions behind the report. Two is a starting point. The interesting decision comes a few minutes later.</p>
+<p>Suppose we discover that the totals combine eight independently prepared spreadsheets. Suddenly we have a natural split. Give each worker the source for one sheet, the same cutoff time and a check they can repeat. Ask for the first row where the running total differs, with the two numbers side by side. The lead can put those rows together without having to reconcile eight different definitions of a discrepancy.</p>
+<p>That changes the useful size of the team without changing a word of the original prompt.</p><figure class="piece data-figure" data-queue id="worker-count">
+<figcaption>Starling v0.3.0 · An example with independent assignments</figcaption><h3>How many new workers?</h3>
+<p>Assume every existing worker belongs to this job and can take one assignment. The lead is separate.</p>
+<div class="queue-fields" hidden><label>Ready assignments <output for="ready">8</output><input id="ready" type="range" min="1" max="32" value="8"></label>
+<label>Existing workers <output for="existing">2</output><input id="existing" type="range" min="0" max="24" value="2"></label></div>
+<div class="queue-slots" aria-hidden="true"></div><p class="queue-result" aria-live="polite">Keep 2 workers and add 6. All 8 assignments can start.</p>
+<small>Illustration of the automatic headcount limit. The actual launch also depends on worker tags, provider availability and delivery state.</small></figure><h2 id="count-the-work-twice">Count the work twice</h2>
+<p>Once the assignments are on the board, the lead can ask Starling to read the queue. Here’s the release example, run from the swarm folder.</p>
+<pre><code class="language-sh">starling up --ready queue --antigravity 0
+</code></pre>
+<p>For a planned round, <code>--ready 8</code> gives the total number of ready assignments. The distinction between “get me eight” and “get me eight more” matters the second time you run the command. If the two original workers are still eligible and counted, the gap is six. Run it again after they all arrive and the gap is zero.</p>
+<p>The automatic target tops out at 24 workers in addition to the lead. Starling spreads launches across eligible Claude Code and Codex providers. Codex starts large groups in batches of up to ten. An optional Antigravity peer is counted separately. You can also set the provider counts yourself.</p>
+<h2 id="the-awkward-case-is-a-missing-reply">The awkward case is a missing reply</h2>
+<p>A silent worker can mean two very different things. If the provider reports that the worker exhausted its quota, another worker can take over. If the system can’t confirm delivery, the first worker may already be halfway through the assignment. Hand it out again and two people could be editing the same file.</p>
+<p>In that case the claim stays reserved. The lead checks the thread before reopening it. The same distinction explains why a worker that is listening can still show up as active. It may own a claim, have an active child or have work waiting in its inbox.</p>
+<h2 id="when-to-stop-adding-people">When to stop adding people</h2>
+<p>Go back to the spreadsheets. Suppose six checks pass and the other two point at one shared exchange-rate table. Now the next useful job is to fix that table once and rerun both checks. The queue got shorter because we learned something.</p>
+<p>The release changes how we decide to start workers. To find out whether the decision is any good, I’d time the entire job, including the final reconciliation, count the tokens and check that the repaired report agrees with the source. The <a href="/writing/starling-benchmarks/#race">single-file experiment</a> gives a good reason to measure all three. We haven’t measured the cost or speed of larger flocks for this release.</p>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/releases/tag/v0.3.0">Starling v0.3.0 release notes</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/swarm-work.md">Help and backlog</a></li><li><a href="https://github.com/crimeacs/starling">Project and live-board demo</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/swarm-riding-for-dummies-deep-dive/">Swarm Riding for Dummies · The full essay</a></li><li><a href="/writing/starling-benchmarks/">Agentic swarms: when they help and when they hurt</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">
 <a class="wordmark" href="/">Artemii Novoselov</a>
 <div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
 </footer>
-
+<script src="/assets/stories.js" defer></script>
 </body>
 </html>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keep the edit only when it wins · Artemii Novoselov</title>
-<meta name="description" content="auto-improve gives text revisions separate writers and judges, compares each candidate in both orders, and keeps the winning changes in Git.">
+<meta name="description" content="A writer proposes an edit. A second model reads both drafts twice, in opposite orders. Only a unanimous win earns a commit.">
 <link rel="canonical" href="https://crimeacs.github.io/writing/auto-improve/">
 <meta property="og:title" content="Keep the edit only when it wins · Artemii Novoselov">
-<meta property="og:description" content="auto-improve gives text revisions separate writers and judges, compares each candidate in both orders, and keeps the winning changes in Git.">
+<meta property="og:description" content="A writer proposes an edit. A second model reads both drafts twice, in opposite orders. Only a unanimous win earns a commit.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crimeacs.github.io/writing/auto-improve/">
-<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta property="og:image" content="https://crimeacs.github.io/assets/journal/auto-improve.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -21,27 +21,44 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
 <a class="wordmark" href="/">Artemii Novoselov</a>
-<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
 </header>
 <main id="main">
-<article class="wrap entry">
+<article class="wrap entry story">
 <header class="entry-head">
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Engineering</p><h1>Keep the edit only when it wins</h1>
-<p class="standfirst">auto-improve gives text revisions separate writers and judges, compares each candidate in both orders, and keeps the winning changes in Git.</p>
-<div class="meta"><span>Portfolio notes</span><time datetime="2026-06-01">2026-06-01</time></div>
+<p class="standfirst">A writer proposes an edit. A second model reads both drafts twice, in opposite orders. Only a unanimous win earns a commit.</p>
+<div class="meta"><span>Project notes · Original posts in Russian</span><time datetime="2026-06-01">2026-06-01</time><span>4 min read</span></div>
+<div class="link-row"><a href="https://github.com/crimeacs/auto-improve">GitHub</a><a href="https://github.com/crimeacs/auto-improve/blob/main/criteria/blog-post-quality.md">Blog post rubric</a><a href="#post-2674">Originals · Русский</a></div>
 </header>
-
-<div class="article-body"><p>Ask an AI to polish a paragraph five times and you'll get five confident versions. To tell whether any of them is better, you need criteria that stay put while the words move. auto-improve puts a text artifact and a rubric under a repeated, reviewable experiment.</p>
-<h2>Give the writer and judge different jobs</h2>
-<p>In each round a writer proposes small edits. A separate judging call grades candidates against the rubric, then compares the strongest with the current version. The comparison runs with the two answers in both orders to reduce position bias. A tie means keep the current version. A win goes into Git, where the diff shows what changed and the previous version is still available.</p>
-<p>That makes the rubric the thing to inspect when the loop starts rewarding the wrong behavior. A clear objective such as preserving a factual claim and making it easier to verify is easier to evaluate than a request for a more confident tone. The first public release includes a small worked example and leaves a branch of accepted edits to review.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a></li><li><a href="https://github.com/crimeacs/auto-improve/releases/tag/v0.1.0">First public release</a></li><li><a href="https://t.me/nn_for_science/2674">Original release post (Russian)</a></li><li><a href="https://t.me/nn_for_science/2681">Follow-up (Russian)</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li></ul></div></div>
+<div class="article-body"><p>Which draft wins if you put it first? Now switch the drafts around. Does it still win?</p>
+<p>That second question is cheap to ask. It can also undo an entire evening of apparently successful edits.</p><figure class="piece square"><a href="/assets/journal/auto-improve.jpg" aria-label="Open full size · The original auto-improve illustration showing a score climbing from 68 to 76."><img alt="The original auto-improve illustration showing a score climbing from 68 to 76." src="/assets/journal/auto-improve.jpg" loading="lazy"></a><figcaption>The launch illustration. The vertical axis is a model’s score, not a measured change in how readers respond.</figcaption></figure><h2 id="what-the-writer-is-allowed-to-change">What the writer is allowed to change</h2>
+<p>The first post described a little loop. Give an agent a file, ask for a small improvement, and give a different agent the job of deciding whether to keep it. Put the file under version control. Now you can let the loop run and still find the sentence it quietly removed twenty rounds ago.</p>
+<p>Here’s an example. Imagine an article about our Hacker News predictor that begins this way.</p>
+<blockquote>
+<p>This weekend I built a machine learning tool for evaluating Hacker News submissions.</p>
+</blockquote>
+<p>A small edit might move the outcome of the first prediction to the front.</p>
+<blockquote>
+<p>I asked my Hacker News predictor to rate its own launch. It gave me 32 out of 99.</p>
+</blockquote>
+<p>The second opening gives me a reason to keep reading. It also adds a fact that has to survive a trip back to the <a href="/writing/predicting-hacker-news/#post-2658">original experiment</a>. In particular, 32 was a rating on the tool’s own scale. Change “32 out of 99” to “32 points on Hacker News” and the sentence would be equally punchy and wrong.</p>
+<h2 id="give-the-judge-something-it-can-use">Give the judge something it can use</h2>
+<p>The short-essay rubric in the repository has a hundred points to spend. It allocates 22 each to the opening and the central idea, 20 to concreteness, 16 to structure, 12 to the ending and 8 to voice. That makes a specific failure visible. A lovely ending can’t buy back a missing point.</p>
+<p>A score is useful for picking a candidate to test. The keep decision in the current code asks a different question. It puts the strongest candidate next to the current draft and has the judge choose twice, with the order reversed.</p><figure class="piece data-figure"><figcaption>Worked example · Two readings of the same drafts</figcaption><h3>Would you keep the edit?</h3>
+<div class="table-scroll"><table><thead><tr><th>First read<br>A then B</th><th>Second read<br>B then A</th><th>Decision for B</th></tr></thead>
+<tbody><tr><td>B</td><td>B</td><td>Keep</td></tr><tr><td>A</td><td>B</td><td>Discard</td></tr><tr><td>B</td><td>A</td><td>Discard</td></tr><tr><td>A</td><td>A</td><td>Discard</td></tr></tbody></table></div><small>A is the current draft. B is the edit. A judge that always picks the first paragraph produces the second row.</small></figure><p>A retained change gets a commit. There can be rounds where the judge prefers one paragraph in both readings even though its absolute score went down. Keep both observations in the log. Otherwise it’s easy to draw a beautifully smooth graph that hides every disagreement.</p><figure class="piece "><a href="/assets/journal/iterations.gif" aria-label="Open full size · Terminal recording of the auto-improve example."><img alt="Terminal recording of the auto-improve example." src="/assets/journal/iterations.gif" loading="lazy"></a><figcaption>The project’s original demo. Follow which edits survive the decision.</figcaption></figure><h2 id="the-next-thing-to-edit-is-the-test">The next thing to edit is the test</h2>
+<p>If every winning draft starts with a big number, inspect the examples the judge rejected. Would the rubric ever let a quiet, accurate sentence win? Does it penalize a number whose units disappeared?</p>
+<p>That’s the part of this project I’d take into a second experiment. Save the drafts you disagree about and use them to test the next version of the rubric. Leave a few aside. It’s much easier to write a rule that fixes yesterday’s sentence than one that survives tomorrow’s.</p>
+<p>The launch and follow-up below describe the tool at the time. The two-order comparison above describes the later implementation.</p><section class="original" id="post-2674"><h2>The release</h2><p class="caption"><a href="https://t.me/nn_for_science/2674">AI для Всех · 1 June 2026</a> · Русский</p><div lang="ru"><b>AUTO-IMPROVE </b><br/><br/>Заставил AI бесконечно улучшать свою работу - и запретил ему верить самому себе на слово.<br/><br/>Так появился новый скилл для Claude - <b>auto-improve</b>.<br/><br/>Auto-improve позволяет улучшить любой артифакт, который совместим с git:<br/><br/>• AI предлагает маленькое улучшение.<br/>• Другой AI проверяет результат по понятным критериям.<br/>• Если стало лучше - изменение сохраняется.<br/>• Если нет - автоматически откатывается.<br/><br/>Благодаря git каждая версия сохранена, каждую можно сравнить, каждую можно вернуть. И так по кругу, пока результат перестает улучшаться.<br/><br/>Auto-improve можно применять почти ко всему:<br/>• тексты<br/>• письма<br/>• лендинги<br/>• README<br/>• инструкции<br/>• промпты<br/>• код<br/>• договоры<br/><br/>Вообще ко всему, где можно описать, что значит «хорошо».<br/><br/>Самое интересное: <b>критерии тоже можно улучшать.</b><br/><br/>Например, можно взять книгу, статью, гайделайн или внутренний стандарт компании.<br/><br/>Превратить это в список требований.<br/><br/>И дальше AI будет улучшать работу уже не «на вкус», а по этим требованиям.<br/><br/>Технически это похоже на <a href="https://arxiv.org/abs/1406.2661">GAN</a> для текста: один агент генерирует, другой проверяет. Или на маленький локальный <a href="https://arxiv.org/abs/2309.00267">RLAIF-loop</a>: улучшение → оценка → принятие или откат.<br/><br/><b>Код:</b><br/><a href="https://github.com/crimeacs/auto-improve">https://github.com/crimeacs/auto-improve</a></div></section><section class="original" id="post-2681"><h2>A month later</h2><p class="caption"><a href="https://t.me/nn_for_science/2681">AI для Всех · 7 July 2026</a> · Русский</p><div lang="ru"><b>Auto-improve</b><br/><br/>Друзья, спешу напомнить что у меня есть Auto-Improve - авто-улучшатель практически чего угодно (скилов, артифактов, кода и тп). С Fable 5 он работает просто космически хорошо!<br/><br/>Этот видос был сделан с помощью них.<br/><br/>Попробуйте сами!<br/><br/><a href="https://github.com/crimeacs/auto-improve">https://github.com/crimeacs/auto-improve</a></div></section>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a></li><li><a href="https://github.com/crimeacs/auto-improve/releases/tag/v0.1.0">First public release</a></li><li><a href="https://t.me/nn_for_science/2674">Original release post (Russian)</a></li><li><a href="https://t.me/nn_for_science/2681">Follow-up (Russian)</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/source-linked-knowledge-graphs/">Make an agent show which facts it used</a></li><li><a href="/writing/memory-engineering/">Memory Engineering 101: our approach to building a company brain.</a></li><li><a href="/writing/the-validator-flagged-its-own-announcement/">The validator flagged its own announcement</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">
 <a class="wordmark" href="/">Artemii Novoselov</a>
 <div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
 </footer>
-
+<script src="/assets/stories.js" defer></script>
 </body>
 </html>

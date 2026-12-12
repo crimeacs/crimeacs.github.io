@@ -1,0 +1,50 @@
+{
+  "kind": "archived_critic_example",
+  "recorded_rubric": "2026-10-06.3",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "example": "Tinder swindler / shot t06 / preview seed 42",
+  "coverage": {
+    "decoded": 121,
+    "dense_scanned_pairs": 120,
+    "semantic_reviewed_frames": 71
+  },
+  "fps": 24.0,
+  "duration_s": 5.04,
+  "whole_clip_defect_confidence": {
+    "extra_figure_appears": 0.9968,
+    "figure_exits_frame": 0.0759,
+    "face_morph_or_flicker": 0.0032,
+    "object_appears_or_disappears": 0.6225,
+    "hands_props_merge": 0.3775,
+    "object_duplicates": 0.0953,
+    "object_transforms": 0.3208,
+    "body_dissolves_or_washout": 0.0007,
+    "hard_cut_or_scene_change": 0.0012,
+    "camera_drift_composition_break": 0.0006
+  },
+  "windows": [
+    {
+      "center_s": 0.62,
+      "start_frame": 3,
+      "end_frame": 27,
+      "p_yes_max": 1.0
+    },
+    {
+      "center_s": 2.88,
+      "start_frame": 57,
+      "end_frame": 81,
+      "p_yes_max": 0.7773
+    }
+  ],
+  "max_window_defect_confidence": 1.0,
+  "pass": false,
+  "quality_score": 0.0,
+  "interpretation": "Local model confidences, not calibrated correctness probabilities. Archived result, not a new GPU benchmark.",
+  "production_v1_thresholds_at_2026_10_08": {
+    "whole_clip": 0.2,
+    "window": 0.5,
+    "hard_cut_warp_lpips": 0.4,
+    "occlusion_jump": 0.9,
+    "freeze_seconds": 1.0
+  }
+}

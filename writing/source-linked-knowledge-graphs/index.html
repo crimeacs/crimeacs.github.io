@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make an agent show which facts it used · Artemii Novoselov</title>
-<meta name="description" content="A cyber•Fund workshop put two ideas side by side: collect small research facts with provenance, then evaluate revisions against an explicit rubric.">
+<meta name="description" content="Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?">
 <link rel="canonical" href="https://crimeacs.github.io/writing/source-linked-knowledge-graphs/">
 <meta property="og:title" content="Make an agent show which facts it used · Artemii Novoselov">
-<meta property="og:description" content="A cyber•Fund workshop put two ideas side by side: collect small research facts with provenance, then evaluate revisions against an explicit rubric.">
+<meta property="og:description" content="Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crimeacs.github.io/writing/source-linked-knowledge-graphs/">
-<meta property="og:image" content="https://crimeacs.github.io/assets/social.jpg">
+<meta property="og:image" content="https://crimeacs.github.io/assets/journal/workshop.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -21,26 +21,37 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
 <a class="wordmark" href="/">Artemii Novoselov</a>
-<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
 </header>
 <main id="main">
-<article class="wrap entry">
+<article class="wrap entry story">
 <header class="entry-head">
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Engineering</p><h1>Make an agent show which facts it used</h1>
-<p class="standfirst">A cyber•Fund workshop put two ideas side by side: collect small research facts with provenance, then evaluate revisions against an explicit rubric.</p>
-<div class="meta"><span>Portfolio notes</span><time datetime="2026-06-01">2026-06-01</time></div>
+<p class="standfirst">Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?</p>
+<div class="meta"><span>Workshop notes · cyber•Fund</span><time datetime="2026-06-01">2026-06-01</time><span>3 min read</span></div>
+<div class="link-row"><a href="https://luma.com/8pocehw5">Workshop</a><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a><a href="#evidence">Follow the evidence</a><a href="#post-2673">Original · Русский</a></div>
 </header>
-
-<div class="article-body"><p>A folder full of notes can be harder to use than a plain list of sources if nobody can tell which sentence came from where. In a live Foresyn demo, research agents pulled individual facts out of papers and articles and linked them to the source material and the concepts they described. When the agent answered a follow-up, the interface could show which prior facts, concepts and papers had been brought into the prompt.</p>
-<p>The workshop demonstrated that graph alongside an artifact-improvement loop. One model proposed an edit and another scored it on dimensions the user could inspect. For an audio example the rubric covered both the words and the delivery. The published case study describes what the live demo showed, including where rubric design needed repeated correction and where subjective work on HTML still disappointed.</p>
-<p>The thread between the experiments is provenance. A useful answer should make its evidence findable. A useful revision should leave enough of a record to tell what changed and why it was kept.</p><div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://luma.com/8pocehw5">Workshop and talk listing</a></li><li><a href="https://t.me/nn_for_science/2673">Original talk announcement (Russian)</a></li><li><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/starling-flock-sizing/">How many agents does this job need?</a></li><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li></ul></div></div>
+<div class="article-body"><p>What does it cost to review a flagged stablecoin transaction?</p>
+<p>That was the kind of follow-up question the research demo at cyber•Fund had to handle. You can get an answer with a number in it quite easily. It takes more work to find out whether the number measures a human review, an automated check or a whole investigation.</p>
+<p>I wanted to be able to look inside the next prompt and see exactly which earlier findings had made it in.</p><figure class="piece square"><a href="/assets/journal/workshop.jpg" aria-label="Open full size · From raw notes to agent memory, the original cyber•Fund event poster for Artemii Novoselov."><img alt="From raw notes to agent memory, the original cyber•Fund event poster for Artemii Novoselov." src="/assets/journal/workshop.jpg" loading="lazy"></a><figcaption>Building AI-Native Startups · cyber•Fund · 1 June 2026.</figcaption></figure><h2 id="a-fact-needs-a-return-address">A fact needs a return address</h2>
+<p>In the demo, the first request went out to several research agents. As they read, they extracted small claims and connected each claim to a concept and to the source document. The next question could then pull in a few of those claims and the papers behind them. The useful thing to inspect was the set of evidence supplied to the model.</p>
+<p>Here’s a miniature version using something you can check on this site. The numbers come from the published Starling benchmark. The example uses the color key from the workshop.</p><figure class="piece data-figure" id="evidence"><figcaption>Follow the evidence · A worked example</figcaption><h3>Did the swarm win?</h3>
+<ol class="graph-path"><li><small>Concept</small><strong>Speed of the submitted program</strong></li><li><small>Fact</small><strong>1,131 cycles for the swarm. 1,124 for the agent with helpers.</strong></li><li><small>Source</small><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">Starling · Stage 2 results</a></li></ol>
+<details><summary>What would a short answer leave out?</summary><p>Lower is faster. Each team ran once. Seven cycles separate them, while the three solo results span 25 cycles. The comparison gives little evidence for declaring either team the winner.</p></details></figure><p>If you ask about cost instead, those two cycle counts are almost useless. You want the token totals and an explanation of what was counted. The same paper is relevant to both questions, but the lines you want from it are different.</p>
+<p>That’s a reason to keep a claim small and the link back to its source close. The system used tags and headings to narrow the search. The graph made the chosen evidence visible. It could still contain a bad extraction, an obsolete claim or two sources that disagreed. Seeing the path gives you somewhere specific to start the correction.</p>
+<h2 id="the-second-half-of-the-workshop">The second half of the workshop</h2>
+<p>Once the agent has written an answer, how do you tell whether the next draft is an improvement? The audio example makes this especially clear. A voice note can have a perfectly good script and still sound rushed. A beautiful reading of a sentence with the wrong number is worse.</p>
+<p>The improvement loop let a generator try an edit and a separate evaluator assess it. For the voice note, content and delivery needed their own criteria. A more difficult question came up when the scores stopped improving. Was the output as good as it could get, or had the test stopped noticing the problems?</p>
+<p>Try that question on the little example above. A rubric that rewards concise answers might prefer “The helpers won.” Add one check for the size of the experiment and suddenly the missing context matters. A rule can make a draft look better by its own lights. Keeping the source and the old draft makes it possible to disagree with the rule.</p>
+<p>The <a href="/writing/auto-improve/">auto-improve article</a> works through an actual comparison. <a href="/writing/memory-engineering/">Memory Engineering</a> follows the related problem of carrying lessons between coding sessions.</p><section class="original" id="post-2673"><h2>The workshop announcement</h2><p class="caption"><a href="https://t.me/nn_for_science/2673">AI для Всех · 1 June 2026</a> · Русский</p><div lang="ru">Уже сегодня (через 2 часа) буду рассказывать про память и цикл авто-улучшения на вебинаре <a href="https://CYBER.FUND/">CYBER.FUND</a><br/><br/>Послушать <a href="https://luma.com/8pocehw5">можно тут</a></div></section>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://os.cyber.fund/case-studies/self-building-knowledge-graph-autoimprove">cyber•OS workshop report · A self-building knowledge graph with a GAN-style overnight self-improvement loop</a></li><li><a href="https://luma.com/8pocehw5">Workshop and talk listing</a></li><li><a href="https://t.me/nn_for_science/2673">Original talk announcement (Russian)</a></li><li><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/memory-engineering/">Memory Engineering 101: our approach to building a company brain.</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li><li><a href="/writing/the-validator-flagged-its-own-announcement/">The validator flagged its own announcement</a></li></ul></div></div>
 </article>
 </main>
 <footer class="site-footer wrap">
 <a class="wordmark" href="/">Artemii Novoselov</a>
 <div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
 </footer>
-
+<script src="/assets/stories.js" defer></script>
 </body>
 </html>

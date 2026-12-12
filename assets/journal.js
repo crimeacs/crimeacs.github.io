@@ -18,7 +18,7 @@ if (controls) {
     let visible = 0;
     for (const entry of entries) {
       const matchesTopic = topic === 'All' || entry.dataset.topic === topic;
-      const text = normalize(entry.textContent);
+      const text = normalize(entry.textContent + ' ' + entry.dataset.tags);
       const matchesTerms = terms.every((term) => text.includes(term));
       entry.hidden = !matchesTopic || !matchesTerms;
       if (!entry.hidden) visible += 1;

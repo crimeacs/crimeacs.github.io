@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🤖 Научил Claude постить в Instagram · Artemii Novoselov</title>
+<meta name="description" content="The original launch note for an open-source Instagram and Meta Graph command-line client built to give coding agents a lightweight interface.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/meta-graph-cli/">
+<meta property="og:title" content="🤖 Научил Claude постить в Instagram · Artemii Novoselov">
+<meta property="og:description" content="The original launch note for an open-source Instagram and Meta Graph command-line client built to give coding agents a lightweight interface.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://crimeacs.github.io/writing/meta-graph-cli/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/editions/builds/meta-graph-cli/launch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "\ud83e\udd16 \u041d\u0430\u0443\u0447\u0438\u043b Claude \u043f\u043e\u0441\u0442\u0438\u0442\u044c \u0432 Instagram", "url": "https://crimeacs.github.io/writing/meta-graph-cli/", "datePublished": "2026-04-28"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<nav aria-label="Main"><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a><a href="https://github.com/crimeacs">GitHub</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry story">
+<header class="entry-head">
+<a class="entry-back" href="/writing/">All writing</a>
+<p class="topic">Engineering</p><h1>🤖 Научил Claude постить в Instagram</h1>
+<p class="standfirst">The original launch note for an open-source Instagram and Meta Graph command-line client built to give coding agents a lightweight interface.</p>
+<div class="meta"><span>Artemii Novoselov · AI для Всех</span><time datetime="2026-04-28">2026-04-28</time><span>2 min read</span></div>
+<div class="link-row"><a href="https://t.me/nn_for_science/2655">Original announcement (Russian)</a><a href="https://github.com/crimeacs/meta-graph-cli">Meta Graph CLI on GitHub</a><a href="https://pypi.org/project/meta-graph-cli/">Python package on PyPI</a><a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/auth.md">Authentication notes</a><a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/reference.md">Command reference</a></div>
+</header>
+<div class="article-body"><p><small>Originally published in Russian on <a href="https://t.me/nn_for_science/2655">AI для Всех</a> on April 28, 2026.</small></p>
+<section lang="ru">
+<figure>
+<img src="/assets/editions/builds/meta-graph-cli/launch.jpg" alt="Launch illustration showing a Claude Code prompt, a Meta Graph CLI command, and a mock Instagram post featuring a waving robot" width="800" height="800" loading="lazy">
+<figcaption>Иллюстрация из оригинального анонса.</figcaption>
+</figure>
+<p><i>Написал CLI к Meta Graph API и Claude Code skill в комплекте.</i></p>
+<p>После установки, Claude сам публикует посты, отвечает на комменты и собирает аналитику. Просишь словами - он делает.</p>
+<p>Как я к этому пришел - помогал друзьям с их маленьким турагенством, хотел автоматизировать и обнаружил что у Meta есть SDK на Python, JS, PHP, а CLI - нет. А агенту CLI - милее всего на свете.</p>
+<h2>🛠 Как установить</h2>
+<p><code>pip install meta-graph-cli</code></p>
+<p>Никакого FB SDK, никакого React-приложения для логина - только токен и тонкая HTTP-оболочка.</p>
+<h2>Что умеет:</h2>
+<ul><li>публиковать фото, видео, рилзы, карусели, сторис;</li><li>читать, отвечать, скрывать и удалять комменты;</li><li>тянуть insights, искать по хэштегам, гонять business-discovery;</li><li>работать через оба flow - Facebook Login и Instagram Login - тип определяется по префиксу токена.</li></ul>
+<h2>🧠 Skill для Claude Code</h2>
+<pre><code>git clone https://github.com/crimeacs/meta-graph-cli
+cp -r meta-graph-cli/skills/meta-platform-ops ~/.claude/skills/</code></pre>
+<p>Дальше Claude понимает запросы вроде:</p>
+<p>«опубликуй эту картинку с подписью X»</p>
+<p>«ответь на все неотвеченные комментарии под последним рилзом»</p>
+<p>«собери охват последних 10 постов в табличку»</p>
+<p>Open Source, MIT:</p>
+<p>🐍 <a href="https://pypi.org/project/meta-graph-cli/" rel="noopener" target="_blank">PyPI</a><br/>🔗 <a href="https://github.com/crimeacs/meta-graph-cli" rel="noopener" target="_blank">GitHub</a></p>
+<p>Перешлите коллегам, кто страдает с Graph API Explorer - сэкономите им вечер.</p>
+<p>И в комменты какой сервис обидно, что пока не дружит с Claude через skill - WhatsApp, LinkedIn, Notion?</p>
+<p>А ещё интереснее: есть ли у вас в команде «экспертный» workflow, который сейчас держится на одной голове?</p>
+</section><h2 id="what-the-command-line-gives-the-agent">What the command line gives the agent</h2>
+<p>Suppose someone looks after two Instagram accounts. They want to know which post on the second account drew the most questions last week. The first useful thing for an agent to do is to identify the account. A confident report about the wrong profile is surprisingly easy to produce.</p>
+<p>The project starts with two small, read-only commands. The first identifies the current user. The second lists the Instagram accounts available through the connected pages.</p>
+<pre><code class="language-sh">meta me
+meta ig accounts
+</code></pre>
+<p>The second response pairs a page name and ID with the corresponding Instagram user ID. That gives the agent a specific account to query. Because the output is structured, a script can carry the ID into the next request without trying to read it out of a formatted browser page.</p>
+<p>For the question above, I’d want the answer to link back to individual posts and distinguish questions from replies. Otherwise the most active conversation can easily be mistaken for the one with the most people asking for help. The <a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/reference.md">command reference</a> shows what the CLI exposes. The <a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/cookbook.md">cookbook</a> ties the calls together.</p>
+<p><a href="/writing/chappe/">Chappe</a> picks up a similar idea for Telegram and adds local history, a way to mine comments and a separate preview step for a draft.</p>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://t.me/nn_for_science/2655">Original announcement (Russian)</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli">Meta Graph CLI on GitHub</a></li><li><a href="https://pypi.org/project/meta-graph-cli/">Python package on PyPI</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/auth.md">Authentication notes</a></li><li><a href="https://github.com/crimeacs/meta-graph-cli/blob/main/docs/reference.md">Command reference</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/chappe/">Chappe: a command line for Telegram channel agents</a></li><li><a href="/writing/predicting-hacker-news/">A model for the Hacker News front page</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li></ul></div></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+<script src="/assets/stories.js" defer></script>
+</body>
+</html>
