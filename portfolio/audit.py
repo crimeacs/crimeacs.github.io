@@ -223,6 +223,33 @@ for e in entries:
 article_ids={BASE+r for r in indexable if re.fullmatch('/writing/[^/]+/',r)}
 for value in article_ids-seen:
     warnings.append('feed excludes '+value)
+# Preserve public attribution both on the page and in machine-readable citations.
+risk_post = 'https://stripe.dev/blog/training-llms-for-risk-assessment'
+follow_up = 'https://stripe.dev/blog/learning-from-explanations'
+agent_post = 'https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/'
+for route, required in {
+    '/about/': {risk_post, agent_post},
+    '/cv/': {risk_post, agent_post},
+    '/guides/foundation-models/': {risk_post, follow_up, agent_post},
+    '/writing/fine-tuning-for-risk-assessment/': {risk_post, follow_up},
+    '/writing/stripe-compliance-agents/': {agent_post},
+}.items():
+    if route not in documents:
+        problem(route, 'missing page with public sources')
+        continue
+    doc = documents[route]
+    visible = {a['href'].split('#')[0] for a in doc.select('main a[href]')}
+    for missing in required - visible:
+        problem(route, 'missing public link ' + missing)
+    if route.startswith(('/guides/', '/writing/')):
+        cited = set()
+        for script in doc.select('script[type="application/ld+json"]'):
+            for node in schema_objects(json.loads(script.string)):
+                if isinstance(node.get('citation'), list):
+                    cited.update(u for u in node['citation'] if isinstance(u, str))
+        for missing in required - cited:
+            problem(route, 'missing public citation ' + missing)
+
 reachable={'/':0}
 q=deque(reachable)
 while q:

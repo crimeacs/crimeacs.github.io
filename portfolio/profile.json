@@ -15,11 +15,20 @@
       "url": "https://tryfi.com/"
     },
     {
-      "title": "Senior Machine Learning Engineer & Tech Lead, Foundation Models",
+      "title": "Senior Machine Learning Engineer",
       "organization": "Stripe",
-      "period": "2024–2025",
-      "summary": "Led a team working on language models for risk. Co-designed a tokenizer, fine-tuned open-weight models and built shared training and evaluation tools. Contributed to compliance agents that cut median review time by 26% in Stripe’s study.",
-      "url": "https://stripe.dev/blog/training-llms-for-risk-assessment"
+      "period": "",
+      "summary": "Contributed to risk assessment and compliance reviews.",
+      "references": [
+        [
+          "Risk study",
+          "https://stripe.dev/blog/training-llms-for-risk-assessment"
+        ],
+        [
+          "Compliance agents",
+          "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
+        ]
+      ]
     },
     {
       "title": "Founding Applied ML Engineer",

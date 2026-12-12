@@ -601,37 +601,34 @@
     },
     {
       "slug": "stripe-compliance-agents",
-      "title": "What Stripe’s compliance agents do before the human review",
+      "title": "Which answer does the next agent get?",
       "date": "2026-07-02",
       "topic": "Engineering",
-      "summary": "Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.",
+      "summary": "In Stripe’s compliance workflow, agents can gather evidence before a person opens a case. The reviewer decides which answer the next question can build on.",
       "sources": [
         [
-          "Artemii’s original post",
-          "https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9"
+          "Stripe and AWS · Production-grade AI agents for financial compliance",
+          "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
         ],
         [
-          "Stripe and AWS engineering article",
-          "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
+          "My original LinkedIn post",
+          "https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9"
         ]
       ],
-      "credit": "Artemii Novoselov · LinkedIn post",
+      "credit": "Artemii Novoselov · Reading notes",
       "links": [
         [
-          "How Stripe fine-tuned a 4B model on risk labels",
-          "/writing/fine-tuning-for-risk-assessment/"
-        ],
-        [
-          "Read the published engineering account",
+          "Stripe and AWS article",
           "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
         ],
         [
-          "Original post",
-          "#original"
+          "My original post",
+          "https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9"
         ]
       ],
-      "words": 599,
-      "keywords": "Stripe"
+      "words": 366,
+      "keywords": "Stripe AWS AI agents compliance human review",
+      "updated": "2026-12-12"
     },
     {
       "slug": "funnel-tech-week",
@@ -904,39 +901,36 @@
       "title": "What a 4B model learned from risk labels",
       "date": "2026-10-13",
       "topic": "Research",
-      "summary": "Stripe compared prompting with supervised fine-tuning and examined which signals about real businesses the smaller model learned to represent.",
+      "summary": "Stripe tested a four-billion-parameter language model on accounts selected for review. One of the clearest changes was how much easier it became to recognize signs of a legitimate business.",
       "sources": [
         [
-          "Artemii’s original note",
-          "https://www.linkedin.com/posts/artemii-novoselov_fine-tuning-llms-for-risk-assessment-activity-7515819740825591808-NBb8"
-        ],
-        [
-          "Stripe Engineering case study",
+          "Stripe Dev Blog · Fine-tuning LLMs for risk assessment",
           "https://stripe.dev/blog/training-llms-for-risk-assessment"
         ],
         [
-          "Stripe Engineering follow-up on explanations",
+          "Stripe Dev Blog · Learning from explanations",
           "https://stripe.dev/blog/learning-from-explanations"
+        ],
+        [
+          "My original LinkedIn post",
+          "https://www.linkedin.com/posts/artemii-novoselov_fine-tuning-llms-for-risk-assessment-activity-7515819740825591808-NBb8"
         ]
       ],
-      "credit": "Artemii Novoselov · LinkedIn post",
+      "credit": "Artemii Novoselov · Reading notes",
       "links": [
         [
-          "Read the training and evaluation details",
+          "Stripe’s study",
           "https://stripe.dev/blog/training-llms-for-risk-assessment"
         ],
         [
-          "Read about the review workflow",
-          "/writing/stripe-compliance-agents/"
-        ],
-        [
-          "Original post",
-          "#original"
+          "My original post",
+          "https://www.linkedin.com/posts/artemii-novoselov_fine-tuning-llms-for-risk-assessment-activity-7515819740825591808-NBb8"
         ]
       ],
-      "words": 482,
+      "words": 447,
       "social": "/assets/editions/profile/stripe-precision-at-matched-recall.webp",
-      "keywords": "Stripe foundation models post-training tokenization language models supervised fine-tuning"
+      "keywords": "Stripe foundation models post-training language models supervised fine-tuning risk assessment precision recall",
+      "updated": "2026-12-12"
     },
     {
       "slug": "from-geophysics-to-ai",
@@ -965,7 +959,7 @@
           "https://github.com/crimeacs/PhaseHunter"
         ],
         [
-          "The Stripe compliance engineering write-up",
+          "Stripe and AWS on compliance reviews",
           "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
         ],
         [

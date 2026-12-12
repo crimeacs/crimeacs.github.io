@@ -151,9 +151,10 @@ def role_rows(items):
         trail.extend((label, item[key]) for key, label in [("code", "Code"), ("video", "Watch talk")] if item.get(key))
         title = escape(item["organization"])
         detail = item["title"]
+        evidence = " · ".join(link(label, href) for label, href in item.get("references", []))
         rows.append(f"""<li>
 <span class="meta">{escape(str(item["period"]))}</span>
-<div><h3>{title}</h3><strong>{escape(detail)}</strong><p>{escape(item["summary"])}</p>
+<div><h3>{title}</h3><strong>{escape(detail)}</strong><p>{escape(item["summary"])}{(" " + evidence) if evidence else ""}</p>
 {links(trail) if trail else ''}</div></li>""")
     return '<ul class="ledger">' + "\n".join(rows) + "</ul>"
 
@@ -178,6 +179,8 @@ def article(entry, related):
     if guide:
         more += '<p class="caption">Reading guide · ' + link(guide[1]["title"],guide[0]) + '</p>'
     time = f'<time datetime="{entry["date"]}">{entry["date"]}</time>' if entry.get("date") else ""
+    if entry.get("updated"):
+        time += f'<span>Updated <time datetime="{entry["updated"]}">{entry["updated"]}</time></span>'
     byline = escape(entry.get("credit", NAME))
     author = discovery.byline(article_url(entry))
     if author and author["name"] == NAME:
@@ -315,7 +318,7 @@ def feeds(articles):
     tag(feed, "title", f"{NAME} · Writing")
     tag(feed, "id", URL + "/writing/")
     dated = [entry for entry in articles if entry.get("date")]
-    tag(feed, "updated", dated[0]["date"] + "T12:00:00Z")
+    tag(feed, "updated", max(e.get("updated", e["date"]) for e in dated) + "T12:00:00Z")
     ET.SubElement(feed, f"{{{atom}}}link", {"href": URL + "/feed.xml", "rel": "self"})
     ET.SubElement(feed, f"{{{atom}}}link", {"href": URL + "/writing/"})
     tag(ET.SubElement(feed, f"{{{atom}}}author"), "name", NAME)
@@ -324,7 +327,7 @@ def feeds(articles):
         article_href = URL + article_url(entry)
         tag(node, "id", article_href)
         tag(node, "title", entry["title"])
-        tag(node, "updated", entry["date"] + "T12:00:00Z")
+        tag(node, "updated", entry.get("updated", entry["date"]) + "T12:00:00Z")
         tag(node, "summary", entry["summary"])
         author = discovery.byline(article_url(entry))
         if entry["slug"] in {"making-our-claymation-ad","a-room-in-four-dimensions","from-geophysics-to-ai"}:
@@ -346,6 +349,7 @@ def guide_pages():
         cols = "".join(f'<th scope="col">{escape(n)}</th>' for n in headings)
         facts = "".join("<tr>"+"".join(f"<td>{escape(v)}</td>" for v in row)+"</tr>" for row in rows)
         follow = "".join(f'<li>{link(g["label"], p)}</li>' for p,g in discovery.GUIDES.items() if p != route)
+        table_source = " " + link(*guide["tableSource"]) if guide.get("tableSource") else ""
         paragraphs = "".join(f"""<section id="step-{i}">
 <h2>{escape(e["title"])}</h2>
 <p>{escape(e["text"])} {link(text,e["href"])}</p>
@@ -357,7 +361,7 @@ def guide_pages():
 <div class="article-body">
 <div class="table-scroll" tabindex="0" role="region" aria-label="{escape(guide["label"])}">
 <table aria-describedby="guide-note"><thead><tr>{cols}</tr></thead><tbody>{facts}</tbody></table></div>
-<p id="guide-note" class="caption">{escape(guide["tableNote"])}</p>
+<p id="guide-note" class="caption">{escape(guide["tableNote"])}{table_source}</p>
 <p>{escape(guide["lesson"])}</p>
 {paragraphs}
 <section class="entry-end"><h2>Sources and examples</h2>{links(guide["sources"])}</section>
@@ -527,7 +531,7 @@ def homepage():
     {img(PORTRAIT, "Artemii Novoselov", 'class="headshot" width="1254" height="1254" fetchpriority="high"')}
     <div class="identity-text">
     <h1 id="person">{NAME}</h1>
-    <p>I work on <a href="/about/#models">foundation models</a>, from pre-training to post-training. At <a href="/writing/fine-tuning-for-risk-assessment/">Stripe</a>, I fine-tuned language models to assess risk. I co-founded <a href="https://getsweat.ai/">Sweat AI</a> and built <a href="/writing/swarm-riding-for-dummies/">Starling</a> to run teams of AI agents. I call it <span style="white-space:nowrap">swarm riding</span>.</p>
+    <p>I work on <a href="/about/#models">foundation models</a>, from pre-training to post-training. At Stripe, I contributed to <a href="/writing/fine-tuning-for-risk-assessment/">risk assessment</a> and <a href="/writing/stripe-compliance-agents/">compliance reviews</a>. I co-founded <a href="https://getsweat.ai/">Sweat AI</a> and built <a href="/writing/swarm-riding-for-dummies/">Starling</a> to run teams of AI agents. I call it <span style="white-space:nowrap">swarm riding</span>.</p>
     <p class="second-line">I’m also a geophysicist. I used seismology to <a href="/writing/beat2bit/">play my MacBook like a drum</a>.</p>
     {links([("GitHub",GITHUB),("LinkedIn",LINKEDIN),("Telegram",TELEGRAM),("CV","/cv/")])}
     </div></section>
@@ -598,7 +602,7 @@ def main():
     work = '<div class="wrap">' + intro("Projects", work_desc, links([("Film archive", "/films/"), ("GitHub", GITHUB)]))
     work += '<section class="gallery" aria-label="Featured projects">' + "".join(tiles) + '</section>'
     lab_notes = [
-        ("Training a model for risk", "What did a language model learn from past decisions by human reviewers at Stripe?", "/writing/fine-tuning-for-risk-assessment/", "Stripe study", "https://stripe.dev/blog/training-llms-for-risk-assessment"),
+        ("Learning from risk reviews", "What did Stripe’s study find when a language model trained on past review decisions?", "/writing/fine-tuning-for-risk-assessment/", "Stripe study", "https://stripe.dev/blog/training-llms-for-risk-assessment"),
         ("Beat2Bit", "I used my laptop’s accelerometer and gyroscope to steer a music model with my fingertips.", "/writing/beat2bit/", "Play six notes", "/writing/beat2bit/#play"),
         ("Finding a tap", "I pre-trained a model on simulated vibrations and fine-tuned it with taps on a stone countertop.", "/writing/localizing-a-tap/", "Try the recordings", "/#tabletop"),
         ("Counting a dog’s steps", "I developed a step counter in Python and used Codex to test the firmware that reads a collar’s accelerometer.", "https://t.me/nn_for_science/2614", "Original post · Русский", "https://t.me/nn_for_science/2614"),
@@ -645,8 +649,9 @@ def main():
 
     about = f"""<div class="wrap">{intro(NAME, "")}
     <div class="bio"><div class="bio-copy">
-    <p id="models">At <a href="/writing/fine-tuning-for-risk-assessment/">Stripe</a>, I led a team working on foundation models for risk. We fine-tuned an open-weight language model on past review decisions. Then we looked inside it. A simple classifier could now pick up more evidence that a business was legitimate, including whether its description was consistent.</p>
-    <p>My part of the post-training work included co-designing a tokenizer, fine-tuning models at different scales and building tools to compare them on the same cases. I also worked on <a href="/writing/stripe-compliance-agents/">AI agents for compliance reviews</a>.</p>
+    <p id="models">I work on foundation models and agents. At Stripe, I contributed to work on <a href="https://www.linkedin.com/posts/artemii-novoselov_fine-tuning-llms-for-risk-assessment-activity-7515819740825591808-NBb8">risk assessment</a> and <a href="https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9">compliance reviews</a>.</p>
+    <p>One result from <a href="https://stripe.dev/blog/training-llms-for-risk-assessment#does-sft-learn-new-knowledge">Stripe’s risk study</a> caught my eye. After training on fraud labels, the model made it easier to pick out signs that a business was legitimate. I wrote <a href="/guides/foundation-models/">a guide to the experiments</a>.</p>
+    <p>On the agent side, <a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/#task-decomposition-and-review-orchestration">Stripe and AWS describe</a> how a reviewer’s answer shapes the next question. Here are <a href="/writing/stripe-compliance-agents/">my notes on that handoff</a>.</p>
     <p>At <a href="https://getsweat.ai/">Sweat AI</a>, which I co-founded, we built software to check business records and show reviewers where each claim came from.</p>
     <h2 id="agents">Swarm riding</h2>
     <p>Give three coding agents the same problem and let them talk from the start. What happens if the first one to speak has a bad idea?</p>
@@ -663,9 +668,9 @@ def main():
     <div id="contact">{links([("See the CV", "/cv/"), ("GitHub", GITHUB), ("LinkedIn", LINKEDIN), ("Telegram DM", "https://t.me/crimeacs")])}</div>
     </div>{img(PORTRAIT, "Artemii Novoselov", 'class="portrait" width="1254" height="1254"')}</div>
     <div id="experience" class="bio-experience">{section("Experience", role_rows(profile["experience"]))}</div></div>"""
-    page("About", "/about/", "My work on language models at Stripe, how I built Starling for coding agents, and what earthquake research taught me about motion sensors.", about, image=PORTRAIT)
+    page("About", "/about/", "What I learned from Stripe’s published research, how I built Starling for coding agents, and what earthquake research taught me about motion sensors.", about, image=PORTRAIT)
 
-    cv_links = '<div class="no-print">' + links([("Download PDF", "/assets/artemii-novoselov-cv.pdf"), ("Research and publications", "/research/")]) + '</div>'
+    cv_links = '<div class="no-print">' + links([("Download PDF", versioned("/assets/artemii-novoselov-cv.pdf")), ("Research and publications", "/research/")]) + '</div>'
     cv_links += '<div class="cv-print-links"><a href="' + URL + '">' + URL + '</a> · <a href="' + LINKEDIN + '">LinkedIn</a> · <a href="' + GITHUB + '">GitHub</a></div>'
     cv = '<div class="wrap cv">' + intro(NAME, "Foundation model pre-training and post-training · AI agents and swarm riding · Signal processing", cv_links)
     cv += section("Experience", role_rows(profile["experience"]))

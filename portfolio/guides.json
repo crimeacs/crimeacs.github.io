@@ -2,27 +2,27 @@
   {
     "slug": "foundation-models",
     "title": "What a language model learns from fraud reviews",
-    "summary": "At Stripe I worked on a question that sounds backwards. When we fine-tune a language model to spot fraud, does it get better at recognizing a legitimate business?",
+    "summary": "What happens when you train a model to find fraud? In Stripe’s experiments, one of the clearest changes turned up on the other side of the problem. Signs that a business was legitimate became easier to detect.",
     "entries": [
       {
-        "href": "/about/#models",
-        "title": "What I worked on at Stripe",
-        "text": "I co-designed a tokenizer, fine-tuned models at different scales and built tools to compare them on the same cases. The case matters. An unusual payment can look perfectly ordinary once you know what the business sells."
+        "title": "Where do the labels come from?",
+        "text": "Reviewers have to decide with the evidence available today. Later events can change what we know about a case. Stripe used that later evidence to evaluate both the original human decisions and the model. That makes it possible to measure mistakes on both sides.",
+        "href": "https://stripe.dev/blog/training-llms-for-risk-assessment#high-stakes-risk-assessment"
       },
       {
-        "href": "/writing/fine-tuning-for-risk-assessment/",
-        "title": "What changed inside a 4B language model?",
-        "text": "On the accounts we evaluated, fine-tuning on past reviews gave us about 24% higher average precision than prompting with domain guidance. We froze the model and trained simple classifiers to read out 44 concepts. One thing they could now spot more easily was a consistent business description. That still leaves open how much the model relied on it in any one decision."
+        "title": "What did the model learn to recognize?",
+        "text": "Stripe trained a model on past decisions and then held its weights fixed. Small classifiers tried to recover 44 kinds of information from inside the model. They improved more on signs of legitimate activity than on signs of risk. That tells us what information was easier to extract. How much it mattered to a particular decision is still an open question.",
+        "href": "/writing/fine-tuning-for-risk-assessment/"
       },
       {
-        "href": "/writing/stripe-compliance-agents/",
-        "title": "Which answer does the next agent get?",
-        "text": "If an agent misunderstands what a merchant sells, it can spend the rest of the review explaining perfectly sensible payments as suspicious. In the compliance workflow at Stripe, the reviewer could correct an answer before another agent used it. Stripe reported a 26% reduction in median handling time."
+        "title": "Can an explanation get in the way?",
+        "text": "In Stripe’s follow-up, training on the answer and a long explanation together hurt decision quality. The researchers tried a second round of training on answers alone. At the same precision as human review, the two-stage model caught 39% more fraud cases than training on labels alone. This time precision stays fixed and recall changes. The table above does the reverse.",
+        "href": "https://stripe.dev/blog/learning-from-explanations#why-two-stages"
       },
       {
-        "href": "/writing/source-linked-knowledge-graphs/",
-        "title": "Trace a claim back to its source",
-        "text": "In a separate research demo I asked what it costs to review a flagged stablecoin transaction. A price for one automated check and a price for a whole investigation can both sound convincing. I wanted to see the exact claims and source documents that made it into the next prompt."
+        "title": "Who gets to correct the first answer?",
+        "text": "A different Stripe project asks what happens when a later question depends on an earlier answer. In the compliance workflow described by Stripe and AWS, the reviewer can check the agent’s research before the next question uses that answer.",
+        "href": "/writing/stripe-compliance-agents/"
       }
     ],
     "date": "2026-12-12",
@@ -30,19 +30,23 @@
     "image": "/assets/editions/profile/stripe-precision-at-matched-recall.webp",
     "description": "How Stripe compared prompting with fine-tuning a 4B model for risk assessment, and what 44 probes revealed about signs of legitimate businesses.",
     "links": [
-      "My work at Stripe",
-      "The 4B model experiment",
-      "How human review works",
-      "The source graph demo"
+      "Stripe’s evaluation method",
+      "How to read the 4B model study",
+      "Stripe’s two-stage experiment",
+      "My notes on the review workflow"
     ],
     "sources": [
       [
-        "Stripe’s published results",
+        "Stripe Dev Blog · Fine-tuning LLMs for risk assessment",
         "https://stripe.dev/blog/training-llms-for-risk-assessment"
       ],
       [
-        "Experience and education",
-        "/cv/"
+        "Stripe Dev Blog · Learning from explanations",
+        "https://stripe.dev/blog/learning-from-explanations"
+      ],
+      [
+        "Stripe and AWS · Production-grade AI agents for financial compliance",
+        "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
       ]
     ],
     "table": [
@@ -63,8 +67,12 @@
         "79.0%"
       ]
     ],
-    "tableNote": "Precision at the human reviewers’ recall on Stripe’s selected accounts. Average precision, used below, measures ranking quality across many thresholds.",
-    "lesson": "Suppose a change cuts the review queue in half. Did it learn to recognize good businesses or did it simply start missing bad ones? Holding recall fixed rules out that second explanation for the comparison. It also leaves a gap you can measure. Giving the model domain guidance closed 21.9 percentage points of the 30.3-point precision gap between a zero-shot prompt and a human."
+    "tableSource": [
+      "Stripe’s published table",
+      "https://stripe.dev/blog/training-llms-for-risk-assessment#high-stakes-risk-assessment"
+    ],
+    "tableNote": "Each row catches the same share of fraud on the accounts selected for review. Precision is the share of flags that were right.",
+    "lesson": "Read down the table. Giving the model review criteria closed 21.9 percentage points of the 30.3-point gap between an unaided prompt and human review. The interesting question is what to do about the remaining 8.4 points."
   },
   {
     "slug": "coding-agent-swarms",

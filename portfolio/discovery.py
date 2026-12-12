@@ -194,6 +194,8 @@ def metadata(route, title, desc, image, content_type):
             item = ARTICLES[route]
             article["articleSection"] = item["topic"]
             published = item.get("date")
+            if item.get("updated"):
+                article["dateModified"] = item["updated"]
             citations = [u for _,u in item.get("sources",[]) if u.startswith("https://")]
             if citations:
                 article["citation"] = citations
@@ -203,7 +205,10 @@ def metadata(route, title, desc, image, content_type):
             published = "2026-09-30"
         else:
             article["articleSection"] = "Guides"
-            article["citation"] = [urljoin(HOME,e["href"]) for e in GUIDES[route]["entries"]]
+            guide = GUIDES[route]
+            primary = [u for _, u in guide["sources"] if u.startswith("https://")]
+            related = [urljoin(HOME, e["href"]) for e in guide["entries"] if e["href"].startswith("/")]
+            article["citation"] = list(dict.fromkeys(primary + related))
             published = GUIDES[route]["date"]
         if published:
             article["datePublished"] = published
