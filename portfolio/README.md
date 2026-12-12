@@ -2,7 +2,7 @@
 
 The homepage and archive are live at [crimeacs.github.io](https://crimeacs.github.io/). This folder contains the source. The published files live on the repository’s `gh-pages` branch.
 
-- `projects.json` drives the work page.
+- `projects.json` drives the work page. Each compact project uses a 384 × 384 WebP from `assets/projects/`, named after its slug. The four sensor and model entries use the slugs in `lab_notes`. The illustrations and headings share a single link. Keep the larger featured images separate.
 - `writing.json` indexes the articles, film entries, reading times, search terms, and project links. Slugs are stable URLs.
 - `stories/` contains article bodies in HTML. The site template adds the headline, links, and suggested reading. The original-language posts and the accompanying notes are separate sections.
 - `editions/` contains seven complete standalone articles. The site copies each edition intact so it can keep its own typography, diagrams, players, and controls. Its resources live under `assets/editions/`. The historical Sweat articles use their longer published revisions. The views chart uses the article’s data at publication.

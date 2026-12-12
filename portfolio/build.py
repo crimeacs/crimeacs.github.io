@@ -52,6 +52,8 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
     extra = ""
     if route == "/research/":
         extra = f'<link rel="stylesheet" href="{versioned("/assets/research.css")}">'
+    if route == "/work/":
+        extra = f'<link rel="stylesheet" href="{versioned("/assets/projects.css")}">'
     for marker, part in [('class="lab-slot"', 'lab'), ('class="b2"', 'beat'), ('id="route-replay"', 'routes')]:
         if marker in main:
             css, js = [versioned(f"/assets/lab/{part}.{ext}") for ext in ("css", "js")]
@@ -142,6 +144,15 @@ def row_gallery(title, text, img_url, target, actions, *, heading="h2", alt=""):
     return f"""<article class="gallery-card">{preview}
 <{heading}>{link(title, target, "grid-title")}</{heading}><p>{escape(text)}</p>
 {links(actions) if actions else ""}
+</article>"""
+
+def project_row(slug, title, text, target, actions):
+    cover = versioned(f"/assets/projects/{slug}.webp")
+    # One link and keyboard stop for the illustration and title.
+    return f"""<article class="gallery-card project-item" id="{escape(slug)}">
+<h3><a class="grid-title" href="{escape(target)}"><img src="{cover}" width="384" height="384" alt="" loading="lazy" decoding="async">{escape(title)}</a></h3>
+<p>{escape(text)}</p>
+{links(actions)}
 </article>"""
 
 def role_rows(items):
@@ -603,18 +614,18 @@ def main():
     for item in featured_projects:
         tile = row_gallery(item["name"], item["description"], item.get("cover"), item["links"][0][1], item["links"], alt=item.get("alt", ""))
         tiles.append(tile.replace('class="gallery-card"', f'class="gallery-card" id="{item["slug"]}"', 1))
-    others = [row_gallery(item["name"], item["description"], None, item["links"][0][1], item["links"], heading="h3") for item in other_projects]
+    others = [project_row(item["slug"], item["name"], item["description"], item["links"][0][1], item["links"]) for item in other_projects]
     work = '<div class="wrap">' + intro("Projects", work_desc, links([("Film archive", "/films/"), ("GitHub", GITHUB)]))
     work += '<section class="gallery" aria-label="Featured projects">' + "".join(tiles) + '</section>'
     lab_notes = [
-        ("Learning from risk reviews", "What did Stripe’s study find when a language model trained on past review decisions?", "/writing/fine-tuning-for-risk-assessment/", "Stripe study", "https://stripe.dev/blog/training-llms-for-risk-assessment"),
-        ("Beat2Bit", "I used my laptop’s accelerometer and gyroscope to steer a music model with my fingertips.", "/writing/beat2bit/", "Play six notes", "/writing/beat2bit/#play"),
-        ("Finding a tap", "I pre-trained a model on simulated vibrations and fine-tuned it with taps on a stone countertop.", "/writing/localizing-a-tap/", "Try the recordings", "/#tabletop"),
-        ("Counting a dog’s steps", "I developed a step counter in Python and used Codex to test the firmware that reads a collar’s accelerometer.", "https://t.me/nn_for_science/2614", "Original post · Русский", "https://t.me/nn_for_science/2614"),
+        ("risk-reviews", "Learning from risk reviews", "What did Stripe’s study find when a language model trained on past review decisions?", "/writing/fine-tuning-for-risk-assessment/", "Stripe study", "https://stripe.dev/blog/training-llms-for-risk-assessment"),
+        ("beat2bit", "Beat2Bit", "I used my laptop’s accelerometer and gyroscope to steer a music model with my fingertips.", "/writing/beat2bit/", "Play six notes", "/writing/beat2bit/#play"),
+        ("finding-a-tap", "Finding a tap", "I pre-trained a model on simulated vibrations and fine-tuned it with taps on a stone countertop.", "/writing/localizing-a-tap/", "Try the recordings", "/#tabletop"),
+        ("dog-steps", "Counting a dog’s steps", "I developed a step counter in Python and used Codex to test the firmware that reads a collar’s accelerometer.", "https://t.me/nn_for_science/2614", "Original post · Русский", "https://t.me/nn_for_science/2614"),
     ]
-    notes = "".join(row_gallery(name, desc, None, url, [(label, more)], heading="h3") for name, desc, url, label, more in lab_notes)
+    notes = "".join(project_row(slug, name, desc, url, [(label, more)]) for slug, name, desc, url, label, more in lab_notes)
     work += section("Models and sensors", '<div class="gallery compact">' + notes + '</div>', anchor="models-and-sensors")
-    work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>') + '</div>'
+    work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>', anchor="open-source") + '</div>'
     page("Projects", "/work/", work_desc, work, image="/assets/starling-board.webp")
 
     film_desc = "Project films, Sweat AI’s claymation experiments, and the complete Fraud Files series."
