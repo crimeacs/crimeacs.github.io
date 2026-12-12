@@ -271,38 +271,52 @@ async function listen(values,hz,rate,done) {
   node.start();return true;
 }
 function initTap(el,rounds,records){
+  const ru=el.lang==='ru';
+  const t=(en,russian)=>ru?russian:en;
+  const decimal=(value,digits)=>ru?value.toFixed(digits).replace('.',','):value.toFixed(digits);
   const stations=Object.entries(records.positions_mm).map(([name,[x,y]])=>({name,x,y}));
   // The rings are puzzle clues from the labelled positions. The matcher never gets them.
   // For two possible intersections the written clue distinguishes the correct one.
   const clues=[
-    ['BC','Tap the crossing on the left.'],
-    ['AC','Find the point where the two rings cross.'],
-    ['AB','On the map, tap the right-hand crossing of the two rings.'],
-    ['BC','Choose the crossing closer to A.'],
-    ['AB','Find the crossing on the bottom edge of the triangle.'],
-    ['AB','Choose the crossing closer to C.'],
-    ['AC','Pick the crossing inside the triangle.'],
-    ['AC','Choose the crossing farther from B.']
+    ['BC',t('Tap the crossing on the left.','Отметьте левую точку пересечения.')],
+    ['AC',t('Find the point where the two rings cross.','Где пересекаются окружности?')],
+    ['AB',t('On the map, tap the right-hand crossing of the two rings.','Отметьте правую точку пересечения.')],
+    ['BC',t('Choose the crossing closer to A.','Выберите пересечение ближе к A.')],
+    ['AB',t('Find the crossing on the bottom edge of the triangle.','Ищите пересечение на нижней стороне треугольника.')],
+    ['AB',t('Choose the crossing closer to C.','Выберите пересечение ближе к C.')],
+    ['AC',t('Pick the crossing inside the triangle.','Выберите пересечение внутри треугольника.')],
+    ['AC',t('Choose the crossing farther from B.','Выберите пересечение дальше от B.')]
   ];
   const sequence=[2,1,4,0,3,6,5,7];
   const observations=[
-    'A felt the hardest jolt. This time, it really was the closest sensor.',
-    'The tap landed at B. A felt a jolt almost as strong, even from 22 cm away.',
-    'I tapped next to C, but A felt nearly twice the jolt, 25 cm away.',
-    'The tap was halfway from A to B. All three sensors peaked almost at once.',
-    'A and C were equally close. A still felt a 30% bigger jolt.',
-    'B and C were equally close. A was farthest away and felt the strongest jolt.',
-    'Right in the middle. The peaks at A and C differed by less than 3%.',
-    'Outside the triangle. Even the computer’s closest examples fell short of my tap.'
+    t('A felt the hardest jolt. This time, it really was the closest sensor.','Сильнее всего тряхнуло A. На этот раз он и правда был ближе всех.'),
+    t('The tap landed at B. A felt a jolt almost as strong, even from 22 cm away.','Я стукнул у B. В 22 см от него датчик A тряхнуло почти так же сильно.'),
+    t('I tapped next to C, but A felt nearly twice the jolt, 25 cm away.','Я стукнул у C. А датчик A в 25 см от него тряхнуло почти вдвое сильнее.'),
+    t('The tap was halfway from A to B. All three sensors peaked almost at once.','Ровно посередине между A и B. Все три датчика показали пик почти одновременно.'),
+    t('A and C were equally close. A still felt a 30% bigger jolt.','До A и C одинаковое расстояние. А пик у A на 30% выше.'),
+    t('B and C were equally close. A was farthest away and felt the strongest jolt.','До B и C поровну. Датчик A был дальше всех, а тряхнуло его сильнее всего.'),
+    t('Right in the middle. The peaks at A and C differed by less than 3%.','В самом центре. Пики у A и C отличаются меньше чем на 3%.'),
+    t('Outside the triangle. Even the computer’s closest examples fell short of my tap.','За пределами треугольника. Даже самые похожие удары из базы оказались ближе к центру.')
   ];
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  const cm=n=>(n/10).toFixed(1)+'\u00a0cm';
+  const cm=n=>decimal(n/10,1)+t('\u00a0cm','\u00a0см');
   const sensors=[blue,ochre,green];
   let count=0,guess=null,checked=false,mode='quiz',explored=2,matches=false;
-  let results=[],reveal=-5000,ringStart=-5000,timer=0,blind=false;
+  const query=new URLSearchParams(location.search);
+  const standalone=el.hasAttribute('data-challenge');
+  const hard=standalone && query.get('mode')==='hard';
+  const challenge=standalone && /^[0-8]$/.test(query.get('beat')) ? Number(query.get('beat')) : null;
+  if(standalone){
+    const langLink=document.querySelector('.tap-opening .language a');
+    const address=new URL(langLink.href);
+    if(challenge!==null)address.searchParams.set('beat',challenge);
+    if(hard)address.searchParams.set('mode','hard');
+    langLink.href=address.href;
+  }
+  let results=[],reveal=-5000,ringStart=-5000,timer=0,blind=hard;
   const current=()=>sequence[count];
   const sample=()=>mode==='quiz'?rounds[current()]:{...rounds[explored],traces:records.signals[stations[explored].name]};
-  el.innerHTML=`<div class="trial-top"><strong>Where did I tap?</strong><button type="button" class="practice"></button></div>
+  el.innerHTML=`<div class="trial-top"><strong>${t('Where did I tap?','Где я стукнул?')}</strong><button type="button" class="practice"></button></div>
     <div class="t-intro" aria-live="polite"></div>
     <div class="bench">
       <div class="t-map">
@@ -311,17 +325,26 @@ function initTap(el,rounds,records){
       </div>
       <div class="measure">
         <div class="t-score"><div class="t-mode"></div><div class="t-trail"></div></div>
-        <canvas class="traces" role="img" aria-label="Simultaneous acceleration traces and peak values"></canvas>
-        <div class="listen"><span>300 ms · m/s²</span><button type="button">${icon('sound')} Hear tap</button></div>
+        <canvas class="traces" role="img" aria-label="${t('Simultaneous acceleration traces and peak values','Записи ускорения и пиковые значения с трёх датчиков')}"></canvas>
+        <div class="listen"><span>${t('300 ms · m/s²','300 мс · м/с²')}</span><button type="button">${icon('sound')} ${t('Hear tap','Послушать')}</button></div>
       </div>
     </div>
-    <div class="detail-line"><span class="totals"></span><button type="button" class="matches" aria-expanded="false" hidden>How it guessed</button><button type="button" class="t-level"></button></div>
+    <div class="detail-line"><span class="totals"></span><button type="button" class="matches" aria-expanded="false" hidden>${t('How it guessed','Как он угадал?')}</button><button type="button" class="t-level"></button></div>
     <div class="near" hidden></div>
-    `+foot('Eight taps on a stone counter',`<p>I stuck three motion sensors to my counter. A and C are 24.8 cm apart. To turn each tap into a puzzle I used the known location to draw two circles. Each radius is the distance from that sensor to my finger. A clue helps you choose between crossings.</p>
+    `+foot(t('Eight taps on a stone counter','Восемь ударов по каменной столешнице'),ru?`<p>Я прикрепил к столешнице три датчика движения. Между A и C — 24,8 см. Для каждого удара я знаю точное место, поэтому могу нарисовать подсказку — две окружности с центрами в датчиках. Радиус каждой равен расстоянию от датчика до моего пальца. Если окружности пересекаются дважды, текст над картой поможет выбрать точку.</p>
+    <p>Двигайте точку пальцем, мышью или стрелками. С Shift шаг стрелки равен миллиметру. Нажмите Enter, чтобы поставить точку в центре или проверить ответ. За ошибку не больше 2 см получаете очко. Все восемь раундов можно пройти и без подсказок.</p>
+    <p>На графиках реальные колебания. Для каждого удара масштаб у всех трёх записей одинаковый. Линия показывает, насколько модуль ускорения отклонился от среднего. Числа справа — максимальные по модулю отклонения в м/с². Для игры я разбил каждую запись на 180 отрезков и сохранил самый сильный всплеск в каждом. Чтобы услышать удар, я проигрываю самую сильную запись вдвое быстрее.</p>
+    <p>Компьютер видит только колебания. Я исключил из базы все удары в ту же точку. Алгоритм сравнивает запись с 23 или 24 другими ударами, сдвигая три сигнала вместе во времени на величину до 20 мс. Он находит три самые похожие записи из разных точек и усредняет их координаты. Чем больше сходство, тем выше вес точки. Нейросеть из статьи в игре не участвует.</p>
+    <p><a href="/assets/lab/rounds.json">Данные</a> · <a href="/assets/lab/locator.mjs">Код алгоритма</a> · <a href="https://t.me/nn_for_science/2714">Первое видео</a></p>`:`<p>I stuck three motion sensors to my counter. A and C are 24.8 cm apart. To turn each tap into a puzzle I used the known location to draw two circles. Each radius is the distance from that sensor to my finger. A clue helps you choose between crossings.</p>
     <p>Move your marker with a finger, mouse or arrow keys. Shift and an arrow move one millimetre. Press Enter to place a marker at the centre or check your guess. Score a point for each guess within 2 cm. You can also play all eight rounds without distance clues.</p>
     <p>The three lines are real vibrations, drawn on a common scale for each tap. Each shows the change in acceleration magnitude from its mean. The numbers are absolute peaks in m/s². Each game trace keeps the largest excursion in each of 180 time bins. To hear a tap I play the strongest trace at twice its original speed.</p>
     <p>The computer gets only the vibrations. I left out every example at the target location. A waveform matcher slides all three traces together by up to 20 ms to compare them with 23 or 24 other taps. Its guess is a weighted average of the three best matches from different places. This simple baseline is separate from the neural network in the article.</p>
-    <p><a href="/assets/lab/rounds.json">Round data</a> · <a href="/assets/lab/locator.mjs">Matcher code</a> · <a href="https://t.me/nn_for_science/2714">Original demo</a></p>`,'/writing/localizing-a-tap/#pretraining','How I trained it');
+    <p><a href="/assets/lab/rounds.json">Round data</a> · <a href="/assets/lab/locator.mjs">Matcher code</a> · <a href="https://t.me/nn_for_science/2714">Original demo</a></p>`,'/writing/localizing-a-tap/#pretraining',t('How I trained it','Как я обучал модель'));
+  const goal=document.createElement('div');
+  goal.className='tap-target';
+  goal.hidden=true;
+  if(challenge!==null)el.prepend(goal);
+  if(ru)$(el,'.lab-foot summary').textContent='Как это работает';
   const desk=$(el,'.desk'), waves=$(el,'.traces'), title=$(el,'.trial-top strong'), toggle=$(el,'.practice');
   const info=$(el,'#desk-help'), check=$(el,'.t-result button'), status=$(el,'.totals'), more=$(el,'.matches'), hint=$(el,'.near'), modeBox=$(el,'.t-mode');
   const intro=$(el,'.t-intro'), trail=$(el,'.t-trail'), level=$(el,'.t-level'),audioBtn=$(el,'.listen button');
@@ -403,7 +426,7 @@ function initTap(el,rounds,records){
         c.fillStyle=green;
         c.beginPath();c.roundRect(x-25,y-10,50,20,5);c.fill();
         c.font='600 12px Hanken,sans-serif'; c.textAlign='center'; c.fillStyle='white';
-        c.fillText('My tap',x,y+4);
+        c.fillText(t('My tap','Удар'),x,y+4);
       }
       dot(c,...truth,factor*20,'#00786215',green,2.2);
       dot(c,...truth,4,green,'white',1);
@@ -423,7 +446,7 @@ function initTap(el,rounds,records){
     const len=factor*100;
     line(c,14,h-14,14+len,h-14,subtle,1.15);
     for(const x of [14,14+len])line(c,x,h-17,x,h-11,subtle,1.15);
-    c.fillStyle=subtle;c.font='11px PlexMono,monospace';c.textAlign='left';c.fillText('10 cm',19+len,h-10);
+    c.fillStyle=subtle;c.font='11px PlexMono,monospace';c.textAlign='left';c.fillText(t('10 cm','10 см'),19+len,h-10);
     c.restore();
   }
   function drawWaves() {
@@ -437,9 +460,9 @@ function initTap(el,rounds,records){
       sig.forEach((v,j)=>c.lineTo(left+j/(sig.length-1)*(right-left),mid-.445*step*v/top));
       c.strokeStyle=colors[i];c.lineWidth=1.35;c.stroke();
       c.font='12px PlexMono,monospace';c.fillStyle=colors[i];c.textAlign='left';c.fillText(name,1,mid+4);
-      c.textAlign='right';c.fillText(row.peaks[name].toFixed(2),w,mid+4);
+      c.textAlign='right';c.fillText(decimal(row.peaks[name],2),w,mid+4);
     });
-    waves.setAttribute('aria-label','Peak acceleration in metres per second squared. '+Object.entries(row.peaks).map(([k,v])=>k+' '+v.toFixed(2)).join(', '));
+    waves.setAttribute('aria-label',t('Peak acceleration in metres per second squared. ','Пиковое ускорение в метрах на секунду в квадрате. ')+Object.entries(row.peaks).map(([k,v])=>k+' '+decimal(v,2)).join(t(', ',' · ')));
   }
   function resize(){drawDesk();drawWaves()}
   function radar(){reveal=reduced.matches?-5000:performance.now();drawDesk()}
@@ -450,54 +473,66 @@ function initTap(el,rounds,records){
     pause();
 
     const quiz=mode==='quiz',row=sample(),n=results.length;
-    const directions=blind?'Use the three vibrations to guess where I tapped.':clues[current()][1];
+    const directions=blind?t('Use the three vibrations to guess where I tapped.','Угадайте место удара по трём записям.'):clues[current()][1];
     const rings=stations.filter(p=>clues[current()][0].includes(p.name))
-      .map(p=>cm(distance(row.truth,p))+' from '+p.name).join(', ');
+      .map(p=>cm(distance(row.truth,p))+t(' from ',' от ')+p.name).join(', ');
     const instruction=quiz?directions+' '+(blind?'':rings+'. ')+
-      'A is bottom left, B is top centre, C is bottom right. Move with arrows and check with Enter.':'Tap beside '+stations[explored].name;
+      t('A is bottom left, B is top centre, C is bottom right. Move with arrows and check with Enter.','A слева внизу, B вверху по центру, C справа внизу. Перемещайте точку стрелками. Для проверки нажмите Enter.'):t('Tap beside ','Удар у датчика ')+stations[explored].name;
     desk.setAttribute('aria-label',instruction);
     desk.tabIndex=quiz?0:-1;
     desk.style.cursor=quiz&&!checked?'crosshair':'default';
     desk.setAttribute('role',quiz?'application':'img');
     matches=false;
     more.hidden=!quiz||!checked;
-    more.textContent='How it guessed';
+    more.textContent=t('How it guessed','Как он угадал?');
     more.setAttribute('aria-expanded','false');
     hint.hidden=true;
     level.hidden=!quiz||(count>0&&!complete())||(checked&&!complete());
-    level.textContent=blind?'Play with rings':'Play without rings';
-    title.textContent=!quiz?'Three real taps':complete()?'You found '+points()+' of 8 taps':'Where did I tap?';
-    toggle.textContent=quiz?'Try examples':'Back to game';
+    level.textContent=blind?t('Play with rings','С подсказками'):t('Play without rings','Без подсказок');
+    title.textContent=!quiz?t('Three real taps','Три удара'):complete()?t('You found '+points()+' of 8 taps','В цель — '+points()+' из 8'):t('Where did I tap?','Где я стукнул?');
+    toggle.textContent=quiz?t('Try examples','Примеры'):t('Back to game','К игре');
     check.hidden=trail.hidden=!quiz;
     check.disabled=!guess;
-    check.textContent=checked?(complete()?'Play again':'Next tap'):'Check guess';
+    check.textContent=checked?(complete()?t('Play again','Ещё раз'):t('Next tap','Дальше')):t('Check guess','Проверить');
     if(quiz){
-      modeBox.textContent='Tap '+(count+1)+' of 8';
+      modeBox.textContent=t('Tap ','Удар ')+(count+1)+t(' of 8',' из 8');
       trail.innerHTML=sequence.map((_,i)=>'<i class="'+(i<n?(results[i][0]<=20?'hit':'miss'):i===count?'now':'')+'"></i>').join('');
-      trail.setAttribute('aria-label',points()+' points from '+n+' guesses');
+      trail.setAttribute('aria-label',t(points()+' points from '+n+' guesses','Попаданий '+points()+' из '+n));
+      const total=t(points()+' of '+n+' within 2 cm','В пределах 2 см — '+points()+' из '+n);
       if(!checked){
         ringStart=performance.now();
-        intro.textContent=directions+' Get within 2 cm for a point.';
-        info.textContent=guess?'Drag to adjust.':'Mark a spot on the map.';
-        status.textContent=n?points()+' of '+n+' within 2 cm · Average miss '+avg(0):
-          blind?'Hard mode. You get only the recordings.':'Each ring shows the distance to my tap. The lines show the vibrations each sensor felt.';
+        intro.textContent=directions+t(' Get within 2 cm for a point.',' За точность до 2 см — очко.');
+        info.textContent=guess?t('Drag to adjust.','Сдвиньте точку.'):t('Mark a spot on the map.','Отметьте точку.');
+        status.textContent=n?total+t(' · Average miss ',' · Средняя ошибка ')+avg(0):
+          blind?t('Hard mode. You get only the recordings.','Без подсказок. У вас только записи с датчиков.'):t('Each ring shows the distance to my tap. The lines show the vibrations each sensor felt.','Радиус каждой окружности равен расстоянию от датчика до удара. На графиках видно, как дрожала столешница.');
       }else{
         const miss=results[count][0],base=results[count][1];
-        const feedback=miss<=5?'Bullseye!':miss<=20?'On target!':'Off by '+cm(miss)+'.';
+        const feedback=miss<=5?t('Bullseye!','В яблочко!'):miss<=20?t('On target!','Есть очко!'):t('Off by ','Ошибка ')+cm(miss)+'.';
         intro.innerHTML='<b>'+feedback+'</b> '+observations[current()];
-        info.innerHTML='<span class="mine">● You '+cm(miss)+'</span><span class="est">◆ Computer '+cm(base)+'</span>';
-        const total=points()+' of '+n+' within 2 cm';
-        status.textContent=(complete()?'Final average miss ':total+' · Average miss ')+avg(0)+(blind?' · Computer '+avg(1):'');
-        hint.textContent='The green circle marks the real tap. The computer only saw the vibrations. Its three closest matches contributed '+row.neighbors.map(m=>(100*m.weight).toFixed(1)+'%').join(', ')+'. Bigger orange circles had more influence.';
+        info.innerHTML='<span class="mine">● '+t('You ','Вы ')+cm(miss)+'</span><span class="est">◆ '+t('Computer ','Компьютер ')+cm(base)+'</span>';
+        status.textContent=(complete()?t('Final average miss ','Средняя ошибка за игру '):total+t(' · Average miss ',' · Средняя ошибка '))+avg(0)+(blind?t(' · Computer ',' · Компьютер ')+avg(1):'');
+        hint.textContent=t('The green circle marks the real tap. The computer only saw the vibrations. Its three closest matches contributed ','Зелёный круг отмечает место удара. Компьютер получил только записи с датчиков. Он нашёл три самых похожих удара. Их вес в расчёте составил ')+row.neighbors.map(m=>decimal(100*m.weight,1)+'%').join(', ')+t('. Bigger orange circles had more influence.','. Чем больше оранжевый круг, тем сильнее этот пример повлиял на ответ.');
       }
     } else {
-      modeBox.innerHTML='Tap near '+stations.map(({name},i)=>'<button type="button" aria-pressed="'+(i===explored)+'">'+name+'</button>').join('');
+      modeBox.innerHTML=t('Tap near ','Удар у ')+stations.map(({name},i)=>'<button type="button" aria-pressed="'+(i===explored)+'">'+name+'</button>').join('');
       all(modeBox,'button').forEach((b,i)=>b.onclick=()=>{explored=i;round();all(modeBox,'button')[i].focus({preventScroll:true})});
-      intro.textContent='Pick a sensor. Compare what all three recorded when I tapped beside it.';
+      intro.textContent=t('Pick a sensor. Compare what all three recorded when I tapped beside it.','Выберите датчик. Сравните записи всех трёх, когда я стукнул рядом с ним.');
       info.textContent=observations[explored];
       status.textContent='';
     }
-    const summary=complete()&&quiz ? 'I found '+points()+' of 8 taps within 2 cm '+(blind?'using vibrations alone.':'with the ring clues.') : '';
+    if (challenge!==null) {
+      goal.hidden=!quiz || blind!==hard;
+      const target=challenge+'/8';
+      goal.textContent=complete()
+        ? (points()>challenge?t('You beat ','Вы превзошли результат '):points()===challenge?t('You matched ','Вы повторили результат '):t('Score to beat ','Цель — '))+target
+        : challenge===8?t('Can you match 8/8?', 'Сможете повторить 8/8?'):t('Can you beat '+target+'?', 'Сможете набрать больше '+challenge+' из 8?');
+    }
+    el.dataset.score=String(points());
+    el.dataset.mode=blind?'hard':'rings';
+    const summary=complete()&&quiz ? t(
+      'I found '+points()+' of 8 taps within 2 cm '+(blind?'using vibrations alone.':'with the ring clues.'),
+      'Мой результат — '+points()+' из 8 с точностью до 2 см '+(blind?'без подсказок.':'с подсказками.')
+    ) : '';
     el.dispatchEvent(new CustomEvent('game-score',{bubbles:true,detail:summary}));
     if(!quiz||checked)radar();
     resize();
@@ -506,10 +541,11 @@ function initTap(el,rounds,records){
     if(checked||mode!=='quiz')return;
     guess={x:clamp(Math.round(x),-203,203),y:clamp(Math.round(y),-202,178)};
     check.disabled=false;
-    info.textContent='Drag to adjust.';
+    info.textContent=t('Drag to adjust.','Сдвиньте точку.');
     const detail=document.createElement('span');
     detail.className='t-sr';
-    detail.textContent='Guess in millimetres from centre. '+guess.x+' east, '+guess.y+' north.';
+    detail.textContent=t('Guess in millimetres from centre. '+guess.x+' east, '+guess.y+' north.',
+      'Координаты от центра в миллиметрах. По горизонтали '+guess.x+', по вертикали '+guess.y+'.');
     info.append(detail);
     drawDesk();
   }
@@ -548,7 +584,7 @@ function initTap(el,rounds,records){
     round();
   };
   more.onclick=()=>{
-    matches=!matches;hint.hidden=!matches;more.textContent=matches?'Hide explanation':'How it guessed';
+    matches=!matches;hint.hidden=!matches;more.textContent=matches?t('Hide explanation','Скрыть разбор'):t('How it guessed','Как он угадал?');
     more.setAttribute('aria-expanded',String(matches));drawDesk();
   };
   toggle.onclick=()=>{mode=mode==='quiz'?'explore':'quiz';round()};
@@ -556,7 +592,7 @@ function initTap(el,rounds,records){
     const row=sample(),strongest=Object.keys(row.peaks).sort((a,b)=>row.peaks[b]-row.peaks[a])[0];
     const sig=row.traces[strongest];
     try {if(await listen(sig, sig.length/.3, 2,()=>audioBtn.classList.remove('sound-on')))audioBtn.classList.add('sound-on')}
-    catch{audioBtn.textContent='Sound unavailable'}
+    catch{audioBtn.textContent=t('Sound unavailable','Нет звука')}
   };
   function pause(){cancelAnimationFrame(timer);silence();audioBtn.classList.remove('sound-on')}
   round();
@@ -911,13 +947,14 @@ function initQuake(el,record,model) {
   return {pause,resize};
 }
 
-const controls=[...root.querySelectorAll('.lab-top nav a')], panels=all(root,'.experiment'), mount=root.parentElement, instances=new Map();
+const controls=[...root.querySelectorAll('.lab-top nav a[aria-controls]')], panels=all(root,'.experiment'), mount=root.parentElement, instances=new Map();
 const reader=document.createElement('dialog');
-reader.className='lab-reader';reader.setAttribute('aria-label','Expanded experiment');
+const russian=root.querySelector('#tabletop')?.lang==='ru';
+reader.className='lab-reader';reader.setAttribute('aria-label',russian?'Игра на весь экран':'Expanded experiment');
 document.body.append(reader);
 const expand=$(root,'.enlarge');
 expand.hidden=false;
-button(expand,'Expand','expand',true);
+button(expand,russian?'Развернуть':'Expand','expand',true);
 let current;
 root.classList.add('play-ready');
 function refresh(){instances.get(current)?.resize()}
@@ -931,30 +968,59 @@ const games = {
 };
 root.addEventListener('game-score',e=>{
   const section=e.target.closest('.experiment');
-  if (!section || !controls.length || !games[section.id]) return;
+  if (!section || !games[section.id]) return;
+  const tap=section.id==='tabletop';
+  if (!controls.length && !tap) return;
   const old=$(section,'.game-ending');
   old?.remove();
   if (!e.detail) return;
   const [name,to]=games[section.id];
   const ending=document.createElement('div');
   ending.className='game-ending';
-  ending.innerHTML=`<button type="button">Copy challenge</button><a href="#${to}" data-swap>Play ${games[to][0]} ${icon('arrow')}</a>`;
+  const copyLabel=russian?'Скопировать результат':'Copy challenge';
+  const next=controls.length?'#'+to:'/#'+to;
+  ending.innerHTML='<button type="button"></button>';
   const copy=$(ending,'button');
-  const message=e.detail+'\nTry '+name+' here '+new URL('/#'+section.id,location.origin).href;
-  copy.onclick=async()=>{
+  copy.textContent=copyLabel;
+  const target=new URL(tap?(russian?'/ru/play/tap/':'/play/tap/'):'/#'+section.id,location.origin);
+  if(tap){
+    target.searchParams.set('beat',section.dataset.score);
+    if(section.dataset.mode==='hard')target.searchParams.set('mode','hard');
+  }
+  const text=e.detail+(tap?(russian?' Ваша очередь!':' Your turn!'):'');
+  const message=text+'\n'+(tap?'':'Try '+name+' here ')+target.href;
+  const copyMessage=async()=>{
     try {
       await navigator.clipboard.writeText(message);
-      copy.textContent='Challenge copied';
-      setTimeout(()=>copy.textContent='Copy challenge',2400);
+      copy.textContent=russian?'Скопировано':'Challenge copied';
+      setTimeout(()=>copy.textContent=copyLabel,2400);
     } catch {
       const field=$(ending,'textarea')||document.createElement('textarea');
       field.readOnly=true;
-      field.setAttribute('aria-label','Copy this challenge');
+      field.setAttribute('aria-label',copyLabel);
       field.value=message;
       ending.append(field);
+      field.focus();
       field.select();
     }
   };
+  copy.onclick=copyMessage;
+  if(tap && navigator.share){
+    const share=document.createElement('button');
+    share.type='button';
+    share.textContent=russian?'Поделиться':'Share score';
+    share.onclick=async()=>{
+      try{await navigator.share({text,url:target.href})}
+      catch(error){if(error.name!=='AbortError')await copyMessage()}
+    };
+    ending.append(share);
+  }
+  const play=document.createElement('a');
+  play.href=next;
+  if (controls.length)play.dataset.swap='';
+  play.innerHTML=(russian?'Другие игры':'Play '+games[to][0])+' '+icon('arrow');
+  if(russian)play.href='/#flock';
+  ending.append(play);
   const anchor=$(section,'.fly-after,.lab-foot');
   section.insertBefore(ending,anchor);
 });
@@ -989,7 +1055,7 @@ function select(id) {
   refresh();
 }
 root.addEventListener('click',e=>{
-  const tab=e.target.closest('.lab-top nav a,[data-swap]');
+  const tab=e.target.closest('.lab-top nav a[aria-controls],[data-swap]');
   if(!tab||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   e.preventDefault();
   select(tab.hash.slice(1));
@@ -1010,7 +1076,7 @@ function leave(){
   if(root.parentElement!==reader)return;
   instances.get(current)?.pause();
   mount.append(root);mount.style.height='';
-  button(expand,'Expand','expand',true);expand.focus({preventScroll:true});window.scrollTo(0,previousY);
+  button(expand,russian?'Развернуть':'Expand','expand',true);expand.focus({preventScroll:true});window.scrollTo(0,previousY);
   refresh();
 }
 expand.onclick=()=>{
@@ -1018,7 +1084,7 @@ expand.onclick=()=>{
   previousY=window.scrollY;
   mount.style.height=mount.getBoundingClientRect().height+'px';
   reader.append(root);reader.showModal();
-  reader.scrollTop=0;button(expand,'Close','close',true);expand.focus({preventScroll:true});refresh();
+  reader.scrollTop=0;button(expand,russian?'Закрыть':'Close','close',true);expand.focus({preventScroll:true});refresh();
 };
 reader.addEventListener('close',leave);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)instances.get(current)?.pause()});

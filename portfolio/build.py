@@ -7,6 +7,7 @@ from shutil import copy2, copytree
 from sys import argv
 import json
 import discovery
+from reading import follow_article
 import re
 import xml.etree.ElementTree as ET
 
@@ -54,6 +55,13 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
         extra = f'<link rel="stylesheet" href="{versioned("/assets/research.css")}">'
     if route == "/work/":
         extra = f'<link rel="stylesheet" href="{versioned("/assets/projects.css")}">'
+    if "data-reading-tools" in main:
+        extra += reading_assets()
+    if route in discovery.TAP_PAGES:
+        extra += f'<link rel="stylesheet" href="{versioned("/assets/tap.css")}">'
+        for path, code in discovery.TAP_PAGES.items():
+            extra += f'\n<link rel="alternate" hreflang="{code}" href="{URL}{path}">'
+        extra += f'\n<link rel="alternate" hreflang="x-default" href="{URL}/play/tap/">'
     for marker, part in [('class="lab-slot"', 'lab'), ('class="b2"', 'beat'), ('id="route-replay"', 'routes')]:
         if marker in main:
             css, js = [versioned(f"/assets/lab/{part}.{ext}") for ext in ("css", "js")]
@@ -169,10 +177,19 @@ def role_rows(items):
 {links(trail) if trail else ''}</div></li>""")
     return '<ul class="ledger">' + "\n".join(rows) + "</ul>"
 
+def reading_assets():
+    return f'<link rel="stylesheet" href="{versioned("/assets/reading.css")}">\n<script src="{versioned("/assets/reading.js")}" defer></script>'
+
 def article(entry, related):
     if entry.get("edition"):
         route = article_url(entry)
         copytree(SOURCE / "editions" / entry["slug"], OUT / route.lstrip("/"))
+        # Keep the original edition intact and add the site controls outside it.
+        document = OUT / route.lstrip("/") / "index.html"
+        edition = document.read_text()
+        tools = follow_article(entry["title"], URL + route, named=True)
+        edition = edition.replace("</head>", reading_assets() + "</head>", 1)
+        document.write_text(edition.replace("</body>", tools + "</body>", 1))
         ROUTES.append(route)
         return
     body = (SOURCE / "stories" / (entry["slug"] + ".html")).read_text()
@@ -180,6 +197,9 @@ def article(entry, related):
         body = re.sub(r'<!-- experiment:(swarm|tabletop|ridgecrest) -->', lambda m: signals(m.group(1)), body)
     if "<!-- route-block -->" in body:
         body = body.replace("<!-- route-block -->", json.dumps(load("assets/lab/route-block.json"), separators=(",", ":")).replace("<", "\\u003c"))
+    actions = entry["links"]
+    if entry["slug"] == "localizing-a-tap":
+        actions = [("Play Hidden tap", "/play/tap/"), ("Играть по-русски", "/ru/play/tap/"), *actions]
     source_links = entry.get("sources", [])
     guide = next(((pr,g) for pr,g in discovery.GUIDES.items()
                   if any(row["href"].split("#")[0] == article_url(entry) for row in g["entries"])), None)
@@ -206,9 +226,9 @@ def article(entry, related):
 <p class="topic">{escape(entry["topic"])}</p><h1>{escape(entry["title"])}</h1>
 <p class="standfirst">{escape(entry["summary"])}</p>
 <div class="meta"><span>{byline}</span>{time}<span>{max(1,round(entry['words']/220))} min read</span></div>
-{links(entry['links'])}
+{links(actions)}
 </header>
-<div class="article-body">{body}{notes}{more}</div>
+<div class="article-body">{body}{follow_article(entry["title"], article_url(entry), named=not author or author["name"] != NAME)}{notes}{more}</div>
 </article>"""
     page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=("/assets/beat2bit-preview.png" if entry["slug"]=="beat2bit" else entry.get("social",PORTRAIT)), script="/assets/stories.js" if "data-queue" in main or "data-validator" in main else "")
 
@@ -418,7 +438,7 @@ def discovery_files():
 
 ## Experiments and data
 
-- [Starlings puzzle]({URL}/#flock), [hidden tap]({URL}/#tabletop), [earthquake picks]({URL}/#ridgecrest) and [melody memory]({URL}/#echo)
+- [Starlings puzzle]({URL}/#flock), [Hidden tap]({URL}/play/tap/) ([по-русски]({URL}/ru/play/tap/)), [earthquake picks]({URL}/#ridgecrest) and [melody memory]({URL}/#echo)
 
 - [Starling benchmark]({URL}/writing/starling-benchmarks/#race) and [model call counts and checkpoints]({URL}/assets/lab/starling.json)
 - [Locating taps]({URL}/writing/localizing-a-tap/#tabletop) and [held-out examples]({URL}/assets/lab/rounds.json)
@@ -500,6 +520,31 @@ def signals(only=None):
     </section></div>"""
 
 
+def tap_pages():
+    for route, lang in discovery.TAP_PAGES.items():
+        ru = lang == "ru"
+        title = "Сейсмология на кухне" if ru else "Hidden tap"
+        description = ("Я прикрепил три датчика к столешнице и восемь раз по ней стукнул. Угадайте, куда пришёлся каждый удар. За ответ с точностью до 2 см получите очко." if ru else
+                       "I put three sensors on my kitchen counter and tapped it eight times. Can you find each tap? Get within 2 cm to score a point.")
+        switch = link("English", "/play/tap/") if ru else link("По-русски", "/ru/play/tap/")
+        experiment = signals("tabletop").replace('id="tabletop"', f'id="tabletop" lang="{lang}" data-challenge')
+        experiment = experiment.replace('<strong>Tabletop tap</strong>', f'<span class="tap-author">{link(NAME,"/about/")}</span>')
+        if ru:
+            experiment = experiment.replace('aria-label="Tabletop tap"', 'aria-label="Удары по столешнице"').replace('aria-label="Games and experiments"', 'aria-label="Игра"')
+            experiment = re.sub(r'<p>Compare recordings.*?</p>', '<p>Для игры нужен JavaScript. <a href="https://t.me/nn_for_science/2714">Посмотреть эксперимент</a></p>', experiment)
+        source = link("Видео эксперимента", "https://t.me/nn_for_science/2714") if ru else link("How the sensors work", "/writing/localizing-a-tap/")
+        next_game = link("Сыграть мелодию", "/#echo") if ru else link("Play a melody", "/#echo")
+        follow = link("Мой канал в Telegram", TELEGRAM) if ru else link("Follow my experiments", "/feed.xml")
+        main = f"""<div class="wrap tap-page">
+<header class="tap-opening">
+{img(versioned('/assets/projects/finding-a-tap.webp'), '', 'width="104" height="104" fetchpriority="high"')}
+<h1>{title}</h1><span class="language">{switch}</span>
+<p>{description}</p></header>
+{experiment}
+<nav class="link-row tap-links" aria-label="{'Дальше' if ru else 'More experiments'}">{source}{next_game}{follow}</nav>
+</div>"""
+        page(title, route, description, main, image=versioned(f"/assets/lab/tap-{lang}.jpg"))
+
 def homepage():
     features = [
         ("two-losing-plans", "The four tests Codex was right to fail",
@@ -536,6 +581,8 @@ def homepage():
         {preview(photo,alt,project)}</a></li>"""
         for slug,title,blurb,photo,alt,project in features)
     projects = [
+        ("auto-improve", "One model rewrites a draft. Another judges both versions twice.", "auto-improve", "/writing/auto-improve/"),
+        ("Claude Note", "A searchable memory for coding sessions, synced to Obsidian.", "claude-note", "/writing/memory-engineering/"),
         ("Starling", "A shared board for Claude Code, Codex and Antigravity.", "starling", "/writing/starling-benchmarks/"),
         ("OpenPetCam", "A camera that pans around the room looking for my dog.", "OpenPetCam", "/writing/openpetcam-finds-the-dog/"),
         ("Product Demo Director", "A video editor that cuts to the rhythm of the narration.", "product-demo-director", "/writing/product-demo-director/"),
@@ -577,6 +624,7 @@ def main():
     movie = films[0]
     page("", "/", PROFILE, homepage(), script="/assets/seismogram.js")
     guide_pages()
+    tap_pages()
 
     tabs = ["All", "Engineering", "Product", "Film", "Research"]
     filters = "".join(f'<button type="button" data-topic="{topic}" aria-pressed="{str(topic == "All").lower()}">{topic}</button>' for topic in tabs)
@@ -620,7 +668,7 @@ def main():
     lab_notes = [
         ("risk-reviews", "Learning from risk reviews", "What did Stripe’s study find when a language model trained on past review decisions?", "/writing/fine-tuning-for-risk-assessment/", "Stripe study", "https://stripe.dev/blog/training-llms-for-risk-assessment"),
         ("beat2bit", "Beat2Bit", "I used my laptop’s accelerometer and gyroscope to steer a music model with my fingertips.", "/writing/beat2bit/", "Play six notes", "/writing/beat2bit/#play"),
-        ("finding-a-tap", "Finding a tap", "I pre-trained a model on simulated vibrations and fine-tuned it with taps on a stone countertop.", "/writing/localizing-a-tap/", "Try the recordings", "/#tabletop"),
+        ("finding-a-tap", "Finding a tap", "I pre-trained a model on simulated vibrations and fine-tuned it with taps on a stone countertop.", "/writing/localizing-a-tap/", "Play Hidden tap", "/play/tap/"),
         ("dog-steps", "Counting a dog’s steps", "I developed a step counter in Python and used Codex to test the firmware that reads a collar’s accelerometer.", "https://t.me/nn_for_science/2614", "Original post · Русский", "https://t.me/nn_for_science/2614"),
     ]
     notes = "".join(project_row(slug, name, desc, url, [(label, more)]) for slug, name, desc, url, label, more in lab_notes)

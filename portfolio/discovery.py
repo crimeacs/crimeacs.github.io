@@ -77,6 +77,9 @@ GUIDES = {f"/guides/{e['slug']}/":e for e in read("guides.json")}
 VIDEOS = read("videos.json")
 LANG = {k:v["language"] for k,v in ARTICLES.items() if v.get("language")}
 
+TAP_PAGES = {"/play/tap/":"en", "/ru/play/tap/":"ru"}
+LANG.update(TAP_PAGES)
+
 def indexable(url):
     return url not in SYNDICATED and url != "/404.html"
 
@@ -154,6 +157,10 @@ def metadata(route, title, desc, image, content_type):
         page.update({"@type":"ProfilePage","mainEntity":ref(PERSON)})
     elif route == "/cv/":
         page["about"] = ref(PERSON)
+    elif route in TAP_PAGES:
+        page["mainEntity"] = {"@type":"Game", "name":title, "url":absolute, "image":photo,
+                              "description":desc, "inLanguage":language, "author":ref(PERSON),
+                              "numberOfPlayers":1, "genre":"Puzzle"}
     elif route in SECTIONS:
         page.update({"@type":"CollectionPage", "mainEntity":listing(route)})
     elif route in FILMS and FILMS[route].get("video"):
