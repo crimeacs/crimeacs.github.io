@@ -1,0 +1,1258 @@
+{
+  "schema_version": 1,
+  "source_capture_cutoff": "2026-10-22T17:50:48.953Z",
+  "source_export_sha256": "70f856f52210af944e66dc0570aff5d71938fd6948b65c0afb536f6e10232ec1",
+  "selection": "Four highest-view Instagram @getsweatai deliveries with mature original48h±2h readings and average watch, selected from42 eligible deliveries. Nearest capture to48h; ties use earlier timestamp, then smaller source snapshot ID. All distribution remains unknown.",
+  "comparison": [
+    {
+      "snapshot_id": 1147,
+      "label": "Mavrodi",
+      "title": "He printed his own money. With his own face on it.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-27T23:01:14.741+00:00",
+      "captured_at": "2026-09-29T22:51:21.359495+00:00",
+      "observed_age_h": 47.83517180416667,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DdzvYMejg7b/",
+      "views": 3992,
+      "shares": 4,
+      "avg_watch_s": 35.09,
+      "duration_s": 77.88,
+      "avg_view_pct": 45.05649717514125,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 5240,
+      "label": "Elizabeth Holmes",
+      "title": "She raised $700 million on one drop of blood.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-30T16:31:32.492+00:00",
+      "captured_at": "2026-10-02T16:26:02.376236+00:00",
+      "observed_age_h": 47.90830117666667,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd6xLtujk8S/",
+      "views": 1607,
+      "shares": 1,
+      "avg_watch_s": 19.847,
+      "duration_s": 55.95,
+      "avg_view_pct": 35.47274352100089,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 4140,
+      "label": "Anthony Gignac",
+      "title": "A Saudi prince came to Miami to buy a famous hotel. Then he ordered dinner.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-29T23:02:40.58+00:00",
+      "captured_at": "2026-10-01T22:52:10.43539+00:00",
+      "observed_age_h": 47.82495983055556,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd45EdDgDc-/",
+      "views": 1421,
+      "shares": 3,
+      "avg_watch_s": 26.798,
+      "duration_s": 50.56,
+      "avg_view_pct": 53.002373417721515,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 3271,
+      "label": "Charles Ponzi",
+      "title": "He promised to double your money. With postage stamps.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-29T12:32:23.994+00:00",
+      "captured_at": "2026-10-01T12:58:10.924358+00:00",
+      "observed_age_h": 48.429702877222226,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd3w58lDT7U/",
+      "views": 1415,
+      "shares": 1,
+      "avg_watch_s": 24.61,
+      "duration_s": 44.12,
+      "avg_view_pct": 55.77969174977335,
+      "runtime_source": "post.metadata.duration_s"
+    }
+  ],
+  "sharing": {
+    "earlier": {
+      "snapshot_id": 1146,
+      "label": "He printed his own money. With his own face on it.",
+      "title": "He printed his own money. With his own face on it.",
+      "platform": "tiktok",
+      "account_handle": "sweat_ai",
+      "published_at": "2026-09-27T23:02:33.854+00:00",
+      "captured_at": "2026-09-29T22:51:19.511106+00:00",
+      "observed_age_h": 47.812682529444444,
+      "public_url": "https://www.tiktok.com/@sweat_ai/video/7690270670478937357",
+      "views": 220,
+      "shares": 1,
+      "avg_watch_s": 20.01,
+      "duration_s": 77.803,
+      "runtime_source": "snapshot.duration_s"
+    },
+    "later": {
+      "snapshot_id": 20641,
+      "label": "He printed his own money. With his own face on it.",
+      "title": "He printed his own money. With his own face on it.",
+      "platform": "tiktok",
+      "account_handle": "sweat_ai",
+      "published_at": "2026-09-27T23:02:33.854+00:00",
+      "captured_at": "2026-10-22T03:31:12.820393+00:00",
+      "observed_age_h": 580.4774906647223,
+      "public_url": "https://www.tiktok.com/@sweat_ai/video/7690270670478937357",
+      "views": 234,
+      "shares": 2,
+      "avg_watch_s": 19.96,
+      "duration_s": 77.803,
+      "runtime_source": "snapshot.duration_s"
+    },
+    "rates": {
+      "earlier_per_1000": 4.545454545454545,
+      "later_per_1000": 8.547008547008549,
+      "mixed_earlier_shares_later_views_per_1000": 4.273504273504274
+    },
+    "mixed_input_warning": "The mixed result is arithmetically computable but is not the rate from either recorded reading. It is a deliberate counterexample, not a third provider reading."
+  },
+  "zero_and_missing": {
+    "measured_zero": {
+      "snapshot_id": 11367,
+      "label": "Anna Delvey faked a sixty-million-euro fortune in Microsoft Word",
+      "title": "Anna Delvey faked a sixty-million-euro fortune in Microsoft Word",
+      "platform": "tiktok",
+      "account_handle": "sweat_ai",
+      "published_at": "2026-10-05T12:36:14.482+00:00",
+      "captured_at": "2026-10-07T11:42:54.866375+00:00",
+      "observed_age_h": 47.11121788194444,
+      "public_url": "https://www.tiktok.com/@sweat_ai/video/7693160745743174926",
+      "views": 463,
+      "shares": 0,
+      "avg_watch_s": 23.56,
+      "duration_s": 58.539,
+      "runtime_source": "snapshot.duration_s"
+    },
+    "missing": {
+      "snapshot_id": 11370,
+      "label": "Anna Delvey faked a sixty-million-euro fortune in Microsoft Word",
+      "title": "Anna Delvey faked a sixty-million-euro fortune in Microsoft Word",
+      "platform": "youtube",
+      "account_handle": "@getsweatai",
+      "published_at": "2026-10-05T12:33:11.742+00:00",
+      "captured_at": "2026-10-07T11:42:57.503968+00:00",
+      "observed_age_h": 47.16271165777778,
+      "public_url": "https://www.youtube.com/shorts/mPr55k936Zs",
+      "views": 19,
+      "shares": null,
+      "avg_watch_s": null,
+      "duration_s": null,
+      "runtime_source": "not_reported_in_snapshot"
+    },
+    "warning": "Different platform deliveries of the same Anna Delvey film. Null in stored row means unreported in that reading, not zero or proof that the provider never supports the field."
+  },
+  "retention": {
+    "snapshot_id": 17987,
+    "label": "A factory worker spent sixty years as Princess Anastasia.",
+    "title": "A factory worker spent sixty years as Princess Anastasia.",
+    "platform": "tiktok",
+    "account_handle": "sweat_ai",
+    "published_at": "2026-10-15T12:32:01.441+00:00",
+    "captured_at": "2026-10-17T12:29:52.441713+00:00",
+    "observed_age_h": 47.964166864722216,
+    "public_url": "https://www.tiktok.com/@sweat_ai/video/7696871112436862221",
+    "views": 363,
+    "shares": 1,
+    "avg_watch_s": 30.48,
+    "duration_s": 65.686,
+    "runtime_source": "snapshot.duration_s",
+    "points_seconds": [
+      {
+        "second": 0.0,
+        "keep": 1
+      },
+      {
+        "second": 1.0,
+        "keep": 0.91
+      },
+      {
+        "second": 2.0,
+        "keep": 0.73
+      },
+      {
+        "second": 3.0,
+        "keep": 0.69
+      },
+      {
+        "second": 4.0,
+        "keep": 0.65
+      },
+      {
+        "second": 5.0,
+        "keep": 0.61
+      },
+      {
+        "second": 6.0,
+        "keep": 0.57
+      },
+      {
+        "second": 7.0,
+        "keep": 0.55
+      },
+      {
+        "second": 8.0,
+        "keep": 0.51
+      },
+      {
+        "second": 9.0,
+        "keep": 0.49
+      },
+      {
+        "second": 10.0,
+        "keep": 0.48
+      },
+      {
+        "second": 11.0,
+        "keep": 0.46
+      },
+      {
+        "second": 12.0,
+        "keep": 0.46
+      },
+      {
+        "second": 12.999999999999998,
+        "keep": 0.46
+      },
+      {
+        "second": 14.0,
+        "keep": 0.45
+      },
+      {
+        "second": 15.0,
+        "keep": 0.44
+      },
+      {
+        "second": 16.0,
+        "keep": 0.44
+      },
+      {
+        "second": 17.0,
+        "keep": 0.43
+      },
+      {
+        "second": 18.0,
+        "keep": 0.43
+      },
+      {
+        "second": 19.0,
+        "keep": 0.42
+      },
+      {
+        "second": 20.0,
+        "keep": 0.42
+      },
+      {
+        "second": 21.0,
+        "keep": 0.41
+      },
+      {
+        "second": 22.0,
+        "keep": 0.41
+      },
+      {
+        "second": 23.0,
+        "keep": 0.41
+      },
+      {
+        "second": 24.0,
+        "keep": 0.41
+      },
+      {
+        "second": 25.0,
+        "keep": 0.41
+      },
+      {
+        "second": 25.999999999999996,
+        "keep": 0.4
+      },
+      {
+        "second": 27.0,
+        "keep": 0.4
+      },
+      {
+        "second": 28.0,
+        "keep": 0.4
+      },
+      {
+        "second": 29.0,
+        "keep": 0.4
+      },
+      {
+        "second": 30.0,
+        "keep": 0.39
+      },
+      {
+        "second": 31.0,
+        "keep": 0.39
+      },
+      {
+        "second": 32.0,
+        "keep": 0.38
+      },
+      {
+        "second": 33.0,
+        "keep": 0.38
+      },
+      {
+        "second": 34.0,
+        "keep": 0.37
+      },
+      {
+        "second": 35.0,
+        "keep": 0.37
+      },
+      {
+        "second": 36.0,
+        "keep": 0.36
+      },
+      {
+        "second": 37.0,
+        "keep": 0.36
+      },
+      {
+        "second": 38.0,
+        "keep": 0.36
+      },
+      {
+        "second": 39.0,
+        "keep": 0.36
+      },
+      {
+        "second": 40.0,
+        "keep": 0.35
+      },
+      {
+        "second": 41.0,
+        "keep": 0.35
+      },
+      {
+        "second": 42.0,
+        "keep": 0.35
+      },
+      {
+        "second": 43.0,
+        "keep": 0.35
+      },
+      {
+        "second": 44.0,
+        "keep": 0.34
+      },
+      {
+        "second": 45.0,
+        "keep": 0.34
+      },
+      {
+        "second": 46.0,
+        "keep": 0.34
+      },
+      {
+        "second": 47.0,
+        "keep": 0.34
+      },
+      {
+        "second": 48.0,
+        "keep": 0.34
+      },
+      {
+        "second": 49.0,
+        "keep": 0.34
+      },
+      {
+        "second": 50.0,
+        "keep": 0.33
+      },
+      {
+        "second": 50.99999999999999,
+        "keep": 0.33
+      },
+      {
+        "second": 51.99999999999999,
+        "keep": 0.33
+      },
+      {
+        "second": 53.00000000000001,
+        "keep": 0.32
+      },
+      {
+        "second": 54.0,
+        "keep": 0.32
+      },
+      {
+        "second": 55.0,
+        "keep": 0.32
+      },
+      {
+        "second": 56.0,
+        "keep": 0.31
+      },
+      {
+        "second": 57.0,
+        "keep": 0.31
+      },
+      {
+        "second": 58.0,
+        "keep": 0.31
+      },
+      {
+        "second": 59.0,
+        "keep": 0.3
+      },
+      {
+        "second": 60.0,
+        "keep": 0.26
+      },
+      {
+        "second": 61.0,
+        "keep": 0.21
+      },
+      {
+        "second": 62.0,
+        "keep": 0.15
+      },
+      {
+        "second": 63.0,
+        "keep": 0.14
+      },
+      {
+        "second": 64.0,
+        "keep": 0.13
+      },
+      {
+        "second": 65.0,
+        "keep": 0.12
+      }
+    ],
+    "curve_sample_size": null,
+    "completion_rate": 0.1253,
+    "warning": "Provider-reported retention, normalized t converted using duration from same row. Do not assume the 363 view counter is the curve sample size; no denominator is supplied. No edit/cause recommendation follows from this curve."
+  },
+  "comparison_cohort": [
+    {
+      "snapshot_id": 1147,
+      "label": "Mavrodi",
+      "title": "He printed his own money. With his own face on it.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-27T23:01:14.741+00:00",
+      "captured_at": "2026-09-29T22:51:21.359495+00:00",
+      "observed_age_h": 47.83517180416667,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DdzvYMejg7b/",
+      "views": 3992,
+      "shares": 4,
+      "avg_watch_s": 35.09,
+      "duration_s": 77.88,
+      "avg_view_pct": 45.05649717514125,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 5240,
+      "label": "Elizabeth Holmes",
+      "title": "She raised $700 million on one drop of blood.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-30T16:31:32.492+00:00",
+      "captured_at": "2026-10-02T16:26:02.376236+00:00",
+      "observed_age_h": 47.90830117666667,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd6xLtujk8S/",
+      "views": 1607,
+      "shares": 1,
+      "avg_watch_s": 19.847,
+      "duration_s": 55.95,
+      "avg_view_pct": 35.47274352100089,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 4140,
+      "label": "Anthony Gignac",
+      "title": "A Saudi prince came to Miami to buy a famous hotel. Then he ordered dinner.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-29T23:02:40.58+00:00",
+      "captured_at": "2026-10-01T22:52:10.43539+00:00",
+      "observed_age_h": 47.82495983055556,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd45EdDgDc-/",
+      "views": 1421,
+      "shares": 3,
+      "avg_watch_s": 26.798,
+      "duration_s": 50.56,
+      "avg_view_pct": 53.002373417721515,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 3271,
+      "label": "Charles Ponzi",
+      "title": "He promised to double your money. With postage stamps.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-29T12:32:23.994+00:00",
+      "captured_at": "2026-10-01T12:58:10.924358+00:00",
+      "observed_age_h": 48.429702877222226,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd3w58lDT7U/",
+      "views": 1415,
+      "shares": 1,
+      "avg_watch_s": 24.61,
+      "duration_s": 44.12,
+      "avg_view_pct": 55.77969174977335,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 16110,
+      "label": "The fake Piltdown skull fooled science for forty years.",
+      "title": "The fake Piltdown skull fooled science for forty years.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-13T12:31:41.099+00:00",
+      "captured_at": "2026-10-15T12:09:17.148981+00:00",
+      "observed_age_h": 47.626680550277776,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Deb0DL6lREz/",
+      "views": 1402,
+      "shares": 0,
+      "avg_watch_s": 20.609,
+      "duration_s": 53.766667,
+      "avg_view_pct": 38.33043993595512,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 20378,
+      "label": "Thousands paid P.T. Barnum to see a real mermaid.",
+      "title": "Thousands paid P.T. Barnum to see a real mermaid.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-19T23:02:13.588+00:00",
+      "captured_at": "2026-10-21T22:31:19.730321+00:00",
+      "observed_age_h": 47.48503953361111,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DesY7eajZtr/",
+      "views": 1399,
+      "shares": 0,
+      "avg_watch_s": 24.455,
+      "duration_s": 43.008,
+      "avg_view_pct": 56.86151413690476,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 1777,
+      "label": "The Big Bull paid with paper. Nobody checked the paper.",
+      "title": "The Big Bull paid with paper. Nobody checked the paper.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-28T12:32:45.748+00:00",
+      "captured_at": "2026-09-30T11:27:50.112401+00:00",
+      "observed_age_h": 46.91787900027778,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd1MIdXjVT5/",
+      "views": 1216,
+      "shares": 0,
+      "avg_watch_s": 22.119,
+      "duration_s": 80.06,
+      "avg_view_pct": 27.6280289782663,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 14026,
+      "label": "These puppets have a $0 GPU bill.",
+      "title": "These puppets have a $0 GPU bill.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-09T22:57:05.802+00:00",
+      "captured_at": "2026-10-11T22:27:09.238076+00:00",
+      "observed_age_h": 47.50095446555556,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeSod9QjVU3/",
+      "views": 1199,
+      "shares": 1,
+      "avg_watch_s": 8.343,
+      "duration_s": 48.64,
+      "avg_view_pct": 17.152549342105264,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 4936,
+      "label": "He told Phoenix he owned it. The railroad paid him.",
+      "title": "He told Phoenix he owned it. The railroad paid him.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-30T12:31:07.768+00:00",
+      "captured_at": "2026-10-02T11:28:44.296361+00:00",
+      "observed_age_h": 46.96014676694445,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd6VpzajiaI/",
+      "views": 1010,
+      "shares": 0,
+      "avg_watch_s": 19.808,
+      "duration_s": 61.46,
+      "avg_view_pct": 32.22909209241783,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 17986,
+      "label": "A factory worker spent sixty years as Princess Anastasia.",
+      "title": "A factory worker spent sixty years as Princess Anastasia.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-15T12:33:00.982+00:00",
+      "captured_at": "2026-10-17T12:29:51.98262+00:00",
+      "observed_age_h": 47.94750017222223,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Deg9yGMnIZb/",
+      "views": 931,
+      "shares": 1,
+      "avg_watch_s": 36.502,
+      "duration_s": 65.685,
+      "avg_view_pct": 55.57128720408008,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 20860,
+      "label": "The Loch Ness Monster photo fooled millions for sixty years.",
+      "title": "The Loch Ness Monster photo fooled millions for sixty years.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-20T12:31:25.772+00:00",
+      "captured_at": "2026-10-22T12:13:55.968148+00:00",
+      "observed_age_h": 47.70838781888889,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Det1ljJD0Yy/",
+      "views": 480,
+      "shares": 0,
+      "avg_watch_s": 16.607,
+      "duration_s": 45.6,
+      "avg_view_pct": 36.4188596491228,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 835,
+      "label": "The man who sold the Eiffel Tower. Twice.",
+      "title": "The man who sold the Eiffel Tower. Twice.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-27T16:03:19+00:00",
+      "captured_at": "2026-09-29T16:21:41.261638+00:00",
+      "observed_age_h": 48.306183788333335,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Ddy_gzdFXLU/",
+      "views": 422,
+      "shares": 0,
+      "avg_watch_s": 18.417,
+      "duration_s": 79.7,
+      "avg_view_pct": 23.107904642409036,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 9385,
+      "label": "Joan of Arc was burned alive. Five years later, she showed up to party",
+      "title": "Joan of Arc was burned alive. Five years later, she showed up to party",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-03T23:05:05.217+00:00",
+      "captured_at": "2026-10-05T22:53:56.711035+00:00",
+      "observed_age_h": 47.814303898611115,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeDMliUlKHA/",
+      "views": 391,
+      "shares": 0,
+      "avg_watch_s": 22.001,
+      "duration_s": 47.552,
+      "avg_view_pct": 46.26724427994617,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 19842,
+      "label": "Enron filled a whole trading floor with fake traders.",
+      "title": "Enron filled a whole trading floor with fake traders.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-19T16:31:30.494+00:00",
+      "captured_at": "2026-10-21T16:31:13.074885+00:00",
+      "observed_age_h": 47.99516135694444,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DersRWXAcHp/",
+      "views": 369,
+      "shares": 0,
+      "avg_watch_s": 17.064,
+      "duration_s": 46.357,
+      "avg_view_pct": 36.80997476109326,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 12548,
+      "label": "Ivan the Terrible's son was murdered at eight. Years later, he came back",
+      "title": "Ivan the Terrible's son was murdered at eight. Years later, he came back",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-06T22:44:50.792+00:00",
+      "captured_at": "2026-10-08T22:25:11.129281+00:00",
+      "observed_age_h": 47.672315911388885,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeK4p8rD3_I/",
+      "views": 314,
+      "shares": 0,
+      "avg_watch_s": 16.807,
+      "duration_s": 52.757,
+      "avg_view_pct": 31.857383854275263,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 15653,
+      "label": "Shkreli paid two million for one album. The government took it",
+      "title": "Shkreli paid two million for one album. The government took it",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-12T19:56:47.862+00:00",
+      "captured_at": "2026-10-14T20:29:02.579345+00:00",
+      "observed_age_h": 48.53742148472222,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeaCKQ2CY3V/",
+      "views": 304,
+      "shares": 0,
+      "avg_watch_s": 21.492,
+      "duration_s": 52.437,
+      "avg_view_pct": 40.98632644888151,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 6070,
+      "label": "Sam disappeared at his desk. Nobody noticed until five.",
+      "title": "Sam disappeared at his desk. Nobody noticed until five.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-01T12:31:37.844+00:00",
+      "captured_at": "2026-10-03T12:22:47.356751+00:00",
+      "observed_age_h": 47.852642430833335,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd86hEcCvB5/",
+      "views": 242,
+      "shares": 0,
+      "avg_watch_s": 9.422,
+      "duration_s": 40.98,
+      "avg_view_pct": 22.991703269887754,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 11368,
+      "label": "Anna Delvey faked a sixty-million-euro fortune in Microsoft Word",
+      "title": "Anna Delvey faked a sixty-million-euro fortune in Microsoft Word",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-05T12:35:13.732+00:00",
+      "captured_at": "2026-10-07T11:42:56.371695+00:00",
+      "observed_age_h": 47.128511026388885,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeHOEtyjwKU/",
+      "views": 231,
+      "shares": 0,
+      "avg_watch_s": 19.661,
+      "duration_s": 58.538,
+      "avg_view_pct": 33.586729987358645,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 18536,
+      "label": "George Hull buried a giant and waited for paying customers.",
+      "title": "George Hull buried a giant and waited for paying customers.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-17T12:31:39.884+00:00",
+      "captured_at": "2026-10-19T12:30:07.118306+00:00",
+      "observed_age_h": 47.974231751666665,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DemHO1FClnb/",
+      "views": 210,
+      "shares": 0,
+      "avg_watch_s": 13.691,
+      "duration_s": 36.633008,
+      "avg_view_pct": 37.373398329724935,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 21013,
+      "label": "The Hitler Diaries were written decades after Hitler died.",
+      "title": "The Hitler Diaries were written decades after Hitler died.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-20T16:31:25.969+00:00",
+      "captured_at": "2026-10-22T15:53:59.264641+00:00",
+      "observed_age_h": 47.375915455833336,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeuRDjKjdtA/",
+      "views": 209,
+      "shares": 0,
+      "avg_watch_s": 12.942,
+      "duration_s": 60.916667,
+      "avg_view_pct": 21.245417120408117,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 13318,
+      "label": "A reporter blamed a cow for burning Chicago. He made it up",
+      "title": "A reporter blamed a cow for burning Chicago. He made it up",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-08T13:01:54.033+00:00",
+      "captured_at": "2026-10-10T12:38:39.735767+00:00",
+      "observed_age_h": 47.61269521305556,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeO_iZxG666/",
+      "views": 203,
+      "shares": 0,
+      "avg_watch_s": 16.01,
+      "duration_s": 53.866667,
+      "avg_view_pct": 29.721534469544963,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 14790,
+      "label": "Charles Ponzi paid fifty percent profit in just forty-five days.",
+      "title": "Charles Ponzi paid fifty percent profit in just forty-five days.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-11T13:00:12.788+00:00",
+      "captured_at": "2026-10-13T12:57:59.167258+00:00",
+      "observed_age_h": 47.96288312722222,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeWtuSIn9Wk/",
+      "views": 200,
+      "shares": 0,
+      "avg_watch_s": 9.699,
+      "duration_s": 36.074,
+      "avg_view_pct": 26.886400177413094,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 7976,
+      "label": "She paid the real invoice to the wrong person.",
+      "title": "She paid the real invoice to the wrong person.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-02T23:01:04.261+00:00",
+      "captured_at": "2026-10-04T22:53:24.977289+00:00",
+      "observed_age_h": 47.87242119138889,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeAnVp6gl8n/",
+      "views": 198,
+      "shares": 0,
+      "avg_watch_s": 9.595,
+      "duration_s": 44.629,
+      "avg_view_pct": 21.49947343655471,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 14595,
+      "label": "Sergei Mavrodi printed tickets with his own face.",
+      "title": "Sergei Mavrodi printed tickets with his own face.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-10T23:01:02.795+00:00",
+      "captured_at": "2026-10-12T22:57:38.92333+00:00",
+      "observed_age_h": 47.943368980555555,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeVNqSUiXSb/",
+      "views": 191,
+      "shares": 0,
+      "avg_watch_s": 13.348,
+      "duration_s": 37.966667,
+      "avg_view_pct": 35.15715509080636,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 6982,
+      "label": "Sam's alert went off in the middle of his birthday candles.",
+      "title": "Sam's alert went off in the middle of his birthday candles.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-01T23:01:28.261+00:00",
+      "captured_at": "2026-10-03T22:54:39.298614+00:00",
+      "observed_age_h": 47.88639933722222,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd-ClTTDUuj/",
+      "views": 191,
+      "shares": 0,
+      "avg_watch_s": 7.653,
+      "duration_s": 31.424,
+      "avg_view_pct": 24.35399694501018,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 9883,
+      "label": "The Tinder Swindler flew his first date to another country on a private jet",
+      "title": "The Tinder Swindler flew his first date to another country on a private jet",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-04T12:35:07.094+00:00",
+      "captured_at": "2026-10-06T12:27:08.167507+00:00",
+      "observed_age_h": 47.86696486305556,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeEpSoZEbJF/",
+      "views": 189,
+      "shares": 0,
+      "avg_watch_s": 34.044,
+      "duration_s": 42.933333,
+      "avg_view_pct": 79.29503167154527,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 10642,
+      "label": "Fyre Festival sold a luxury island with supermodels. Dinner was a cheese sandwich in a foam box",
+      "title": "Fyre Festival sold a luxury island with supermodels. Dinner was a cheese sandwich in a foam box",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-04T23:15:14.753+00:00",
+      "captured_at": "2026-10-06T23:24:40.056146+00:00",
+      "observed_age_h": 48.157028651666664,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeFyi96Ev2P/",
+      "views": 182,
+      "shares": 0,
+      "avg_watch_s": 20.446,
+      "duration_s": 58.602,
+      "avg_view_pct": 34.88959421180165,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 11796,
+      "label": "Sweat AI: the back office, supercharged",
+      "title": "Sweat AI: the back office, supercharged",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-05T22:08:12.754+00:00",
+      "captured_at": "2026-10-07T21:54:51.94231+00:00",
+      "observed_age_h": 47.777552308333334,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeIPp5lD861/",
+      "views": 179,
+      "shares": 0,
+      "avg_watch_s": 6.23,
+      "duration_s": 35.669,
+      "avg_view_pct": 17.466147074490458,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 17649,
+      "label": "Milli Vanilli won a Grammy. They never sang on their records.",
+      "title": "Milli Vanilli won a Grammy. They never sang on their records.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-14T16:31:13.333+00:00",
+      "captured_at": "2026-10-16T16:11:22.22334+00:00",
+      "observed_age_h": 47.66913620555556,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dee0QcsDGBO/",
+      "views": 170,
+      "shares": 0,
+      "avg_watch_s": 15.88,
+      "duration_s": 52.394,
+      "avg_view_pct": 30.308813986334314,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 8407,
+      "label": "She opened one company and found another company inside.",
+      "title": "She opened one company and found another company inside.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-03T12:31:20.727+00:00",
+      "captured_at": "2026-10-05T12:15:17.939079+00:00",
+      "observed_age_h": 47.73255891083333,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeCEGbwCIaT/",
+      "views": 161,
+      "shares": 0,
+      "avg_watch_s": 6.67,
+      "duration_s": 44.757,
+      "avg_view_pct": 14.90269678486047,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 18053,
+      "label": "Frank Abagnale said he posed as a Pan Am pilot as a teenager.",
+      "title": "Frank Abagnale said he posed as a Pan Am pilot as a teenager.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-15T16:31:11.051+00:00",
+      "captured_at": "2026-10-17T16:29:54.179148+00:00",
+      "observed_age_h": 47.97864670777778,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DehZDN_DfBC/",
+      "views": 160,
+      "shares": 0,
+      "avg_watch_s": 14.521,
+      "duration_s": 56.266667,
+      "avg_view_pct": 25.807464302088484,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 2756,
+      "label": "The biggest fund in America was checked by one man. In a strip mall.",
+      "title": "The biggest fund in America was checked by one man. In a strip mall.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-28T23:01:21.217+00:00",
+      "captured_at": "2026-09-30T22:51:44.339072+00:00",
+      "observed_age_h": 47.83975613111111,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd2ULvMkqGR/",
+      "views": 155,
+      "shares": 0,
+      "avg_watch_s": 12.325,
+      "duration_s": 43.19,
+      "avg_view_pct": 28.536698309793934,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 5556,
+      "label": "He entered the British Open with a library book and half a set of clubs.",
+      "title": "He entered the British Open with a library book and half a set of clubs.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-09-30T23:01:16.087+00:00",
+      "captured_at": "2026-10-02T22:22:30.312702+00:00",
+      "observed_age_h": 47.353951583888886,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd7dxI9De4P/",
+      "views": 154,
+      "shares": 0,
+      "avg_watch_s": 10.806,
+      "duration_s": 53.48,
+      "avg_view_pct": 20.205684367988034,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 6634,
+      "label": "They sent Sam a pizza menu for proof of address.",
+      "title": "They sent Sam a pizza menu for proof of address.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-01T16:31:17.008+00:00",
+      "captured_at": "2026-10-03T16:33:44.819908+00:00",
+      "observed_age_h": 48.04105886333333,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd9V8MsD-oA/",
+      "views": 153,
+      "shares": 0,
+      "avg_watch_s": 9.081,
+      "duration_s": 34.048,
+      "avg_view_pct": 26.67117011278195,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 7330,
+      "label": "He borrowed Mia’s name and kept the money.",
+      "title": "He borrowed Mia’s name and kept the money.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-02T12:32:16.008+00:00",
+      "captured_at": "2026-10-04T11:53:10.942599+00:00",
+      "observed_age_h": 47.34859294416667,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dd_fWf8AN7U/",
+      "views": 148,
+      "shares": 0,
+      "avg_watch_s": 6.484,
+      "duration_s": 41.792,
+      "avg_view_pct": 15.514931087289433,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 17422,
+      "label": "Sam Bankman-Fried slept on a beanbag beside an $8 billion hole.",
+      "title": "Sam Bankman-Fried slept on a beanbag beside an $8 billion hole.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-14T12:31:50.772+00:00",
+      "captured_at": "2026-10-16T11:59:26.821413+00:00",
+      "observed_age_h": 47.460013725833335,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeeY3eRDQO5/",
+      "views": 140,
+      "shares": 0,
+      "avg_watch_s": 15.97,
+      "duration_s": 73.002,
+      "avg_view_pct": 21.876112983205942,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 12996,
+      "label": "George Parker sold the Brooklyn Bridge. Again and again.",
+      "title": "George Parker sold the Brooklyn Bridge. Again and again.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-07T21:50:52.487+00:00",
+      "captured_at": "2026-10-09T20:55:35.248998+00:00",
+      "observed_age_h": 47.078544999444446,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeNXR9BiJRG/",
+      "views": 139,
+      "shares": 0,
+      "avg_watch_s": 13.725,
+      "duration_s": 55.658,
+      "avg_view_pct": 24.659527830680226,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 12855,
+      "label": "Edgar Allan Poe got a New York newspaper to print that a balloon crossed the Atlantic in three days",
+      "title": "Edgar Allan Poe got a New York newspaper to print that a balloon crossed the Atlantic in three days",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-07T12:26:02.743+00:00",
+      "captured_at": "2026-10-09T12:43:12.954568+00:00",
+      "observed_age_h": 48.28616988,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeMWli9jkXb/",
+      "views": 131,
+      "shares": 0,
+      "avg_watch_s": 12.684,
+      "duration_s": 48.96,
+      "avg_view_pct": 25.906862745098035,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 16315,
+      "label": "Hermann Göring traded 137 paintings for one fake Vermeer.",
+      "title": "Hermann Göring traded 137 paintings for one fake Vermeer.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-13T16:32:57.756+00:00",
+      "captured_at": "2026-10-15T16:29:14.013187+00:00",
+      "observed_age_h": 47.93784921861111,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DecPmR-Coma/",
+      "views": 55,
+      "shares": 0,
+      "avg_watch_s": 12.518,
+      "duration_s": 65.856,
+      "avg_view_pct": 19.008138969873666,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 12224,
+      "label": "Let us sweat for you",
+      "title": "Let us sweat for you",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-06T12:54:39.035+00:00",
+      "captured_at": "2026-10-08T12:25:04.501613+00:00",
+      "observed_age_h": 47.50707405916667,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/DeJ1JUelYw3/",
+      "views": 53,
+      "shares": 0,
+      "avg_watch_s": 5.294,
+      "duration_s": 30.8,
+      "avg_view_pct": 17.188311688311686,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 16881,
+      "label": "King George's surgeon believed a woman gave birth to rabbits.",
+      "title": "King George's surgeon believed a woman gave birth to rabbits.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-13T23:01:47.799+00:00",
+      "captured_at": "2026-10-15T22:11:12.094783+00:00",
+      "observed_age_h": 47.156748828611114,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Dec8J_sDMZc/",
+      "views": 49,
+      "shares": 0,
+      "avg_watch_s": 27.372,
+      "duration_s": 60.352,
+      "avg_view_pct": 45.353923647932135,
+      "runtime_source": "post.metadata.duration_s"
+    },
+    {
+      "snapshot_id": 17806,
+      "label": "Howard Hughes's autobiography was written by a man he never met.",
+      "title": "Howard Hughes's autobiography was written by a man he never met.",
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "published_at": "2026-10-14T23:02:11.982+00:00",
+      "captured_at": "2026-10-16T22:29:34.965157+00:00",
+      "observed_age_h": 47.45638421027778,
+      "checkpoint_h": 48,
+      "public_url": "https://www.instagram.com/reel/Defg_-sj699/",
+      "views": 33,
+      "shares": 0,
+      "avg_watch_s": 11.532,
+      "duration_s": 69.909,
+      "avg_view_pct": 16.49573016349826,
+      "runtime_source": "post.metadata.duration_s"
+    }
+  ],
+  "cohort_count": 42,
+  "checkpoint": {
+    "target_age_h": 48,
+    "tolerance_h": 2,
+    "accepted_observed_age_h": [
+      46,
+      50
+    ],
+    "maturity_rule": "Publication plus 48 hours must be at or before the frozen source cutoff.",
+    "capture_selection": "Nearest original capture to 48 hours; ties use earlier capture time, then smaller numeric source snapshot ID.",
+    "comparison_scope": {
+      "platform": "instagram",
+      "account_handle": "getsweatai",
+      "unit": "One published platform delivery with an observed checkpoint, non-null views and average watch.",
+      "top_n": 4,
+      "rank_by": "views descending; private source target ID breaks ties. No views tie affects the selected four or its boundary."
+    },
+    "publication_range": {
+      "first": "2026-09-27T16:03:19+00:00",
+      "last": "2026-10-20T16:31:25.969+00:00"
+    }
+  },
+  "source": {
+    "kind": "Frozen first-party social metrics export",
+    "cutoff": "2026-10-22T17:50:48.953Z",
+    "gzip_sha256": "70f856f52210af944e66dc0570aff5d71938fd6948b65c0afb536f6e10232ec1",
+    "checkpoint_input_sha256": "e381d143df121b54163c36af1caf5af950f114b5674ac237d4019d71ff82afcd",
+    "verification": "All 42 comparison checkpoint rows, the four selected rows, sharing/zero/missing examples and all 66 retention points reconciled to source rows.",
+    "public_row_fields": [
+      "snapshot_id",
+      "label",
+      "title",
+      "platform",
+      "account_handle",
+      "published_at",
+      "captured_at",
+      "observed_age_h",
+      "checkpoint_h",
+      "public_url",
+      "views",
+      "shares",
+      "avg_watch_s",
+      "duration_s",
+      "avg_view_pct",
+      "runtime_source"
+    ],
+    "redactions": "No organization, account, post, target or release UUIDs; raw provider response bodies, private paths and URL queries omitted. Original numeric snapshot IDs retained for traceability."
+  },
+  "limitations": [
+    "This is a frozen export at the stated cutoff, not live data.",
+    "The comparison is one Instagram account at approximately the same publication age, not a cross-platform audience comparison.",
+    "The four films are selected by views from the 42 eligible rows. Differences among these four are descriptive and do not generalize automatically to the full cohort.",
+    "Distribution is unknown; these rows are not established as organic or comparable in paid exposure.",
+    "Views are counters, not unique people.",
+    "Average watch divided by runtime is a ratio of aggregates; it is not the completed-plays rate. Comparison runtimes use post metadata because these source snapshots do not report runtime.",
+    "Capture age is the time the metric was read, not a provider reporting-data-through guarantee.",
+    "The retention curve sample size is not supplied; its view counter must not be substituted as the denominator. No causal editing recommendation or significance claim follows from one curve.",
+    "The two sharing readings have different timestamps. The deliberately mixed result is a counterexample, not a third source reading.",
+    "Zero shares and missing shares remain distinct; the zero/missing example uses different platform deliveries of one film."
+  ]
+}

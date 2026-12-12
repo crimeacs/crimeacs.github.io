@@ -1,0 +1,63 @@
+{
+  "schema": "software-design-exercise-checks/v1",
+  "cases": [
+    {
+      "film": "demo-film-01",
+      "check": "average-runtime-watched-percent",
+      "inputs": [
+        14.4,
+        52
+      ],
+      "expectedDisplay": "27.7%"
+    },
+    {
+      "film": "demo-film-01",
+      "check": "shares-per-1000-paired-views",
+      "inputs": [
+        3,
+        1440
+      ],
+      "expectedDisplay": "2.08",
+      "latestViewsNotUsed": 1600
+    },
+    {
+      "film": "demo-film-01",
+      "check": "signed-counter-change",
+      "inputs": [
+        1440,
+        1438
+      ],
+      "expectedDisplay": "−2"
+    },
+    {
+      "film": "demo-film-01",
+      "check": "retention-at-4-seconds",
+      "expectedDisplay": "53%"
+    },
+    {
+      "film": "demo-film-02",
+      "check": "zero-view-rate",
+      "expectedDisplay": "Undefined"
+    },
+    {
+      "film": "demo-film-03",
+      "check": "missing-shares",
+      "expectedDisplay": "Not reported"
+    },
+    {
+      "film": "demo-film-04",
+      "check": "unsupported-completion",
+      "expectedDisplay": "Unsupported"
+    },
+    {
+      "film": "demo-film-05",
+      "check": "checkpoint",
+      "expectedDisplay": "Pending"
+    },
+    {
+      "film": "demo-film-07",
+      "check": "reported-zero-share-rate",
+      "expectedDisplay": "0.00"
+    }
+  ]
+}

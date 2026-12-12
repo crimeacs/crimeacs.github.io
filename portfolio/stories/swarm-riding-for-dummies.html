@@ -1,0 +1,47 @@
+<p>You've seen this. The agent says it's done. The tests pass. Then you run the thing yourself, and it doesn't work.</p>
+<p>Look closer and the reason is almost funny. The agent wrote the code. Then it wrote the tests.</p>
+<p>Of course the code is right. It wrote it. It was marking its own homework.</p>
+<p>The fix everyone reaches for is a second agent. One writes, the other checks. This works.</p>
+<p>In our own swarms, about one review in three sent the work back. Some of the bugs they caught had passed every
+test the author ran.</p>
+<figure class="piece " id="film-starling-launch"><video controls playsinline preload="none" poster="/assets/journal/starling-launch.jpg" aria-label="The original 18-second board animation from the launch post. This is a scripted replay." src="/assets/journal/starling-launch.mp4"></video><figcaption>The original 18-second board animation from the launch post. This is a scripted replay.</figcaption></figure>
+<p>So you add a third agent, and a fourth. You put them all in one chat so they can help each other. And then
+something odd happens. They start to agree.</p>
+<p>Agents are agreeable. One posts a plausible idea. The others read it. Now it's everyone's idea.</p>
+<p>One study measured this. When agents read each other's work at every step, the pairs that settled on the same
+wrong answer went from 11% to 33%.</p>
+<p>You wanted five opinions. You got one opinion, five times.</p>
+<p>So a swarm can fail in two opposite ways. Keep the agents apart and nobody builds on anybody. Put them together
+too soon and they all make the same mistake.</p>
+<p>The way we run one fits in two sentences:</p>
+<blockquote>
+<p><strong>Let agents try things their own way. When one figures something out, help the others build on it.</strong></p>
+</blockquote>
+<p>The first sentence says leave them alone. The second says don't. The skill is knowing when to switch. That's
+riding a swarm.</p>
+<p>In practice it goes like this. Everyone drafts alone first. No peeking. Then they compare.</p>
+<p>And when one of them finds something, it doesn't announce a conclusion. It hands over the thing itself: here's a
+test, it fails, try it.</p>
+<p>You can't run an opinion. You can run a test.</p>
+<p>Here's what that looked like in one small race we ran.</p>
+<p>We gave three agents the same puzzle, each on its own. Make a program finish in as few machine cycles as you can,
+in fifteen minutes.</p>
+<p>The best got down to 1,304 and stopped. The other two stopped a little behind it.</p>
+<p>You'd think three tries land in three different places. They landed in almost the same spot.</p>
+<p>Then we tried teams. In a swarm, three agents began with three different designs. One of them merged the parts
+that fit, and a judge that had built none of it checked the result.</p>
+<p>They finished well below where the solo agents got stuck. So did a single agent that sent out two helpers. It
+reached 1,124.</p>
+<p>More tries didn't help. Different ideas, combined, did. We ran each team once, so call that a hint.</p>
+<p>Now the part that's less flattering to us. The swarm and the agent with helpers tied. And the helpers did it on a
+little over half the tokens.</p>
+<p>That stung. It's also the useful part. If the whole job is one file with a fast test, you don't need a swarm.</p>
+<p>So when is one agent enough? When the job fits in its head and you can check the answer yourself in a minute. Then
+use one, and stop reading here.</p>
+<p>We think a swarm pays for itself in two cases. The work sprawls across branches and tools. Or passing the tests
+doesn't mean it works. We haven't measured that yet.</p>
+<p>And the agent that tells you it's done? Don't take its word. Ask one that didn't write the code.</p>
+<p>Starling is our open-source setup for doing this: <a href="https://github.com/crimeacs/starling">https://github.com/crimeacs/starling</a></p>
+<p>Run <code>./starling demo</code> to watch a scripted swarm replay on its board. No login needed.</p>
+<p>The studies, the numbers and the fine print are in
+<a href="/writing/swarm-riding-for-dummies-deep-dive/">the full essay and sources</a>.</p><section class="original" id="post-2757"><h2>The launch post</h2><p class="caption"><a href="https://t.me/nn_for_science/2757">AI для Всех · 7 December 2026</a> · Русский</p><div lang="ru"><b>Swarm Riding for Dummies</b><br/><br/>В ИИ есть один цикл, который достоверно повторяется из года в год. То что будоражит людей, которые активно следят за повесткой летом,  активно обсуждается с семьей на день благодарения. К рождественским праздникам у большинства наконец то появляется время попробовать, и к следующей весне это уже mainstream и все так делают. <br/><br/>В этом году - это рои агентов. Вы слышали про них в контексте взлома Hugging Face и решения гипотезы Римана. По достоверным источникам, лабы гоняют рои в 10000+ агентов.<br/><br/>Простым смертным такие рои пока не по карману, но у меня есть решение: <b>проект Скворец (Starling)</b>. Это новый тип взаимодействия с агентами, который позволяет «запрячь в упряжку» Claude Code, Codex и Antigravity, что бы они работали над одной целью. <br/><br/>Я проектировал эту систему исходя из самой свежей литературы (например <a href="https://agent-sciences.org/blog/ams/">agentic management science</a>). Это супер интересное направление, у верен что мы обнаружим законы масштабирования роев, эффективные способы обмена информацией и еще много чего. <br/><br/>Из того что я заметил, рои работают намного дольше и глубже чем одиночные агенты, и очень четко наблюдается эффект амальгамации агентов (когда разнообразие мнений помогает не застрять в локальном минимуме). <br/><br/>Сделал гит - садись и езжай верхом, мой начинающий Swarm Rider! <br/><br/><a href="https://github.com/crimeacs/starling">https://github.com/crimeacs/starling</a></div></section>

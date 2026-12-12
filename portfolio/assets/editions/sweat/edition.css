@@ -1,0 +1,29 @@
+.edition-nav {
+  align-items: baseline;
+  border-bottom: 1px solid var(--line, #dedbd8);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: .825rem;
+  gap: .4rem 1.25rem;
+  line-height: 1.45;
+  margin: 0 0 1.25rem;
+  padding: .7rem 0 .85rem;
+}
+.edition-nav a {
+  color: inherit;
+  padding-block: .18rem;
+  text-decoration: none;
+}
+.edition-nav a:first-child {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.edition-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.edition-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .22em;
+}

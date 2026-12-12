@@ -1,0 +1,35 @@
+<p><small>Originally published in Russian on <a href="https://t.me/nn_for_science/2656">AI для Всех</a> on May 4, 2026. The launch site has since been retired.</small></p>
+<figure>
+<video controls playsinline preload="none" width="1920" height="1080" style="width:100%;height:auto" poster="/assets/editions/builds/tech-week-event-search/poster.jpg" aria-label="Original Tech Week event finder demo">
+<source src="/assets/editions/builds/tech-week-event-search/launch.mp4" type="video/mp4">
+<a href="https://t.me/nn_for_science/2656">Watch the original demo on Telegram</a>
+</video>
+<figcaption>The original 14-second silent demo. The prototype reads a public profile and a goal, then presents a shortlist with a reason for each recommendation.</figcaption>
+</figure>
+<section lang="ru">
+<p>Понял это, пока собирал фильтр для Tech Week NYC.</p>
+<p>В Нью-Йорке на тех-неделю предлагают посетить <b>1,211 ивентов</b>. Захотелось сделать простую тулу: вставляешь LinkedIn или просто описание себя (я тестил даже «люблю лапшу и саке») - и получаешь 6 релевантных ивентов с объяснением, почему именно они.</p>
+<p>Попробовать можно тут:<br/><i>🔗 </i>techweek.foresyn.ai</p>
+<p>Главный инсайт такой.</p>
+<p>Если взять сырой пользовательский текст, заэмбеддить его и кинуть cosine search, в топ часто попадает что угодно, кроме того, что реально нужно.</p>
+<p>Cosine обычно болтается где-то в районе <b>0.45–0.50.</b></p>
+<p><b>Что сработало лучше:</b> перед embedding добавить ещё один LLM-вызов, который переписывает запрос<b> в стиле документов, среди которых ищем</b>.</p>
+<p>Например:</p>
+<p><b>Вход:</b><br/><i>«founder, AI infra, pre-seed, ищу инвесторов»</i></p>
+<p><b>Выход:</b><br/><i>«Pre-seed and seed-stage VCs focused on AI infrastructure. Partners from specialised AI funds investing in agentic workflows.»</i></p>
+<p>И уже это отправлять в embedding.</p>
+<p>После этого cosine подскакивает до <b>0.62–0.70</b>.</p>
+<p>А теперь очень хочется хайпануть - так что пожалуйста делитесь ссылкой с теми, кому актуально!</p>
+</section>
+
+<section lang="en">
+<h2>Worked example in English</h2>
+<p>Suppose you are building AI infrastructure and want to meet investors who back pre-seed companies. Your profile might read <em>Founder building tools for AI teams. Pre-seed. Looking for investors.</em> An event description comes from the organizer's side of the same conversation. It describes the people who will be in the room and what they plan to do. Vector search can pick up the shared topic while missing the relationship you need.</p>
+<ul>
+<li><strong>“Live demos from teams building AI infrastructure.”</strong> The event shares your technical vocabulary. Its description says nothing about who will be able to take an investor meeting.</li>
+<li><strong>“Pre-seed and seed-stage fund partners meet infrastructure founders.”</strong> The audience and stage fit the goal, even if the listing never calls the attendee a founder who is looking for investors.</li>
+</ul>
+<p>Both listings above are illustrative. The rewrite in the original post turns the attendee's shorthand into a description of the room they want: investors who focus on AI infrastructure and can meet early-stage founders. Embed that description against the same event index. Keep the stage and purpose explicit, and treat a phrase the attendee never supplied, such as <em>agentic workflows</em>, as a possible preference. Making an inference a strict requirement could hide good matches.</p>
+<h3>How to tell if it helped</h3>
+<p>The launch post reports cosine similarity moving from about 0.45–0.50 to 0.62–0.70. Cosine tells you how closely the text vectors align. To check whether the schedule improved, compare the two top-six lists for the same profiles and have a reviewer mark which events actually offer the intended meeting. Count those matches, check that the descriptions support the reasons given, and record scheduling or RSVP conflicts separately. That tests whether the rewritten query found the right room.</p>
+</section>

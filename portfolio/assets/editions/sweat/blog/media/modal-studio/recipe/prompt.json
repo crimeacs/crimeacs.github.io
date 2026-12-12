@@ -1,0 +1,10 @@
+{
+  "prompt": {
+    "temporal_caption": "Exactly one handmade papier-mache figure sits at a miniature desk beside one blue wooden block. The figure has a simple painted face and a knitted coat. Warm steady light reveals the paper texture. The figure moves one hand toward the block, slides it a short distance across the desk, and withdraws the hand. The block stays one solid blue block. The figure holds the final pose. Nothing new enters the scene, and the viewpoint stays fixed at eye level.",
+    "duration": "5s",
+    "fps": 24.0,
+    "resolution": {"H": 1280, "W": 720},
+    "aspect_ratio": "9,16"
+  },
+  "negative_prompt": "Jump cuts, extra figures, duplicated props, changing object shape, real human hands, text, letters, logos, motion blur, camera shake, low resolution."
+}

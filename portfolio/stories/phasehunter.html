@@ -1,0 +1,25 @@
+<p>An earthquake sends different waves through the ground. At each seismic station, an analyst looks for the moment a particular wave first appears. The interval between arrivals is useful evidence about how far the waves traveled. Work across several stations can then turn those observations into an estimate of where the earthquake happened.</p>
+<h2>Put uncertainty alongside the time</h2>
+<p>A short, sharp first motion is easier to pick than one that fades into noise. PhaseHunter treats the arrival as a quantity to estimate along a continuous timeline. The model supplies a time and an uncertainty estimate. Later analyses can give more weight to a clear arrival and less weight to an ambiguous one. A continuous estimate can fall between the instrument’s sampled points when the shape and quality of the waveform support that precision.</p>
+<figure><img src="/assets/editions/profile/phasehunter-cover.webp" alt="PhaseHunter illustration showing copies of waveform segments entering several model branches and a final prediction with uncertainty" loading="lazy" decoding="async"><figcaption>Architecture illustration from the PhaseHunter GitHub repository.</figcaption></figure>
+<h2>Where the uncertainty comes from</h2>
+<p>The architecture in the SCEC report sends copies of a three-component waveform through several related branches of a neural network. Each branch estimates when the first P wave and later S wave arrived. An average gives a representative arrival time. The spread across branches expresses how strongly the model’s predictors agree about it.</p>
+<p>Consider two stations whose waveforms both yield an arrival at 4.2 seconds inside their respective windows. At the first station, the different branches all pick a narrow time range. At the second, they choose between several plausible wiggles. The shared estimate hides that difference. Carrying the spread into the next stage tells an earthquake locator how much weight to put on each observation. The seminar shows the same idea by adding noise and checking how uncertainty responds.</p>
+<h2>Watch the Earthquake Science Center seminar</h2>
+<figure>
+  <video controls playsinline preload="none" crossorigin="anonymous" aria-label="Beyond Phase Picking, Artemii Novoselov’s USGS seminar">
+    <source src="https://earthquake.usgs.gov/contactus/menlo/seminars/data/2023/20231108.mp4" type="video/mp4">
+    <track kind="captions" label="English" srclang="en" src="/assets/editions/profile/phasehunter-usgs.en.vtt">
+    <a href="https://earthquake.usgs.gov/contactus/menlo/seminars/1451">Watch the seminar on the USGS site</a>.
+  </video>
+  <figcaption>Artemii Novoselov presents Beyond Phase Picking on November 8, 2023. Video and English captions are from the USGS Earthquake Science Center.</figcaption>
+</figure>
+<p>Start at <a href="https://earthquake.usgs.gov/contactus/menlo/seminars/data/2023/20231108.mp4#t=500">8:20 for the regression module</a>, <a href="https://earthquake.usgs.gov/contactus/menlo/seminars/data/2023/20231108.mp4#t=647">10:47 for uncertainty</a>, or <a href="https://earthquake.usgs.gov/contactus/menlo/seminars/data/2023/20231108.mp4#t=1140">19:00 for the added-noise experiment</a>.</p>
+<h2>Try it on a waveform</h2>
+<p>The public notebook loads a pretrained checkpoint and runs it on a seismic stream. The code repository also contains an evaluation notebook and training scripts. The model produces observations from individual streams. In the Los Angeles monitoring work, additional steps associated observations across stations and estimated locations from the combined evidence.</p>
+<details open class="author-original" id="original"><summary>Original LinkedIn post by Artemii Novoselov</summary><div lang="en"><p>USGS Earthquake Seminar</p>
+<p>I recently had the honor of presenting a seminar at the Earthquake Science Center of the United States Geological Survey. They gave me free rein on the topic, expressing interest in anything I chose to share.</p>
+<p>Naturally, I delved into the realm of machine learning, specifically focusing on PhaseHunter. This is a tool we developed at Stanford University, utilizing deep learning to analyze seismic data. Initially, PhaseHunter was conceived as a method to precisely detect earthquakes I streaming sensor data. </p>
+<p>However, its capabilities have since expanded significantly: it now analyzes seismic signals to determine not just when, but also where an earthquake occurs. </p>
+<p>PhaseHunter is instrumental in research and in earthquake early warning systems. During the seminar, I explained the technical details of this process and demonstrated how PhaseHunter can be beneficial in various areas of seismology.</p>
+<p><a href="https://lnkd.in/dA_NCztT?trk=public_post-text">https://lnkd.in/dA_NCztT</a></p></div></details>

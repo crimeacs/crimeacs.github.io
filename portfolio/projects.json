@@ -18,6 +18,14 @@
       [
         "Making the clay shorts",
         "/writing/twelve-ai-clay-films/"
+      ],
+      [
+        "Inside the studio",
+        "/writing/our-puppet-studio-on-modal/"
+      ],
+      [
+        "Designing the dashboard",
+        "/writing/from-mobbin-to-a-working-dashboard/"
       ]
     ]
   },
@@ -40,6 +48,14 @@
       [
         "Benchmark notes",
         "/writing/starling-benchmarks/"
+      ],
+      [
+        "Full essay",
+        "/writing/swarm-riding-for-dummies-deep-dive/"
+      ],
+      [
+        "Worker sizing",
+        "/writing/starling-flock-sizing/"
       ]
     ]
   },
@@ -56,12 +72,16 @@
         "https://openpetcam.com/"
       ],
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/OpenPetCam"
       ],
       [
         "The 4D room experiment",
         "/writing/a-room-in-four-dimensions/"
+      ],
+      [
+        "Show HN",
+        "/writing/openpetcam-finds-the-dog/"
       ]
     ]
   },
@@ -89,7 +109,7 @@
     "description": "Keeps searchable notes from coding sessions with enough source context to go back and verify what happened.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/claude-note"
       ],
       [
@@ -104,7 +124,7 @@
     "description": "Runs proposals and independent judgments against a rubric, keeping the winning edits in Git.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/auto-improve"
       ],
       [
@@ -119,7 +139,7 @@
     "description": "A command-line tool for editorial agents working with Telegram channel history and feedback.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/chappe"
       ],
       [
@@ -134,12 +154,16 @@
     "description": "Estimates the arrival time of a seismic phase, along with the uncertainty in that estimate.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/PhaseHunter"
       ],
       [
         "Research",
         "/research/"
+      ],
+      [
+        "The model and talk",
+        "/writing/phasehunter/"
       ]
     ]
   },
@@ -149,7 +173,7 @@
     "description": "Uses older submissions to estimate a draft’s prospects and records predictions alongside the actual outcomes.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/foresyn-hackernews"
       ],
       [
@@ -164,8 +188,12 @@
     "description": "Composable PyTorch transforms for training models on seismic waveforms.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/seismic-augmentation"
+      ],
+      [
+        "Tabletop experiment",
+        "/writing/localizing-a-tap/"
       ]
     ]
   },
@@ -175,8 +203,12 @@
     "description": "Walks a live landing page and surfaces issues with forms, calls to action, and mobile usability.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/website-conversion-audit"
+      ],
+      [
+        "Illustrated guide",
+        "/writing/conversion-audit/"
       ]
     ]
   },
@@ -186,8 +218,12 @@
     "description": "Checks prose for recurring patterns cataloged by Wikipedia editors and suggests revisions.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/ai-tells-validator"
+      ],
+      [
+        "Try the validator",
+        "/writing/the-validator-flagged-its-own-announcement/"
       ]
     ]
   },
@@ -197,12 +233,16 @@
     "description": "A small command-line client for Meta Graph API and Instagram Graph API requests.",
     "links": [
       [
-        "Source code",
+        "GitHub",
         "https://github.com/crimeacs/meta-graph-cli"
       ],
       [
         "Original announcement (Russian)",
         "https://t.me/nn_for_science/2655"
+      ],
+      [
+        "Launch post",
+        "/writing/meta-graph-cli/"
       ]
     ]
   }

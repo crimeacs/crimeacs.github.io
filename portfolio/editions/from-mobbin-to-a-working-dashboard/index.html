@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>How we design UI and UX with AI agents · Sweat AI</title>
+<meta content="A practical workflow for designing software with AI agents, from Mobbin research through image mockups to a native implementation." name="description"/>
+<link href="https://crimeacs.github.io/writing/from-mobbin-to-a-working-dashboard/" rel="canonical"/>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="article" property="og:type"/><meta content="Sweat AI" property="og:site_name"/><meta content="How we design UI and UX with AI agents" property="og:title"/><meta content="A practical workflow for designing software with AI agents, from Mobbin research through image mockups to a native implementation." property="og:description"/><meta content="https://crimeacs.github.io/writing/from-mobbin-to-a-working-dashboard/" property="og:url"/><meta content="https://crimeacs.github.io/assets/editions/sweat/blog/media/social-dashboard/og-design-agents.jpg" property="og:image"/><meta content="Orange cursors move interface references through mockups and revisions into a finished app." property="og:image:alt"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="image/jpeg" property="og:image:type"/><meta content="summary_large_image" name="twitter:card"/><meta content="How we design UI and UX with AI agents" name="twitter:title"/><meta content="From Mobbin research through image mockups to a native implementation." name="twitter:description"/><meta content="https://crimeacs.github.io/assets/editions/sweat/blog/media/social-dashboard/og-design-agents.jpg" name="twitter:image"/><meta content="Orange cursors move interface references through mockups and revisions into a finished app." name="twitter:image:alt"/>
+<link href="/assets/editions/sweat/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/editions/sweat/assets/type/fonts.css" rel="stylesheet"/><link href="/assets/editions/sweat/blog/blog-20261008.css" rel="stylesheet"/><link href="/assets/editions/sweat/blog/media/social-dashboard/article.css?v=20261025-published" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How we design UI and UX with AI agents", "description": "A practical workflow for designing software with AI agents, from Mobbin research through image mockups to a native implementation.", "datePublished": "2026-10-25T15:41:46Z", "dateModified": "2026-10-25T15:41:46Z", "author": {"@type": "Person", "name": "Artemii Novoselov", "worksFor": {"@type": "Organization", "name": "Sweat AI"}}, "publisher": {"@type": "Organization", "@id": "https://getsweat.ai/#organization", "name": "Sweat AI", "url": "https://getsweat.ai/"}, "image": "https://crimeacs.github.io/assets/editions/sweat/blog/media/social-dashboard/og-design-agents.jpg", "mainEntityOfPage": "https://crimeacs.github.io/writing/from-mobbin-to-a-working-dashboard/"}</script>
+<link href="/assets/editions/sweat/edition.css" rel="stylesheet"/></head>
+<body data-article-id="from-mobbin-to-a-working-dashboard" data-article-revision="2026-10-25-published">
+<a class="skip" href="#main">Skip to article</a>
+<div class="shell">
+
+<nav aria-label="Writing archive" class="edition-nav"><a href="/writing/">All writing</a><a href="/work/#sweat-ai">Sweat AI project</a><a href="https://t.me/nn_for_science/2729">Original announcement</a><a href="https://github.com/crimeacs">My GitHub</a></nav><main id="main">
+<article>
+<header class="article-head sd-head" data-section="sd_opening">
+<p class="eyebrow">Designing with agents</p>
+<h1>How we design UI and UX with AI agents</h1>
+<p class="deck">I've started using a repeatable workflow to design software with AI agents. They research interfaces in <a href="https://mobbin.com/">Mobbin</a>, a searchable library of screenshots from real apps and websites, then generate mockups and revise them with my feedback. Once the direction is clear, they implement it in the product.</p>
+<p class="meta"><span>By Artemii Novoselov · Sweat AI</span><time datetime="2026-10-25">October 25, 2026</time><span>A visual walkthrough · original prompts included</span></p>
+</header>
+<div class="content sd-content">
+<figure class="sd-proof sd-opening-proof" id="starting-point">
+<p class="sd-figure-label">One worked example · our assistant's original Performance screen</p>
+<a aria-label="The original Performance screen shows daily views, a growing list of films and the question Is the engine getting better? (opens in a new tab)" class="sd-crop crop-starting-performance" href="/assets/editions/sweat/blog/media/social-dashboard/starting-performance.webp" rel="noopener" target="_blank"><img alt="The original Performance screen shows daily views, a growing list of films and the question Is the engine getting better?" fetchpriority="high" height="946" src="/assets/editions/sweat/blog/media/social-dashboard/starting-performance.webp" width="2216"/></a>
+<figcaption>The example: our assistant's original Performance screen, with daily views beside a film list. <a aria-label="Original Performance screen (opens in a new tab)" href="/assets/editions/sweat/blog/media/social-dashboard/starting-performance.webp" rel="noopener" target="_blank">Original Performance screen ↗</a></figcaption>
+</figure>
+<div class="prose sd-lead"><p>I'll use a redesign of our assistant's video dashboard to show the pattern in practice. The screen already had a daily views chart and a growing film list. We'd written about <a href="/writing/twelve-ai-clay-films/">making twelve AI films</a> and <a href="/writing/our-puppet-studio-on-modal/">building our own film studio</a> in earlier posts. I wanted to compare each film's performance, open a film and inspect its retention curve: the platform's report of audience remaining over time.</p><p>I asked Codex, the coding agent, to help redesign the assistant's Social screens. My visual brief was loose: make the interface "nicer and easier on the eye." I first had it read the existing product context and research reference screens in Mobbin. We could then generate mockups, revise them, and carry those decisions into the app.</p></div>
+<nav aria-label="Follow the redesign" class="jump-links"><a href="#references">The references</a><a href="#images">Generating the mockup</a><a href="#critique">The revisions</a><a href="#results">The result</a><a href="#repeat">The pipeline</a></nav>
+<section class="chapter" data-section="sd_references" id="references">
+<h2>Find references for the task</h2>
+<div class="prose"><p>Mobbin's <a aria-label="MCP (Model Context Protocol) connection (opens in a new tab)" href="https://docs.mobbin.com/mcp/introduction" rel="noopener" target="_blank">MCP (Model Context Protocol) connection</a> lets a coding agent search the library in plain language and receive screenshots directly in the working session. For this redesign, Codex looked for ways to keep films identifiable beside their measurements and locate moments on retention curves.</p><p>The agents selected three references. Each supplied a specific idea for our task.</p></div>
+<figure class="sd-proof sd-research-reference" data-reference="vimeo" id="reference-vimeo">
+<p class="sd-figure-label">Vimeo via Mobbin</p>
+<a aria-label="Vimeo screenshot via Mobbin: Video identity stays beside its measurements. (opens in a new tab)" class="sd-crop crop-ref-vimeo" href="https://mobbin.com/screens/fc739e8a-8b38-48cd-ba94-1df73fddece0" rel="noopener" target="_blank"><img alt="Vimeo screenshot via Mobbin: Video identity stays beside its measurements." height="1320" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/ref-vimeo.jpg" width="1920"/></a>
+<figcaption>Borrow from Vimeo: keep a film's title beside its measurement row so we can identify what we are comparing.</figcaption>
+</figure>
+<figure class="sd-proof sd-research-reference" data-reference="loom" id="reference-loom">
+<p class="sd-figure-label">Loom via Mobbin</p>
+<a aria-label="Loom screenshot via Mobbin: Loom pairs recognizable previews with titles and metadata. (opens in a new tab)" class="sd-crop crop-ref-loom" href="https://mobbin.com/screens/9e8909a2-43b5-4007-b72d-05475a8c0af4" rel="noopener" target="_blank"><img alt="Loom screenshot via Mobbin: Loom pairs recognizable previews with titles and metadata." height="1320" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/ref-loom.jpg" width="1920"/></a>
+<figcaption>Borrow from Loom: pair a recognizable preview with a readable title so we can scan the library.</figcaption>
+</figure>
+<figure class="sd-proof sd-research-reference" data-reference="tiktok" id="reference-tiktok">
+<p class="sd-figure-label">TikTok via Mobbin</p>
+<a aria-label="TikTok screenshot via Mobbin: A vertical time marker identifies a moment on the retention curve. (opens in a new tab)" class="sd-crop crop-ref-tiktok" href="https://mobbin.com/screens/5e145ee3-0bfa-448d-9abd-5fb16660bd9d" rel="noopener" target="_blank"><img alt="TikTok screenshot via Mobbin: A vertical time marker identifies a moment on the retention curve." height="1320" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/ref-tiktok.jpg" width="1920"/></a>
+<figcaption>Borrow from TikTok: mark a time on the retention curve so we can locate a moment in a film.</figcaption>
+</figure>
+<p class="sd-inline-note">These historical screenshots show arrangements, not verified interactions or platform formulas. <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/references.json">Searches and canonical sources ↗</a></p>
+</section>
+<section class="chapter" data-section="sd_images" id="images">
+<h2>The agents turn references into a mockup</h2>
+<div class="prose"><p>Next, the agents sent a written brief and five images to ImageGen, the image-generation tool built into Codex. Each attachment had a job:</p></div>
+<figure class="sd-proof" data-diagram="image-request-inputs" id="image-request">
+<p class="sd-figure-label">Inputs to the original library request</p>
+<ol aria-label="Image attachment roles" class="sd-artifact-flow">
+<li><strong>Image 1: our app</strong><span>Keep the product identity and navigation.</span></li>
+<li><strong>Image 2: Loom</strong><span>Borrow the preview-and-title arrangement.</span></li>
+<li><strong>Images 3–5: our film stills</strong><span>Use our films as content inside the interface.</span></li>
+</ol>
+<figcaption>The agent sent these images with a written prompt to ImageGen. <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/02-film-contact-sheet-prompt.txt">Full original request ↗</a> · <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/attachments.md">Attachment order and substitute inputs ↗</a></figcaption>
+</figure>
+<div class="prose"><p>The prompt asked for a desktop screen in our existing style, with readable titles and sample performance figures. It also said, "The video is the main object." Here is what ImageGen returned:</p></div>
+<figure class="sd-proof sd-native" id="first-library-draft">
+<p class="sd-figure-label">First library mockup · ImageGen · illustrative data</p>
+<a aria-label="Generated film library with three large poster columns and measurements below. (opens in a new tab)" class="sd-crop crop-concept-library" href="/assets/editions/sweat/blog/media/social-dashboard/first-library-concept.webp" rel="noopener" target="_blank"><img alt="Generated film library with three large poster columns and measurements below." height="1058" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/first-library-concept.webp" width="1487"/></a>
+<figcaption>The generated image gave us a layout to review before implementing it.</figcaption>
+</figure>
+<div class="prose"><p>"We have a lot of videos," I wrote. Three films at a time would not be enough. I asked the agents to make the grid smaller.</p></div>
+</section>
+<section class="chapter" data-section="sd_critique" id="critique">
+<h2>Each objection became the next instruction</h2>
+<div class="prose"><p>For the revision, the agent attached that mockup with four more film stills. It asked ImageGen to keep the surrounding interface and fit more films into the grid.</p></div>
+<figure class="sd-proof sd-grid-revision"><div class="sd-pair"><div class="sd-shot"><a aria-label="The revised generated library fits six columns of compact film previews. (opens in a new tab)" class="sd-crop crop-concept-grid" href="/assets/editions/sweat/blog/media/social-dashboard/compact-grid-concept.webp" rel="noopener" target="_blank"><img alt="The revised generated library fits six columns of compact film previews." height="1058" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/compact-grid-concept.webp" width="1487"/></a></div><div class="sd-revision-verdict"><h3>Three columns became six.</h3><p>More films fit in the same workspace.</p></div></div><figcaption>Revised ImageGen library · illustrative data.</figcaption></figure>
+<div class="prose"><p>We then reviewed a detail mockup the agents had generated from our app screen, the TikTok reference and a film frame. It put a large player beside the statistics. I wanted that space for analysis. "Stats are more important," I wrote.</p><p>This time, the agent attached only the chosen mockup. Its edit request asked ImageGen to preserve the film and navigation while changing the hierarchy: <strong>metrics first, retention second, playback a small utility.</strong></p></div>
+<figure class="sd-proof" id="detail-revision">
+<div class="sd-pair">
+<div class="sd-shot"><a aria-label="Original generated detail with a large portrait player beside the analysis. (opens in a new tab)" class="sd-crop crop-concept-player" href="/assets/editions/sweat/blog/media/social-dashboard/large-player-concept.webp" rel="noopener" target="_blank"><img alt="Original generated detail with a large portrait player beside the analysis." height="1058" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/large-player-concept.webp" width="1487"/></a><p class="sd-annotation"><strong>Before:</strong> playback dominates the detail.</p></div>
+<div class="sd-shot"><a aria-label="Revised generated detail giving retention most of the content width. (opens in a new tab)" class="sd-crop crop-concept-stats" href="/assets/editions/sweat/blog/media/social-dashboard/stats-first-concept.webp" rel="noopener" target="_blank"><img alt="Revised generated detail giving retention most of the content width." height="1058" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/stats-first-concept.webp" width="1487"/></a><p class="sd-annotation"><strong>After:</strong> metrics and retention get the workspace; playback becomes a small reference.</p></div>
+</div>
+<figcaption>Before → after · ImageGen concepts with illustrative data. The revised curve uses the time marker the agents noted in the <a aria-label="TikTok reference on Mobbin (opens in a new tab)" href="https://mobbin.com/screens/5e145ee3-0bfa-448d-9abd-5fb16660bd9d" rel="noopener" target="_blank">TikTok reference ↗</a>.</figcaption>
+</figure>
+<div class="prose"><p>I had started with "nicer and easier on the eye." Now I could tell the agents what deserved space. The images made those decisions easier to discuss before we committed them to code.</p></div>
+<details class="sd-details"><summary>References and exact prompts for these revisions</summary>
+<p>The agent's <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/02-film-contact-sheet-prompt.txt">original contact-sheet prompt</a> said, "The video is the main object." Compare it with the <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/04-compact-video-grid-prompt.txt">smaller-grid prompt</a> and the <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/05-statistics-first-detail-prompt.txt">statistics-first revision prompt</a>.</p>
+<p>Open the <a aria-label="Loom reference on Mobbin (opens in a new tab)" href="https://mobbin.com/screens/9e8909a2-43b5-4007-b72d-05475a8c0af4" rel="noopener" target="_blank">Loom reference on Mobbin ↗</a> or the <a aria-label="First generated library image (opens in a new tab)" href="/assets/editions/sweat/blog/media/social-dashboard/first-library-concept.webp" rel="noopener" target="_blank">first generated library image ↗</a>. The <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/attachments.md">historical inputs and substitutions</a> explain what accompanied each request.</p>
+<p>For your own project, see the <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts.md">prompts you can adapt</a> and <a aria-label="ImageGen guide (opens in a new tab)" href="https://learn.chatgpt.com/docs/image-generation" rel="noopener" target="_blank">ImageGen guide ↗</a>.</p>
+</details>
+</section>
+<section class="chapter" data-section="sd_results" id="results">
+<h2>Final result</h2>
+<div class="prose"><p>The agents then implemented the revised direction in the native app. The library uses aligned rows to keep film titles beside their numbers; the detail screen gives metrics and retention more room. These screenshots use synthetic preview data. The native changes are under review and unreleased.</p></div>
+<figure class="sd-proof sd-native" id="result-library">
+<a aria-label="Final native video library (opens in a new tab)" class="sd-result-screen" href="/assets/editions/sweat/blog/media/social-dashboard/native-video-library-table.png" rel="noopener" target="_blank"><img alt="Native video library with film titles and measurements in aligned rows." height="1680" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/native-video-library-table.png" width="2200"/></a>
+<figcaption><strong>Video library.</strong> Film titles and metrics share a row. Open the image for the full screen.</figcaption>
+</figure>
+<figure class="sd-proof sd-native" id="result-analysis">
+<a aria-label="Final native video analysis (opens in a new tab)" class="sd-result-screen" href="/assets/editions/sweat/blog/media/social-dashboard/native-video-analysis-watch.png" rel="noopener" target="_blank"><img alt="Native video analysis with watch measurements above a wide audience retention curve." height="1800" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/native-video-analysis-watch.png" width="2200"/></a>
+<figcaption><strong>Video analysis.</strong> Watch-time metrics and retention get the workspace. Open the image for the full screen.</figcaption>
+</figure>
+<figure class="sd-proof sd-native" id="result-performance">
+<a aria-label="Final native daily Performance overview (opens in a new tab)" class="sd-result-screen" href="/assets/editions/sweat/blog/media/social-dashboard/working-performance.png" rel="noopener" target="_blank"><img alt="Restored native daily Performance chart showing changes in captured view counts by collection date." height="680" loading="lazy" src="/assets/editions/sweat/blog/media/social-dashboard/working-performance.png" width="2200"/></a>
+<figcaption><strong>Daily Performance.</strong> The restored overview groups changes in captured view counts by collection date.</figcaption>
+</figure>
+</section>
+<section class="chapter" data-section="sd_repeat" id="repeat">
+<h2>Carry the decision into the next stage</h2>
+<div class="prose"><p>Here is the workflow I'll reuse. I set priorities and review the results; the agents carry each decision into the next draft or into code.</p></div>
+<figure class="sd-proof sd-question-model sd-pipeline" data-diagram="agent-pipeline" id="design-pipeline">
+<p class="sd-figure-label">The pipeline we used · human review between stages</p>
+<ol aria-label="AI design pipeline handoffs" class="sd-question-ladder">
+<li><span class="sd-artifact-name">Codex + Mobbin</span><div><strong>Context → references</strong><p>Inspect the existing app and code; identify the task. Save each reference with the idea to borrow and why.</p></div></li>
+<li><span class="sd-artifact-name">ImageGen</span><div><strong>References → mockups</strong><p>Combine the current screen, selected references and realistic content. Save the image with its prompt. Save the attachment order with the prompt.</p></div></li>
+<li><span class="sd-artifact-name">Human + agent</span><div><strong>Feedback → revisions</strong><p>Walk through the proposed task in the image. Keep each objection with the revision it prompted.</p></div></li>
+<li><span class="sd-artifact-name">Coding agent</span><div><strong>Chosen mockup → app</strong><p>Define actions and expected results, then implement them in the existing product. Run the task and revise what fails.</p></div></li>
+</ol>
+<div aria-labelledby="next-request-heading" class="sd-next-request">
+<p class="sd-figure-label">Decision aid · derived from this case</p>
+<h3 id="next-request-heading">What should you ask the agent for next?</h3>
+<p class="sd-next-start">If you cannot name the task yet, ask for a walkthrough of what the user does and the decision it must support. Once the task is clear, use the unresolved part to choose the next request.</p>
+<dl>
+<div><dt>The priority is unclear</dt><dd>Request a visual alternative using the same content. Walk through the task and identify what should dominate.</dd></div>
+<div><dt>Information is hard to compare</dt><dd>Request two layouts using the same content. Keep that content fixed while comparing them.</dd></div>
+<div><dt>A label or number is unclear</dt><dd>Ask for its source and definition. Check that the interface matches them.</dd></div>
+<div><dt>An action's result is unclear</dt><dd>Request a running task check. Inspect the state before the action and after it.</dd></div>
+</dl>
+</div>
+<figcaption>The next request follows from what remains unresolved. Save the artifact with the decision it supports and the check still needed. Human review connects the stages; the work can loop back when a check fails.</figcaption>
+</figure>
+<div class="prose"><p>For the next project, I'll give each agent the chosen screen and the reason we chose it. That makes the next request specific enough to act on, whether it calls for another image or a change to the app.</p></div>
+<h2>Practical resources</h2>
+<details class="sd-details" data-section="sd_brief">
+<summary>A design brief you can adapt</summary>
+<p>Adapt this brief; the <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts.md">reusable stage prompts</a> provide detail.</p>
+<pre class="sd-brief">We are improving [product] for [user].
+The task is [task], with [realistic content volume].
+An awkward case is [case]. Read the existing code and decisions.
+
+Research arrangements through Mobbin MCP; save sources and reasons.
+Generate alternatives from our screen, references and content.
+Label illustrative values. Walk through the task; revise objections.
+
+Before coding, define actions, metric inputs, missing/loading/empty/
+failure states, return navigation and exact expected results.
+Implement in the existing app. Run the task with a keyboard and at
+supported widths. Save inputs, decisions, results and open issues.
+Report release status separately.</pre>
+</details>
+</section>
+<details class="sd-details sd-task-appendix"><summary>A question to settle in your own brief</summary>
+<section aria-labelledby="premise-heading" class="sd-premise" id="what-progress-means">
+<h3 id="premise-heading">What should "progress" mean?</h3>
+<div class="prose"><p>Decide what "progress" should mean in your own brief. These questions need different evidence.</p></div>
+<figure class="sd-proof sd-ambiguity" data-diagram="ambiguous-progress">
+<p class="sd-figure-label">Conceptual sketches · no measured data</p><p class="sd-vague-request">"Show progress"</p>
+<div class="sd-meanings">
+<section><h4>Did we publish more?</h4><svg aria-label="A sketch of a film collection growing from two items to four." role="img" viewbox="0 0 280 110"><g fill="none" stroke="currentColor" stroke-width="2"><rect height="62" rx="2" width="42" x="20" y="22"></rect><rect height="62" rx="2" width="42" x="72" y="22"></rect><path d="M132 53h28m-8-7 8 7-8 7"></path><rect height="62" width="16" x="178" y="22"></rect><rect height="62" width="16" x="202" y="22"></rect><rect height="62" width="16" x="226" y="22"></rect><rect height="62" width="16" x="250" y="22"></rect></g></svg><p>Count the output.</p></section>
+<section><h4>Did they collect more views?</h4><svg aria-label="A conceptual bar chart with increasing view totals." role="img" viewbox="0 0 280 110"><path d="M20 90h240" fill="none" stroke="currentColor" stroke-width="2"></path><g fill="currentColor"><rect height="25" width="27" x="42" y="65"></rect><rect height="44" width="27" x="93" y="46"></rect><rect height="35" width="27" x="144" y="55"></rect></g><rect fill="#b33d00" height="72" width="27" x="195" y="18"></rect></svg><p>Compare view counts.</p></section>
+<section><h4>Did people keep watching?</h4><svg aria-label="Two conceptual retention curves show different audience behavior." role="img" viewbox="0 0 280 110"><path d="M20 12v78h240" fill="none" stroke="currentColor" stroke-width="2"></path><path d="M20 16C55 72 105 81 260 86" fill="none" stroke="#9c9c9c" stroke-width="2"></path><path d="M20 16C55 40 130 53 260 57" fill="none" stroke="#b33d00" stroke-width="3"></path></svg><p>Inspect watch behavior.</p></section>
+</div>
+<figcaption>One request permits several interfaces. These sketches illustrate possible questions; their shapes are not results from our account.</figcaption>
+</figure>
+<div class="prose"><p>Name a concrete task. State its platform and account, then choose a comparison period.</p></div>
+</section>
+</details>
+<details class="sd-details sd-source-note" id="design-resources">
+<summary>Sources and original drafts</summary>
+<p><strong>Optional implementation analysis files.</strong> Save <a href="/assets/editions/sweat/blog/media/social-dashboard/real-data/observations.json">observations.json</a> and <a href="/assets/editions/sweat/blog/media/social-dashboard/real-data/reproduce.py">reproduce.py</a> together; run <code>python3 reproduce.py</code> (Python 3 standard library). It checks the supplied 42 rows, selects their top four and reproduces the arithmetic. It cannot establish completeness or repeat nearest-capture selection across omitted private history.</p>
+<p>Readings were frozen October 22, 2026, at 17:50 UTC; the four Instagram readings were cross-checked against the read-only app API October 24. The <a href="/assets/editions/sweat/blog/media/social-dashboard/real-data/analysis.ipynb">executed notebook</a> has saved results and editable figures; the <a href="/assets/editions/sweat/blog/media/social-dashboard/real-data/README.md">README</a> gives rerun dependencies and scope.</p>
+<p><strong>Inspect historical inputs.</strong> Read the prompts with their <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/attachments.md">attachment map</a>. Supply your own Mobbin references and film stills; originals are not bundled. Public images are substitutes. The ImageGen model and its version were not recorded. Neither was the seed. Check generated labels and dates. Inspect the chart geometry; exact pixel replay is not guaranteed.</p>
+<p><strong>Inspect native captures.</strong> Native captures use synthetic preview data; concepts use illustrative numbers. The <a href="/assets/editions/sweat/blog/media/social-dashboard/visual-sources.json">visual source record</a> lists attribution, dimensions, viewports and the native chart's source commit.</p>
+<p>Original screens: <a href="/assets/editions/sweat/blog/media/social-dashboard/starting-performance.webp">starting Performance view</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/first-library-concept.webp">three-poster concept</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/compact-grid-concept.webp">smaller grid</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/large-player-concept.webp">large player</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/stats-first-concept.webp">statistics-first concept</a>.</p>
+<p>Five historical prompts: <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/01-editorial-performance-prompt.txt">Performance</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/02-film-contact-sheet-prompt.txt">contact sheet</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/03-screening-desk-prompt.txt">screening desk</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/04-compact-video-grid-prompt.txt">grid revision</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/prompts/original/05-statistics-first-detail-prompt.txt">detail revision</a>. The <a href="/assets/editions/sweat/blog/media/social-dashboard/reproduce/attachments.md">input map</a> explains their dependencies.</p>
+<p>Native implementation captures: <a href="/assets/editions/sweat/blog/media/social-dashboard/native-video-library.webp">first card library</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/native-video-detail.webp">first detail</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/native-video-library-table.png">revised table</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/native-video-detail-refined.png">earlier detail refinement</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/native-video-analysis-watch.png">current watch analysis</a>, <a href="/assets/editions/sweat/blog/media/social-dashboard/native-video-analysis-activity.png">current activity analysis</a> and <a href="/assets/editions/sweat/blog/media/social-dashboard/working-performance.png">daily overview</a>.</p>
+<p><strong>Explanation references.</strong> Presentation and narrative references: Nicolas Rougier's <a aria-label="Scientific Visualization (opens in a new tab)" href="https://github.com/rougier/scientific-visualization-book" rel="noopener" target="_blank"><em>Scientific Visualization</em></a>, Tim Urban's <a aria-label="Neuralink essay (opens in a new tab)" href="https://waitbutwhy.com/2017/04/neuralink.html" rel="noopener" target="_blank">Neuralink essay</a> and the <a aria-label="Save the Cat beat sheet (opens in a new tab)" href="https://savethecat.com/how-to-write-a-screenplay" rel="noopener" target="_blank">Save the Cat beat sheet</a>, adapted to nonfiction. The explanatory diagrams are original.</p>
+</details>
+</div>
+</article>
+</main>
+
+<nav aria-label="More from the blog" class="related-posts"><h2>Keep reading</h2><ul><li><a href="/writing/twelve-ai-clay-films/">Twelve AI clay films in five days, for $184</a></li><li><a href="/writing/making-our-claymation-ad/">Our first cut was adorable, but it said nothing.</a></li><li><a href="/writing/memory-engineering/">Memory Engineering 101: our approach to building a company brain.</a></li></ul></nav>
+
+</div>
+</body>
+</html>
+

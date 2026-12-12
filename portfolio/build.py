@@ -16,7 +16,7 @@ PROFILE = "Machine learning engineer, founder, and former Stanford geophysics re
 GITHUB = "https://github.com/crimeacs"
 LINKEDIN = "https://www.linkedin.com/in/artemii-novoselov/"
 TELEGRAM = "https://t.me/nn_for_science"
-NAV = [("Work", "/work/"), ("Writing", "/writing/"), ("Research", "/research/"), ("About", "/about/")]
+NAV = [("Work", "/work/"), ("Writing", "/writing/"), ("Research", "/research/"), ("About", "/about/"), ("GitHub", GITHUB)]
 FOOT = [("GitHub", GITHUB), ("LinkedIn", LINKEDIN), ("Telegram", TELEGRAM), ("RSS", "/feed.xml")]
 ROUTES = []
 COVER = "/assets/coast.webp"
@@ -98,6 +98,15 @@ def section(title, body, *, more=None, css="", anchor=""):
     anchor_attr = f' id="{anchor}"' if anchor else ""
     return f'<section class="section {css}"{anchor_attr}><div class="section-heading"><h2>{escape(title)}</h2>{more_link}</div>{body}</section>'
 
+def resources(entry):
+    repo = next((href for _,href in entry.get("links",[]) if href.startswith(GITHUB + "/") and len(href.strip("/").split("/")) == 5), None)
+    actions = [("GitHub", repo)] if repo else []
+    if entry.get("edition") and not repo:
+        actions.append(("Read the illustrated article", article_url(entry)))
+    elif entry.get("source") and not repo:
+        actions.append(("Original post",entry["source"]))
+    return links(actions) if actions else ""
+
 def index(items):
     rows = []
     for entry in items:
@@ -105,10 +114,14 @@ def index(items):
         time = f'<time datetime="{entry["date"]}">{context}</time>' if context else ""
         if entry.get("language") == "ru":
             time += '<span class="sr-only">Original in Russian</span>'
-        rows.append(f"""<li data-entry data-topic="{escape(entry['topic'])}">
+        minutes = max(1, round(entry["words"]/220))
+        artwork = entry.get("social", "")
+        preview = (f'<a href="{article_url(entry)}" class="journal-art" aria-hidden="true" tabindex="-1">'
+                   + img(artwork, "", 'loading="lazy" decoding="async"') + '</a>') if artwork else ""
+        rows.append(f"""<li data-entry data-topic="{escape(entry['topic'])}" data-tags="{entry['slug'].replace('-',' ')} {escape(entry.get('keywords',''))}">
 <div class="index-row">
-<div class="index-date">{time}</div>
-<div class="index-main">{link(entry["title"], article_url(entry), "index-title")}<p>{escape(entry["summary"])}</p></div>
+<div class="index-date">{time}<span>{minutes} min read</span>{preview}</div>
+<div class="index-main">{link(entry["title"], article_url(entry), "index-title")}<p>{escape(entry["summary"])}</p>{resources(entry)}</div>
 <div class="topic">{escape(entry["topic"])}</div>
 </div></li>""")
     return '<ul class="index">' + "\n".join(rows) + "</ul>"
@@ -138,6 +151,12 @@ def role_rows(items, *, roles=True):
     return '<ul class="ledger">' + "\n".join(rows) + "</ul>"
 
 def article(entry, related):
+    if entry.get("edition"):
+        route = article_url(entry)
+        copytree(SOURCE / "editions" / entry["slug"], OUT / route.lstrip("/"))
+        ROUTES.append(route)
+        return
+    body = (SOURCE / "stories" / (entry["slug"] + ".html")).read_text()
     source_links = entry.get("sources", [])
     notes = '<div class="entry-end"><h2>Sources and further reading</h2><ul>' + "".join(
         f'<li>{link(label, href)}</li>' for label, href in source_links
@@ -145,29 +164,22 @@ def article(entry, related):
     more = '<div class="entry-end"><h2>Keep reading</h2><ul>' + "".join(
         f'<li>{link(item["title"], article_url(item))}</li>' for item in related
     ) + '</ul></div>' if related else ""
-    img_url = entry.get("cover", "")
-    figure = ""
-    if img_url:
-        caption = entry.get("caption", "")
-        figure = '<figure class="entry-lead">' + img(img_url, entry.get("alt", "")) + (
-            f'<figcaption class="caption">{escape(caption)}</figcaption>' if caption else ""
-        ) + '</figure>'
     time = f'<time datetime="{entry["date"]}">{entry["date"]}</time>' if entry.get("date") else ""
-    byline = entry.get("credit", "Portfolio notes")
-    main = f"""<article class="wrap entry">
+    byline = entry.get("credit", NAME)
+    main = f"""<article class="wrap entry story">
 <header class="entry-head">
 {link("All writing", "/writing/", "entry-back")}
 <p class="topic">{escape(entry["topic"])}</p><h1>{escape(entry["title"])}</h1>
 <p class="standfirst">{escape(entry["summary"])}</p>
-<div class="meta"><span>{escape(byline)}</span>{time}</div>
+<div class="meta"><span>{escape(byline)}</span>{time}<span>{max(1,round(entry['words']/220))} min read</span></div>
+{links(entry['links'])}
 </header>
-{figure}
-<div class="article-body">{entry["body"]}{notes}{more}</div>
+<div class="article-body">{body}{notes}{more}</div>
 </article>"""
     data = {"@context": "https://schema.org", "@type": "Article", "headline": entry["title"], "url": URL + article_url(entry)}
     if entry.get("date"):
         data["datePublished"] = entry["date"]
-    page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=img_url or "/assets/social.jpg", schema=data)
+    page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=entry.get("social","/assets/social.jpg"), schema=data, script="/assets/stories.js")
 
 def paper_url(paper):
     return f'/research/{paper["slug"]}/'
@@ -212,22 +224,41 @@ def video_card(film, heading="h2"):
     if film.get("video"):
         actions.append(("Watch here", f"/films/{film['slug']}/"))
     actions.append((film.get("linkLabel", "Film and source notes"), film["url"]))
-    target = actions[0][1]
+    if not film.get("episode") and not film["url"].startswith("/writing/"):
+        actions.append(("Read the story", "/writing/" + film["article"] + "/"))
+    target = film["url"] if film.get("episode") else actions[0][1]
     return row_gallery(film["title"], film["summary"], film.get("poster"), target, actions, heading=heading)
 
-def film_page(film):
+def film_page(film, story):
+    actions = [(story["title"], article_url(story))]
+    if film.get("repo"):
+        actions.append(("GitHub",film["repo"]))
+    if film.get("episode"):
+        body = (SOURCE / "episodes" / (film["slug"] + ".html")).read_text()
+        body = re.sub(r'<p><a [^>]*>Watch the original short on YouTube</a></p>', '', body)
+        body = body.replace("<table>", '<div class="table-scroll" tabindex="0"><table>').replace("</table>", "</table></div>")
+        page(film["title"],film["url"],film["summary"],f"""
+        <article class="wrap entry story"><header class="entry-head">{link("All episodes","/films/#fraud-files","entry-back")}
+        <p class="topic">Sweat AI · Fraud Files</p><h1>{escape(film["title"])}</h1>
+        <p class="standfirst">{escape(film["summary"])}</p>
+        {links([("Watch on YouTube",film["youtube"]),("How the films were made",article_url(story))])}</header>
+        <div class="article-body"><figure class="episode-poster"><a href="{film["youtube"]}">
+        {img(film["poster"],"Watch " + film["title"] + " on YouTube")}</a></figure>{body}</div></article>""",
+        active="/work/", image=film["poster"], kind="article")
+        return
     track = ""
     if film.get("captionsLocal"):
         track = f'<track kind="captions" srclang="en" label="English" src="{escape(film["captionsLocal"])}">'
     page(film["title"], f'/films/{film["slug"]}/', film["summary"], f"""
     <div class="wrap entry"><div class="entry-head">{link("All films", "/films/", "entry-back")}
-    <h1>{escape(film["title"])}</h1><p class="standfirst">{escape(film["summary"])}</p></div>
+    <h1>{escape(film["title"])}</h1><p class="standfirst">{escape(film["summary"])}</p>
+    {links(actions)}</div>
     <figure class="entry-lead">
     <video controls playsinline preload="none" {'poster="' + escape(film["poster"]) + '"' if film.get("poster") else ""} aria-label="{escape(film["title"])}">
     <source src="{escape(film["video"])}" type="video/mp4">{track}
     {link("Open the video file", film["video"])}
     </video>
-    </figure><div class="article-body">{links([("Original publication", film["url"]), ("Open video file", film["video"])])}
+    </figure><div class="article-body">{links(([("Original publication", film["url"])] if not film["url"].startswith("/writing/") else []) + [("Open video file", film["video"])])}
     </div></div>""", active="/work/", image=film.get("poster") or COVER)
 
 def aliases():
@@ -288,7 +319,7 @@ def main():
     {img(COVER, "Illustration of coastal headlands in marine fog", 'class="hero-art" width="940" height="1175" srcset="/assets/coast-small.webp 480w, /assets/coast.webp 940w" sizes="(max-width:700px) 95vw, 31vw" fetchpriority="high"')}
     </section>"""
     cards = '<div class="work-grid">' + "".join(
-        f'<article class="work-card"><h3>{link(work["name"], "/work/#" + work["slug"])}</h3><p>{escape(work["short"])}</p></article>'
+        f'<article class="work-card"><h3>{link(work["name"], "/work/#" + work["slug"])}</h3><p>{escape(work["short"])}</p>{links([("GitHub" if url.startswith(GITHUB) else label, url) for label,url in work["links"][:2]])}</article>'
         for work in works[:3]
     ) + '</div>'
     feature = [next(item for item in articles if item["slug"] == slug) for slug in archive["featured"] if any(item["slug"] == slug for item in articles)]
@@ -314,16 +345,28 @@ def main():
     <div class="filters" role="group" aria-label="Filter by topic">{filters}</div>
     <label class="search"><span class="sr-only">Search writing</span><input type="search" placeholder="Search writing"><span class="search-icon" aria-hidden="true"></span></label>
     </div><p class="sr-only" data-status role="status"></p>"""
-    journal_desc = "Project notes, engineering write-ups, and film making-ofs."
-    journal = '<div class="wrap">' + intro("Writing", journal_desc, links([("Russian-language archive", TELEGRAM), ("Subscribe by RSS", "/feed.xml")])) + controls + index(articles)
+    journal_desc = "Experiments with coding agents, films made one shot at a time, and the occasional detour into wave physics."
+    journal = '<div class="wrap">' + intro("Writing", journal_desc, links([("Film archive", "/films/"), ("Open-source projects", GITHUB), ("Telegram in Russian", TELEGRAM), ("RSS", "/feed.xml")])) + controls + index(articles)
     journal += '<p class="empty" data-empty hidden>No entries match your search.</p>'
     if archive.get("elsewhere"):
         external = '<ul>' + "".join(f'<li>{link(label, href)}</li>' for label, href in archive["elsewhere"]) + '</ul>'
         journal += section("More from the archive", external, css="archive-elsewhere")
     journal += "</div>"
     page("Writing", "/writing/", journal_desc, journal, script="/assets/journal.js")
+    by_slug = {entry["slug"]:entry for entry in articles}
+    groups = [
+        ["swarm-riding-for-dummies", "swarm-riding-for-dummies-deep-dive", "starling-benchmarks", "starling-flock-sizing"],
+        ["openpetcam-finds-the-dog", "a-room-in-four-dimensions", "a-robot-that-picks-up-toys"],
+        ["product-demo-director", "making-our-claymation-ad", "our-puppet-studio-on-modal"],
+        ["source-linked-knowledge-graphs","memory-engineering","auto-improve","the-validator-flagged-its-own-announcement"],
+        ["chappe","meta-graph-cli","predicting-hacker-news","auto-improve"],
+        ["stripe-compliance-agents","fine-tuning-for-risk-assessment","from-geophysics-to-ai"],
+        ["tech-week-event-search","funnel-tech-week","conversion-audit","from-mobbin-to-a-working-dashboard"],
+        ["localizing-a-tap","phasehunter","how-i-started-with-python","from-geophysics-to-ai"],
+    ]
     for entry in articles:
-        related = [item for item in articles if item != entry and item["topic"] == entry["topic"]][:2]
+        neighbors = [key for group in groups if entry["slug"] in group for key in group if key in by_slug and key != entry["slug"]]
+        related = [by_slug[key] for key in dict.fromkeys(neighbors)][:3]
         article(entry, related)
 
     work_desc = "Applied AI, tools for developers, and experiments that made it out of the workshop."
@@ -339,16 +382,16 @@ def main():
     page("Work", "/work/", work_desc, work)
 
     film_desc = "Project films, Sweat AI’s claymation experiments, and the complete Fraud Files series."
-    film_main = '<div class="wrap">' + intro("Films", film_desc, links([("Film write-ups", "/writing/?topic=Film"), ("Fraud Files originals", "https://getsweat.ai/fraud-files/")]))
+    film_main = '<div class="wrap">' + intro("Films", film_desc, links([("Film write-ups", "/writing/?topic=Film"), ("Fraud Files episodes", "#fraud-files")]))
     primary = [film for film in films if film.get("group") != "Fraud Files"]
     fraud = [film for film in films if film.get("group") == "Fraud Files"]
     film_main += '<div class="gallery">' + "".join(video_card(film) for film in primary) + '</div>'
     if fraud:
-        film_main += section("The Fraud Files", '<div class="gallery compact">' + "".join(video_card(film, "h3") for film in fraud) + '</div>')
+        film_main += section("The Fraud Files", '<div class="gallery compact">' + "".join(video_card(film, "h3") for film in fraud) + '</div>',anchor="fraud-files")
     page("Films", "/films/", film_desc, film_main + '</div>', active="/work/", image=movie["poster"])
     for film in films:
-        if film.get("video"):
-            film_page(film)
+        if film.get("video") or film.get("episode"):
+            film_page(film,by_slug[film["article"]])
 
     desc = "From earthquakes and thunder to tracking the stars. The one-pagers explain what each study asked, what it found, and what remains open."
     research_links = [("Google Scholar", "https://scholar.google.com/citations?user=PA1mcxIAAAAJ"), ("ORCID", "https://orcid.org/0000-0002-4079-0807")]

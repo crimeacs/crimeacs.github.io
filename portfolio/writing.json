@@ -11,8 +11,7 @@
       "title": "Swarm Riding for Dummies",
       "date": "2026-12-07",
       "topic": "Engineering",
-      "summary": "A practical way to run Claude Code, Codex and Antigravity on the same job without collapsing everyone onto the first plausible answer.",
-      "body": "<p>A coding agent can write a patch, write the test for its patch, and report that everything passed. Open a second session and you can give it the original problem and ask it to try to break the answer. Open a third and you can ask for a different approach before either one sees a patch. Starling is an open-source way to run those sessions together, see who owns each piece of work, and bring the results back into one repository.</p>\n<h2>Explore apart, then share evidence</h2>\n<p>Consider a notes app that duplicates edits after a laptop reconnects. One agent can investigate duplicate listeners while another checks whether the replay handler processes the same event twice. Let them explore separately at first. The evidence worth sharing is a fixture or a reproduction that another agent can run. A teammate can test it against a different explanation before the lead picks a fix.</p>\n<h2>Give the review its own session</h2>\n<p>The lead records what passing means before work starts. A reviewer who did not build the change checks that behavior and can ask for another pass. When the work is isolated in a Git worktree, Starling can record approval against the exact commit that was reviewed. The help board gives blocked workers somewhere to ask for evidence or a second pair of eyes and routes decisions outside their scope back to the lead.</p>\n<p>The short Russian launch film explains the six steps on the board. The interactive demo in the repository replays a scripted swarm on the actual interface, without a login. It shows a goal becoming cards, a worker asking for help, a peer answering, and a separate reviewer deciding whether the work is ready.</p>",
+      "summary": "When do you leave a group of agents alone, and when do you let them see one another’s work? A short guide from the team behind Starling.",
       "sources": [
         [
           "Original Starling project film",
@@ -31,17 +30,31 @@
           "https://agent-sciences.org/blog/ams/"
         ]
       ],
-      "cover": "/assets/starling-board.webp",
-      "alt": "Starling’s shared board with several agents assigned to the same goal.",
-      "caption": "Starling project preview."
+      "links": [
+        [
+          "Starling on GitHub",
+          "https://github.com/crimeacs/starling"
+        ],
+        [
+          "Full essay",
+          "/writing/swarm-riding-for-dummies-deep-dive/"
+        ],
+        [
+          "Launch post · Русский",
+          "#post-2757"
+        ]
+      ],
+      "credit": "Starling team · Short manuscript",
+      "social": "/assets/journal/starling-launch.jpg",
+      "words": 848,
+      "keywords": "Starling swarm"
     },
     {
       "slug": "starling-benchmarks",
-      "title": "Do coding agents work better in a swarm?",
+      "title": "Agentic swarms: when they help and when they hurt",
       "date": "2026-12-06",
       "topic": "Engineering",
-      "summary": "Two small Starling experiments compared a solo agent, native subagents, and a coordinated swarm. The simplest setup that could explore in parallel held up well.",
-      "body": "<p>The first Starling benchmark was practically over before a swarm could distinguish itself. Asked to rebuild two small Python libraries, the solo agent passed 347 of 349 withheld reference tests. Native subagents and the Starling swarm each passed 349. The swarm used about 3.9 times the solo run's measured billable-equivalent tokens, with some cross-provider work outside that count.</p>\n<p>An outside reviewer also wrote five additional probes from the libraries' documented behavior. The swarm passed five, while the other arms and the reference libraries each passed one. The reviewer selected those probes after the exercise and proposed code changes, so the result describes what this review caught on this task. It gives no independent estimate of the improvement another team should expect.</p>\n<h2>A score with room to move</h2>\n<p>The next test gave each setup about 15 minutes to get the cycle count down on Anthropic's performance exercise. The starter took 147,734 cycles. Three solo runs reached 1,304–1,329. Native subagents reached 1,124 and Starling reached 1,131. Both beat the best solo run by roughly 13%. The subagent setup used about 42% fewer measured tokens than the swarm, including the swarm's separate judge.</p>\n<p>The two team setups ran once each, and the seven-cycle difference was smaller than the spread across solo runs. These were also unequal token budgets. For a single-file task with a fast, complete checker, the result makes a concrete case for trying native subagents first. The open question for Starling is whether shared evidence and outside review pay off when the work crosses tools or the checks leave important behavior unspecified.</p>",
+      "summary": "We tried a solo agent, an agent with two helpers and a swarm. The first test was too easy. The second gave the helpers a seven-cycle lead.",
       "sources": [
         [
           "Results, raw records and limitations",
@@ -55,7 +68,25 @@
           "Anthropic performance exercise",
           "https://github.com/anthropics/original_performance_takehome"
         ]
-      ]
+      ],
+      "links": [
+        [
+          "Starling on GitHub",
+          "https://github.com/crimeacs/starling"
+        ],
+        [
+          "Explore the results",
+          "#race"
+        ],
+        [
+          "Raw benchmark data",
+          "https://github.com/crimeacs/starling/blob/main/docs/benchmark-stage2-results.json"
+        ]
+      ],
+      "credit": "Starling team · Companion manuscript",
+      "words": 1996,
+      "social": "/assets/starling-board.webp",
+      "keywords": "Starling swarm"
     },
     {
       "slug": "starling-flock-sizing",
@@ -63,7 +94,6 @@
       "date": "2026-12-10",
       "topic": "Engineering",
       "summary": "Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.",
-      "body": "<p>Eight reports can be reviewed in parallel as soon as eight workers have the reports and a common brief. An open-ended bug investigation has a different shape. You might have one reliable reproduction, and until somebody understands it, a room full of agents will mostly investigate the same thing. The useful number to count is the number of assignments that can actually start.</p>\n<h2>Start small while the plan is still taking shape</h2>\n<p>Starling v0.3.0 can use an explicit count in the goal. A request to review eight reports in parallel asks for eight workers. A goal with no clear split starts with two. Once the lead has written the work as independently claimable cards, it can ask Starling to read the live queue and fill the shortfall. The lead can repeat that as blocked work becomes available.</p>\n<p>The scheduler accounts for workers already attached to that swarm and spreads additional assignments across available Claude Code and Codex providers. It still supports manual provider counts and a separate Antigravity peer. When a worker hits a confirmed quota limit, an eligible peer can pick up its request. When delivery is uncertain, the claim stays reserved until the lead reconciles it.</p>\n<p>The release ships the scheduling behavior. Throughput and spend for larger swarms are open measurement questions. A short queue of specific cards with observable acceptance checks gives the lead a better basis for adding sessions than a large target written into a prompt.</p>",
       "sources": [
         [
           "Starling v0.3.0 release notes",
@@ -77,64 +107,75 @@
           "Project and live-board demo",
           "https://github.com/crimeacs/starling"
         ]
-      ]
+      ],
+      "links": [
+        [
+          "Starling on GitHub",
+          "https://github.com/crimeacs/starling"
+        ],
+        [
+          "Release v0.3.0",
+          "https://github.com/crimeacs/starling/releases/tag/v0.3.0"
+        ],
+        [
+          "Try the example",
+          "#worker-count"
+        ]
+      ],
+      "credit": "Engineering notes · Starling v0.3.0",
+      "social": "/assets/starling.webp",
+      "words": 675,
+      "keywords": "Starling swarm"
     },
     {
       "slug": "a-room-in-four-dimensions",
-      "title": "A 4D model of the room from a stationary $12 camera",
+      "title": "A 4D model of the room using a stationary $12 camera and wave physics",
       "date": "2026-11-05",
       "topic": "Research",
-      "summary": "A panorama gave every pixel a direction. Neural depth suggested a shape. The camera's own speaker and microphone supplied an approximate ruler.",
-      "body": "<p>OpenPetCam began as a way to find a dog indoors. It also made a good instrument for a different question. How much of a room can you reconstruct from a camera that stays bolted in one spot? The $12 Cinnado D1 could turn in two directions, take pictures, play a sound and listen. In combination, those were enough for a rough room model.</p>\n<h2>Give the panorama a ruler</h2>\n<p>A sweep of overlapping views produces a panorama. Repeated corners help calibrate the lens and the motor's angle, giving each pixel a bearing. Because the camera mostly rotates around one mount, it has little useful stereo baseline. Depth Anything 3 estimates the shape of the room from individual views. The same image could come from a larger room at the same relative proportions, so the panorama and depth map still need an independent scale.</p>\n<p>The camera's speaker played a sweep and its microphone recorded the response. Deconvolving the recording revealed a recurring peak near 4.7 milliseconds that was treated as a candidate floor echo. With the path and timing assumptions of this build, that placed the lens roughly 0.8 metres above the floor. The tape measure read 31 inches, or 0.79 metres. That single check is a useful anchor for this setup. The floor-echo interpretation and the depth estimates both carry uncertainty.</p>\n<h2>Put the observations somewhere</h2>\n<p>Use the estimated floor height to scale visible floor points, then combine the distance and direction for each pixel into a point cloud. Fusing overlapping views leaves gaps and displaced edges, but it gives recorded detections a place to land. Play the sightings back over a day or accumulate them across a week. The heat reflects both where the dog spent time and where the camera happened to be looking.</p>\n<p>The original illustrated write-up includes the audio response, panorama-to-depth wipe and recorded day. It also sketches a next experiment where disagreements between visual, depth and acoustic layers help the model choose which measurement to repeat.</p>",
-      "sources": [
+      "summary": "How I used a camera sweep, a floor echo and neural depth estimates to build a rough 3D room, then added observations over time.",
+      "credit": "OpenPetCam contributors · Nov 5, 2026",
+      "words": 1434,
+      "source": "https://openpetcam.com/blog/room-in-4d.html",
+      "links": [
         [
-          "Watch the experiment on this site",
-          "/films/openpetcam-4d-room/"
-        ],
-        [
-          "Original illustrated article",
+          "Original article",
           "https://openpetcam.com/blog/room-in-4d.html"
         ],
         [
-          "One-minute room reconstruction film",
-          "https://openpetcam.com/media/openpetcam-4d-room.mp4"
-        ],
-        [
-          "Room model implementation",
+          "Reconstruction code",
           "https://github.com/crimeacs/OpenPetCam/tree/main/sim/world"
         ],
         [
-          "Original launch film post (Russian)",
-          "https://t.me/nn_for_science/2735"
+          "OpenPetCam on GitHub",
+          "https://github.com/crimeacs/OpenPetCam"
+        ],
+        [
+          "Project film",
+          "https://openpetcam.com/media/openpetcam-4d-room.mp4"
         ]
       ],
-      "cover": "/assets/openpetcam.webp",
-      "alt": "A dog’s tracked positions placed inside a reconstructed room.",
-      "caption": "A week of camera sightings, plotted inside the approximate room model."
+      "edition": true,
+      "social": "/assets/openpetcam.webp",
+      "keywords": "OpenPetCam Sandy"
     },
     {
       "slug": "openpetcam-finds-the-dog",
-      "title": "A pet camera that goes looking for the dog",
+      "title": "Show HN: OpenPetCam – a self-hosted pet camera that goes looking for your dog",
       "date": "2026-11-03",
       "topic": "Product",
       "summary": "OpenPetCam combines an inexpensive pan-and-tilt camera with open firmware, a server you control, and a detector that learns the difference between a pet and a plush toy.",
-      "body": "<p>A camera can stream an empty rug perfectly. The useful question was whether it could find the dog after she left the frame. OpenPetCam pairs a pan-and-tilt camera running Thingino firmware with a server under the user's control. The camera connects out over WireGuard. The server gives a phone a live WebRTC view and runs the model that decides when to follow, wait or search.</p>\n<h2>Make a second model check what the first one saw</h2>\n<p>The first dog detector sometimes put a box around a plush toy. OpenPetCam passes each crop through a second model tuned on images from the reference camera. In the original launch tests, a fixed 0.5 threshold accepted 12 of 25 nighttime lookalikes. A threshold calibrated against weak photos of the target dog rejected all 25 held-out lookalikes. During a search, two of four still frames must agree before it reports a find.</p>\n<p>If the dog goes missing from the picture, the camera checks saved directions before scanning its wider range. The reference setup showed that the models and live stream could run on an inexpensive VPS. It also exposed a physical limit: the dog could lie close enough to the mount that her head was outside the frame, leaving too little evidence for the models.</p>\n<p>The site has a short film, setup guides, and the source for the camera, server and app. The earliest public announcement records the original trade-offs and the held-out detector check.</p>",
       "sources": [
         [
-          "Watch the OpenPetCam film",
-          "/films/openpetcam-launch/"
-        ],
-        [
-          "OpenPetCam and project film",
-          "https://openpetcam.com/"
-        ],
-        [
-          "Show HN announcement",
+          "Original Show HN post",
           "https://news.ycombinator.com/item?id=50360077"
         ],
         [
-          "Original launch post and video (Russian)",
+          "Original launch video and post (Russian)",
           "https://t.me/nn_for_science/2733"
+        ],
+        [
+          "OpenPetCam on GitHub",
+          "https://github.com/crimeacs/OpenPetCam"
         ],
         [
           "Thingino discussion",
@@ -153,21 +194,44 @@
           "https://openpetcam.com/guide/pet-camera-without-subscription.html"
         ],
         [
-          "Project source",
-          "https://github.com/crimeacs/OpenPetCam"
+          "Open-source camera comparison",
+          "https://openpetcam.com/guide/open-source-pet-camera.html"
         ]
       ],
-      "cover": "/assets/dog.webp",
-      "alt": "OpenPetCam camera and its dog subject.",
-      "caption": "From the OpenPetCam project."
+      "source": "https://news.ycombinator.com/item?id=50360077",
+      "credit": "Artemii Novoselov · Show HN",
+      "links": [
+        [
+          "OpenPetCam on GitHub",
+          "https://github.com/crimeacs/OpenPetCam"
+        ],
+        [
+          "Camera guide",
+          "https://openpetcam.com/guide/thingino-pet-camera.html"
+        ],
+        [
+          "Show HN",
+          "https://news.ycombinator.com/item?id=50360077"
+        ],
+        [
+          "4D experiment",
+          "/writing/a-room-in-four-dimensions/"
+        ],
+        [
+          "Original · Русский",
+          "#post-2733"
+        ]
+      ],
+      "social": "/assets/dog.webp",
+      "words": 491,
+      "keywords": "OpenPetCam Sandy"
     },
     {
       "slug": "product-demo-director",
       "title": "A product demo has to earn every cut",
       "date": "2026-07-23",
       "topic": "Film",
-      "summary": "Product Demo Director turns product evidence into a short film and ties technical checks to the exact video that ships.",
-      "body": "<p>Put a screen recording under a voice-over and the viewer still has to find the important part of the picture. Product Demo Director starts with a smaller job: find one product change worth showing, capture the action and its consequences, and let the narration give each state enough time to register.</p>\n<h2>Let speech set the timing</h2>\n<p>A director working in Claude Code or Codex can capture a real interface or terminal, choose the transitions, and ask for character-level narration timings. The pipeline places picture cuts between spoken thoughts. A separate motion-graphics track begins with style frames and can render designed scenes from code when the story calls for illustration.</p>\n<h2>Keep the film tied to the evidence</h2>\n<p>Claims refer back to source footage or an identified input. The delivery checks inspect frame count, decodability, audio, black frames and silence, and bind the results to the file being shipped. An optional model can review the cut for taste and clarity. Passing the technical checks is its own requirement.</p>\n<p>The open-source announcement includes a 60-second film. A later 30-second example uses the same motion-graphics workflow to show its own production stages: evidence chips arrive, cut markers snap into place between spoken phrases, then a receipt prints for the delivery checks.</p>",
+      "summary": "One tool, two films. The first starts with a screen recording. The second uses a clapboard, yellow tape and a receipt to show how the edit works.",
       "sources": [
         [
           "Watch the 60-second release film",
@@ -190,17 +254,35 @@
           "https://t.me/nn_for_science/2720"
         ]
       ],
-      "cover": "/assets/product-demo.webp",
-      "alt": "Illustrated filmstrip and evidence from the Product Demo Director film.",
-      "caption": "A frame from the Product Demo Director film."
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/crimeacs/product-demo-director"
+        ],
+        [
+          "Launch film",
+          "#film-director"
+        ],
+        [
+          "Motion graphics",
+          "#film-directed-film"
+        ],
+        [
+          "Originals · Русский",
+          "#post-2690"
+        ]
+      ],
+      "credit": "Project notes · Original posts in Russian",
+      "social": "/assets/journal/directed-film.jpg",
+      "words": 750,
+      "keywords": "Product Demo Director PDD"
     },
     {
       "slug": "auto-improve",
       "title": "Keep the edit only when it wins",
       "date": "2026-06-01",
       "topic": "Engineering",
-      "summary": "auto-improve gives text revisions separate writers and judges, compares each candidate in both orders, and keeps the winning changes in Git.",
-      "body": "<p>Ask an AI to polish a paragraph five times and you'll get five confident versions. To tell whether any of them is better, you need criteria that stay put while the words move. auto-improve puts a text artifact and a rubric under a repeated, reviewable experiment.</p>\n<h2>Give the writer and judge different jobs</h2>\n<p>In each round a writer proposes small edits. A separate judging call grades candidates against the rubric, then compares the strongest with the current version. The comparison runs with the two answers in both orders to reduce position bias. A tie means keep the current version. A win goes into Git, where the diff shows what changed and the previous version is still available.</p>\n<p>That makes the rubric the thing to inspect when the loop starts rewarding the wrong behavior. A clear objective such as preserving a factual claim and making it easier to verify is easier to evaluate than a request for a more confident tone. The first public release includes a small worked example and leaves a branch of accepted edits to review.</p>",
+      "summary": "A writer proposes an edit. A second model reads both drafts twice, in opposite orders. Only a unanimous win earns a commit.",
       "sources": [
         [
           "auto-improve on GitHub",
@@ -218,15 +300,31 @@
           "Follow-up (Russian)",
           "https://t.me/nn_for_science/2681"
         ]
-      ]
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/crimeacs/auto-improve"
+        ],
+        [
+          "Blog post rubric",
+          "https://github.com/crimeacs/auto-improve/blob/main/criteria/blog-post-quality.md"
+        ],
+        [
+          "Originals · Русский",
+          "#post-2674"
+        ]
+      ],
+      "credit": "Project notes · Original posts in Russian",
+      "social": "/assets/journal/auto-improve.jpg",
+      "words": 788
     },
     {
       "slug": "predicting-hacker-news",
       "title": "A model for the Hacker News front page",
       "date": "2026-05-12",
       "topic": "Engineering",
-      "summary": "A forecast trained on 148,421 older posts could rank some stronger submissions. Getting a defensible result depended on keeping future neighbors out of the training examples.",
-      "body": "<p>A Hacker News draft has one thing going for it before anyone votes: historical examples exist. The Foresyn prototype lets an author paste a headline and opening text, then retrieves similar posts and estimates a score range. It was built from 148,421 historical submissions with at least five points, a selection that matters when you interpret the forecast for a brand-new post.</p>\n<h2>Put the calendar inside the model</h2>\n<p>Randomly splitting the submissions makes the retrieval problem look easier. A training post could then pick a similar story from the future as a neighbor. The build used chronological train, validation and holdout windows, and the feature builder queried only neighbors published before the example being scored. A LightGBM model combined signals from those neighbors with headline and posting metadata.</p>\n<p>On the reported holdout, the Spearman correlation on log scores was 0.33 and AUC for reaching 100 points was 0.67. Those are useful as a quick gut check on a draft and leave substantial uncertainty for a single post. The published app also had a live calibration ledger that recorded forecasts before actual scores arrived.</p>\n<p>The project fits a familiar engineering pattern. Predict on the data you would actually have when making the decision, then leave the record visible after the outcome comes in.</p>",
+      "summary": "The predictor gave its own launch a 32 out of 99. Its hardest lesson came from an apparently harmless search for similar stories.",
       "sources": [
         [
           "Original technical write-up (Russian)",
@@ -240,139 +338,200 @@
           "Open-source model and application",
           "https://github.com/crimeacs/foresyn-hackernews"
         ]
-      ]
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/crimeacs/foresyn-hackernews"
+        ],
+        [
+          "Model metrics",
+          "https://github.com/crimeacs/foresyn-hackernews/blob/main/src/lib/hackernews/model/v1_metrics.json"
+        ],
+        [
+          "Watch the demo",
+          "#film-hn-demo"
+        ],
+        [
+          "Originals · Русский",
+          "#post-2658"
+        ]
+      ],
+      "credit": "Project notes · Original posts in Russian",
+      "social": "/assets/journal/hn-screen.jpg",
+      "words": 1499
     },
     {
       "slug": "a-robot-that-picks-up-toys",
       "title": "Can the vacuum put the toys back?",
       "date": "2026-11-18",
       "topic": "Research",
-      "summary": "A simulation gave a robot vacuum and a proposed arm a concrete job: pick up a ball, carry it across the room, and drop it in a basket.",
-      "body": "<p>A dog is very good at taking toys out of a basket. Putting them away makes a surprisingly sharp small robotics benchmark. The setup gives the vacuum an arm, a floor to navigate, a basket to find and objects that behave differently when the gripper touches them.</p>\n<h2>A ball and a stubborn octopus</h2>\n<p>The experiment used Codex to develop an arm design and build an apartment simulator. In the reported run, the simulated robot grasped a ball, moved it to the basket and dropped it in. It could pull a plush octopus closer but hadn't managed the same pickup-and-drop cycle. That difference gives the next version a clear behavior to improve. Changes can be compared in the same apartment with the same objects.</p>\n<p>The design stage produced an estimate for part costs and total weight, and the initial upgrade budget was roughly $3,200. It remained a simulation and design experiment. The open challenges in the original film are recovering when an object slips, handling toys in new positions, and finding a much cheaper mechanism.</p>\n<p>A follow-up moved the experiment out of simulation. The dog learned the put-away command in roughly 15 minutes, then found a shortcut: take a toy from the basket and put it right back to earn another treat. It was a small, vivid example of how a reward can specify a different task from the one its designer had in mind.</p>",
+      "summary": "A robot arm designed in Codex moves a ball in simulation. A plush octopus and a dog’s shortcut show where the task gets interesting.",
       "sources": [
         [
-          "Original experiment and simulation film (Russian)",
+          "Original robot experiment and film",
           "https://t.me/nn_for_science/2742"
         ],
         [
-          "Follow-up: teaching the dog to put toys away (Russian)",
+          "Sandy’s put-away follow-up",
           "https://t.me/nn_for_science/2754"
         ]
-      ]
+      ],
+      "credit": "Artemii Novoselov · Film and Telegram field notes",
+      "links": [
+        [
+          "Original experiment on Telegram",
+          "https://t.me/nn_for_science/2742"
+        ],
+        [
+          "Related project with Sandy, OpenPetCam on GitHub",
+          "https://github.com/crimeacs/OpenPetCam"
+        ],
+        [
+          "Original · Русский",
+          "#original"
+        ]
+      ],
+      "words": 641,
+      "social": "/assets/editions/profile/sandy-toy-followup.webp"
     },
     {
       "slug": "twelve-ai-clay-films",
       "title": "Twelve AI clay films in five days, for $184",
       "date": "2026-10-02",
       "topic": "Film",
-      "summary": "A brand-new short-film channel reached 18,971 views in five days. The generation bill was $184, and the agent directing the work could have cost more than the model animating it.",
-      "body": "<p>The first week of Sweat AI’s clay-style shorts produced nine historical dramatizations and three office comedies. The account started with zero followers and no ad spend. Five days after launch, the platforms had counted 18,971 views. Those are playback counts, and the same person could account for several.</p>\n<p>The $184 was the week’s hosted image and video spend, including rejected takes and experiments beyond the twelve films. Startup credits covered other generation work. The agents ran on subscriptions the team already had, and human review time sat outside the total. At metered API prices, an agent could exceed the cost of the video model on an individual film. A long production conversation repeatedly rereads its own history.</p>\n<h2>A shot starts with one visible action</h2>\n<p>Each film starts with a shot plan. Break the narration into beats, transcribe generated audio back to text to catch changed words, and reuse a consistent reference sheet for each character. Create one still per shot, animate a small concrete action, then cut to the voice. Review samples from the exact export the audience will see.</p>\n<p>The expensive mistake was approving too late. One evening, the agents completed three explainers twice before anyone had seen a frame. The next production run put a person at two points of leverage: approve one still and one moving take before launching the batch.</p>\n<h2>Give the opening sentence something to show</h2>\n<p>In this small sample, many of the stronger Instagram openings gave viewers a physical object or action in the first seconds: a printing press, a vial, a dinner order. The stories and release times varied, so the observation shaped the next script without settling what caused the difference.</p>",
-      "sources": [
+      "summary": "Twelve clay-style AI films drew 18,971 views in five days. Inside the production pipeline, the $184 generation bill, and the lessons from a tiny film studio.",
+      "credit": "Artemii Novoselov",
+      "words": 2945,
+      "source": "https://t.me/nn_for_science/2721",
+      "links": [
         [
-          "Artemii’s original project note (Russian)",
+          "Sweat AI project",
+          "/work/#sweat-ai"
+        ],
+        [
+          "Fraud Files",
+          "/films/"
+        ],
+        [
+          "Original announcement",
           "https://t.me/nn_for_science/2721"
-        ],
-        [
-          "Fraud Files episodes and source notes",
-          "https://getsweat.ai/fraud-files/"
-        ],
-        [
-          "Sweat AI short films on YouTube",
-          "https://www.youtube.com/@getsweatai/shorts"
         ]
       ],
-      "credit": "Adapted from Artemii’s Sweat AI write-up"
+      "edition": true,
+      "social": "/assets/editions/sweat/blog/media/clay-week/holmes-cast.webp",
+      "keywords": "Sweat AI Foresyn"
     },
     {
       "slug": "our-puppet-studio-on-modal",
-      "title": "Running an AI puppet-film studio on rented GPUs",
+      "title": "Our own AI film studio. The GPU bill is $0.",
       "date": "2026-10-08",
       "topic": "Film",
-      "summary": "An open-weight model made it cheaper to try another shot. A visual critic helped find defects, and the final cut still needed an editor.",
-      "body": "<p>The clay shorts paid for each request, including shots left on the cutting-room floor. The next experiment kept an agent in the director’s seat and moved generation to NVIDIA Cosmos 3 on GPUs rented through Modal. A measured five-second portrait take cost about $0.57 at October 2026 list rates before model loading and idle time. Startup credits covered the GPU bill at the time. Voice, images, and editorial time were separate.</p>\n<h2>Generate options, then screen for defects</h2>\n<p>A shot starts with a keyframe and one intended action. Generate multiple takes with different seeds. Motion checks flag abrupt jumps, and a vision-language critic looks for changing hands, disappearing props, and other visible defects. A separate pass ranks technically usable candidates.</p>\n<p>The critic can reject a broken take, and its sparse frame sample can miss a continuity error. A technically clean shot can also get the acting wrong. The team reviewed the selected take in the actual edit, where timing, narration, and the cut determine whether it works.</p>\n<h2>Account for the cost of waiting</h2>\n<p>Loading model weights and keeping an idle worker alive both cost money. Batching several similar shots on one loaded worker spreads that overhead. The measured request is useful for budgeting retries, with variation across clips and worker configurations.</p>",
-      "sources": [
+      "summary": "From one claymation ad to 29,000 views and our own Cosmos 3 studio. Grants cover the current GPU bill. Costs, critic and a recipe to try.",
+      "credit": "Artemii Novoselov",
+      "words": 4862,
+      "source": "https://t.me/nn_for_science/2724",
+      "links": [
         [
-          "Artemii’s public production note and companion video (Russian)",
-          "https://t.me/nn_for_science/2724"
+          "Sweat AI project",
+          "/work/#sweat-ai"
         ],
         [
-          "The first claymation ad",
-          "https://getsweat.ai/blog/making-our-claymation-ad/"
+          "Twelve AI clay films",
+          "/writing/twelve-ai-clay-films/"
+        ],
+        [
+          "Original announcement",
+          "https://t.me/nn_for_science/2724"
         ]
       ],
-      "credit": "Adapted from Artemii’s Sweat AI write-up"
+      "edition": true,
+      "social": "/assets/film-studio.webp",
+      "keywords": "Sweat AI Foresyn"
     },
     {
       "slug": "from-mobbin-to-a-working-dashboard",
-      "title": "How I used AI agents to design a video analytics dashboard",
+      "title": "How we design UI and UX with AI agents",
       "date": "2026-10-25",
       "topic": "Product",
-      "summary": "Working mockups made two priorities concrete: fit more films in the library and give retention analysis more space than playback.",
-      "body": "<p>The original design request was to make a video dashboard easier on the eye. The useful question was what someone needed to do there. The case study focused on two tasks: compare many films quickly, then open a single film and investigate when viewers stopped watching.</p>\n<h2>Borrow a decision from each reference</h2>\n<p>Codex searched Mobbin for established arrangements. Vimeo kept identifying information next to measurement rows. Loom paired previews with readable film titles. TikTok used a time marker on a retention curve. Each reference answered a specific interface question.</p>\n<p>ImageGen combined the current product screen, selected references, and genuine film stills into a mockup. Seeing the first version made one flaw obvious: only three films fit at a time. The next version used a denser arrangement. The initial detail screen devoted most of the room to a large player. The next pass gave the retention curve and metrics that space, with a small player for checking the moment.</p>\n<h2>Carry the reasons into implementation</h2>\n<p>Keep the reference, visual prompt, attachment order, and review notes together. With that record, the implementation can preserve the design decision when a polished mockup leaves behavior unspecified. In the original write-up, the native changes were under review and screenshots used illustrative data.</p>",
-      "sources": [
+      "summary": "A practical workflow for designing software with AI agents, from Mobbin research through image mockups to a native implementation.",
+      "credit": "Artemii Novoselov · Sweat AI",
+      "words": 1659,
+      "source": "https://t.me/nn_for_science/2729",
+      "links": [
         [
-          "Artemii’s original walkthrough announcement (Russian)",
-          "https://t.me/nn_for_science/2729"
+          "Sweat AI project",
+          "/work/#sweat-ai"
         ],
         [
-          "Mobbin interface library",
-          "https://mobbin.com/"
+          "Original announcement",
+          "https://t.me/nn_for_science/2729"
         ]
       ],
-      "credit": "Adapted from Artemii’s Sweat AI write-up"
+      "edition": true,
+      "social": "/assets/editions/sweat/blog/media/social-dashboard/starting-performance.webp",
+      "keywords": "Sweat AI Foresyn"
     },
     {
       "slug": "memory-engineering",
-      "title": "Memory Engineering: Building Sweat’s Company Brain",
+      "title": "Memory Engineering 101: our approach to building a company brain.",
       "date": "2026-10-12",
       "topic": "Engineering",
-      "summary": "Claude Note captures what coding agents learn, organizes it into durable notes, and brings relevant context back to the next task.",
-      "body": "<p>When a coding agent starts a fresh session, it can repeat a production mistake the team already diagnosed. Claude Note records selected work through Claude Code and Codex hooks and turns session traces into notes that can be found later.</p>\n<h2>Close the loop from session to source</h2>\n<p>The write-up separates capture, synthesis, and recall. Capture preserves a trail of prompts, tool calls, and session boundaries. Synthesis turns a useful correction into a labeled note with source context. Recall injects relevant leads when the next task begins.</p>\n<p>A retrieved note can explain what a prior session tried and where to look for evidence. Rechecking the original code or artifact matters because assumptions and behavior change over time.</p>",
-      "sources": [
+      "summary": "AI agents forget everything between sessions. Our approach to agent memory: capture what they learn, compound it across the team, and recall the right note before they answer.",
+      "credit": "Artemii Novoselov",
+      "words": 2576,
+      "source": "https://getsweat.ai/blog/claude-note-recall/",
+      "links": [
         [
-          "Read the article and watch the companion film",
-          "https://getsweat.ai/blog/claude-note-recall/"
+          "Open-source work",
+          "/work/"
         ],
         [
-          "Claude Note source code",
+          "Claude Note on GitHub",
           "https://github.com/crimeacs/claude-note"
+        ],
+        [
+          "Original at Sweat AI",
+          "https://getsweat.ai/blog/claude-note-recall/"
         ]
       ],
-      "credit": "From Artemii’s Sweat AI write-up"
+      "edition": true,
+      "social": "/assets/editions/sweat/blog/media/claude-note/poster.webp",
+      "keywords": "Sweat AI Foresyn"
     },
     {
       "slug": "making-our-claymation-ad",
-      "title": "Our First Cut Was Adorable, but It Said Nothing",
+      "title": "Our first cut was adorable. It said nothing.",
       "date": "2026-09-24",
       "topic": "Film",
-      "summary": "The Sweat AI team used grey-box Blender animation to solve the story first, then used a video model to give the finished 30-second ad its clay style.",
-      "body": "<p>A warm office full of clay analysts was a charming image. The original cut left viewers unclear about the job they were watching. The replacement follows one review from an overflowing queue through a mismatch, a request for a missing detail, and the return of a completed case to the customer’s team.</p>\n<p>The production used rough Blender scenes to establish timing and blocking. Holding poses for two frames gave the action a stop-motion rhythm. A generated reference image supplied lighting and surface texture, and a video model applied that look to the rough action. When the reference and the Blender guide disagreed about the number of people, one take produced an extra desk on top of the first.</p>\n<h2>Make the important details legible</h2>\n<p>Record labels were rendered in Blender. That let the crew keep small text intact and enlarge it after a phone-sized review. The finished film used a recorded read from Tammy, with sound effects and music fitted around the narration.</p>\n<p>The team priced $22.67 of identifiable generation at published rates. The post itemizes what that subtotal covers and identifies the other expenses, including grant-funded voice work and production time.</p>",
-      "sources": [
+      "summary": "Our first claymation cut was adorable and said nothing. How Blender, AI-generated clay, 19 takes and some honest feedback turned it into a 30-second story, with the generation costs.",
+      "credit": "Sweat AI",
+      "words": 1286,
+      "source": "https://getsweat.ai/assets/film/sweat-1080.mp4",
+      "links": [
         [
-          "Watch with captions",
-          "/films/sweat-claymation-ad/"
+          "Sweat AI project",
+          "/work/#sweat-ai"
         ],
         [
-          "Read the Sweat AI team’s original making-of",
-          "https://getsweat.ai/blog/making-our-claymation-ad/"
+          "Product Demo Director on GitHub",
+          "https://github.com/crimeacs/product-demo-director"
         ],
         [
-          "Watch the finished 30-second film",
+          "Original film",
           "https://getsweat.ai/assets/film/sweat-1080.mp4"
         ]
       ],
-      "credit": "From the Sweat AI team’s making-of",
-      "cover": "/assets/sweat.webp",
-      "alt": "A clay character in an office.",
-      "caption": "A frame from Sweat AI’s first claymation ad."
+      "edition": true,
+      "social": "/assets/sweat.webp",
+      "keywords": "Sweat AI Foresyn"
     },
     {
       "slug": "chappe",
       "title": "Chappe: a command line for Telegram channel agents",
       "date": "2026-05-20",
       "topic": "Engineering",
-      "summary": "Chappe gives an agent that works on a Telegram channel access to the publishing history and audience feedback it needs for the next editorial decision.",
-      "body": "<p>A writing assistant can draft a Telegram post from a prompt. To learn what a channel’s readers respond to, it needs the channel’s own history and the response to earlier posts. Chappe exposes a command-line surface for channel agents working in environments such as Claude Code and Codex.</p>\n<p>The project started from the editorial cycle. Read the existing channel, understand what has already been tried, make a topic and format decision, and use the audience response to improve the next one.</p>",
+      "summary": "Before an agent writes another Telegram post, can it find the question readers are still waiting for someone to answer?",
       "sources": [
         [
           "Chappe source code",
@@ -382,90 +541,153 @@
           "Artemii’s original announcement (Russian)",
           "https://t.me/nn_for_science/2665"
         ]
-      ]
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/crimeacs/chappe"
+        ],
+        [
+          "Command reference",
+          "https://github.com/crimeacs/chappe#readme"
+        ],
+        [
+          "Original · Русский",
+          "#post-2665"
+        ]
+      ],
+      "credit": "Project notes · Original post in Russian",
+      "social": "/assets/journal/chappe.png",
+      "words": 750
     },
     {
       "slug": "stripe-compliance-agents",
       "title": "What Stripe’s compliance agents do before the human review",
       "date": "2026-07-02",
       "topic": "Engineering",
-      "summary": "Stripe’s team reduced typical handling time by 26% while reviewers scored agent output above 96% on helpfulness and retained the final decision.",
-      "body": "<p>Artemii contributed to Stripe’s compliance-agent system. The team split a complex case into bounded questions with explicit dependencies. Agents gathered evidence for those questions and supplied their work to expert reviewers. The reviewer’s answer became context for subsequent questions.</p>\n<p>Stripe and AWS reported a 26% reduction in review handling time and a helpfulness rating above 96%. The system retained audit records for actions and evidence. Expert reviewers owned decisions, and evaluation was used to establish which questions were suitable for agent assistance.</p>",
+      "summary": "Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.",
       "sources": [
         [
-          "Artemii’s note on his contribution",
+          "Artemii’s original post",
           "https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9"
         ],
         [
-          "Stripe and AWS engineering write-up",
+          "Stripe and AWS engineering article",
           "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
         ]
-      ]
+      ],
+      "credit": "Artemii Novoselov · LinkedIn post",
+      "links": [
+        [
+          "How Stripe fine-tuned a 4B model on risk labels",
+          "/writing/fine-tuning-for-risk-assessment/"
+        ],
+        [
+          "Read the published engineering account",
+          "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
+        ],
+        [
+          "Original post",
+          "#original"
+        ]
+      ],
+      "words": 599,
+      "keywords": "Stripe"
     },
     {
       "slug": "funnel-tech-week",
       "title": "One hour to make a useful pitch",
       "date": "2026-06-03",
       "topic": "Product",
-      "summary": "A site audit became a founder-specific pitch at the Airtable and Hyperagent NYC Tech Week hackathon, where the entry took first place.",
-      "body": "<p>The challenge at an Airtable and Hyperagent mini-hackathon was to make a personalized proposal for a founder in the room in one hour. Artemii used Funnel, the product he was building with Anton Shevchenko, to inspect the company’s site and find concrete friction a pitch could address.</p>\n<p>While Hyperagent assembled video and slides, he used the time to talk to the founder and learn which issues actually mattered. The resulting entry took first place, as confirmed by the organizer on his announcement.</p>",
+      "summary": "A live site audit powered a founder-specific pitch that won the Airtable and Hyperagent mini-hackathon at New York Tech Week.",
       "sources": [
         [
-          "Artemii’s account and the organizer’s reply",
+          "Artemii’s original post and organizer response",
           "https://www.linkedin.com/posts/artemii-novoselov_just-won-an-airtable-hackathon-at-tech-week-activity-7467939860411232256-X5FU"
         ],
         [
-          "Funnel",
+          "Funnel product site",
           "https://www.funnel.fyi/"
         ]
-      ]
+      ],
+      "credit": "Artemii Novoselov · LinkedIn post",
+      "links": [
+        [
+          "Try Funnel",
+          "https://www.funnel.fyi/"
+        ],
+        [
+          "View a sample Funnel report",
+          "https://www.funnel.fyi/r/66fc8b68a40fd460"
+        ],
+        [
+          "Related open-source conversion audit on GitHub",
+          "https://github.com/crimeacs/website-conversion-audit"
+        ],
+        [
+          "Original post",
+          "#original"
+        ]
+      ],
+      "words": 417,
+      "social": "/assets/editions/profile/funnel-submission.webp",
+      "keywords": "Funnel.fyi"
     },
     {
       "slug": "how-i-started-with-python",
-      "title": "How I started with Python",
+      "title": "How to start with Python: The easy way",
       "date": "2018-12-04",
       "topic": "Engineering",
-      "summary": "An early essay on learning to program in Trondheim and using a real geoscience dataset to make the lessons stick.",
-      "body": "<p>During a winter of master’s exams in Trondheim, Artemii took a break from geoscience to learn Python. Introductory coding exercises got him started, and a data analysis course introduced the notebooks and numerical libraries he would use on research problems.</p>\n<p>Making plots for his own thesis was the test. The data was familiar, so he could concentrate on learning how to shape and explain it. Open-source answers helped him get unstuck, and writing his own programs gave him greater control over the figures he would present.</p>",
+      "summary": "The original 2018 essay on learning Python over a Trondheim winter and using it to make figures for a geoscience thesis.",
       "sources": [
         [
-          "Read the original 2018 essay",
+          "Original LinkedIn essay",
           "https://www.linkedin.com/pulse/how-start-python-easy-way-artemii-novoselov"
         ]
-      ]
+      ],
+      "credit": "Artemii Novoselov · Originally published on LinkedIn",
+      "links": [
+        [
+          "Explore the NTNU thesis",
+          "/research/fedynsky-high-seismic-echoes/"
+        ],
+        [
+          "Early Python geophysics work on GitHub",
+          "https://github.com/crimeacs/Seismic_Forward_Modeling"
+        ]
+      ],
+      "words": 1069,
+      "social": "/assets/editions/profile/python-cover.webp"
     },
     {
       "slug": "conversion-audit",
-      "title": "Traffic but no leads? Audit the path to the form",
+      "title": "Traffic but no leads? Run a free conversion audit on your own site.",
       "date": "2026-06-04",
       "topic": "Product",
-      "summary": "Funnel.fyi's open-source audit checks whether a motivated visitor can actually contact the business and whether the site records that action.",
-      "body": "<p>A cloned landing page can look perfect and still have a broken “Get a quote” button. If it points to a contact form that lived on the original page, clicking the button takes the visitor nowhere. The new page may still rank and the page-speed score can look fine. The failure lives in the path a visitor tries to take.</p>\n<h2>Test the action the page is asking for</h2>\n<p>The free Funnel.fyi audit reads a live site's pages and looks for the things that break that path. It checks internal targets and forms, where someone on a phone can get in touch, and whether tracking can see a completed action. It also checks sharing metadata and indexing signals, then groups findings by the work a site owner can do next.</p>\n<p>A rendered scan still matters if a JavaScript app hides useful behavior behind a client-side state change. The published article explains what the self-serve checks can see, shows a broken anchor example, and includes a narrated version.</p>",
-      "sources": [
+      "summary": "A walkthrough of the open-source website-conversion-audit skill: the 7 checks it runs, how to install and run it in two minutes, and where a self-serve audit stops and a rendered browser scan begins.",
+      "credit": "Artemii Novoselov · Funnel.fyi · June 4, 2026",
+      "words": 1298,
+      "source": "https://www.funnel.fyi/blog/free-website-conversion-audit-skill",
+      "links": [
         [
-          "Original Funnel.fyi article and audio",
+          "Original article",
           "https://www.funnel.fyi/blog/free-website-conversion-audit-skill"
         ],
         [
           "Website Conversion Audit on GitHub",
           "https://github.com/crimeacs/website-conversion-audit"
-        ],
-        [
-          "First public announcement (Russian)",
-          "https://t.me/nn_for_science/2646"
         ]
       ],
-      "cover": "/assets/conversion-audit.webp",
-      "alt": "Funnel’s website conversion audit illustration.",
-      "caption": "From the Funnel.fyi write-up."
+      "edition": true,
+      "social": "/assets/conversion-audit.webp",
+      "keywords": "Funnel.fyi"
     },
     {
       "slug": "the-validator-flagged-its-own-announcement",
       "title": "The validator flagged its own announcement",
       "date": "2026-05-17",
       "topic": "Engineering",
-      "summary": "An open-source style linter uses a living catalog of tired patterns. Its first test was the text announcing the tool.",
-      "body": "<p>The announcement for ai-tells-validator used six long dashes. The new linter duly called out all six. That was a useful first test: the patterns an author is trying to catch can be hard to see in their own prose, especially when the draft has already been through a few rounds of polishing.</p>\n<p>The tool reads a public catalog of recurring AI-writing patterns, adds rules for phrases common in sales copy, and reports matches in a draft. A rewrite command can ask a model to revise the flagged text, then run the same checks again. The catalog can change independently of the tool.</p>\n<p>Rule matches deserve an editor's attention, especially when several repeat in a short paragraph. They measure patterns in the text and cannot establish who wrote it.</p>",
+      "summary": "My style checker found six violations in the post announcing it. A batch of 44 emails made the problem with simple rules even clearer.",
       "sources": [
         [
           "Original post and worked example (Russian)",
@@ -479,18 +701,38 @@
           "Source catalog",
           "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
         ]
-      ]
+      ],
+      "links": [
+        [
+          "GitHub",
+          "https://github.com/crimeacs/ai-tells-validator"
+        ],
+        [
+          "Try the example",
+          "#try-it"
+        ],
+        [
+          "Original · Русский",
+          "#post-2661"
+        ]
+      ],
+      "credit": "Project notes · Original post in Russian",
+      "social": "/assets/journal/validator.jpg",
+      "words": 687
     },
     {
       "slug": "phasehunter",
       "title": "PhaseHunter and the first motion of an earthquake",
       "date": "2023-11-08",
       "topic": "Research",
-      "summary": "A Stanford and USGS seminar on estimating seismic arrival times and carrying the model's uncertainty into later analysis.",
-      "body": "<p>Picking a seismic phase is the task of deciding when a wave first appears on a recording. Those onset times determine where later stages look for earthquakes. Picking by hand is slow, particularly when many signals arrive close together, and noisy traces can leave several plausible answers.</p>\n<p>PhaseHunter frames that onset as a probabilistic regression problem. The model estimates a continuous arrival time and expresses uncertainty about it. A downstream step such as associating arrivals across stations can use that uncertainty to weigh the evidence for an event. Continuous estimation also opens the possibility of timing between sampled points, subject to the information in the signal.</p>\n<p>The USGS seminar explores how the same approach could expand from onset picking to other properties of seismic traces. The open-source code, notebook and model checkpoints make the original work inspectable.</p>",
+      "summary": "The open-source seismic picker estimates the arrival time of a wave and how certain the estimate is. The recorded USGS talk walks through the approach.",
       "sources": [
         [
-          "USGS Earthquake Science Center seminar",
+          "Artemii’s original seminar announcement",
+          "https://www.linkedin.com/posts/artemii-novoselov_usgs-earthquake-seminar-i-recently-had-the-activity-7130950929905766401-6Kie"
+        ],
+        [
+          "USGS seminar and recording",
           "https://earthquake.usgs.gov/contactus/menlo/seminars/1451"
         ],
         [
@@ -498,19 +740,47 @@
           "https://seismosoc.secure-platform.com/a/gallery/rounds/31/details/9491"
         ],
         [
-          "PhaseHunter repository and notebook",
-          "https://github.com/crimeacs/PhaseHunter"
+          "Public project report on Los Angeles seismic monitoring",
+          "https://central.scec.org/proposal/report/23199"
         ]
-      ]
+      ],
+      "credit": "Artemii Novoselov · Seminar and LinkedIn post",
+      "links": [
+        [
+          "PhaseHunter on GitHub",
+          "https://github.com/crimeacs/PhaseHunter"
+        ],
+        [
+          "Run the introduction notebook in Colab",
+          "https://colab.research.google.com/github/crimeacs/PhaseHunter/blob/main/notebooks/PhaseHunter_intro.ipynb"
+        ],
+        [
+          "Download model checkpoints",
+          "https://huggingface.co/crimeacs/PhaseHunter/tree/main/ckpts"
+        ],
+        [
+          "Read the PhaseHunter research explainer",
+          "/research/phasehunter-ssa-2023/"
+        ],
+        [
+          "Original post",
+          "#original"
+        ]
+      ],
+      "words": 532,
+      "social": "/assets/editions/profile/phasehunter-cover.webp"
     },
     {
       "slug": "source-linked-knowledge-graphs",
       "title": "Make an agent show which facts it used",
       "date": "2026-06-01",
       "topic": "Engineering",
-      "summary": "A cyber•Fund workshop put two ideas side by side: collect small research facts with provenance, then evaluate revisions against an explicit rubric.",
-      "body": "<p>A folder full of notes can be harder to use than a plain list of sources if nobody can tell which sentence came from where. In a live Foresyn demo, research agents pulled individual facts out of papers and articles and linked them to the source material and the concepts they described. When the agent answered a follow-up, the interface could show which prior facts, concepts and papers had been brought into the prompt.</p>\n<p>The workshop demonstrated that graph alongside an artifact-improvement loop. One model proposed an edit and another scored it on dimensions the user could inspect. For an audio example the rubric covered both the words and the delivery. The published case study describes what the live demo showed, including where rubric design needed repeated correction and where subjective work on HTML still disappointed.</p>\n<p>The thread between the experiments is provenance. A useful answer should make its evidence findable. A useful revision should leave enough of a record to tell what changed and why it was kept.</p>",
+      "summary": "Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?",
       "sources": [
+        [
+          "cyber•OS workshop report · A self-building knowledge graph with a GAN-style overnight self-improvement loop",
+          "https://os.cyber.fund/case-studies/self-building-knowledge-graph-autoimprove"
+        ],
         [
           "Workshop and talk listing",
           "https://luma.com/8pocehw5"
@@ -523,57 +793,258 @@
           "auto-improve on GitHub",
           "https://github.com/crimeacs/auto-improve"
         ]
-      ]
+      ],
+      "links": [
+        [
+          "Workshop",
+          "https://luma.com/8pocehw5"
+        ],
+        [
+          "auto-improve on GitHub",
+          "https://github.com/crimeacs/auto-improve"
+        ],
+        [
+          "Follow the evidence",
+          "#evidence"
+        ],
+        [
+          "Original · Русский",
+          "#post-2673"
+        ]
+      ],
+      "credit": "Workshop notes · cyber•Fund",
+      "social": "/assets/journal/workshop.jpg",
+      "words": 579,
+      "keywords": "cyber.Fund workshop Foresyn"
     },
     {
       "slug": "localizing-a-tap",
       "title": "Where did the tap land?",
       "date": "2026-08-23",
       "topic": "Research",
-      "summary": "Three accelerometers on a tabletop made a familiar seismology problem small enough to prototype over a weekend.",
-      "body": "<p>Tap a table and a wave carries the disturbance outward. Three accelerometers can feel it. Where on the table did the tap land? The setup puts the same basic inverse problem as an earthquake location on a surface small enough to hit with a fingertip.</p>\n<p>The first idea was to use the motion's polarization to infer direction, but most of the measured energy was in vertical motion. The next approach estimated when the wave reached each sensor. A finite-element simulator provided training data for the phase picker, and real taps supplied calibration. With only three sensors, the resulting locations were still imprecise.</p>\n<p>The final experiment trained a neural model to estimate the location directly from the sensor signals. Artemii reported roughly twice the localization accuracy of his physics-based baseline in this setup. The comparison came from a weekend prototype. Its enduring question is how much more a simulation can teach when every prediction can be checked against a real sensor.</p>",
+      "summary": "Three accelerometers, a wave simulator, and a learned model turned a table into a small test for something seismologists do at a much larger scale.",
       "sources": [
         [
-          "Original experiment (Russian)",
+          "Artemii’s original experiment and video in Russian",
           "https://t.me/nn_for_science/2714"
+        ],
+        [
+          "The Bitter Lesson, cited in the original",
+          "http://www.incompleteideas.net/IncIdeas/BitterLesson.html"
         ]
-      ]
+      ],
+      "credit": "Artemii Novoselov · Telegram field note",
+      "links": [
+        [
+          "Open the original tabletop demo",
+          "https://t.me/nn_for_science/2714"
+        ],
+        [
+          "Related public seismic modeling code on GitHub",
+          "https://github.com/crimeacs/Seismic_Forward_Modeling"
+        ],
+        [
+          "Original · Русский",
+          "#original"
+        ]
+      ],
+      "words": 613,
+      "social": "/assets/editions/profile/tap-original-video-still.webp"
     },
     {
       "slug": "fine-tuning-for-risk-assessment",
       "title": "What a 4B model learned from risk labels",
       "date": "2026-10-13",
       "topic": "Research",
-      "summary": "Stripe tested whether supervised fine-tuning on domain labels could improve an open-weight model's precision on reviewed accounts.",
-      "body": "<p>A large model can read a business record assembled from text, payments and account activity. In Stripe's reported benchmark, prompting it with domain knowledge improved precision, but still fell short of human review at the same recall. The next experiment trained an open-weight 4B-parameter model directly on historical review labels.</p>\n<p>The fine-tuned model produced a risk score from the probabilities of the two labels. On the selected review cohort it achieved about 24% higher average precision than domain-guided prompting. Linear probes also found that evidence associated with legitimate businesses became easier to recover from the model after training. The published measurements are for the cohort selected for review.</p>\n<p>Artemii contributed to the work and shared the result when the Stripe team published its write-up. The article connects the performance curves to a concrete question: what kinds of evidence did the smaller model learn to distinguish?</p>",
+      "summary": "Stripe compared prompting with supervised fine-tuning and examined which signals about real businesses the smaller model learned to represent.",
       "sources": [
         [
-          "Artemii's note on the published work",
+          "Artemii’s original note",
           "https://www.linkedin.com/posts/artemii-novoselov_fine-tuning-llms-for-risk-assessment-activity-7515819740825591808-NBb8"
         ],
         [
           "Stripe Engineering case study",
           "https://stripe.dev/blog/training-llms-for-risk-assessment"
+        ],
+        [
+          "Stripe Engineering follow-up on explanations",
+          "https://stripe.dev/blog/learning-from-explanations"
         ]
-      ]
+      ],
+      "credit": "Artemii Novoselov · LinkedIn post",
+      "links": [
+        [
+          "Read the training and evaluation details",
+          "https://stripe.dev/blog/training-llms-for-risk-assessment"
+        ],
+        [
+          "Read about the review workflow",
+          "/writing/stripe-compliance-agents/"
+        ],
+        [
+          "Original post",
+          "#original"
+        ]
+      ],
+      "words": 482,
+      "social": "/assets/editions/profile/stripe-precision-at-matched-recall.webp",
+      "keywords": "Stripe"
     },
     {
       "slug": "from-geophysics-to-ai",
       "title": "From geophysics to the AI boom",
       "date": "2026-07-28",
       "topic": "Film",
-      "summary": "A Russian-language interview on moving from academic research to applied ML and building with AI agents.",
-      "body": "<p>Artemii joined the Pattern of Success in IT podcast to talk about the route from physics and geology to Stanford and the applied AI work that followed. The conversation covers the difference between academic research and engineering at a large technology company, how language models and agents change the work, and what he would consider when choosing a career in AI.</p>",
+      "summary": "In a Russian-language interview, Artemii traces his route from geology and the physics of waves to ML research at Stanford and applied AI.",
       "sources": [
         [
-          "Watch the interview (Russian)",
+          "Artemii’s original announcement",
+          "https://t.me/nn_for_science/2708"
+        ],
+        [
+          "Full interview hosted by Pattern of Success in IT",
+          "https://www.youtube.com/watch?v=7mJAzOLEqbU"
+        ]
+      ],
+      "credit": "Interview with Artemii Novoselov · Pattern of Success in IT",
+      "links": [
+        [
+          "Watch the interview on YouTube",
           "https://www.youtube.com/watch?v=7mJAzOLEqbU"
         ],
         [
-          "Artemii's episode announcement",
-          "https://t.me/nn_for_science/2708"
+          "PhaseHunter on GitHub",
+          "https://github.com/crimeacs/PhaseHunter"
+        ],
+        [
+          "The Stripe compliance engineering write-up",
+          "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
+        ],
+        [
+          "Original · Русский",
+          "#original"
         ]
-      ]
+      ],
+      "words": 389,
+      "social": "/assets/geophysics-interview.webp"
+    },
+    {
+      "slug": "swarm-riding-for-dummies-deep-dive",
+      "topic": "Engineering",
+      "links": [
+        [
+          "Starling on GitHub",
+          "https://github.com/crimeacs/starling"
+        ],
+        [
+          "Short version",
+          "/writing/swarm-riding-for-dummies/"
+        ],
+        [
+          "Watch the film",
+          "#film-ride-a-swarm"
+        ],
+        [
+          "Sources",
+          "#sources"
+        ]
+      ],
+      "credit": "Starling team · Long manuscript",
+      "title": "Swarm Riding for Dummies · The full essay",
+      "summary": "Six agents wrote and checked this essay. The most expensive one never edited a line. We counted the reviews, the messages, and the tokens that went into the work.",
+      "date": "2026-12-06",
+      "sources": [],
+      "social": "/assets/journal/film-poster.jpg",
+      "words": 6232,
+      "keywords": "Starling swarm"
+    },
+    {
+      "slug": "meta-graph-cli",
+      "title": "🤖 Научил Claude постить в Instagram",
+      "topic": "Engineering",
+      "summary": "The original launch note for an open-source Instagram and Meta Graph command-line client built to give coding agents a lightweight interface.",
+      "date": "2026-04-28",
+      "language": "ru",
+      "sources": [
+        [
+          "Original announcement (Russian)",
+          "https://t.me/nn_for_science/2655"
+        ],
+        [
+          "Meta Graph CLI on GitHub",
+          "https://github.com/crimeacs/meta-graph-cli"
+        ],
+        [
+          "Python package on PyPI",
+          "https://pypi.org/project/meta-graph-cli/"
+        ],
+        [
+          "Authentication notes",
+          "https://github.com/crimeacs/meta-graph-cli/blob/main/docs/auth.md"
+        ],
+        [
+          "Command reference",
+          "https://github.com/crimeacs/meta-graph-cli/blob/main/docs/reference.md"
+        ]
+      ],
+      "links": [
+        [
+          "Original announcement (Russian)",
+          "https://t.me/nn_for_science/2655"
+        ],
+        [
+          "Meta Graph CLI on GitHub",
+          "https://github.com/crimeacs/meta-graph-cli"
+        ],
+        [
+          "Python package on PyPI",
+          "https://pypi.org/project/meta-graph-cli/"
+        ],
+        [
+          "Authentication notes",
+          "https://github.com/crimeacs/meta-graph-cli/blob/main/docs/auth.md"
+        ],
+        [
+          "Command reference",
+          "https://github.com/crimeacs/meta-graph-cli/blob/main/docs/reference.md"
+        ]
+      ],
+      "source": "https://t.me/nn_for_science/2655",
+      "credit": "Artemii Novoselov · AI для Всех",
+      "social": "/assets/editions/builds/meta-graph-cli/launch.jpg",
+      "words": 443
+    },
+    {
+      "slug": "tech-week-event-search",
+      "title": "Эмбеддить запрос юзера напрямую - почти всегда плохая идея.",
+      "topic": "Engineering",
+      "summary": "A Tech Week event finder used an extra search step to turn attendee shorthand into the language of event listings. The original demo and a worked example show why it helped.",
+      "date": "2026-05-04",
+      "language": "ru",
+      "sources": [
+        [
+          "Original launch post and demo (Russian)",
+          "https://t.me/nn_for_science/2656"
+        ],
+        [
+          "Artemii's English write-up",
+          "https://www.linkedin.com/posts/artemii-novoselov_embedding-raw-user-queries-directly-is-almost-activity-7458171753324941312-jCcQ"
+        ]
+      ],
+      "links": [
+        [
+          "Original launch post and demo (Russian)",
+          "https://t.me/nn_for_science/2656"
+        ],
+        [
+          "Artemii's English write-up",
+          "https://www.linkedin.com/posts/artemii-novoselov_embedding-raw-user-queries-directly-is-almost-activity-7458171753324941312-jCcQ"
+        ]
+      ],
+      "source": "https://t.me/nn_for_science/2656",
+      "credit": "Artemii Novoselov · AI для Всех",
+      "social": "/assets/editions/builds/tech-week-event-search/poster.jpg",
+      "words": 494
     }
   ],
   "films": [
@@ -581,20 +1052,26 @@
       "title": "The first Sweat AI claymation ad",
       "slug": "sweat-claymation-ad",
       "summary": "A 30-second digital clay-style film about how an analyst works a case. Made by the Sweat AI team.",
-      "url": "https://getsweat.ai/blog/making-our-claymation-ad/",
+      "url": "/writing/making-our-claymation-ad/",
       "date": "2026-09-24",
       "poster": "/assets/sweat.webp",
-      "video": "https://getsweat.ai/assets/film/sweat-1080.mp4",
+      "video": "/assets/editions/sweat/assets/film/sweat-1080.mp4",
       "captions": "https://getsweat.ai/assets/film/captions.vtt",
-      "captionsLocal": "/assets/sweat-captions.vtt"
+      "captionsLocal": "/assets/sweat-captions.vtt",
+      "article": "making-our-claymation-ad",
+      "repo": "https://github.com/crimeacs/product-demo-director",
+      "linkLabel": "Making the film"
     },
     {
       "slug": "starling-short",
       "title": "Swarm Riding for Dummies",
-      "summary": "The original Russian-language short introduces a shared board, independent investigations, and a peer review before the swarm calls the work done.",
-      "poster": "/assets/starling-board.webp",
+      "summary": "The 18-second animated board from the Russian launch post shows the flock sharing tasks and checking the work.",
+      "poster": "/assets/journal/starling-launch.jpg",
       "url": "https://t.me/nn_for_science/2757",
-      "linkLabel": "Watch on Telegram"
+      "linkLabel": "Watch on Telegram",
+      "video": "/assets/journal/starling-launch.mp4",
+      "article": "swarm-riding-for-dummies",
+      "repo": "https://github.com/crimeacs/starling"
     },
     {
       "slug": "openpetcam-launch",
@@ -602,7 +1079,9 @@
       "summary": "The launch film for an open, self-hosted camera that can go looking for a dog.",
       "poster": "/assets/dog.webp",
       "url": "https://openpetcam.com/",
-      "video": "https://openpetcam.com/media/openpetcam-film-720p.mp4"
+      "video": "https://openpetcam.com/media/openpetcam-film-720p.mp4",
+      "article": "openpetcam-finds-the-dog",
+      "repo": "https://github.com/crimeacs/OpenPetCam"
     },
     {
       "slug": "openpetcam-4d-room",
@@ -610,7 +1089,9 @@
       "summary": "A one-minute walkthrough of the reconstruction experiment and the sightings placed inside it.",
       "poster": "/assets/openpetcam.webp",
       "url": "https://openpetcam.com/blog/room-in-4d.html",
-      "video": "https://openpetcam.com/media/openpetcam-4d-room.mp4"
+      "video": "https://openpetcam.com/media/openpetcam-4d-room.mp4",
+      "article": "a-room-in-four-dimensions",
+      "repo": "https://github.com/crimeacs/OpenPetCam"
     },
     {
       "slug": "from-geophysics-interview",
@@ -618,15 +1099,19 @@
       "summary": "A Russian-language interview about leaving academic research for applied ML, working inside a large tech company, and building with agents.",
       "poster": "/assets/geophysics-interview.webp",
       "url": "https://www.youtube.com/watch?v=7mJAzOLEqbU",
-      "linkLabel": "Watch on YouTube"
+      "linkLabel": "Watch on YouTube",
+      "article": "from-geophysics-to-ai",
+      "repo": "https://github.com/crimeacs/PhaseHunter"
     },
     {
       "slug": "product-demo-director-launch",
       "title": "Product Demo Director’s open-source launch",
       "summary": "The 60-second release film shows how an agent turns real recordings into a narrated demo.",
-      "poster": "/assets/product-demo.webp",
+      "poster": "/assets/journal/director.jpg",
       "url": "https://github.com/crimeacs/product-demo-director/releases/tag/v1.0.0",
-      "video": "https://github.com/crimeacs/product-demo-director/releases/download/v1.0.0/product-demo-director-open-source-announcement-final.mp4"
+      "video": "/assets/journal/director.mp4",
+      "article": "product-demo-director",
+      "repo": "https://github.com/crimeacs/product-demo-director"
     },
     {
       "title": "Claude Note companion film",
@@ -634,89 +1119,118 @@
       "summary": "An animated companion to the article on giving coding agents useful memory across sessions.",
       "url": "https://getsweat.ai/blog/claude-note-recall/",
       "date": "2026-10-12",
-      "poster": "https://getsweat.ai/blog/media/claude-note/claude-note-film-poster.webp",
-      "video": "https://getsweat.ai/blog/media/claude-note/claude-note-film.mp4?v=2"
+      "poster": "/assets/editions/sweat/blog/media/claude-note/claude-note-film-poster.webp",
+      "video": "/assets/editions/sweat/blog/media/claude-note/claude-note-film.mp4",
+      "article": "memory-engineering",
+      "repo": "https://github.com/crimeacs/claude-note"
     },
     {
       "title": "The man who sold the Eiffel Tower",
       "slug": "victor-lustig",
       "summary": "A forged official identity and an Eiffel Tower sale that never existed.",
-      "url": "https://getsweat.ai/fraud-files/victor-lustig/",
-      "poster": "https://getsweat.ai/fraud-files/media/victor-lustig.webp",
+      "url": "/films/victor-lustig/",
+      "poster": "/assets/editions/builds/episodes/victor-lustig.webp",
       "youtube": "https://www.youtube.com/shorts/0ezmhBds9J8",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "The man who printed his own money",
       "slug": "sergei-mavrodi",
       "summary": "The rise and collapse of MMM, told through its own paper tickets.",
-      "url": "https://getsweat.ai/fraud-files/sergei-mavrodi/",
-      "poster": "https://getsweat.ai/fraud-files/media/sergei-mavrodi.webp",
+      "url": "/films/sergei-mavrodi/",
+      "poster": "/assets/editions/builds/episodes/sergei-mavrodi.webp",
       "youtube": "https://www.youtube.com/shorts/g-EUVb9qeYw",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "The Big Bull",
       "slug": "harshad-mehta",
       "summary": "A clay retelling of the bank receipts at the center of the Bombay securities scandal.",
-      "url": "https://getsweat.ai/fraud-files/harshad-mehta/",
-      "poster": "https://getsweat.ai/fraud-files/media/harshad-mehta.webp",
+      "url": "/films/harshad-mehta/",
+      "poster": "/assets/editions/builds/episodes/harshad-mehta.webp",
       "youtube": "https://www.youtube.com/shorts/1DODV4Vl3Dg",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "The biggest fund in America",
       "slug": "bernie-madoff",
       "summary": "A look at the small audit firm behind the Madoff investment operation.",
-      "url": "https://getsweat.ai/fraud-files/bernie-madoff/",
-      "poster": "https://getsweat.ai/fraud-files/media/bernie-madoff.webp",
+      "url": "/films/bernie-madoff/",
+      "poster": "/assets/editions/builds/episodes/bernie-madoff.webp",
       "youtube": "https://www.youtube.com/shorts/m_-7kAtnoeg",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "The postage-stamp promise",
       "slug": "charles-ponzi",
       "summary": "The postage-coupon story that gave the Ponzi scheme its name.",
-      "url": "https://getsweat.ai/fraud-files/charles-ponzi/",
-      "poster": "https://getsweat.ai/fraud-files/media/charles-ponzi.webp",
+      "url": "/films/charles-ponzi/",
+      "poster": "/assets/editions/builds/episodes/charles-ponzi.webp",
       "youtube": "https://www.youtube.com/shorts/-YM-qJTCvJQ",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "The fake Saudi prince",
       "slug": "anthony-gignac",
       "summary": "A convincing invented identity unravels after years of lavish performances.",
-      "url": "https://getsweat.ai/fraud-files/anthony-gignac/",
-      "poster": "https://getsweat.ai/fraud-files/media/anthony-gignac.webp",
+      "url": "/films/anthony-gignac/",
+      "poster": "/assets/editions/builds/episodes/anthony-gignac.webp",
       "youtube": "https://www.youtube.com/shorts/Md84mFqk3uo",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "The Baron of Arizona",
       "slug": "james-reavis",
       "summary": "Forged paperwork underpins a claim to a vast stretch of Arizona.",
-      "url": "https://getsweat.ai/fraud-files/james-reavis/",
-      "poster": "https://getsweat.ai/fraud-files/media/james-reavis.webp",
+      "url": "/films/james-reavis/",
+      "poster": "/assets/editions/builds/episodes/james-reavis.webp",
       "youtube": "https://www.youtube.com/shorts/W93KnnwsaHo",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "One drop of blood",
       "slug": "elizabeth-holmes",
       "summary": "A look at the claims behind Theranos and what the testing devices could do.",
-      "url": "https://getsweat.ai/fraud-files/elizabeth-holmes/",
-      "poster": "https://getsweat.ai/fraud-files/media/elizabeth-holmes.webp",
+      "url": "/films/elizabeth-holmes/",
+      "poster": "/assets/editions/builds/episodes/elizabeth-holmes.webp",
       "youtube": "https://www.youtube.com/shorts/t7YRpIbc4AQ",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "The phantom of the Open",
       "slug": "maurice-flitcroft",
       "summary": "The shipyard crane driver who entered the Open as a professional golfer.",
-      "url": "https://getsweat.ai/fraud-files/maurice-flitcroft/",
-      "poster": "https://getsweat.ai/fraud-files/media/maurice-flitcroft.webp",
+      "url": "/films/maurice-flitcroft/",
+      "poster": "/assets/editions/builds/episodes/maurice-flitcroft.webp",
       "youtube": "https://www.youtube.com/shorts/nYeLXoUjVSU",
-      "group": "Fraud Files"
+      "group": "Fraud Files",
+      "episode": true,
+      "linkLabel": "Read the episode",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "Sam: the quick question",
@@ -724,7 +1238,8 @@
       "summary": "An analyst answers what was supposed to be a quick question.",
       "url": "https://www.youtube.com/shorts/n05LVexcX6o",
       "poster": "https://i.ytimg.com/vi/n05LVexcX6o/hq2.jpg",
-      "linkLabel": "Watch on YouTube"
+      "linkLabel": "Watch on YouTube",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "Sam: the missing document",
@@ -732,7 +1247,8 @@
       "summary": "The applicant sends Sam a pizza menu as proof of address.",
       "url": "https://www.youtube.com/shorts/NXfNyuqm6SA",
       "poster": "https://i.ytimg.com/vi/NXfNyuqm6SA/hq2.jpg",
-      "linkLabel": "Watch on YouTube"
+      "linkLabel": "Watch on YouTube",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "Sam: the birthday alert",
@@ -740,7 +1256,8 @@
       "summary": "An alert catches Sam in the middle of blowing out his birthday candles.",
       "url": "https://www.youtube.com/shorts/IwIxbgkpp3Q",
       "poster": "https://i.ytimg.com/vi/IwIxbgkpp3Q/hq2.jpg",
-      "linkLabel": "Watch on YouTube"
+      "linkLabel": "Watch on YouTube",
+      "article": "twelve-ai-clay-films"
     },
     {
       "title": "Our own AI film studio",
@@ -748,16 +1265,43 @@
       "summary": "A 49-second puppet film about the process of generating and screening takes on rented GPUs.",
       "url": "https://t.me/nn_for_science/2724",
       "date": "2026-10-10",
-      "poster": "/assets/film-studio.webp",
-      "linkLabel": "Watch on Telegram"
+      "poster": "/assets/editions/sweat/blog/media/modal-studio/film-poster.webp",
+      "linkLabel": "Watch on Telegram",
+      "video": "/assets/editions/sweat/blog/media/modal-studio/studio-film.mp4",
+      "article": "our-puppet-studio-on-modal"
     },
     {
       "title": "Evidence in. A directed film out.",
       "slug": "product-demo-director-film",
       "summary": "Product Demo Director used its own motion-graphics workflow to make its launch film.",
       "url": "https://github.com/crimeacs/product-demo-director/tree/main/examples/motion-pdd-self",
-      "poster": "/assets/product-demo.webp",
-      "linkLabel": "Watch and read the production notes"
+      "poster": "/assets/journal/directed-film.jpg",
+      "linkLabel": "Production notes on GitHub",
+      "video": "/assets/journal/directed-film.mp4",
+      "article": "product-demo-director",
+      "repo": "https://github.com/crimeacs/product-demo-director"
+    },
+    {
+      "slug": "starling-guide",
+      "title": "Ride an AI swarm in six steps",
+      "summary": "The Starling team’s longer cut. An independent reviewer had to identify a deliberately planted error in one of two copies.",
+      "video": "/assets/journal/ride-a-swarm.mp4",
+      "poster": "/assets/journal/film-poster.jpg",
+      "url": "https://github.com/crimeacs/starling/blob/main/docs/film.md",
+      "linkLabel": "Film notes on GitHub",
+      "article": "swarm-riding-for-dummies-deep-dive",
+      "repo": "https://github.com/crimeacs/starling"
+    },
+    {
+      "slug": "hn-predictor",
+      "title": "Predicting a Hacker News launch",
+      "summary": "A Russian-language walkthrough of the predictor, simulated replies and the ledger of forecasts.",
+      "video": "/assets/journal/hn-demo.mp4",
+      "poster": "/assets/journal/hn-demo.jpg",
+      "url": "https://t.me/nn_for_science/2657",
+      "linkLabel": "Original announcement",
+      "article": "predicting-hacker-news",
+      "repo": "https://github.com/crimeacs/foresyn-hackernews"
     }
   ],
   "elsewhere": [
@@ -768,14 +1312,6 @@
     [
       "Sweat AI’s company blog",
       "https://getsweat.ai/blog/"
-    ],
-    [
-      "Tech Week event search experiment (Russian)",
-      "https://t.me/nn_for_science/2656"
-    ],
-    [
-      "A command-line client for the Instagram API (Russian)",
-      "https://t.me/nn_for_science/2655"
     ],
     [
       "All public repositories",

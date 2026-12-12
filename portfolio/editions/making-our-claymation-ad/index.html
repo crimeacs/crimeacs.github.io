@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>How we made our claymation ad (and everything we threw away) · Sweat AI</title>
+<meta content="Our first claymation cut was adorable and said nothing. How Blender, AI-generated clay, 19 takes and some honest feedback turned it into a 30-second story, with the generation costs." name="description"/>
+<link href="https://crimeacs.github.io/writing/making-our-claymation-ad/" rel="canonical"/>
+<meta content="#fff6ea" name="theme-color"/>
+<meta content="article" property="og:type"/>
+<meta content="How we made our claymation ad (and everything we threw away)" property="og:title"/>
+<meta content="The first cut was adorable and said nothing. Blender for the acting, AI for the clay, 19 takes, and the receipts." property="og:description"/>
+<meta content="https://crimeacs.github.io/writing/making-our-claymation-ad/" property="og:url"/>
+<meta content="https://crimeacs.github.io/assets/editions/sweat/blog/media/claymation/poster.webp" property="og:image"/>
+<meta content="A clay-style Sweat AI analyst delivers a completed review to a customer." property="og:image:alt"/>
+<meta content="2026-09-24T12:00:00-04:00" property="article:published_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/editions/sweat/favicon.svg" rel="icon" type="image/svg+xml"/>
+
+<link href="/assets/editions/sweat/blog/blog-20260924.css" rel="stylesheet"/>
+<script defer="" src="/assets/editions/sweat/blog/blog-20260924.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How we made our claymation ad (and everything we threw away)", "description": "The first cut was adorable and said nothing. Blender for the acting, AI for the clay, 19 takes, and the generation costs.", "datePublished": "2026-09-24", "dateModified": "2026-09-25", "author": {"@type": "Organization", "name": "Sweat AI", "url": "https://getsweat.ai/"}, "publisher": {"@type": "Organization", "name": "Sweat AI", "url": "https://getsweat.ai/"}, "image": "https://crimeacs.github.io/assets/editions/sweat/blog/media/claymation/poster.webp", "mainEntityOfPage": "https://crimeacs.github.io/writing/making-our-claymation-ad/"}</script>
+<link href="/assets/editions/sweat/edition.css" rel="stylesheet"/></head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<div class="shell">
+
+<nav aria-label="Writing archive" class="edition-nav"><a href="/writing/">All writing</a><a href="/work/#sweat-ai">Sweat AI project</a><a href="https://github.com/crimeacs/product-demo-director">Product Demo Director on GitHub</a></nav><main id="main">
+<article>
+<header class="article-head">
+<div class="eyebrow">Behind the scenes / 001</div>
+<h1>Our first cut was adorable.<br/>It said nothing.</h1>
+<p class="deck">How we made a 30-second claymation ad with Blender and AI, what we threw away, and what it cost.</p>
+<div class="meta"><span>By Sweat AI</span><time datetime="2026-09-24">September 24, 2026</time><span>5 min read + 30 sec film</span></div>
+</header>
+<figure>
+<div class="hero-film">
+<video aria-describedby="film-caption" aria-label="Let us sweat for you: a 30-second claymation-style ad" controls="" height="1080" playsinline="" poster="/assets/editions/sweat/blog/media/claymation/poster.webp" preload="none" src="/assets/editions/sweat/assets/film/sweat-1080.mp4" width="1920"><track kind="captions" label="English" src="/assets/editions/sweat/assets/film/captions.vtt" srclang="en"/><a href="/assets/editions/sweat/assets/film/sweat-1080.mp4">Watch the film</a></video>
+<p class="media-error" hidden="">Video couldn’t load. <a href="/assets/editions/sweat/assets/film/sweat-1080.mp4">Open the film directly</a>.</p>
+</div>
+<figcaption class="caption" id="film-caption"><span>The finished film. 30 seconds. Tammy’s voice. Sound on.</span><a href="#bloopers">Skip to the bloopers ↓</a></figcaption>
+</figure>
+<div class="content">
+<div class="intro">
+<p>Warm light. Squishy clay. Cheerful little analysts at a desk. Our first cut was charming, and the feedback was blunt: it still didn’t explain <em>what we actually do</em>.</p>
+<p>Fair. We run analyst teams, supercharged by our own AI, that take on a company’s onboarding and review backlog. A cute office doesn’t explain that. An analyst working a case does. So we threw most of the first cut away and kept going until the film showed the job: more cases than the team can handle, a Sweat analyst picking one up, chasing a missing detail, and handing back a finished review.</p>
+<p>Here’s how we built it, the takes that didn’t make it, and what the generation cost us. The short version: cheap takes don’t make the film for you, but they let you afford to keep being wrong until it’s right.</p>
+</div>
+<nav aria-label="In this article" class="jump-links"><a href="#process">How it’s built</a><a href="#bloopers">The bloopers</a><a href="#story">The story fix</a><a href="#sound">The sound</a><a href="#cost">The receipts</a></nav>
+<section aria-labelledby="process-title" class="chapter" id="process">
+<div class="chapter-header"><span class="section-label">01 / How it’s built</span><div class="prose"><h2 id="process-title">Blender does the acting. AI does the clay.</h2><p>Every shot starts ugly on purpose. We used Codex to script simple characters, desks, folders and actions in <a href="https://www.blender.org/">Blender</a>, held each pose for two frames (twelve poses a second, exported at 24 fps) so the motion steps like real stop-motion, and blocked the action before worrying about looks.</p><p>Then the style pass. A generated reference image sets the clay texture, the warm office light and who stands where. Each five-second Blender guide and its reference go into <a href="https://fal.ai/models/minimax/h3-max/3d-to-video">MiniMax H3 on fal</a>, which returns the same moment in clay. We picked the best takes and cut them together in <a href="https://ffmpeg.org/">FFmpeg</a>. To be clear about what this is: digital animation in a claymation style. No clay was harmed.</p></div></div>
+<div class="comparison">
+<figure><div class="step">01 / Blender guide</div><div class="media-box"><video aria-label="Rough Blender animation of the folder handoff" controls="" height="720" muted="" playsinline="" poster="/assets/editions/sweat/blog/media/claymation/blender-guide.webp" preload="none" src="/assets/editions/sweat/blog/media/claymation/blender-guide.mp4" width="1280"></video><p class="media-error" hidden=""><a href="/assets/editions/sweat/blog/media/claymation/blender-guide.mp4">Open the Blender guide</a></p></div><figcaption class="caption">Grey boxes, but the timing and the handoff are already right.</figcaption></figure>
+<figure><div class="step">02 / Clay take</div><div class="media-box"><video aria-label="AI-styled clay animation of the same folder handoff" controls="" height="720" muted="" playsinline="" poster="/assets/editions/sweat/blog/media/claymation/styled-shot.webp" preload="none" src="/assets/editions/sweat/blog/media/claymation/styled-shot.mp4" width="1280"></video><p class="media-error" hidden=""><a href="/assets/editions/sweat/blog/media/claymation/styled-shot.mp4">Open the styled take</a></p></div><figcaption class="caption">The same moment after the style pass.</figcaption></figure>
+</div>
+<details class="reference"><summary>See the reference image that ties them together</summary><figure><img alt="Generated reference: blue-shirted customer on the left, orange-shirted analyst on the right, sharing one desk and folder." height="1024" loading="lazy" src="/assets/editions/sweat/blog/media/claymation/reference.webp" width="1536"/><figcaption>The reference has to agree with the guide on people, positions, furniture and scale. H3 only sees video and images, never the Blender scene itself, so check every take for changed geometry or motion.</figcaption></figure></details>
+</section>
+<section aria-labelledby="bloopers-title" class="chapter" id="bloopers">
+<div class="chapter-header"><span class="section-label">02 / Left on the cutting-room floor</span><div class="prose"><h2 id="bloopers-title">The blooper reel.</h2><p>Some takes broke the scene. The harder ones to cut looked great and still didn’t belong.</p></div></div>
+<div class="outtakes">
+<figure><div class="media-box"><video aria-label="Rejected take: a tiny workstation appears on top of a larger desk" controls="" height="720" muted="" playsinline="" poster="/assets/editions/sweat/blog/media/claymation/blooper-scale.webp" preload="none" src="/assets/editions/sweat/blog/media/claymation/blooper-scale.mp4" width="1280"></video><p class="media-error" hidden=""><a href="/assets/editions/sweat/blog/media/claymation/blooper-scale.mp4">Open the scale blooper</a></p></div><figcaption><div class="step">Broken</div><h3>The desk on a desk.</h3><p>The reference had three analysts; the Blender guide had two. The model split the difference by building a tiny workstation on top of a bigger desk. Making the reference’s cast and layout match the guide fixed it.</p></figcaption></figure>
+<figure><div class="media-box"><video aria-label="Discarded shot: three analysts sway in a standing lineup" controls="" height="720" muted="" playsinline="" poster="/assets/editions/sweat/blog/media/claymation/blooper-sway.webp" preload="none" src="/assets/editions/sweat/blog/media/claymation/blooper-sway.mp4" width="1280"></video><p class="media-error" hidden=""><a href="/assets/editions/sweat/blog/media/claymation/blooper-sway.mp4">Open the discarded lineup</a></p></div><figcaption><div class="step">Beautiful, useless</div><h3>Nice people. No plot.</h3><p>Our team lineup was one of the loveliest shots we made. It was also three people swaying in place while nothing happened. It went.</p></figcaption></figure>
+</div>
+<figure class="slideshow"><img alt="An earlier edit places huge headline text beside a small video of the standing analysts." height="720" loading="lazy" src="/assets/editions/sweat/blog/media/claymation/slideshow.webp" width="1280"/><figcaption><div class="step">Our own fault</div><h3>The accidental slideshow.</h3><p>We borrowed our website’s big type and split layouts. Each frame looked polished, and the ad felt like a deck: half the screen was text, and “Book a demo” turned into a button nobody could click. We gave the action the whole frame back.</p></figcaption></figure>
+</section>
+<section aria-labelledby="story-title" class="chapter" id="story">
+<div class="chapter-header"><span class="section-label">03 / The story fix</span><div class="prose"><h2 id="story-title">Show the work, not the folder.</h2><p>Our early edits went folder in, folder out. That skipped the only part that matters: what happens in between. So we wrote a small, illustrative onboarding case for the analyst to work. Two business names that don’t quite match, one registration number that links them, an ownership detail that’s missing, a follow-up to the applicant, and a finished review for the client to decide on.</p><p>We also caught a quieter problem. The client and our analyst looked like the same person in two different shirts, which makes “we add capacity” read as “you, but orange”. Two new takes gave them distinct identities, and made the applicant someone else again.</p><div aria-label="Story sequence" class="story-line"><span>More cases</span><span>Added capacity</span><span>Investigation</span><span>Follow-up</span><span>Completed review</span></div></div></div>
+<figure class="slideshow"><img alt="Illustrative application and registry records show different business names linked by registration number 482719." height="720" loading="lazy" src="/assets/editions/sweat/blog/media/claymation/evidence.webp" width="1280"/><figcaption><div class="step">Rendered, not generated</div><h3>Text the model can’t mangle.</h3><p>Generated video scrambles small text, so the records are rendered straight from Blender. A check on a phone-sized screen sent us back to enlarge the labels and the “Illustrative case” note.</p></figcaption></figure>
+</section>
+<section aria-labelledby="sound-title" class="chapter" id="sound">
+<div class="chapter-header"><span class="section-label">04 / The sound</span><div class="prose"><h2 id="sound-title">A groove isn’t a story.</h2><p>The first soundtrack had warm bass, plucked strings and crisp percussion. It was pleasant. The feedback was blunt: “too vibey.” Music can set a mood, but it can’t explain what an analyst does.</p><p>So we rebuilt around 53 words about the actual work: investigate mismatched records, follow up for missing documents, return a completed review. We replaced the stock narrator with Tammy’s voice in ElevenLabs. Then Tammy recorded the narration herself. We ran her two takes through ElevenLabs Voice Isolator, added EQ, de-essing and compression, and cut the better take phrase by phrase into the existing action, without speeding anything up.</p><p>The shorter read exposed two dead pauses near the end. We carried a note from the existing score through them, keeping the final cadence and paper sounds in place. <a href="https://github.com/crimeacs/product-demo-director">Product Demo Director</a> checked the export, timing and loudness. A separate transcription check confirmed every word, and all 720 picture frames stayed unchanged.</p></div></div>
+<div class="sound"><h3>The final mix</h3><p>Narration, score and paper sounds from the finished film.</p><audio aria-label="30-second narration, music and effects mix" controls="" preload="none" src="/assets/editions/sweat/blog/media/claymation/score.mp3"><a href="/assets/editions/sweat/blog/media/claymation/score.mp3">Listen to the mix</a></audio><p class="media-error" hidden=""><a href="/assets/editions/sweat/blog/media/claymation/score.mp3">Open the sound mix</a></p><div class="score-cues"><span><b>0–7 SEC</b>Too many cases</span><span><b>7–24 SEC</b>Work the case</span><span><b>24–30 SEC</b>Decision &amp; sign-off</span></div></div>
+<details class="reference"><summary>Read the 53-word narration</summary><div class="prose"><p>Your team’s at capacity. Customers are still waiting. Give the backlog to Sweat.</p><p>Our analysts use AI to investigate what’s holding up onboarding. They work out why the records don’t match, and follow up with customers for missing documents.</p><p>You’ll get a completed review. You make the call. Let us sweat for you.</p></div></details>
+</section>
+<section aria-labelledby="cost-title" class="chapter" id="cost">
+<div class="chapter-header"><span class="section-label">05 / The receipts</span><div class="prose"><h2 id="cost-title">What did it cost?</h2><p>Across the revisions: 19 video takes (16 came back, rejects included), four music versions, five sound effects, four generated narration takes, two recorded ones, and three transcript checks. The last three generated takes, two checks and the voice cleanup used our ElevenLabs startup grant. Here’s what we can price from published rates.</p></div></div>
+<div class="cost-panel">
+<div class="cost-intro"><span class="cost-number">$22.67</span><p>Generation fees we can calculate.<br/>Not a verified bill, and not the full cost of making it.</p></div>
+<table><caption class="step" style="text-align:left;color:#d1c7b7">USD · published-rate estimates · September 24, 2026</caption><thead><tr><th scope="col">Generation</th><th scope="col">Basis</th><th scope="col">Estimate</th></tr></thead><tbody><tr><td><a href="https://fal.ai/models/minimax/h3-max/3d-to-video">H3 video</a></td><td>16 returned 5s clips × $1.30</td><td>$20.80</td></tr><tr><td><a href="https://fal.ai/models/fal-ai/elevenlabs/music">Earlier music</a></td><td>3 versions × $0.60</td><td>$1.80</td></tr><tr><td><a href="https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2">Sound effects</a></td><td>16 seconds × $0.002</td><td>$0.032</td></tr><tr><td><a href="https://fal.ai/models/fal-ai/elevenlabs/tts/multilingual-v2">Earlier narration</a></td><td>364 submitted characters</td><td>~$0.0364</td></tr><tr><td><a href="https://fal.ai/models/fal-ai/elevenlabs/speech-to-text/scribe-v2">Earlier transcript check</a></td><td>30 seconds</td><td>~$0.004</td></tr><tr><td><a href="https://fal.ai/models/fal-ai/elevenlabs/music/v2.5">Final score</a></td><td>1 Music v2.5 composition</td><td>Pending</td></tr><tr><td>Final voice &amp; checks</td><td>3 takes (942 characters) + 2 checks</td><td>Grant credits</td></tr><tr><td><a href="https://elevenlabs.io/docs/api-reference/audio-isolation/convert">Voice cleanup</a></td><td>2 recorded takes, Voice Isolator</td><td>Grant credits</td></tr></tbody></table>
+<p class="cost-note">The grant-funded voice passes, cleanup and checks are listed separately from the dollar subtotal. Not included: the final score (not yet reconciled), H3 input-token fees, any charges for the three video attempts that failed, the subscription used for reference images, our own time, and our laptops. Blender and FFmpeg are free. We never got a studio quote for the same film, so we won’t claim a percentage saving.</p>
+</div>
+</section>
+<section aria-labelledby="lessons-title" class="chapter">
+<div class="chapter-header"><span class="section-label">06 / Before you try this</span><div class="prose"><h2 id="lessons-title">Three things we’d tell ourselves on day one.</h2><ol class="lessons"><li><span><strong>Block the action that matters first.</strong> If the grey-box version doesn’t show what changes in the case, no amount of clay will.</span></li><li><span><strong>Make the reference agree with the shot.</strong> Same cast, same positions, same scale, and every person clearly someone different.</span></li><li><span><strong>Budget for being wrong.</strong> Keep the rejected takes and the notes that killed them. They explain the cost, and they’re how the next film gets there faster.</span></li></ol><p class="endnote">In <a href="https://x.com/jeffreykwndr/status/2102774995315245469">The World is Changing: AI For Creativity</a>, Jeffrey Katzenberg argues that better tools give storytellers more room to create. Our small version of that: the tools gave us lots of options, and feedback about our customers decided which ones belonged.</p><p class="endnote">Made by Sweat AI. Our day job: AI-supercharged analysts taking care of your backlog, nights and weekends. <a href="https://getsweat.ai/">Meet the real team behind the little clay one ↗</a></p></div></div>
+</section>
+</div>
+</article>
+</main>
+
+</div>
+</body>
+</html>
+
