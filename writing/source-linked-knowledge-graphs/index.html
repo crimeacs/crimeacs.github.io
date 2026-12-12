@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Make an agent show which facts it used · Artemii Novoselov</title>
+<title>Knowledge graphs for tracing an AI agent’s sources · Artemii Novoselov</title>
 <meta name="description" content="Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?">
 <link rel="canonical" href="https://crimeacs.github.io/writing/source-linked-knowledge-graphs/">
-<meta property="og:title" content="Make an agent show which facts it used · Artemii Novoselov">
-<meta property="og:description" content="Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Artemii Novoselov">
+<meta property="og:site_name" content="Artemii Novoselov">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Knowledge graphs for tracing an AI agent’s sources · Artemii Novoselov">
+<meta property="og:description" content="Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?">
 <meta property="og:url" content="https://crimeacs.github.io/writing/source-linked-knowledge-graphs/">
 <meta property="og:image" content="https://crimeacs.github.io/assets/journal/workshop.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-06-01">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://crimeacs.github.io/#website","url":"https://crimeacs.github.io/","name":"Artemii Novoselov","publisher":{"@id":"https://crimeacs.github.io/#artemii"},"inLanguage":["en","ru"]},{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},{"@type":"WebPage","@id":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/#page","url":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/","name":"Make an agent show which facts it used","description":"Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?","inLanguage":"en","isPartOf":{"@id":"https://crimeacs.github.io/#website"},"image":"https://crimeacs.github.io/assets/journal/workshop.jpg","breadcrumb":{"@id":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/#breadcrumbs"},"mainEntity":{"@id":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/#article"}},{"@type":"BreadcrumbList","@id":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Artemii Novoselov","item":"https://crimeacs.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crimeacs.github.io/writing/"},{"@type":"ListItem","position":3,"name":"Make an agent show which facts it used","item":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/"}]},{"@type":"BlogPosting","@id":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/#article","url":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/","headline":"Make an agent show which facts it used","description":"Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?","inLanguage":"en","image":"https://crimeacs.github.io/assets/journal/workshop.jpg","mainEntityOfPage":{"@id":"https://crimeacs.github.io/writing/source-linked-knowledge-graphs/#page"},"publisher":{"@id":"https://crimeacs.github.io/#artemii"},"author":{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},"articleSection":"Engineering","citation":["https://os.cyber.fund/case-studies/self-building-knowledge-graph-autoimprove","https://luma.com/8pocehw5","https://t.me/nn_for_science/2673","https://github.com/crimeacs/auto-improve"],"datePublished":"2026-06-01"}]}</script>
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
 
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Make an agent show which facts it used", "url": "https://crimeacs.github.io/writing/source-linked-knowledge-graphs/", "datePublished": "2026-06-01"}</script>
 </head>
 <body class="inside">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +36,7 @@
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Engineering</p><h1>Make an agent show which facts it used</h1>
 <p class="standfirst">Two questions from a live demo. Which sources went into the answer? What would persuade us to keep the next draft?</p>
-<div class="meta"><span>Workshop notes · cyber•Fund</span><time datetime="2026-06-01">2026-06-01</time><span>3 min read</span></div>
+<div class="meta"><span><a href="/about/">Artemii Novoselov</a> · Workshop notes · cyber•Fund</span><time datetime="2026-06-01">2026-06-01</time><span>3 min read</span></div>
 <div class="link-row"><a href="https://luma.com/8pocehw5">Workshop</a><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a><a href="#evidence">Follow the evidence</a><a href="#post-2673">Original · Русский</a></div>
 </header>
 <div class="article-body"><p>What does it cost to review a flagged stablecoin transaction?</p>
@@ -47,7 +52,7 @@
 <p>The improvement loop let a generator try an edit and a separate evaluator assess it. For the voice note, content and delivery needed their own criteria. A more difficult question came up when the scores stopped improving. Was the output as good as it could get, or had the test stopped noticing the problems?</p>
 <p>Try that question on the little example above. A rubric that rewards concise answers might prefer “The helpers won.” Add one check for the size of the experiment and suddenly the missing context matters. A rule can make a draft look better by its own lights. Keeping the source and the old draft makes it possible to disagree with the rule.</p>
 <p>The <a href="/writing/auto-improve/">auto-improve article</a> works through an actual comparison. <a href="/writing/memory-engineering/">Memory Engineering</a> follows the related problem of carrying lessons between coding sessions.</p><section class="original" id="post-2673"><h2>The workshop announcement</h2><p class="caption"><a href="https://t.me/nn_for_science/2673">AI для Всех · 1 June 2026</a> · Русский</p><div lang="ru">Уже сегодня (через 2 часа) буду рассказывать про память и цикл авто-улучшения на вебинаре <a href="https://CYBER.FUND/">CYBER.FUND</a><br/><br/>Послушать <a href="https://luma.com/8pocehw5">можно тут</a></div></section>
-<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://os.cyber.fund/case-studies/self-building-knowledge-graph-autoimprove">cyber•OS workshop report · A self-building knowledge graph with a GAN-style overnight self-improvement loop</a></li><li><a href="https://luma.com/8pocehw5">Workshop and talk listing</a></li><li><a href="https://t.me/nn_for_science/2673">Original talk announcement (Russian)</a></li><li><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/memory-engineering/">Memory Engineering 101: our approach to building a company brain.</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li><li><a href="/writing/the-validator-flagged-its-own-announcement/">The validator flagged its own announcement</a></li></ul></div></div>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://os.cyber.fund/case-studies/self-building-knowledge-graph-autoimprove">cyber•OS workshop report · A self-building knowledge graph with a GAN-style overnight self-improvement loop</a></li><li><a href="https://luma.com/8pocehw5">Workshop and talk listing</a></li><li><a href="https://t.me/nn_for_science/2673">Original talk announcement (Russian)</a></li><li><a href="https://github.com/crimeacs/auto-improve">auto-improve on GitHub</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/memory-engineering/">Memory Engineering 101: our approach to building a company brain.</a></li><li><a href="/writing/auto-improve/">Keep the edit only when it wins</a></li><li><a href="/writing/the-validator-flagged-its-own-announcement/">The validator flagged its own announcement</a></li></ul></div><p class="caption">Reading guide · <a href="/guides/foundation-models/">What a language model learns from fraud reviews</a></p></div>
 </article>
 </main>
 <footer class="site-footer wrap">

@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How many agents does this job need? · Artemii Novoselov</title>
+<title>How many coding agents does a job need? Starling’s worker count · Artemii Novoselov</title>
 <meta name="description" content="Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.">
 <link rel="canonical" href="https://crimeacs.github.io/writing/starling-flock-sizing/">
-<meta property="og:title" content="How many agents does this job need? · Artemii Novoselov">
-<meta property="og:description" content="Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Starling team">
+<meta property="og:site_name" content="Artemii Novoselov">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How many coding agents does a job need? Starling’s worker count · Artemii Novoselov">
+<meta property="og:description" content="Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.">
 <meta property="og:url" content="https://crimeacs.github.io/writing/starling-flock-sizing/">
 <meta property="og:image" content="https://crimeacs.github.io/assets/starling.webp">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-10">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://crimeacs.github.io/#website","url":"https://crimeacs.github.io/","name":"Artemii Novoselov","publisher":{"@id":"https://crimeacs.github.io/#artemii"},"inLanguage":["en","ru"]},{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},{"@type":"WebPage","@id":"https://crimeacs.github.io/writing/starling-flock-sizing/#page","url":"https://crimeacs.github.io/writing/starling-flock-sizing/","name":"How many agents does this job need?","description":"Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.","inLanguage":"en","isPartOf":{"@id":"https://crimeacs.github.io/#website"},"image":"https://crimeacs.github.io/assets/starling.webp","breadcrumb":{"@id":"https://crimeacs.github.io/writing/starling-flock-sizing/#breadcrumbs"},"mainEntity":{"@id":"https://crimeacs.github.io/writing/starling-flock-sizing/#article"}},{"@type":"BreadcrumbList","@id":"https://crimeacs.github.io/writing/starling-flock-sizing/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Artemii Novoselov","item":"https://crimeacs.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crimeacs.github.io/writing/"},{"@type":"ListItem","position":3,"name":"How many agents does this job need?","item":"https://crimeacs.github.io/writing/starling-flock-sizing/"}]},{"@type":"BlogPosting","@id":"https://crimeacs.github.io/writing/starling-flock-sizing/#article","url":"https://crimeacs.github.io/writing/starling-flock-sizing/","headline":"How many agents does this job need?","description":"Starling sizes a swarm from the work it can start now. A vague goal begins small and grows when the lead queues independent assignments.","inLanguage":"en","image":"https://crimeacs.github.io/assets/starling.webp","mainEntityOfPage":{"@id":"https://crimeacs.github.io/writing/starling-flock-sizing/#page"},"publisher":{"@id":"https://crimeacs.github.io/#artemii"},"author":{"@type":"Organization","name":"Starling team","url":"https://github.com/crimeacs/starling"},"articleSection":"Engineering","citation":["https://github.com/crimeacs/starling/releases/tag/v0.3.0","https://github.com/crimeacs/starling/blob/main/docs/swarm-work.md","https://github.com/crimeacs/starling"],"datePublished":"2026-12-10"}]}</script>
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
 <link rel="stylesheet" href="/assets/lab/extras.css?v=0f552e9d2b">
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How many agents does this job need?", "url": "https://crimeacs.github.io/writing/starling-flock-sizing/", "datePublished": "2026-12-10"}</script>
 </head>
 <body class="inside">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +63,7 @@
 <h2 id="when-to-stop-adding-people">When to stop adding people</h2>
 <p>Go back to the spreadsheets. Suppose six checks pass and the other two point at one shared exchange-rate table. Now the next useful job is to fix that table once and rerun both checks. The queue got shorter because we learned something.</p>
 <p>The release changes how we decide to start workers. To find out whether the decision is any good, I’d time the entire job, including the final reconciliation, count the tokens and check that the repaired report agrees with the source. The <a href="/writing/starling-benchmarks/#race">single-file experiment</a> gives a good reason to measure all three. We haven’t measured the cost or speed of larger flocks for this release.</p>
-<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/releases/tag/v0.3.0">Starling v0.3.0 release notes</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/swarm-work.md">Help and backlog</a></li><li><a href="https://github.com/crimeacs/starling">Project and live-board demo</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/swarm-riding-for-dummies-deep-dive/">Swarm Riding for Dummies · The full essay</a></li><li><a href="/writing/starling-benchmarks/">Agentic swarms: when they help and when they hurt</a></li></ul></div></div>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/crimeacs/starling/releases/tag/v0.3.0">Starling v0.3.0 release notes</a></li><li><a href="https://github.com/crimeacs/starling/blob/main/docs/swarm-work.md">Help and backlog</a></li><li><a href="https://github.com/crimeacs/starling">Project and live-board demo</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></li><li><a href="/writing/swarm-riding-for-dummies-deep-dive/">Swarm Riding for Dummies · The full essay</a></li><li><a href="/writing/starling-benchmarks/">Agentic swarms: when they help and when they hurt</a></li></ul></div><p class="caption">Reading guide · <a href="/guides/coding-agent-swarms/">When do coding agents work better together?</a></p></div>
 </article>
 </main>
 <footer class="site-footer wrap">

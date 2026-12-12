@@ -1,0 +1,87 @@
+# Artemii Novoselov
+
+> Artemii Novoselov works on foundation models, AI agents, swarm riding and signal processing. Co-founder of Sweat AI and creator of Starling.
+
+## Background
+
+- [Profile and experience](https://crimeacs.github.io/about/)
+- [CV](https://crimeacs.github.io/cv/)
+- [Projects and source code](https://crimeacs.github.io/work/)
+- [GitHub](https://github.com/crimeacs)
+- [ORCID](https://orcid.org/0000-0002-4079-0807)
+
+## Guides
+
+- [What a language model learns from fraud reviews](https://crimeacs.github.io/guides/foundation-models/)
+- [When do coding agents work better together?](https://crimeacs.github.io/guides/coding-agent-swarms/)
+- [From seismic waves to a MacBook’s motion sensors](https://crimeacs.github.io/guides/seismology-and-motion-sensors/)
+- [What it cost to make twelve AI clay films](https://crimeacs.github.io/guides/ai-filmmaking/)
+
+## Experiments and data
+
+- [Starling benchmark](https://crimeacs.github.io/writing/starling-benchmarks/#race) and [model call counts and checkpoints](https://crimeacs.github.io/assets/lab/starling.json)
+- [Locating taps](https://crimeacs.github.io/writing/localizing-a-tap/#tabletop) and [held-out examples](https://crimeacs.github.io/assets/lab/rounds.json)
+- [PhaseHunter](https://crimeacs.github.io/writing/phasehunter/#ridgecrest), [Ridgecrest recording](https://crimeacs.github.io/assets/ridgecrest-ci-wbs.json) and [model estimates](https://crimeacs.github.io/assets/lab/phasehunter-estimates.json)
+- [Playable Beat2Bit instrument](https://crimeacs.github.io/writing/beat2bit/#play)
+
+## Writing
+
+- [Playing my MacBook like a drum](https://crimeacs.github.io/writing/beat2bit/)
+- [Swarm Riding for Dummies](https://crimeacs.github.io/writing/swarm-riding-for-dummies/)
+- [Agentic swarms: when they help and when they hurt](https://crimeacs.github.io/writing/starling-benchmarks/)
+- [How many agents does this job need?](https://crimeacs.github.io/writing/starling-flock-sizing/)
+- [Show HN: OpenPetCam – a self-hosted pet camera that goes looking for your dog](https://crimeacs.github.io/writing/openpetcam-finds-the-dog/)
+- [A product demo has to earn every cut](https://crimeacs.github.io/writing/product-demo-director/)
+- [Keep the edit only when it wins](https://crimeacs.github.io/writing/auto-improve/)
+- [A model for the Hacker News front page](https://crimeacs.github.io/writing/predicting-hacker-news/)
+- [Can the vacuum put the toys back?](https://crimeacs.github.io/writing/a-robot-that-picks-up-toys/)
+- [Twelve AI clay films in five days, for $184](https://crimeacs.github.io/writing/twelve-ai-clay-films/)
+- [Our own AI film studio. The GPU bill is $0.](https://crimeacs.github.io/writing/our-puppet-studio-on-modal/)
+- [How we design UI and UX with AI agents](https://crimeacs.github.io/writing/from-mobbin-to-a-working-dashboard/)
+- [Memory Engineering 101: our approach to building a company brain.](https://crimeacs.github.io/writing/memory-engineering/)
+- [Our first cut was adorable. It said nothing.](https://crimeacs.github.io/writing/making-our-claymation-ad/)
+- [Chappe: a command line for Telegram channel agents](https://crimeacs.github.io/writing/chappe/)
+- [What Stripe’s compliance agents do before the human review](https://crimeacs.github.io/writing/stripe-compliance-agents/)
+- [One hour to make a useful pitch](https://crimeacs.github.io/writing/funnel-tech-week/)
+- [How to start with Python: The easy way](https://crimeacs.github.io/writing/how-i-started-with-python/)
+- [The validator flagged its own announcement](https://crimeacs.github.io/writing/the-validator-flagged-its-own-announcement/)
+- [PhaseHunter and the first motion of an earthquake](https://crimeacs.github.io/writing/phasehunter/)
+- [Make an agent show which facts it used](https://crimeacs.github.io/writing/source-linked-knowledge-graphs/)
+- [Where did the tap land?](https://crimeacs.github.io/writing/localizing-a-tap/)
+- [What a 4B model learned from risk labels](https://crimeacs.github.io/writing/fine-tuning-for-risk-assessment/)
+- [From geophysics to the AI boom](https://crimeacs.github.io/writing/from-geophysics-to-ai/)
+- [Swarm Riding for Dummies · The full essay](https://crimeacs.github.io/writing/swarm-riding-for-dummies-deep-dive/)
+- [🤖 Научил Claude постить в Instagram](https://crimeacs.github.io/writing/meta-graph-cli/)
+- [Эмбеддить запрос юзера напрямую - почти всегда плохая идея.](https://crimeacs.github.io/writing/tech-week-event-search/)
+
+## Research
+
+These articles explain published work. Each includes the bibliographic record, original authors and source links.
+
+- [Finding the center of a star to a fraction of a pixel](https://crimeacs.github.io/research/star-tracker-centroids/)
+- [Reading the burial history of the Barents Sea](https://crimeacs.github.io/research/barents-sea-uplift-erosion/)
+- [Telling rock and fluid apart in Barents Sea seismic echoes](https://crimeacs.github.io/research/fedynsky-high-seismic-echoes/)
+- [What ancient sediments in Czechia reveal about organic-rich rocks](https://crimeacs.github.io/research/barrandian-devonian-source-rocks/)
+- [What thunder tells a seismometer about lightning](https://crimeacs.github.io/research/thunder-and-lightning-alparray/)
+- [Untangling two earthquakes on one recording](https://crimeacs.github.io/research/sedenoss/)
+- [How sound in the air can reveal the ground beneath it](https://crimeacs.github.io/research/acoustic-ground-coupling/)
+- [Can you untangle two trains from one ground recording?](https://crimeacs.github.io/research/untangling-train-vibrations/)
+- [What a tram schedule can tell a seismometer](https://crimeacs.github.io/research/seismic-noise-and-tram-schedules/)
+- [Making realistic earthquake recordings from scratch](https://crimeacs.github.io/research/this-earthquake-doesnt-exist/)
+- [Teaching a model when an earthquake wave arrived](https://crimeacs.github.io/research/phasehunter-ssa-2023/)
+- [How a timing error can send an earthquake to the wrong place](https://crimeacs.github.io/research/phasehunter-aces-2023/)
+- [Following separate station readings back to one Los Angeles earthquake](https://crimeacs.github.io/research/phasehunter-genie-los-angeles/)
+- [Separating two earthquakes captured by one station](https://crimeacs.github.io/research/separation-denoising-scec-2022/)
+- [Investigating how deep earthquakes go under Los Angeles](https://crimeacs.github.io/research/improved-la-seismic-monitoring-report/)
+- [Refining earthquake locations below Los Angeles](https://crimeacs.github.io/research/the-shallow-and-the-deep-agu-2023/)
+- [How a lightning tower helps test models of thunder](https://crimeacs.github.io/research/thunderseis-gaisberg/)
+- [Using ground sensors to follow a thunderstorm](https://crimeacs.github.io/research/thunderseis-infrasound/)
+- [Doctoral research on how thunder moves the ground](https://crimeacs.github.io/research/thunderseis-doctoral-thesis/)
+
+## Archives
+
+- [Films and transcripts](https://crimeacs.github.io/films/)
+- [Writing](https://crimeacs.github.io/writing/)
+- [Publications and talks](https://crimeacs.github.io/research/)
+- [Atom feed](https://crimeacs.github.io/feed.xml)
+- [Sitemap](https://crimeacs.github.io/sitemap.xml)

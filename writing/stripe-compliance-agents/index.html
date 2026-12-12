@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What Stripe’s compliance agents do before the human review · Artemii Novoselov</title>
+<title>How Stripe uses AI agents in compliance reviews · Artemii Novoselov</title>
 <meta name="description" content="Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.">
 <link rel="canonical" href="https://crimeacs.github.io/writing/stripe-compliance-agents/">
-<meta property="og:title" content="What Stripe’s compliance agents do before the human review · Artemii Novoselov">
-<meta property="og:description" content="Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Artemii Novoselov">
+<meta property="og:site_name" content="Artemii Novoselov">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How Stripe uses AI agents in compliance reviews · Artemii Novoselov">
+<meta property="og:description" content="Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.">
 <meta property="og:url" content="https://crimeacs.github.io/writing/stripe-compliance-agents/">
 <meta property="og:image" content="https://crimeacs.github.io/assets/artemii-novoselov.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-07-02">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://crimeacs.github.io/#website","url":"https://crimeacs.github.io/","name":"Artemii Novoselov","publisher":{"@id":"https://crimeacs.github.io/#artemii"},"inLanguage":["en","ru"]},{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},{"@type":"WebPage","@id":"https://crimeacs.github.io/writing/stripe-compliance-agents/#page","url":"https://crimeacs.github.io/writing/stripe-compliance-agents/","name":"What Stripe’s compliance agents do before the human review","description":"Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.","inLanguage":"en","isPartOf":{"@id":"https://crimeacs.github.io/#website"},"image":"https://crimeacs.github.io/assets/artemii-novoselov.jpg","breadcrumb":{"@id":"https://crimeacs.github.io/writing/stripe-compliance-agents/#breadcrumbs"},"mainEntity":{"@id":"https://crimeacs.github.io/writing/stripe-compliance-agents/#article"}},{"@type":"BreadcrumbList","@id":"https://crimeacs.github.io/writing/stripe-compliance-agents/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Artemii Novoselov","item":"https://crimeacs.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crimeacs.github.io/writing/"},{"@type":"ListItem","position":3,"name":"What Stripe’s compliance agents do before the human review","item":"https://crimeacs.github.io/writing/stripe-compliance-agents/"}]},{"@type":"BlogPosting","@id":"https://crimeacs.github.io/writing/stripe-compliance-agents/#article","url":"https://crimeacs.github.io/writing/stripe-compliance-agents/","headline":"What Stripe’s compliance agents do before the human review","description":"Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.","inLanguage":"en","image":"https://crimeacs.github.io/assets/artemii-novoselov.jpg","mainEntityOfPage":{"@id":"https://crimeacs.github.io/writing/stripe-compliance-agents/#page"},"publisher":{"@id":"https://crimeacs.github.io/#artemii"},"author":{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},"articleSection":"Engineering","citation":["https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9","https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"],"datePublished":"2026-07-02"}]}</script>
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
 
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What Stripe\u2019s compliance agents do before the human review", "url": "https://crimeacs.github.io/writing/stripe-compliance-agents/", "datePublished": "2026-07-02"}</script>
 </head>
 <body class="inside">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +36,7 @@
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Engineering</p><h1>What Stripe’s compliance agents do before the human review</h1>
 <p class="standfirst">Stripe reported a 26% drop in median review handling time after turning one large investigation into a series of evidence-gathering steps.</p>
-<div class="meta"><span>Artemii Novoselov · LinkedIn post</span><time datetime="2026-07-02">2026-07-02</time><span>3 min read</span></div>
+<div class="meta"><span><a href="/about/">Artemii Novoselov</a> · LinkedIn post</span><time datetime="2026-07-02">2026-07-02</time><span>3 min read</span></div>
 <div class="link-row"><a href="/writing/fine-tuning-for-risk-assessment/">How Stripe fine-tuned a 4B model on risk labels</a><a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/">Read the published engineering account</a><a href="#original">Original post</a></div>
 </header>
 <div class="article-body"><p>Compliance reviewers often need to assemble a trail of facts from several systems before they can ask the next useful question. Stripe’s approach put software to work on that evidence gathering. A reviewer could use the results without handing over the decision.</p>
@@ -51,7 +56,7 @@
 <p>The lesson I took from this: the future of AI in regulated work is supervised workflow engineering: clear rails, auditability, human release, and systems that make expert judgment faster without increasing risk tolerance.</p>
 <p>Proud to have contributed to this work at Stripe, and excited to see the pattern becoming more legible across financial services.</p>
 <p><a href="https://lnkd.in/gcUPBAdB?trk=public_post-text">https://lnkd.in/gcUPBAdB</a></p></div></details>
-<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9">Artemii’s original post</a></li><li><a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/">Stripe and AWS engineering article</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/fine-tuning-for-risk-assessment/">What a 4B model learned from risk labels</a></li><li><a href="/writing/from-geophysics-to-ai/">From geophysics to the AI boom</a></li></ul></div></div>
+<div class="entry-end"><h2>Sources and further reading</h2><ul><li><a href="https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9">Artemii’s original post</a></li><li><a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/">Stripe and AWS engineering article</a></li></ul></div><div class="entry-end"><h2>Keep reading</h2><ul><li><a href="/writing/fine-tuning-for-risk-assessment/">What a 4B model learned from risk labels</a></li><li><a href="/writing/from-geophysics-to-ai/">From geophysics to the AI boom</a></li></ul></div><p class="caption">Reading guide · <a href="/guides/foundation-models/">What a language model learns from fraud reviews</a></p></div>
 </article>
 </main>
 <footer class="site-footer wrap">

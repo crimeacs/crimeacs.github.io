@@ -1,23 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Эмбеддить запрос юзера напрямую - почти всегда плохая идея. · Artemii Novoselov</title>
+<title>Поиск событий Tech Week с помощью эмбеддингов · Artemii Novoselov</title>
 <meta name="description" content="A Tech Week event finder used an extra search step to turn attendee shorthand into the language of event listings. The original demo and a worked example show why it helped.">
 <link rel="canonical" href="https://crimeacs.github.io/writing/tech-week-event-search/">
-<meta property="og:title" content="Эмбеддить запрос юзера напрямую - почти всегда плохая идея. · Artemii Novoselov">
-<meta property="og:description" content="A Tech Week event finder used an extra search step to turn attendee shorthand into the language of event listings. The original demo and a worked example show why it helped.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Artemii Novoselov">
+<meta property="og:site_name" content="Artemii Novoselov">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Поиск событий Tech Week с помощью эмбеддингов · Artemii Novoselov">
+<meta property="og:description" content="A Tech Week event finder used an extra search step to turn attendee shorthand into the language of event listings. The original demo and a worked example show why it helped.">
 <meta property="og:url" content="https://crimeacs.github.io/writing/tech-week-event-search/">
 <meta property="og:image" content="https://crimeacs.github.io/assets/editions/builds/tech-week-event-search/poster.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-05-04">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://crimeacs.github.io/#website","url":"https://crimeacs.github.io/","name":"Artemii Novoselov","publisher":{"@id":"https://crimeacs.github.io/#artemii"},"inLanguage":["en","ru"]},{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},{"@type":"WebPage","@id":"https://crimeacs.github.io/writing/tech-week-event-search/#page","url":"https://crimeacs.github.io/writing/tech-week-event-search/","name":"Эмбеддить запрос юзера напрямую - почти всегда плохая идея.","description":"A Tech Week event finder used an extra search step to turn attendee shorthand into the language of event listings. The original demo and a worked example show why it helped.","inLanguage":"ru","isPartOf":{"@id":"https://crimeacs.github.io/#website"},"image":"https://crimeacs.github.io/assets/editions/builds/tech-week-event-search/poster.jpg","breadcrumb":{"@id":"https://crimeacs.github.io/writing/tech-week-event-search/#breadcrumbs"},"mainEntity":{"@id":"https://crimeacs.github.io/writing/tech-week-event-search/#article"}},{"@type":"BreadcrumbList","@id":"https://crimeacs.github.io/writing/tech-week-event-search/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Artemii Novoselov","item":"https://crimeacs.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crimeacs.github.io/writing/"},{"@type":"ListItem","position":3,"name":"Эмбеддить запрос юзера напрямую - почти всегда плохая идея.","item":"https://crimeacs.github.io/writing/tech-week-event-search/"}]},{"@type":"BlogPosting","@id":"https://crimeacs.github.io/writing/tech-week-event-search/#article","url":"https://crimeacs.github.io/writing/tech-week-event-search/","headline":"Эмбеддить запрос юзера напрямую - почти всегда плохая идея.","description":"A Tech Week event finder used an extra search step to turn attendee shorthand into the language of event listings. The original demo and a worked example show why it helped.","inLanguage":"ru","image":"https://crimeacs.github.io/assets/editions/builds/tech-week-event-search/poster.jpg","mainEntityOfPage":{"@id":"https://crimeacs.github.io/writing/tech-week-event-search/#page"},"publisher":{"@id":"https://crimeacs.github.io/#artemii"},"author":{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},"articleSection":"Engineering","citation":["https://t.me/nn_for_science/2656","https://www.linkedin.com/posts/artemii-novoselov_embedding-raw-user-queries-directly-is-almost-activity-7458171753324941312-jCcQ"],"datePublished":"2026-05-04"}]}</script>
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
 
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "\u042d\u043c\u0431\u0435\u0434\u0434\u0438\u0442\u044c \u0437\u0430\u043f\u0440\u043e\u0441 \u044e\u0437\u0435\u0440\u0430 \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e - \u043f\u043e\u0447\u0442\u0438 \u0432\u0441\u0435\u0433\u0434\u0430 \u043f\u043b\u043e\u0445\u0430\u044f \u0438\u0434\u0435\u044f.", "url": "https://crimeacs.github.io/writing/tech-week-event-search/", "datePublished": "2026-05-04"}</script>
 </head>
 <body class="inside">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +36,7 @@
 <a class="entry-back" href="/writing/">All writing</a>
 <p class="topic">Engineering</p><h1>Эмбеддить запрос юзера напрямую - почти всегда плохая идея.</h1>
 <p class="standfirst">A Tech Week event finder used an extra search step to turn attendee shorthand into the language of event listings. The original demo and a worked example show why it helped.</p>
-<div class="meta"><span>Artemii Novoselov · AI для Всех</span><time datetime="2026-05-04">2026-05-04</time><span>2 min read</span></div>
+<div class="meta"><span><a href="/about/">Artemii Novoselov</a> · AI для Всех</span><time datetime="2026-05-04">2026-05-04</time><span>2 min read</span></div>
 <div class="link-row"><a href="https://t.me/nn_for_science/2656">Original launch post and demo (Russian)</a><a href="https://www.linkedin.com/posts/artemii-novoselov_embedding-raw-user-queries-directly-is-almost-activity-7458171753324941312-jCcQ">Artemii&#x27;s English write-up</a></div>
 </header>
 <div class="article-body"><p><small>Originally published in Russian on <a href="https://t.me/nn_for_science/2656">AI для Всех</a> on May 4, 2026. The launch site has since been retired.</small></p>

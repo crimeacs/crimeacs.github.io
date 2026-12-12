@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When do coding agents work better together? · Artemii Novoselov</title>
+<meta name="description" content="Compare a solo agent, two subagents and the Starling swarm on the same programming task. Replay all 79 calls and inspect the cycle and token counts.">
+<link rel="canonical" href="https://crimeacs.github.io/guides/coding-agent-swarms/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Artemii Novoselov">
+<meta property="og:site_name" content="Artemii Novoselov">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="When do coding agents work better together? · Artemii Novoselov">
+<meta property="og:description" content="Compare a solo agent, two subagents and the Starling swarm on the same programming task. Replay all 79 calls and inspect the cycle and token counts.">
+<meta property="og:url" content="https://crimeacs.github.io/guides/coding-agent-swarms/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/starling-board.webp">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://crimeacs.github.io/#website","url":"https://crimeacs.github.io/","name":"Artemii Novoselov","publisher":{"@id":"https://crimeacs.github.io/#artemii"},"inLanguage":["en","ru"]},{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},{"@type":"WebPage","@id":"https://crimeacs.github.io/guides/coding-agent-swarms/#page","url":"https://crimeacs.github.io/guides/coding-agent-swarms/","name":"When do coding agents work better together?","description":"Compare a solo agent, two subagents and the Starling swarm on the same programming task. Replay all 79 calls and inspect the cycle and token counts.","inLanguage":"en","isPartOf":{"@id":"https://crimeacs.github.io/#website"},"image":"https://crimeacs.github.io/assets/starling-board.webp","breadcrumb":{"@id":"https://crimeacs.github.io/guides/coding-agent-swarms/#breadcrumbs"},"mainEntity":{"@id":"https://crimeacs.github.io/guides/coding-agent-swarms/#article"}},{"@type":"BreadcrumbList","@id":"https://crimeacs.github.io/guides/coding-agent-swarms/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Artemii Novoselov","item":"https://crimeacs.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://crimeacs.github.io/writing/"},{"@type":"ListItem","position":3,"name":"When do coding agents work better together?","item":"https://crimeacs.github.io/guides/coding-agent-swarms/"}]},{"@type":"Article","@id":"https://crimeacs.github.io/guides/coding-agent-swarms/#article","url":"https://crimeacs.github.io/guides/coding-agent-swarms/","headline":"When do coding agents work better together?","description":"Compare a solo agent, two subagents and the Starling swarm on the same programming task. Replay all 79 calls and inspect the cycle and token counts.","inLanguage":"en","image":"https://crimeacs.github.io/assets/starling-board.webp","mainEntityOfPage":{"@id":"https://crimeacs.github.io/guides/coding-agent-swarms/#page"},"publisher":{"@id":"https://crimeacs.github.io/#artemii"},"author":{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},"articleSection":"Guides","citation":["https://crimeacs.github.io/writing/starling-benchmarks/#race","https://crimeacs.github.io/writing/swarm-riding-for-dummies/","https://crimeacs.github.io/writing/starling-flock-sizing/#worker-count","https://crimeacs.github.io/writing/auto-improve/"],"datePublished":"2026-12-12"}]}</script>
+<link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
+
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+</head>
+<body class="inside">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a href="/" aria-label="Artemii Novoselov, home" class="wordmark"><img src="/assets/icon.svg?v=ddab477be0" width="44" height="28" alt=""><span>Artemii Novoselov</span></a>
+<nav aria-label="Main"><a href="/writing/" aria-current="page">Writing</a><a href="/work/">Projects</a><a href="/films/">Films</a><a href="/research/">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry story">
+<header class="entry-head"><a class="entry-back" href="/writing/#guides">All guides</a>
+<h1>When do coding agents work better together?</h1><p class="standfirst">In one 15-minute programming race, a lead agent with two helpers beat the Starling swarm by seven processor cycles and used 42% fewer tokens. The three solo runs varied by 25 cycles. I’d pay more attention to the cost.</p>
+<div class="meta"><a href="/about/">Artemii Novoselov</a> <time datetime="2026-12-12">2026-12-12</time></div></header>
+<div class="article-body">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Coding agent benchmarks">
+<table aria-describedby="guide-note"><thead><tr><th scope="col">Setup</th><th scope="col">Cycles</th><th scope="col">Tokens</th></tr></thead><tbody><tr><td>Solo, best of three</td><td>1,304</td><td>459,619</td></tr><tr><td>One lead, two helpers</td><td>1,124</td><td>306,177</td></tr><tr><td>Starling and judge</td><td>1,131</td><td>528,916</td></tr></tbody></table></div>
+<p id="guide-note" class="caption">One 15-minute run per team setup. Lower cycle counts mean faster programs. Token totals include fresh inputs, cache writes and outputs across all attempts, including the judge.</p>
+<p>If you stopped reading at the score, you might put the most effort into getting those last seven cycles. I’d look at the handoff first. At the opening checkpoint one builder had cut the starter from 147,734 cycles to 1,416. The shared file would still have scored 147,734. There were two different answers to “How fast is our program?”</p>
+<section id="step-1">
+<h2>Replay the Starling benchmark</h2>
+<p>Watch the shared file between minutes three and six. It jumps from the starter to 1,198 cycles. By the end, both teams had beaten the best solo result by more than 170 cycles. We ran each team setup once, so I wouldn’t rank two team designs on a seven-cycle difference. <a href="/writing/starling-benchmarks/#race">The 15-minute replay</a></p>
+</section><section id="step-2">
+<h2>When I let the agents talk</h2>
+<p>I call this swarm riding. I give the builders time to try different ideas before they see each other’s drafts. When one finds a bug, I want the others to get a failing test they can run. <a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a></p>
+</section><section id="step-3">
+<h2>Count the work twice</h2>
+<p>Eight people checking one broken total can end up repeating the same arithmetic. Find out that the total came from eight separate spreadsheets and suddenly you have eight jobs. Try both cases in the worker counter. <a href="/writing/starling-flock-sizing/#worker-count">The worker counter</a></p>
+</section><section id="step-4">
+<h2>Would the judge pick the same winner twice?</h2>
+<p>I use a cheap check when an agent judges a rewrite. I show it the same two drafts in reverse order. If the winning paragraph changes when I swap the drafts, I keep the original. <a href="/writing/auto-improve/">How the judge works</a></p>
+</section>
+<section class="entry-end"><h2>Sources and examples</h2><div class="link-row"><a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">Benchmark results on GitHub</a><a href="/assets/lab/starling.json">Replay data</a></div></section>
+<section class="entry-end"><h2>More guides</h2><ul><li><a href="/guides/foundation-models/">Training models for risk</a></li><li><a href="/guides/seismology-and-motion-sensors/">Seismology and motion sensors</a></li><li><a href="/guides/ai-filmmaking/">Making AI films</a></li></ul></section></div>
+</article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+
+</body>
+</html>
