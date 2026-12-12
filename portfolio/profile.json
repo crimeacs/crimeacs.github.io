@@ -75,6 +75,7 @@
   "otherTalks": [
     {
       "title": "Beyond Phase Picking",
+      "cover": "beyond-phase-picking",
       "year": 2023,
       "summary": "Introduced PhaseHunter and discussed applications of probabilistic regression to seismic waveform analysis.",
       "venue": "USGS Earthquake Science Center",
@@ -83,6 +84,7 @@
     },
     {
       "title": "From Echo to Epicenter",
+      "cover": "echo-to-epicenter",
       "year": 2023,
       "summary": "Explored how PhaseHunter and the GENIE phase-association system can work together to identify earthquakes beneath the Los Angeles Basin.",
       "venue": "Statewide California Earthquake Center Annual Meeting",
@@ -90,6 +92,7 @@
     },
     {
       "title": "Seismo-acoustic study of thunder using the AlpArray",
+      "cover": "alp-array-thunder",
       "year": 2021,
       "summary": "Presented work joining seismic recordings and lightning observations to study thunder-induced ground motion.",
       "venue": "AGU Fall Meeting",
@@ -97,6 +100,7 @@
     },
     {
       "title": "ThunderSeis: Seismic Analysis of Thunder Signals Recorded in Austria",
+      "cover": "thunderseis-austria",
       "year": 2021,
       "summary": "Shared observations of thunder-induced ground motion and modeled how those signals propagated from nearby lightning.",
       "venue": "European Geosciences Union General Assembly",
@@ -104,6 +108,7 @@
     },
     {
       "title": "ThunderSeis at Gaisberg Mountain",
+      "cover": "gaisberg-instruments",
       "year": 2021,
       "summary": "Presented measurements of thunder using seismic instruments alongside electrical and meteorological readings from a Salzburg radio tower.",
       "venue": "EGU General Assembly and CTBT Science and Technology Conference",
@@ -111,6 +116,7 @@
     },
     {
       "title": "Source Separation of Seismically Induced Signals",
+      "cover": "seismic-source-separation",
       "year": 2020,
       "summary": "Presented early work on separating overlapping seismic waveforms.",
       "venue": "Summer of Machine Learning, Skoltech",
@@ -120,6 +126,7 @@
   "recognitions": [
     {
       "title": "Winner, Airtable Hyperagent Hackathon",
+      "cover": "hyperagent-hackathon",
       "year": 2026,
       "summary": "Built a founder-specific outreach demo at New York Tech Week using a website audit as evidence.",
       "venue": "Airtable Hyperagent at a16z Tech Week",
@@ -127,6 +134,7 @@
     },
     {
       "title": "First place, AI for Understanding Earthquakes",
+      "cover": "earthquake-challenge",
       "year": 2023,
       "summary": "Competed on Stanford's Not Our Fault team in a challenge to predict timing and displacement from lab earthquake data.",
       "venue": "Boston University",
@@ -134,6 +142,7 @@
     },
     {
       "title": "Third place, Falling Walls Lab Moscow",
+      "cover": "falling-walls-lab",
       "year": 2020,
       "summary": "Presented a project on neural networks for noise suppression in magnetoencephalography.",
       "venue": "Falling Walls Lab, hosted by Skoltech",
@@ -141,6 +150,7 @@
     },
     {
       "title": "Second place, Ready2Order Hackathon",
+      "cover": "ready2order-vienna",
       "year": 2019,
       "summary": "Placed second with a team at the Vienna hackathon.",
       "venue": "University of Vienna",

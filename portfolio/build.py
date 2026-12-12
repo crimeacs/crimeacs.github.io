@@ -47,11 +47,14 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
         for label, href in NAV
     )
     social_image = URL + image if image.startswith("/") else image
+    card = "summary" if image.startswith("/assets/research/") else "summary_large_image"
     serialized = json.dumps(schema).replace("<", "\\u003c")
     structured = f'<script type="application/ld+json">{serialized}</script>' if schema else ""
     name = "" if route == "/" else f'<span>{NAME}</span>'
     brand = f'<a href="/" aria-label="{NAME}, home" class="wordmark"><img src="{versioned("/assets/icon.svg")}" width="44" height="28" alt="">{name}</a>'
     extra = ""
+    if route == "/research/":
+        extra = f'<link rel="stylesheet" href="{versioned("/assets/research.css")}">'
     for marker, part in [('class="lab-slot"', 'lab'), ('class="b2"', 'beat')]:
         if marker in main:
             css, js = [versioned(f"/assets/lab/{part}.{ext}") for ext in ("css", "js")]
@@ -71,7 +74,7 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
 <meta property="og:type" content="{kind}">
 <meta property="og:url" content="{URL}{route}">
 <meta property="og:image" content="{escape(social_image)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="{card}">
 <link rel="icon" href="{versioned("/assets/icon.svg")}" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="{versioned("/assets/site.css")}">
@@ -149,15 +152,15 @@ def row_gallery(title, text, img_url, target, actions, *, heading="h2", alt=""):
 {links(actions) if actions else ""}
 </article>"""
 
-def role_rows(items, *, roles=True):
+def role_rows(items):
     rows = []
     for item in items:
-        trail = [("Source", item["url"])] if item.get("url") and roles else []
+        trail = [("Source", item["url"])] if item.get("url") else []
         trail.extend((label, item[key]) for key, label in [("code", "Code"), ("video", "Watch talk")] if item.get(key))
-        title = escape(item["organization"]) if roles else link(item["title"], item["url"], "grid-title")
-        detail = item["title"] if roles else item["venue"]
+        title = escape(item["organization"])
+        detail = item["title"]
         rows.append(f"""<li>
-<span class="meta">{escape(str(item["period"] if roles else item["year"]))}</span>
+<span class="meta">{escape(str(item["period"]))}</span>
 <div><h3>{title}</h3><strong>{escape(detail)}</strong><p>{escape(item["summary"])}</p>
 {links(trail) if trail else ''}</div></li>""")
     return '<ul class="ledger">' + "\n".join(rows) + "</ul>"
@@ -198,18 +201,39 @@ def article(entry, related):
 def paper_url(paper):
     return f'/research/{paper["slug"]}/'
 
+def research_cover(slug):
+    return versioned(f"/assets/research/{slug}.webp")
+
+def research_row(title, target, year, cover, details):
+    # The title is the keyboard link. The illustrated link adds a larger pointer target.
+    return f"""<li>
+<a class="research-thumb" href="{escape(target)}" aria-label="{escape(title)}" tabindex="-1">
+<img src="{research_cover(cover)}" width="512" height="512" alt="" loading="lazy" decoding="async">
+</a>
+<span class="meta">{escape(str(year))}</span>
+<h3>{link(title, target, "grid-title")}</h3>
+<div class="research-details">{details}</div>
+</li>"""
+
 def paper_rows(papers):
     rows = []
     for paper in papers:
         original_label, original = paper["sources"][0]
-        rows.append(f"""<li><span class="meta">{paper["year"]}</span>
-<div><h3>{link(paper["plainTitle"], paper_url(paper), "grid-title")}</h3>
-<p class="reference-title">{escape(paper["title"])}</p>
+        details = f"""<p class="reference-title">{escape(paper["title"])}</p>
 <p>{escape(paper["summary"])}</p>
 <p class="topic">{escape(paper["venue"])} · {escape(paper["type"])}</p>
-{links([("Read the one-pager", paper_url(paper)), (original_label, original)])}
-</div></li>""")
-    return '<ul class="ledger papers">' + "\n".join(rows) + "</ul>"
+{links([("Read the one-pager", paper_url(paper)), (original_label, original)])}"""
+        rows.append(research_row(paper["plainTitle"], paper_url(paper), paper["year"], paper["slug"], details))
+    return '<ul class="ledger papers illustrated">' + "\n".join(rows) + "</ul>"
+
+def presentation_rows(items):
+    rows = []
+    for item in items:
+        trail = [(label, item[key]) for key, label in [("code", "Code"), ("video", "Watch talk")] if item.get(key)]
+        details = f"""<strong>{escape(item["venue"])}</strong><p>{escape(item["summary"])}</p>
+{links(trail) if trail else ''}"""
+        rows.append(research_row(item["title"], item["url"], item["year"], item["cover"], details))
+    return '<ul class="ledger illustrated">' + "\n".join(rows) + "</ul>"
 
 def paper_page(paper):
     sources = "".join(f'<li>{link(label, url)}</li>' for label, url in paper["sources"])
@@ -229,7 +253,7 @@ def paper_page(paper):
 <div class="article-body">{paper["body"]}
 <section class="entry-end"><h2>Original sources</h2><ul>{sources}</ul></section>
 </div></article>"""
-    page(paper["plainTitle"], paper_url(paper), paper["summary"], main, active="/research/", script="/assets/print.js")
+    page(paper["plainTitle"], paper_url(paper), paper["summary"], main, active="/research/", script="/assets/print.js", image=research_cover(paper["slug"]))
 
 def video_card(film, heading="h2"):
     actions = []
@@ -490,8 +514,8 @@ def main():
             research += section(title, paper_rows(group), anchor=anchor)
     for paper in papers:
         paper_page(paper)
-    research += section("Talks", role_rows(profile["otherTalks"], roles=False), anchor="talks")
-    research += section("Recognition", role_rows(profile["recognitions"], roles=False)) + "</div>"
+    research += section("Talks", presentation_rows(profile["otherTalks"]), anchor="talks")
+    research += section("Recognition", presentation_rows(profile["recognitions"])) + "</div>"
     page("Research", "/research/", desc, research)
 
     about = f"""<div class="wrap">{intro(NAME, "")}

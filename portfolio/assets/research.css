@@ -1,0 +1,52 @@
+/* Keep publication art and dates aligned across all five lists. */
+.illustrated li{
+  grid-template-columns:9.5rem minmax(0,1fr) max-content;
+  grid-template-rows:auto 1fr;
+  grid-template-areas:"art heading year" "art details details";
+  align-items:start;
+  gap:0 1.7rem;
+  padding:1.7rem 0;
+}
+.illustrated .research-thumb{
+  grid-area:art;
+  display:block;
+  overflow:hidden;
+  border-radius:.48rem;
+  background:#eef3fa;
+  aspect-ratio:1;
+  width:100%;
+  margin-top:.14rem;
+}
+.research-thumb img{width:100%;height:auto}
+.illustrated .meta{grid-area:year;text-align:right}
+.illustrated h3{grid-area:heading}
+.illustrated .research-details{grid-area:details}
+.illustrated .topic{font-size:.86rem;line-height:1.5;color:var(--muted)}
+.illustrated li:has(.research-thumb:hover) .grid-title{color:var(--link)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .research-thumb img{transition:transform .28s ease-out}
+  .illustrated li:has(.grid-title:hover,.research-thumb:hover) img{transform:scale(1.035)}
+}
+@media(max-width:840px){
+  .illustrated li{grid-template-columns:7.6rem minmax(0,1fr) max-content;gap:0 1.25rem;padding:1.4rem 0}
+}
+@media(max-width:680px){
+  .illustrated li{
+    grid-template-columns:clamp(4.5rem,21vw,6.4rem) minmax(0,1fr);
+    grid-template-rows:auto 1fr auto;
+    grid-template-areas:"art year" "art heading" "details details";
+    gap:0 1rem;
+    padding:1.4rem 0;
+  }
+  .illustrated .research-thumb{margin-top:0}
+  .illustrated .meta{text-align:left;line-height:1.2;padding:0 0 .27rem}
+  .illustrated .research-details{margin-top:.32rem}
+  .illustrated h3{line-height:1.16;text-wrap:pretty}
+}
+@media(max-width:360px){
+  .illustrated li{gap:0 .8rem}
+  .illustrated h3{font-size:1.15rem;overflow-wrap:anywhere}
+}
+@media print{
+  .illustrated li{grid-template-columns:1in 1fr auto;break-inside:avoid}
+}
