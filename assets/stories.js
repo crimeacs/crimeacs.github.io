@@ -58,3 +58,53 @@ if (lint) {
   field.addEventListener('input', check);
   check();
 }
+
+// Play only on a user gesture. These are the pitch inputs to the physical prototype.
+const surface = document.querySelector('.beat-surface');
+if (surface) {
+  const report = document.querySelector('.beat-report output');
+  const engine = window.AudioContext || window.webkitAudioContext;
+  const keys = [...surface.querySelectorAll('button')];
+  let context, mix;
+  const phrase = [];
+  if (!engine) report.value = 'This browser does not support Web Audio.';
+  if (engine) {
+    report.value = 'Tap a blue note to play';
+    async function strike(button) {
+      try {
+        if (!context) {
+          context = new engine();
+          mix = context.createDynamicsCompressor();
+          mix.connect(context.destination);
+        }
+        if (context.state !== 'running') await context.resume();
+        const t = context.currentTime;
+        const frequency = 440 * 2 ** ((Number(button.dataset.tone) - 69) / 12);
+        for (const [ratio, volume, length] of [[1,.17,.82],[2,.095,.54],[3.02,.047,.28],[6.13,.019,.097]]) {
+          const oscillator = context.createOscillator();
+          oscillator.frequency.setValueAtTime(frequency * ratio * 1.045,t);
+          oscillator.frequency.exponentialRampToValueAtTime(frequency * ratio,t+.045);
+          const amp = context.createGain();
+          amp.gain.setValueAtTime(0,t);
+          amp.gain.linearRampToValueAtTime(volume, t+.006);
+          amp.gain.exponentialRampToValueAtTime(.0001, t+length);
+          oscillator.connect(amp).connect(mix);
+          oscillator.start(t);
+          oscillator.stop(t+length+.015);
+        }
+        phrase.push(button.textContent);
+        if (phrase.length > 6) phrase.shift();
+        report.value = phrase.join('  ·  ');
+        button.classList.remove('ring');
+        void button.offsetWidth;
+        button.classList.add('ring');
+      } catch {
+        report.value = 'Audio unavailable in this browser.';
+      }
+    }
+    for (const button of keys) {
+      button.disabled = false;
+      button.addEventListener('click', () => strike(button));
+    }
+  }
+}

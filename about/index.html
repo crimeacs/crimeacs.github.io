@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About · Artemii Novoselov</title>
-<meta name="description" content="Geophysicist, machine learning engineer and co-founder of Sweat AI.">
+<meta name="description" content="Artemii Novoselov works on foundation models, AI agents, swarm riding and signal processing. Co-founder of Sweat AI and creator of Starling.">
 <link rel="canonical" href="https://crimeacs.github.io/about/">
 <meta property="og:title" content="About · Artemii Novoselov">
-<meta property="og:description" content="Geophysicist, machine learning engineer and co-founder of Sweat AI.">
+<meta property="og:description" content="Artemii Novoselov works on foundation models, AI agents, swarm riding and signal processing. Co-founder of Sweat AI and creator of Starling.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://crimeacs.github.io/about/">
 <meta property="og:image" content="https://crimeacs.github.io/assets/artemii-novoselov.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=84b997f95f">
+<link rel="stylesheet" href="/assets/site.css?v=b44212d27e">
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
 
 </head>
@@ -27,32 +27,42 @@
 <main id="main">
 <div class="wrap"><header class="page-intro"><h1>Artemii Novoselov</h1><p></p></header>
     <div class="bio"><div class="bio-copy">
-    <p>I learned <a href="/writing/how-i-started-with-python/">Python in Trondheim</a> while studying geoscience. After a few years interpreting seismic data in Norway, I moved to Vienna to study how <a href="/research/thunderseis-doctoral-thesis/">thunder shakes the ground</a>.</p>
-    <p>Look at the <a href="/#ridgecrest">Ridgecrest recording</a>. Where would you put your finger if I asked you to mark the first sign of the earthquake? At Stanford, I built <a href="/writing/phasehunter/">PhaseHunter</a> to make that call and estimate how far off it might be.</p>
-    <p>I went on to work on speech at Nooks, risk at Stripe and pet wearables at Fi. I co-founded <a href="https://getsweat.ai/">Sweat AI</a> to help people who check the records of businesses applying for financial services.</p>
-    <p>At home my dog Sandy has inspired a <a href="/writing/openpetcam-finds-the-dog/">camera that can find her</a> and a much harder problem, <a href="/writing/a-robot-that-picks-up-toys/">putting away her toys</a>.</p>
-    <p>I write about AI and engineering here and in Russian on <a href="https://t.me/nn_for_science">AI для Всех</a>.</p>
+    <p id="models">At <a href="/writing/fine-tuning-for-risk-assessment/">Stripe</a>, I led a team working on foundation models for risk. We fine-tuned an open-weight language model on past review decisions. Then we looked inside it. A simple classifier could now pick up more evidence that a business was legitimate, including whether its description was consistent.</p>
+    <p>My part of the post-training work included co-designing a tokenizer, fine-tuning models at different scales and building tools to compare them on the same cases. I also worked on <a href="/writing/stripe-compliance-agents/">AI agents for compliance reviews</a>.</p>
+    <p>At <a href="https://getsweat.ai/">Sweat AI</a>, which I co-founded, we built software to check business records and show reviewers where each claim came from.</p>
+    <h2 id="agents">Swarm riding</h2>
+    <p>Give three coding agents the same problem and let them talk from the start. What happens if the first one to speak has a bad idea?</p>
+    <p>That’s the sort of question I built <a href="https://github.com/crimeacs/starling">Starling</a> to explore. I call it <a href="/writing/swarm-riding-for-dummies/">swarm riding</a>. Let agents try things their own way. When one figures something out, help the others build on it.</p>
+    <p>Sometimes a simpler setup wins. In <a href="/writing/starling-benchmarks/#race">one 15-minute race</a>, one agent with two helpers beat our swarm by seven processor cycles and spent fewer tokens doing it.</p>
+    <h2 id="signals">Signal processing and IMUs</h2>
+    <p>I’m also a geophysicist. I learned <a href="/writing/how-i-started-with-python/">Python in Trondheim</a>, interpreted seismic data in Norway, and went to Vienna for a PhD on how <a href="/research/thunderseis-doctoral-thesis/">thunder shakes the ground</a>. In Vienna, I studied how pre-trained seismic models transfer between regions and instruments. At Stanford I built <a href="/writing/phasehunter/">PhaseHunter</a> to estimate when a wave arrived and how uncertain that estimate was.</p>
+    <p>At <a href="https://www.nooks.ai/blog-posts/low-latency-human-detection-at-scale">Nooks</a>, I adapted a seismic detector to answer a very different question. Did a person just say “hello,” or did we reach voicemail?</p>
+    <p>I keep finding uses for signal processing in everyday objects. At Fi, I trained models on video and motion data from dog collars. I’ve written about <a href="https://t.me/nn_for_science/2614">counting a dog’s steps</a> from a collar accelerometer.</p>
+    <p>I’ve also tried running that problem backwards. Start with a video of a dog. Track the collar in three dimensions, smooth its path, and take two derivatives. Now you have an estimate of the acceleration from video alone. Getting the scale right is a separate calibration problem.</p>
+    <p>I also built <a href="/writing/beat2bit/">Beat2Bit</a>, a musical instrument that reads the inertial measurement unit (IMU) inside my MacBook. Its accelerometer picks up the knock and its gyroscope helps me figure out which side I tapped.</p>
+    <p>For another experiment I put three accelerometers on a stone countertop. I could simulate as many taps as I liked. Real ones required standing there and tapping the counter. I <a href="/writing/localizing-a-tap/#pretraining">pre-trained a model on simulated waves</a> and fine-tuned it on recordings from my fingers.</p>
+    <p>My dog Sandy inspired a <a href="/writing/openpetcam-finds-the-dog/">camera that looks for her</a> and a much harder problem, <a href="/writing/a-robot-that-picks-up-toys/">putting away her toys</a>. I write here and in Russian on <a href="https://t.me/nn_for_science">AI для Всех</a>.</p>
     <div id="contact"><div class="link-row"><a href="/cv/">See the CV</a><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/crimeacs">Telegram DM</a></div></div>
     </div><img src="/assets/artemii-novoselov.jpg" alt="Artemii Novoselov" class="portrait" width="1254" height="1254"></div>
     <div id="experience" class="bio-experience"><section class="section "><div class="section-heading"><h2>Experience</h2></div><ul class="ledger"><li>
 <span class="meta">2026</span>
-<div><h3>Sweat AI</h3><strong>Co-founder &amp; CTO</strong><p>Co-founded the company and led engineering on evidence-backed business onboarding, including document checks, research, and case reports for human reviewers.</p>
+<div><h3>Sweat AI</h3><strong>Co-founder &amp; CTO</strong><p>Co-founded Sweat AI and led engineering. Built agents that check business records, flag inconsistencies and link findings to source documents for human reviewers.</p>
 <div class="link-row"><a href="https://getsweat.ai/">Source</a></div></div></li>
 <li>
 <span class="meta">2026</span>
-<div><h3>Fi</h3><strong>Senior Machine Learning Engineer</strong><p>Worked on machine learning for pet wearables, using motion sensors and video to recognize behavior in real-world settings.</p>
+<div><h3>Fi</h3><strong>Senior Machine Learning Engineer</strong><p>Trained models to recognize how dogs move and behave using video and signals from collar-mounted inertial measurement units (IMUs).</p>
 <div class="link-row"><a href="https://tryfi.com/">Source</a></div></div></li>
 <li>
 <span class="meta">2024–2025</span>
-<div><h3>Stripe</h3><strong>Senior Machine Learning Engineer &amp; Tech Lead</strong><p>Led work on model training and evaluation infrastructure for applied ML and contributed to AI-assisted compliance review. Stripe reported a 26% reduction in median handling time and over 96% helpfulness ratings from reviewers.</p>
-<div class="link-row"><a href="https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/">Source</a></div></div></li>
+<div><h3>Stripe</h3><strong>Senior Machine Learning Engineer &amp; Tech Lead, Foundation Models</strong><p>Led a team working on language models for risk. Co-designed a tokenizer, fine-tuned open-weight models and built shared training and evaluation tools. Contributed to compliance agents that cut median review time by 26% in Stripe’s study.</p>
+<div class="link-row"><a href="https://stripe.dev/blog/training-llms-for-risk-assessment">Source</a></div></div></li>
 <li>
 <span class="meta">2024</span>
-<div><h3>Nooks</h3><strong>Founding Applied ML Engineer</strong><p>Built production audio classification and the pipeline from training data through live inference, evaluation, and monitoring.</p>
-<div class="link-row"><a href="https://www.linkedin.com/posts/nooksapp_please-welcome-our-newest-applied-ml-engineer-activity-7170851123417866240-jJln">Source</a></div></div></li>
+<div><h3>Nooks</h3><strong>Founding Applied ML Engineer</strong><p>Adapted a seismic detector to tell a live answer from voicemail or a phone menu in real time. Built the audio training and inference pipeline.</p>
+<div class="link-row"><a href="https://www.nooks.ai/blog-posts/low-latency-human-detection-at-scale">Source</a></div></div></li>
 <li>
 <span class="meta">2022–2024</span>
-<div><h3>Stanford University</h3><strong>Postdoctoral AI Researcher</strong><p>Developed PhaseHunter, an open-source system that estimates when seismic waves arrive and quantifies uncertainty in those estimates.</p>
+<div><h3>Stanford University</h3><strong>Postdoctoral AI Researcher</strong><p>Built and open-sourced PhaseHunter to estimate seismic wave arrival times and quantify uncertainty in each prediction.</p>
 <div class="link-row"><a href="https://earthquake.usgs.gov/contactus/menlo/seminars/1451">Source</a></div></div></li>
 <li>
 <span class="meta">2021–2022</span>
