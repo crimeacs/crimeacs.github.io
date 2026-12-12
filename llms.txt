@@ -43,7 +43,7 @@
 - [Memory Engineering 101: our approach to building a company brain.](https://crimeacs.github.io/writing/memory-engineering/)
 - [Our first cut was adorable. It said nothing.](https://crimeacs.github.io/writing/making-our-claymation-ad/)
 - [Chappe: a command line for Telegram channel agents](https://crimeacs.github.io/writing/chappe/)
-- [What Stripe’s compliance agents do before the human review](https://crimeacs.github.io/writing/stripe-compliance-agents/)
+- [Which answer does the next agent get?](https://crimeacs.github.io/writing/stripe-compliance-agents/)
 - [One hour to make a useful pitch](https://crimeacs.github.io/writing/funnel-tech-week/)
 - [How to start with Python: The easy way](https://crimeacs.github.io/writing/how-i-started-with-python/)
 - [The validator flagged its own announcement](https://crimeacs.github.io/writing/the-validator-flagged-its-own-announcement/)
