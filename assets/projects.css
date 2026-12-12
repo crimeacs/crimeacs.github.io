@@ -1,0 +1,40 @@
+/* The illustration belongs to the title link. Keep actions in their own row. */
+.compact{
+  --thumb:clamp(6.5rem,11.7vw,8rem);
+  --gutter:clamp(1rem,1.7vw,1.35rem);
+  --pad:1.6rem;
+  column-gap:2.25rem;
+}
+.compact .project-item{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:calc(2 * var(--pad) + var(--thumb));
+  padding:var(--pad) 0 var(--pad) calc(var(--thumb) + var(--gutter));
+}
+.project-item .grid-title img{
+  position:absolute;
+  top:var(--pad);
+  left:0;
+  width:var(--thumb);
+  height:var(--thumb);
+  border-radius:.48rem;
+  background:#eef3fa;
+}
+.project-item p{line-height:1.44;text-wrap:pretty;margin:.48rem 0 .8rem}
+.project-item .link-row{margin-top:auto;gap:.35rem 1rem}
+.project-item .grid-title:is(:hover,:focus-visible){color:var(--link)}
+.project-item .grid-title:focus-visible img{outline:2px solid var(--link);outline-offset:3px}
+@media(max-width:930px){
+  .compact{grid-template-columns:1fr;--thumb:clamp(6rem,16vw,8rem);--gutter:1.35rem;--pad:1.35rem}
+}
+@media(max-width:550px){
+  .compact{--thumb:clamp(4.5rem,22vw,6.4rem);--gutter:1rem}
+  .project-item h3{font-size:1.27rem;line-height:1.16}
+  .project-item p{font-size:1rem}
+  .project-item .link-row{gap:.4rem .9rem}
+}
+@media(max-width:360px){
+  .compact{--gutter:.8rem}
+  .project-item h3{font-size:1.18rem}
+}
