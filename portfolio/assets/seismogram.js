@@ -27,8 +27,13 @@ function inspect(e) {
 }
 plot.addEventListener('pointermove', inspect);
 plot.addEventListener('pointerdown', inspect);
-plot.addEventListener('pointerleave', () => {
-  if (!scrub.matches(':focus-visible')) cursor.hidden = true;
+// A touchscreen sends pointerleave on lift. Keep the selected time until the next tap.
+plot.addEventListener('pointerleave', e => {
+  if (e.pointerType !== 'touch' && !scrub.matches(':focus-visible')) cursor.hidden = true;
+});
+plot.addEventListener('pointercancel', () => { cursor.hidden = true; });
+document.addEventListener('pointerdown', e => {
+  if (!plot.contains(e.target)) cursor.hidden = true;
 });
 scrub.addEventListener('focus', showReading);
 scrub.addEventListener('blur', () => { cursor.hidden = true; });
