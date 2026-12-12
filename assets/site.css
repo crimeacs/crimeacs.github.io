@@ -79,7 +79,10 @@ button:active{transform:scale(.98)}
 .arrival:after{content:"";position:absolute;left:-2.5px;top:.29rem;display:block;width:6px;height:6px;border-radius:50%;background:currentColor}
 .arrival b{font-weight:400}
 .arrival span{color:var(--muted)}
-.wave input{width:100%;height:100%;margin:0;position:absolute;inset:0;cursor:crosshair;opacity:0;touch-action:pan-y}
+.wave input{width:100%;height:100%;margin:0;position:absolute;inset:0;cursor:crosshair;opacity:0;touch-action:pan-y;appearance:none;-webkit-appearance:none}
+/* The transparent native range must span the full trace, without a thumb inset. */
+.wave input::-webkit-slider-thumb{-webkit-appearance:none;width:0;height:100%}
+.wave input::-moz-range-thumb{width:0;height:100%;border:0}
 .wave:focus-within{outline:2px solid var(--link);outline-offset:.3rem}
 .probe{position:absolute;top:0;bottom:0;color:var(--link);pointer-events:none}
 .probe:before{top:1.45rem;border-left-style:solid;opacity:1}
