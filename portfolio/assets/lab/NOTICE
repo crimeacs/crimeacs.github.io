@@ -1,0 +1,13 @@
+Starling
+Copyright 2026 The Starling Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party software
+
+hcom (https://github.com/aannoo/hcom)
+Copyright (c) 2025 aannoo
+Licensed under the MIT License. The full licence text is in validation/HCOM_LICENSE.txt.
+hcom release archives bundle the patched binary and MIT license. Starling builds these archives from a
+pinned commit and install/hcom-starling.patch. install.sh can build from the same source when a release
+binary is unavailable. The patch changes hcom source files and is distributed under hcom's MIT License.

@@ -1,110 +1,110 @@
-// The checkpoints are measurements. The other two examples are local illustrations.
-const race = document.querySelector('[data-race]');
-if (race) {
-  const slider = race.querySelector('input');
-  const bars = [...race.querySelectorAll('[data-series]')];
-  function updateRace() {
-    const slot = Number(slider.value) / 3 - 1;
-    const values = bars.map(row => Number(row.dataset.series.split(',')[slot]));
-    const maximum = Math.max(...values);
-    bars.forEach((row, idx) => {
-      row.querySelector('b').textContent = values[idx].toLocaleString('en-US') + ' cycles';
-      row.querySelector('i').style.width = (100 * values[idx] / maximum) + '%';
-    });
-    race.querySelector('output').value = slider.value + ' minutes';
+// Both examples stay in the reader's browser.
+(() => {
+  function button(text, action) {
+    const node = document.createElement('button');
+    node.type = 'button';
+    node.textContent = text;
+    node.addEventListener('click', action);
+    return node;
   }
-  race.querySelector('.checkpoint').hidden = false;
-  slider.addEventListener('input', updateRace);
-  updateRace();
-}
-const queue = document.querySelector('[data-queue]');
-if (queue) {
-  const ready = queue.querySelector('#ready');
-  const existing = queue.querySelector('#existing');
-  const slots = queue.querySelector('.queue-slots');
-  function showAssignments() {
-    const total = Number(ready.value), present = Number(existing.value);
-    const goal = Math.min(24, total), add = Math.max(0, goal - present);
-    const waiting = total - goal;
-    queue.querySelector('output[for=ready]').value = total;
-    queue.querySelector('output[for=existing]').value = present;
-    slots.replaceChildren();
-    for (let idx = 0; idx < total; idx++) {
-      const node = document.createElement('i');
-      node.className = idx < present ? 'existing' : idx < goal ? 'extra' : 'waiting';
-      slots.append(node);
-    }
-    queue.querySelector('.queue-result').textContent =
-      Math.min(present, total) + ' covered · ' + add + ' to add · ' + waiting + ' waiting';
-  }
-  queue.querySelector('.queue-fields').hidden = false;
-  queue.addEventListener('input', showAssignments);
-  showAssignments();
-}
-const lint = document.querySelector('[data-validator]');
-if (lint) {
-  const field = lint.querySelector('textarea');
-  const results = lint.querySelector('.edits');
-  const phrases = ['just checking in', 'leverage', 'seamless'];
-  function check() {
-    const found = phrases.filter(item => new RegExp('\\b' + item + '\\b','i').test(field.value));
-    results.textContent = found.length ? 'Review ' + found.map(item => '“'+item+'”').join(', ') + '.' : 'None of the three expressions found.';
-  }
-  lint.querySelector('.choice').hidden = false;
-  lint.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
-    field.value = button.dataset.line || field.defaultValue;
-    check();
-  }));
-  field.addEventListener('input', check);
-  check();
-}
 
-// Play only on a user gesture. These are the pitch inputs to the physical prototype.
-const surface = document.querySelector('.beat-surface');
-if (surface) {
-  const report = document.querySelector('.beat-report output');
-  const engine = window.AudioContext || window.webkitAudioContext;
-  const keys = [...surface.querySelectorAll('button')];
-  let context, mix;
-  const phrase = [];
-  if (!engine) report.value = 'This browser does not support Web Audio.';
-  if (engine) {
-    report.value = 'Tap a blue note to play';
-    async function strike(button) {
-      try {
-        if (!context) {
-          context = new engine();
-          mix = context.createDynamicsCompressor();
-          mix.connect(context.destination);
-        }
-        if (context.state !== 'running') await context.resume();
-        const t = context.currentTime;
-        const frequency = 440 * 2 ** ((Number(button.dataset.tone) - 69) / 12);
-        for (const [ratio, volume, length] of [[1,.17,.82],[2,.095,.54],[3.02,.047,.28],[6.13,.019,.097]]) {
-          const oscillator = context.createOscillator();
-          oscillator.frequency.setValueAtTime(frequency * ratio * 1.045,t);
-          oscillator.frequency.exponentialRampToValueAtTime(frequency * ratio,t+.045);
-          const amp = context.createGain();
-          amp.gain.setValueAtTime(0,t);
-          amp.gain.linearRampToValueAtTime(volume, t+.006);
-          amp.gain.exponentialRampToValueAtTime(.0001, t+length);
-          oscillator.connect(amp).connect(mix);
-          oscillator.start(t);
-          oscillator.stop(t+length+.015);
-        }
-        phrase.push(button.textContent);
-        if (phrase.length > 6) phrase.shift();
-        report.value = phrase.join('  ·  ');
-        button.classList.remove('ring');
-        void button.offsetWidth;
-        button.classList.add('ring');
-      } catch {
-        report.value = 'Audio unavailable in this browser.';
+  const queue = document.querySelector('[data-queue]');
+  if (queue) {
+    const ready = queue.querySelector('#ready');
+    const existing = queue.querySelector('#existing');
+    const slots = queue.querySelector('.queue-slots');
+    const result = queue.querySelector('.queue-result');
+    const examples = document.createElement('div');
+    examples.className = 'story-examples';
+    examples.setAttribute('role', 'group');
+    examples.setAttribute('aria-label', 'Example workloads');
+    const cases = [['8 sheets',8,2], ['1 shared fix',1,8], ['30 reports',30,2]];
+    cases.forEach(([name, total, present]) => {
+      examples.append(button(name, () => {
+        ready.value = total;
+        existing.value = present;
+        showAssignments();
+      }));
+    });
+    const recount = button('', () => {
+      existing.value = Math.max(Number(existing.value), Math.min(24, Number(ready.value)));
+      showAssignments();
+    });
+    recount.className = 'story-link';
+    function showAssignments() {
+      const total = Number(ready.value), present = Number(existing.value);
+      const goal = Math.min(24, total), add = Math.max(0, goal - present);
+      const waiting = total - goal;
+      queue.querySelector('output[for=ready]').value = total;
+      queue.querySelector('output[for=existing]').value = present;
+      cases.forEach(([,t,p], i) => examples.children[i].setAttribute('aria-pressed', String(total === t && present === p)));
+      slots.replaceChildren();
+      for (let idx = 0; idx < total; idx++) {
+        const node = document.createElement('i');
+        node.className = idx < present ? 'existing' : idx < goal ? 'extra' : 'waiting';
+        slots.append(node);
       }
+      result.replaceChildren();
+      const labels = [Math.min(present,total) + ' covered', add + ' to add', waiting + ' waiting'];
+      labels.forEach(text => {
+        const node = document.createElement('span');
+        node.textContent = text;
+        result.append(node);
+      });
+      const surplus = Math.max(0, present - total);
+      recount.disabled = !add;
+      recount.textContent = add ? 'Add ' + add + ' and recount' :
+        waiting ? 'At the 24-worker limit.' :
+        surplus ? surplus + (surplus === 1 ? ' worker is free.' : ' workers are free.') :
+        'All assignments covered.';
     }
-    for (const button of keys) {
-      button.disabled = false;
-      button.addEventListener('click', () => strike(button));
-    }
+    const fields = queue.querySelector('.queue-fields');
+    fields.before(examples);
+    fields.hidden = false;
+    result.after(recount);
+    queue.addEventListener('input', showAssignments);
+    showAssignments();
   }
-}
+
+  const lint = document.querySelector('[data-validator]');
+  if (lint) {
+    const field = lint.querySelector('textarea');
+    const results = lint.querySelector('.edits');
+    const next = button('Select next', () => {
+      const hit = matches.find(m => m.index >= field.selectionEnd) || matches[0];
+      if (!hit) return;
+      field.setSelectionRange(hit.index, hit.index + hit[0].length);
+      field.focus();
+      position.textContent = 'Match ' + (matches.indexOf(hit)+1) + ' of ' + matches.length;
+    });
+    const position = document.createElement('span');
+    position.setAttribute('role','status');
+    const navigation = document.createElement('div');
+    navigation.className = 'story-navigate';
+    next.className = 'story-link';
+    navigation.append(next, position);
+    results.after(navigation);
+    let matches = [];
+    function check() {
+      matches = Array.from(field.value.matchAll(/\b(?:just\s+checking\s+in|leverage|seamless)\b/gi));
+      const counts = new Map();
+      for (const hit of matches) {
+        const key = hit[0].toLowerCase().replace(/\s+/g,' ');
+        counts.set(key, (counts.get(key) || 0)+1);
+      }
+      results.textContent = matches.length ? 'Review ' + Array.from(counts, ([word,n]) =>
+        '“' + word + '”' + (n > 1 ? ' × ' + n : '')).join(', ') + '.' : 'None of the three expressions found.';
+      navigation.hidden = !matches.length;
+      position.textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
+    }
+    lint.querySelector('.choice').hidden = false;
+    lint.querySelectorAll('.choice button').forEach(node => node.addEventListener('click', () => {
+      field.value = node.dataset.line || field.defaultValue;
+      field.setSelectionRange(0,0);
+      field.scrollTop = 0;
+      check();
+    }));
+    field.addEventListener('input', check);
+    check();
+  }
+})();

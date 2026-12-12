@@ -3,6 +3,7 @@
 <p>The first approach looked at the direction of motion. In this setup, most of the measured energy was vertical, so the directional cue was weak. A second approach compared the moments the wave reached each sensor. The difference narrows down the possible locations. This requires an accurate first-arrival pick and a good model of how a wave travels through that particular surface.</p>
 <p>With Claude, I built a finite-element wave simulator, trained a model to pick arrivals on simulated examples, then transferred it to taps measured on the real table and calibrated it. The calibration helped, but three sensors still gave limited spatial resolution.</p>
 
+<!-- experiment:tabletop -->
 <h2>The loudest sensor was a handspan away</h2>
 <p>Look at <a href="/#tabletop">one of my recorded taps</a>. I tapped the stone counter right next to C. A, nearly 25 cm away, recorded a peak of 13.05 m/s². C peaked at 7.08. If I’d simply picked the sensor with the largest jolt, I’d have picked the wrong end of the array.</p>
 <p>There’s a familiar way out of that problem. In seismology we can ask which station felt the earthquake <em>first</em>. Those are very different questions.</p>

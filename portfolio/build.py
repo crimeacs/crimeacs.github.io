@@ -51,6 +51,13 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
     structured = f'<script type="application/ld+json">{serialized}</script>' if schema else ""
     name = "" if route == "/" else f'<span>{NAME}</span>'
     brand = f'<a href="/" aria-label="{NAME}, home" class="wordmark"><img src="{versioned("/assets/icon.svg")}" width="44" height="28" alt="">{name}</a>'
+    extra = ""
+    for marker, part in [('class="lab-slot"', 'lab'), ('class="b2"', 'beat')]:
+        if marker in main:
+            css, js = [versioned(f"/assets/lab/{part}.{ext}") for ext in ("css", "js")]
+            extra += f'<link rel="stylesheet" href="{css}">\n<script src="{js}" defer></script>'
+    if "data-queue" in main or "data-validator" in main:
+        extra += f'<link rel="stylesheet" href="{versioned("/assets/lab/extras.css")}">'
     document = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -68,6 +75,7 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
 <link rel="icon" href="{versioned("/assets/icon.svg")}" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="{versioned("/assets/site.css")}">
+{extra}
 <link rel="alternate" type="application/atom+xml" title="{NAME} · Writing" href="/feed.xml">
 {structured}
 </head>
@@ -161,6 +169,8 @@ def article(entry, related):
         ROUTES.append(route)
         return
     body = (SOURCE / "stories" / (entry["slug"] + ".html")).read_text()
+    if "<!-- experiment:" in body:
+        body = re.sub(r'<!-- experiment:(swarm|tabletop|ridgecrest) -->', lambda m: signals(m.group(1)), body)
     source_links = entry.get("sources", [])
     notes = '<div class="entry-end"><h2>Sources and further reading</h2><ul>' + "".join(
         f'<li>{link(label, href)}</li>' for label, href in source_links
@@ -183,7 +193,7 @@ def article(entry, related):
     data = {"@context": "https://schema.org", "@type": "Article", "headline": entry["title"], "url": URL + article_url(entry)}
     if entry.get("date"):
         data["datePublished"] = entry["date"]
-    page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=entry.get("social",PORTRAIT), schema=data, script="/assets/stories.js")
+    page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=entry.get("social",PORTRAIT), schema=data, script="/assets/stories.js" if "data-queue" in main or "data-validator" in main else "")
 
 def paper_url(paper):
     return f'/research/{paper["slug"]}/'
@@ -300,109 +310,27 @@ def feeds(articles):
     ) + "</urlset>")
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
 
-def seismogram():
-    """Draw the original PhaseHunter tutorial window at its native sample rate."""
-    record = load("assets/ridgecrest-ci-wbs.json")
-    signal = record["channels"]["BHZ"]
-    peak = max(abs(value) for value in signal)
-    span = (len(signal) - 1) / record["sampleRateHz"]
-    trace = ' '.join(f'{i},{(-value/peak*64):.2f}' for i,value in enumerate(signal))
-    markers = "".join(
-        f'<span class="arrival" style="left:{a["seconds"]/span*100:.5f}%"><b>{a["phase"]} wave</b>'
-        f'<span>{a["seconds"]:.2f} s</span></span>' for a in record['arrivals'])
-    notebook = record["provenance"]["notebook"]
-    return f"""<figure class="signal" id="ridgecrest">
-    <div class="wave">
-    <svg viewBox="0 -68 {len(signal)-1} 136" preserveAspectRatio="none" aria-hidden="true">
-    <polyline points="{trace}" fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-linejoin="round" stroke-width="1.36"/>
-    </svg>
-    {markers}
-    <div class="probe" aria-hidden="true" hidden><output></output></div>
-    <input hidden type="range" aria-label="Inspect time in the earthquake recording" aria-describedby="read-wave" step="0.025" min="0" max="{span}" value="0">
-    </div>
-    <figcaption><span>Ridgecrest, CA <span>·</span> M6.4 <span>·</span> July 4, 2019</span></figcaption>
-    <span id="read-wave" class="sr-only">At station CI.WBS the P wave arrived 5.20 seconds into the recording and the S wave arrived at 12.76 seconds. Use the arrow keys to move one sample at a time.</span>
-    <details class="wave-info"><summary>How to read this</summary>
-    <div><p>Start at the tallest peak and work your way back to the left. Can you see the little wiggle just after five seconds?</p>
-    <p>That’s the P wave. It arrived 5.20 seconds into the recording, squeezing and stretching the rock as it passed. The slower S wave arrived 7.56 seconds later and shook the rock at right angles to its direction of travel.</p>
-    <p>These marks come from a human analyst’s picks at the same station. <a href="/writing/phasehunter/">PhaseHunter</a> estimates those times and how uncertain they are.</p>
-    <p>You’re looking at 30 seconds of vertical motion recorded at CI.WBS in California. The trace uses the original BHZ samples, scaled to fit. The catalog marks come from the HHZ and HHN channels.</p>
-    <p>Data from the <a href="https://doi.org/10.7914/SN/CI">Southern California Seismic Network (Caltech/USGS)</a> via the <a href="https://doi.org/10.7909/C3WD3xH1">Southern California Earthquake Data Center</a>.</p>
-    {links([("Original notebook",notebook),("Recording and picks","/assets/ridgecrest-ci-wbs.json"),("USGS event",record["provenance"]["event"])])}
-    </div></details></figure>"""
-
-def swarm_timeline():
-    """Render per-call timing and usage without exposing any session content."""
-    run = load("assets/starling-session.json")
-    batches = run["calls"]
-    calls = sorted((t, key, tokens) for key, rows in batches.items() for t, tokens in rows)
-    assert len(calls) == 79 and sum(n for _, _, n in calls) == 144455
-    lines = []
-    for key, title in zip(("z1", "z2", "z3", "zjudge"), ("Builder 1", "Builder 2", "Builder 3", "Judge")):
-        marks = ""
-        for i, (time, owner, size) in enumerate(calls):
-            if owner != key:
-                continue
-            diameter = max(4, (size / 13800)**.5 * 23)
-            marks += f'<i data-call="{i}" data-time="{time}" data-size="{size}" style="left:{time/9:.3f}%;--d:{diameter:.1f}px"></i>'
-        lines.append(f'<div class="track"><span>{title}</span><div class="rail">{marks}</div></div>')
-    ticks = "".join(f'<span style="left:{m/15*100}%">{m} min</span>' for m in (0, 5, 10, 15))
-    return f"""<figure class="signal swarm" id="swarm">
-    <div class="run">
-      {''.join(lines)}
-      <div class="tick-line" aria-hidden="true">{ticks}</div>
-      <input hidden type="range" min="0" max="{len(calls)-1}" step="1" value="0" aria-label="Inspect model calls in time order" aria-describedby="run-legend">
-    </div>
-    <figcaption><span id="run-legend">Starling · 79 calls in 15 minutes</span><output hidden aria-hidden="true"></output></figcaption>
-    <details class="wave-info"><summary>How to read this</summary>
-    <div><p>Each blue dot marks a model call. Bigger dots mean more output tokens. The fourth row stays quiet for eleven minutes. That’s the judge, the one agent we asked to keep its hands off the code.</p>
-    <p>We gave three agents the same program to speed up. They had four minutes to try different approaches before sharing what worked. The first builder combined their changes, and the judge checked the result. Move along the chart or use the arrow keys to inspect a call.</p>
-    <p>In this run, the best solo attempt needed 1,304 processor cycles. The swarm got it down to 1,131. One agent with two subagents did slightly better at 1,124 and used fewer tokens. That’s why I’m interested in <a href="/writing/swarm-riding-for-dummies/">when to bring agents together</a>.</p>
-    <p>Times are rounded to the nearest second from the last log entry for each call. Dot area scales with output tokens, with a minimum size for readability.</p>
-    {links([("Benchmark notes", "/writing/starling-benchmarks/"), ("Results on GitHub", run["source"]), ("Chart data", "/assets/starling-session.json")])}
-    </div></details></figure>"""
-
-
-def table_signals():
-    records = load("assets/tap-examples.json")["signals"]
-    examples = []
-    for location in ("C", "A", "B"):
-        readings = records[location]
-        peak = max(abs(n) for series in readings.values() for n in series)
-        strongest = max(readings, key=lambda k:max(map(abs,readings[k])))
-        def waveform(label, series):
-            points = ' '.join(f'{i},{(-n/peak*22):.2f}' for i, n in enumerate(series))
-            return f"""<div class="sensor"><span>{label}</span>
-            <svg viewBox="0 -24 {len(series)-1} 48" preserveAspectRatio="none" aria-hidden="true">
-            <polyline points="{points}" fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
-            </svg><span>{max(map(abs,series)):.2f}</span></div>"""
-        rows = ''.join(waveform(label, readings[label]) for label in "ABC")
-        examples.append(f'<div data-location="{location}" {"" if location=="C" else "hidden"} aria-label="Tap beside {location}, largest peak at {strongest}">{rows}</div>')
-    buttons = ''.join(f'<button type="button" data-pick="{k}" aria-pressed="{str(k=="C").lower()}" aria-label="Show the signals from a tap beside sensor {k}">{k}</button>' for k in "ABC")
-    return f"""<figure class="signal tap" id="tabletop">
-    <div class="apparatus">
-    <div class="sensor-map" role="group" aria-label="Choose where I tapped">
-    <svg viewBox="0 0 248 177" aria-hidden="true"><path d="M0 177 L124 0 L248 177 Z" vector-effect="non-scaling-stroke" stroke-width="1" stroke-dasharray="3 3" stroke="currentColor" fill="none"/></svg>
-    {buttons}</div>
-    <div class="readings">{''.join(examples)}</div>
-    </div>
-    <figcaption><span aria-live="polite">Tap near C · Biggest peak at A</span></figcaption>
-    <details class="wave-info"><summary>How to read this</summary>
-    <div><p>I tapped a stone countertop beside C. Look at A, almost 25 cm away. It felt a bigger jolt than the sensor right by my finger. Try A or B on the triangle to see what changed when I moved my hand.</p>
-    <p>Each line shows the vibration recorded by one accelerometer over about 300 milliseconds. The number at the right is its largest absolute change in acceleration magnitude from the mean, in m/s². All three lines share a scale within each tap.</p>
-    <p>Seismologists use small differences in arrival time to locate an earthquake. I tried the same trick here, then pre-trained a neural network on simulated vibrations and fine-tuned it on real ones.</p>
-    {links([("The experiment", "/writing/localizing-a-tap/"), ("Original demo", "https://t.me/nn_for_science/2714"), ("Chart data", "/assets/tap-examples.json")])}
-    </div></details></figure>"""
-
-
-def signals():
-    names = [("swarm", "AI swarm"), ("tabletop", "Tabletop tap"), ("ridgecrest", "Earthquake")]
-    tabs = "".join(f'<a href="#{key}" aria-controls="{key}">{name}</a>' for key,name in names)
-    return f"""<section class="signals" aria-label="Interactive experiments">
-    <div class="switcher" aria-label="Choose an experiment">{tabs}</div>
-    {swarm_timeline()}{table_signals()}{seismogram()}
-    </section>"""
-
+def signals(only=None):
+    """Provide meaningful source links and inline data so no external service is needed."""
+    specs = {
+        "swarm": ("AI swarm", "How three coding agents made one program faster", "/writing/starling-benchmarks/", ["lab/starling"]),
+        "tabletop": ("Tabletop tap", "Find the tap from three accelerometers", "/writing/localizing-a-tap/", ["lab/rounds", "tap-examples"]),
+        "ridgecrest": ("Earthquake", "Read a real earthquake with PhaseHunter", "/writing/phasehunter/", ["ridgecrest-ci-wbs", "lab/phasehunter-estimates"]),
+    }
+    if only:
+        specs = {only:specs[only]}
+    tabs, displays, payload = [], [], {}
+    for key,(name, label, href, assets) in specs.items():
+        tabs.append(f'<a href="#{key}" aria-controls="{key}">{name}</a>')
+        payload[key] = [load(f"assets/{path}.json") for path in assets]
+        displays.append(f'<section id="{key}" aria-label="{name}" class="experiment"><p><a href="{href}">{label}</a></p></section>')
+    names = ''.join(tabs) if not only else f'<strong>{specs[only][0]}</strong>'
+    data = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace("<","\\u003c")
+    return f"""<div class="lab-slot"><section class="lab" aria-label="Interactive experiments">
+    <div class="lab-top"><nav aria-label="Experiments">{names}</nav><button type="button" class="enlarge" hidden aria-label="Expand experiment"></button></div>
+    {''.join(displays)}
+    <script type="application/json" class="lab-data">{data}</script>
+    </section></div>"""
 
 
 def homepage():

@@ -111,13 +111,12 @@ Combining different ideas did, though with one run of each team setup that is a 
 runs' 25-cycle spread, and the subagents used 42% fewer tokens. So on one file, in one tool, with a fast and
 complete test, use subagents. Where a swarm and its outside judge should earn their cost is work that spans
 branches or tools, or tests that miss bugs, as in the first task. Neither test measured that.</p>
-<figure class="piece data-figure" id="race" data-race>
+<div id="race"><!-- experiment:swarm --></div>
+<noscript><figure class="piece data-figure">
 <figcaption>Starling benchmark · Stage 2</figcaption><h3>The fifteen-minute race</h3>
 <p>Lower is faster. Compare the best of three solo runs with each team’s submitted file.</p>
-<div class="checkpoint" hidden><label for="minute">Elapsed time</label> <output for="minute">15 minutes</output>
-<input type="range" id="minute" step="3" min="3" max="15" value="15"></div>
 <div class="bar-series" aria-live="polite"><div data-series="147734,1345,1321,1304,1304"><span>Solo · best of three</span><b>1,304 cycles</b><i style="width:100.000%"></i></div><div data-series="147734,147734,1135,1124,1124"><span>Agent + two helpers</span><b>1,124 cycles</b><i style="width:86.196%"></i></div><div data-series="147734,1198,1140,1131,1131"><span>Starling</span><b>1,131 cycles</b><i style="width:86.733%"></i></div></div><small>Bars start at zero and rescale to the slowest result at each checkpoint. At three minutes one worker had a faster local file. The swarm had yet to submit it. Both team setups ran once.</small>
-<a class="caption" href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">Checkpoint data and test conditions</a></figure><p>The tables, prompts and caveats are in our <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">benchmark results</a>.
+<a class="caption" href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">Checkpoint data and test conditions</a></figure></noscript><p>The tables, prompts and caveats are in our <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-results.md">benchmark results</a>.
 <a href="/writing/swarm-riding-for-dummies/">Swarm Riding for Dummies</a> is the short guide, and its
 <a href="/writing/swarm-riding-for-dummies-deep-dive/">longer deep dive</a> covers where the tokens go. A larger equal-budget run is
 optional future work in the <a href="https://github.com/crimeacs/starling/blob/main/docs/benchmark-plan.md">benchmark plan</a>; if we run it, we will publish it either way.</p>
