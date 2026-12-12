@@ -14,7 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b44212d27e">
+<link rel="stylesheet" href="/assets/site.css?v=5d617d3855">
+<link rel="stylesheet" href="/assets/lab/beat.css?v=15978a541a">
+<script src="/assets/lab/beat.js?v=add6f5ba54" defer></script>
 <link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Playing my MacBook like a drum", "url": "https://crimeacs.github.io/writing/beat2bit/", "datePublished": "2026-12-12"}</script>
 </head>
@@ -35,18 +37,38 @@
 </header>
 <div class="article-body"><p>Rest your hands on a laptop and tap out a rhythm with your thumbs. Left, left, right. Which part of the machine could tell those taps apart?</p>
 <p>I wanted to play the case of my MacBook. The space bar was already doing a perfectly good job as a key. I was interested in all that unused aluminium around it.</p>
-<figure class="beat" id="play">
-<div class="beat-surface" role="group" aria-label="Six playable notes">
-  <img src="/assets/beat2bit-base.svg" alt="Top view of the laptop with six playable spots on the case." width="720" height="418">
-  <button data-tone="36" style="left:19%;top:18%" aria-label="Play C2, deep body" disabled>C2</button>
-  <button data-tone="60" style="left:50%;top:18%" aria-label="Play C4, glass" disabled>C4</button>
-  <button data-tone="43" style="left:20%;top:54%" aria-label="Play G2, wood" disabled>G2</button>
-  <button data-tone="48" style="left:50%;top:54%" aria-label="Play C3, membrane" disabled>C3</button>
-  <button data-tone="55" style="left:80%;top:54%" aria-label="Play G3, metal" disabled>G3</button>
-  <button data-tone="67" style="left:67%;top:84%" aria-label="Play G4, edge" disabled>G4</button>
-</div>
-<p class="beat-report"><output aria-live="polite">Six notes from Beat2Bit</output></p>
-<figcaption>Try G2, G2, G3. These are the six pitches I send to the music model. This little browser instrument synthesizes them locally. It doesn’t read your sensors or run the model.</figcaption>
+<figure id="play" class="b2" aria-label="Beat2Bit, six-note laptop instrument">
+  <div class="b2-case" role="group" aria-label="Play a note. With focus inside the instrument, press 1 to 6.">
+    <img src="/assets/beat-case.svg" width="720" height="430" alt="Illustration of the top of a laptop, with six playable regions." draggable="false">
+    <button type="button" data-midi="36" style="--x:18%;--y:20%" aria-label="Play C2, deep body, key 1" aria-keyshortcuts="1" disabled>C2</button>
+    <button type="button" data-midi="43" style="--x:18%;--y:57%" aria-label="Play G2, wood, key 2" aria-keyshortcuts="2" disabled>G2</button>
+    <button type="button" data-midi="48" style="--x:50%;--y:57%" aria-label="Play C3, membrane, key 3" aria-keyshortcuts="3" disabled>C3</button>
+    <button type="button" data-midi="55" style="--x:82%;--y:57%" aria-label="Play G3, metal, key 4" aria-keyshortcuts="4" disabled>G3</button>
+    <button type="button" data-midi="60" style="--x:50%;--y:20%" aria-label="Play C4, glass, key 5" aria-keyshortcuts="5" disabled>C4</button>
+    <button type="button" data-midi="67" style="--x:67%;--y:82%" aria-label="Play G4, edge, key 6" aria-keyshortcuts="6" disabled>G4</button>
+  </div>
+  <div class="b2-meter">
+    <svg viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25 H400"/></svg>
+    <span class="b2-read" role="status">Tap a note above</span>
+  </div>
+  <div class="b2-controls" hidden>
+    <div class="b2-bar">
+      <button class="b2-go" type="button" aria-pressed="false"><span>Play loop</span></button>
+      <button class="b2-rec" type="button" aria-pressed="false"><span>Record</span></button>
+      <label class="b2-tempo"><input type="range" min="60" max="160" value="96" aria-label="Loop tempo, beats per minute"><output>96 BPM</output></label>
+    </div>
+    <div class="b2-roll" role="group" aria-label="Eight-step loop. Toggle cells to edit. Use arrow keys to move between cells."></div>
+    <div class="b2-edit">
+      <span class="b2-hint" role="status">Tap a square to edit the loop.</span>
+      <button class="b2-copy" type="button" title="Copy a link with these notes and tempo">Copy link</button>
+      <button class="b2-midi" type="button" title="Download one bar of notes and tempo as MIDI">Save MIDI</button>
+      <button class="b2-clear" type="button">Clear</button>
+      <button class="b2-reset" type="button">Reset</button>
+    </div>
+    <input type="text" class="b2-url" readonly hidden aria-label="Link to this loop">
+  </div>
+  <noscript>Enable JavaScript to play this instrument.</noscript>
+  <figcaption>Try G2, G2, G3. Then reverse it. Tap the laptop or press 1–6 with a note in focus. Record starts a fresh loop on your first tap. These six pitches play locally in your browser, without sensors or a music model.</figcaption>
 </figure>
 <h2>Which end of the line?</h2>
 <p>When I worked with earthquakes, I spent a lot of time looking at three squiggly lines. They tell you how the ground moves along three axes. A laptop has a surprisingly good substitute for that little seismic station. Its inertial measurement unit, or IMU, has both an accelerometer and a gyroscope.</p>
@@ -69,6 +91,6 @@
 <a class="wordmark" href="/">Artemii Novoselov</a>
 <div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
 </footer>
-<script src="/assets/stories.js?v=28b2308e03" defer></script>
+
 </body>
 </html>

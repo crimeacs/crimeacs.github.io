@@ -71,32 +71,6 @@ button:active{transform:scale(.98)}
 .identity p a:hover{text-decoration:underline}
 .pick:hover h3,.home-projects h3 a:hover{color:var(--link)}
 .identity .link-row a{font-weight:580;color:var(--ink)}
-.signal{margin:2.65rem 0 3rem;position:relative;--wave-height:8rem}
-.wave{height:var(--wave-height);position:relative;isolation:isolate;color:var(--link)}
-.wave svg{width:100%;position:absolute;height:calc(100% - 1.45rem);inset:auto 0 0;display:block}
-.arrival{position:absolute;top:0;bottom:0;display:flex;align-items:flex-start;gap:.45rem;line-height:1;background:transparent;font:400 .775rem/1.3 var(--mono);white-space:nowrap;padding-left:.52rem;color:var(--link)}
-.arrival:before,.probe:before{content:"";position:absolute;left:0;top:.4rem;bottom:0;width:0;border-left:1px dashed currentColor;opacity:.56}
-.arrival:after{content:"";position:absolute;left:-2.5px;top:.29rem;display:block;width:6px;height:6px;border-radius:50%;background:currentColor}
-.arrival b{font-weight:400}
-.arrival span{color:var(--muted)}
-.wave input{width:100%;height:100%;margin:0;position:absolute;inset:0;cursor:crosshair;opacity:0;touch-action:pan-y;appearance:none;-webkit-appearance:none}
-/* The transparent native range must span the full trace, without a thumb inset. */
-.wave input::-webkit-slider-thumb{-webkit-appearance:none;width:0;height:100%}
-.wave input::-moz-range-thumb{width:0;height:100%;border:0}
-.wave:focus-within{outline:2px solid var(--link);outline-offset:.3rem}
-.probe{position:absolute;top:0;bottom:0;color:var(--link);pointer-events:none}
-.probe:before{top:1.45rem;border-left-style:solid;opacity:1}
-.probe:after{content:"";position:absolute;top:var(--position);transform:translate(-50%,-50%);width:7px;height:7px;background:currentColor;box-shadow:0 0 0 2px white;border-radius:50%}
-.probe output{position:absolute;top:-.13rem;font:400 .74rem/1.4 var(--mono);padding:.15rem .4rem;color:white;background:var(--link);border-radius:.18rem;white-space:nowrap}
-.signal figcaption,.wave-info summary{font:400 .78rem/1.55 var(--mono)}
-.signal figcaption{color:var(--muted);display:flex;justify-content:space-between;align-items:center;margin-top:.75rem}
-.signal figcaption span span{color:#8c97a6}
-.wave-info summary{position:absolute;right:0;top:calc(var(--wave-height) + .75rem);cursor:pointer;color:var(--link);list-style:none}
-.wave-info summary::-webkit-details-marker{display:none}
-.wave-info summary:after{content:"+";margin-left:.55em}
-.wave-info[open] summary:after{content:"−"}
-.wave-info>div{max-width:42rem;margin:1.5rem auto 0}
-.wave-info p{margin:.85rem 0}
 .front-page ul{list-style:none;margin:0;padding:0}
 .reading .section-heading,.home-projects .section-heading{padding-bottom:.98rem}
 .reading li,.home-projects li{border-top:1px solid var(--rule)}
@@ -130,13 +104,6 @@ button:active{transform:scale(.98)}
   .identity p{text-wrap:balance}
   .identity .link-row{gap:.5rem 1.2rem}
   .identity .link-row a{font-size:1rem}
-  .signal{margin:2.3rem 0 2rem}
-  .arrival span{display:none}
-  .wave{height:7rem}
-  .wave svg polyline{stroke-width:1.05}
-  .signal figcaption,.wave-info summary{font-size:clamp(.66rem,2.8vw,.8rem)}
-  .wave-info summary{position:static;width:max-content;padding:.45rem 0;font-size:.8rem}
-  .wave-info>div{margin-top:.3rem}
   .pick{gap:.9rem;grid-template-columns:minmax(0,1fr) clamp(5.3rem,25vw,9rem);padding:1.25rem 0}
   .pick>div:first-child{display:contents}
   .pick-source{grid-column:1;align-self:end;margin-bottom:-.54rem}
@@ -376,79 +343,7 @@ button:active{transform:scale(.98)}
   .paper .entry-end li+li{margin-top:.015in}
 }
 
-/* Three experiments, one time axis */
-.signals{margin:2.4rem 0 2.8rem}
-.switcher{display:flex;gap:1.55rem;align-items:baseline;margin-bottom:1.12rem}
-.switcher a{font-size:1rem;line-height:1.55;font-weight:540;text-decoration:none;color:var(--muted);padding:.24rem 0;border-bottom:1.5px solid transparent}
-.switcher a[aria-current],.switcher a:hover{color:var(--link);border-color:currentColor}
-.signals .signal{--wave-height:8.7rem;margin:0}
-.signal[hidden],.readings [hidden],.run input[hidden]{display:none}
-.signals .wave,.apparatus{height:var(--wave-height)}
-.signals .run,.apparatus,.sensor-map button{font:400 .775rem/1.3 var(--mono);color:var(--link)}
-.run{height:var(--wave-height);position:relative;cursor:crosshair;touch-action:pan-y;margin:0 .7rem 0 5.6rem;padding-bottom:1.4rem;user-select:none}
-.run input{opacity:0;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;margin:0}
-.run:focus-within{outline:2px solid var(--link);outline-offset:6px}
-.track{display:flex;align-items:center;height:25%}
-.track>span{position:absolute;left:-5.6rem}
-.rail{width:100%;position:relative;height:1px;background:#cddcf5}
-.rail i{background:currentColor;position:absolute;top:0;transform:translate(-50%,-50%);width:var(--d);height:var(--d);border-radius:50%;opacity:.91}
-.rail i.selected{opacity:1;box-shadow:0 0 0 2px white,0 0 0 3.5px currentColor;z-index:1}
-.tick-line span{position:absolute;bottom:0;transform:translateX(-50%);color:var(--muted);font-size:.73rem}
-.tick-line span:first-child{transform:none}
-.tick-line span:last-child{transform:translateX(-80%)}
-.apparatus{display:grid;grid-template-columns:11rem 1fr;gap:1.6rem;align-items:center}
-.sensor-map{position:relative;width:7.3rem;justify-self:center}
-.sensor-map svg{display:block;width:100%;overflow:visible;opacity:.6}
-.sensor-map button{width:2.6rem;height:2.6rem;color:var(--link);transform:translate(-50%,-50%);position:absolute;border-radius:50%;font-weight:500;cursor:pointer;background:transparent;border:0;padding:0;z-index:0}
-.sensor-map button:before{content:'';position:absolute;inset:6px;background:white;border:1px solid #afc5eb;border-radius:50%;z-index:-1}
-.sensor-map button[aria-pressed=true]{color:white}
-.sensor-map button[aria-pressed=true]:before{background:var(--link);border-color:var(--link);box-shadow:0 0 0 4px white,0 0 0 5px #adc1eb}
-.sensor-map button:hover:before{border-color:var(--link)}
-.sensor-map button[data-pick=A]{top:100%;left:0}
-.sensor-map button[data-pick=B]{top:0;left:50%}
-.sensor-map button[data-pick=C]{top:100%;left:100%}
-.sensor{display:grid;align-items:center;grid-template-columns:1.45rem 1fr 3.6rem}
-.sensor svg{height:calc(var(--wave-height)/3);width:100%}
-.sensor span:last-child{color:var(--muted);text-align:right}
-@media(max-width:640px){
- .signals{margin:1.7rem 0 2rem}
- .signals .signal{--wave-height:7.8rem}
- .switcher{margin-bottom:1rem;gap:1.3rem}
- .switcher a{font-size:.95rem}
- .run{margin-left:4.42rem}
- .track>span{left:-4.42rem}
- .rail i{width:calc(var(--d)*.8);height:calc(var(--d)*.8)}
- .signals .run,.tick-line span,.sensor{font-size:.685rem}
- .apparatus{grid-template-columns:6.8rem 1fr;gap:.72rem}
- .sensor-map{width:4.28rem}
- .sensor{grid-template-columns:1rem 1fr 2.56rem}
- .sensor polyline{stroke-width:1.0}
- .signals .signal figcaption{font-size:.735rem}
-}
-@media(max-width:370px){
- .switcher{gap:0;justify-content:space-between}
- .switcher a{font-size:.89rem}
- .apparatus{grid-template-columns:6.5rem 1fr}
-}
-
-.tick-line span{white-space:nowrap}
 .bio-copy h2{margin:1.55em 0 .55em}
 .identity .second-line{margin-top:-.45rem}
 @media(max-width:640px){.identity .second-line{margin-top:-.5rem}}
 @media print{.cv .page-intro p:not(:empty){max-width:none}}
-
-/* Beat2Bit */
-.beat-surface{width:100%;position:relative;isolation:isolate;aspect-ratio:720/418}
-.story .beat-surface img{width:100%;max-height:none}
-.beat-surface button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--link);color:white;border:0;padding:0;cursor:pointer;width:clamp(2.65rem,10%,3.75rem);aspect-ratio:1;border-radius:50%;font:400 1rem var(--mono);box-shadow:0 0 0 5px #ffffffc9,0 0 0 6px #9fbef6;touch-action:manipulation}
-.beat-surface button:focus-visible{outline-offset:9px}
-.beat-surface button:hover{background:#12388d}
-.beat-surface button:active{transform:translate(-50%,-50%) scale(.94)}
-.beat-surface button:disabled{cursor:default}
-.beat-report{text-align:center;font:400 .87rem/1.5 var(--mono);color:var(--link)}
-.story figure .beat-report{margin:.68rem 0 1rem}
-@media(prefers-reduced-motion:no-preference){
- .beat-surface button.ring:after{content:'';position:absolute;inset:-1px;border:1px solid var(--link);border-radius:50%;animation:decay .54s ease-out forwards;pointer-events:none}
- @keyframes decay{from{opacity:.95;transform:scale(1.06)}to{opacity:0;transform:scale(2.45)}}
-}
-@media(max-width:430px){.beat-surface button{font-size:.8rem;width:2.52rem}.beat-report{font-size:.75rem}}
