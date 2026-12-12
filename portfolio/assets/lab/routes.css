@@ -36,3 +36,26 @@
   #route-replay button{font-size:.91rem}
   .route-results{font-size:.91rem}
 }
+
+/* The two definitions in HumanEval/141. */
+.letter-test{background:#11243c;color:white;text-align:center;overflow:hidden;border-radius:10px;font:500 1.03rem/1.35 var(--sans)}
+.letter-word{font:400 clamp(1.95rem,7.4vw,3.65rem)/1.25 var(--mono);letter-spacing:-.04em;padding:clamp(1.6rem,5vw,2.4rem) 0}
+.letter-word mark{color:#10233b;background:#ffd07a;border-radius:.1em}
+.letter-pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #405063}
+.letter-pair>div{padding:1.35rem .5rem;color:#c8d8ed}
+.letter-pair>div+div{border-left:1px solid #405063}
+.letter-pair strong{display:block;font-size:clamp(1.55rem,5vw,2.1rem);letter-spacing:-.03em;color:#fff}
+.letter-pair span{display:block;margin-top:.22rem;font-size:.95rem;text-wrap:balance}
+.letter-results th[scope=row]{font-weight:500;border-color:var(--rule)}
+.letter-results tbody td{font:400 1.14rem var(--mono)}
+.letter-results td strong{background:#d9f5e9;color:#065239;display:inline-block;padding:0 .4rem;border-radius:.22rem}
+.letter-results tbody td:not(:has(strong)){padding-right:.75rem}
+.letter-results thead th{vertical-align:bottom}
+.letter-results thead th+th{width:27%}
+.route-note{margin-top:1.4rem;border-block:1px solid var(--rule);padding-block:1.1rem}
+@media(max-width:440px){
+ .letter-pair>div{font-size:.93rem;padding:1rem .45rem}
+ .letter-pair span{font-size:.83rem}
+ .letter-results thead th+th{width:25%}
+}
+.story:has(.letter-test) .entry-head h1{text-wrap:balance}

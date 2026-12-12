@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" role="img" aria-labelledby="label">
+<title id="label">The accented e in éxample.exe</title>
+<path fill="#11243c" d="M0 0h360v250H0z"/>
+<rect x="71" y="79" width="45" height="87" rx="6" fill="#ffd07a"/>
+<text fill="#fff" font-size="69" font-family="Menlo,Consolas,monospace" y="146" x="73"><tspan fill="#11243c">é</tspan>xa<tspan fill="#9cb1ca">…</tspan></text>
+<path stroke="#9cb1ca" fill="none" stroke-width="4" d="M273 73h-12v99h12M58 73H46v99h12"/>
+</svg>

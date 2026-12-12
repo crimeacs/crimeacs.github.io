@@ -8,30 +8,26 @@
   "articles": [
     {
       "slug": "two-losing-plans",
-      "title": "Two losing plans beat all 32 entries",
+      "title": "The four tests Codex was right to fail",
       "date": "2026-12-12",
       "topic": "Research",
-      "summary": "I found a shorter route inside two rejected plans. Then I tried the same idea on two failed code repairs. Both combinations passed all 5,483 checks.",
+      "summary": "Starling, my tool for coordinating coding agents, passed all 5,483 checks by accepting a filename the instructions ruled out.",
       "credit": "Artemii Novoselov · Starling experiments",
       "links": [
         [
-          "Explore the combinations",
-          "#route-replay"
+          "See the scores",
+          "#scores"
+        ],
+        [
+          "Check the evidence",
+          "#evidence"
         ],
         [
           "Starling on GitHub",
           "https://github.com/crimeacs/starling"
-        ],
-        [
-          "Reproduce the study",
-          "https://github.com/crimeacs/starling/blob/main/bench/route-exchange/REPRODUCE.md"
         ]
       ],
       "sources": [
-        [
-          "All 32 submitted plans and the original routes",
-          "https://github.com/crimeacs/starling/blob/main/bench/route-exchange/evidence/example.json"
-        ],
         [
           "Six-file live experiment, grades and replay",
           "https://github.com/crimeacs/starling/tree/main/bench/recovery/live"
@@ -41,25 +37,25 @@
           "https://github.com/crimeacs/starling/tree/main/bench/recovery/composition"
         ],
         [
+          "HumanEval+ v0.1.10 inputs and reference programs",
+          "https://github.com/evalplus/humanevalplus_release/releases/tag/v0.1.10"
+        ],
+        [
+          "Routing experiment and full results",
+          "https://github.com/crimeacs/starling/tree/main/bench/route-exchange"
+        ],
+        [
           "X instances by Uchoa and colleagues, CVRPLIB",
           "https://galgos.inf.puc-rio.br/cvrplib/en/cvrp/instances"
         ],
         [
           "DIMACS rules for capacitated vehicle routing",
           "https://dimacs.rutgers.edu/programs/implementation-challenges/vehicle-routing/implementation-challenge-vehicle-routing/capacitated-vrp/"
-        ],
-        [
-          "Prior work on recombination and local search, Thibaut Vidal",
-          "https://www.sciencedirect.com/science/article/pii/S030505482100349X"
-        ],
-        [
-          "EvalPlus code evaluation and datasets",
-          "https://github.com/evalplus/evalplus"
         ]
       ],
-      "keywords": "Starling swarm multi-agent Codex Claude optimization CVRP routing delivery HumanEval+ test recovery plan composition",
-      "social": "/assets/lab/route-preview.png",
-      "words": 1556
+      "keywords": "Codex Claude Starling AI coding agents test coverage reference implementation benchmark bugs Unicode isalpha HumanEval+ delivery routes swarm",
+      "social": "/assets/lab/filename-preview.png",
+      "words": 988
     },
     {
       "slug": "beat2bit",

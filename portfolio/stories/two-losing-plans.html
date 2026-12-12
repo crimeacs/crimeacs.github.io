@@ -1,7 +1,69 @@
-<p>I almost threw away the two most useful answers in the room.</p>
-<p>We had a plan for delivering packages to 312 customers. A score of 96,192 meant the vans had to drive 96,192 units in total. Shorter was better. I had 32 new plans to choose from.</p>
-<p>One plan, B8, made the drive 106 units longer. Another, C2, added 585. The obvious choice was B7. It saved 124.</p>
-<p>Then I looked at what B8 did for just 38 customers. It shaved 65 units off their routes. C2 saved 243 for another 29 customers. <strong>Nobody was in both groups.</strong> I could keep both changes and leave everyone else’s deliveries alone.</p>
+<p>I gave Codex six small Python functions to repair. One checked filenames. The instructions said the first character had to be a letter from <code>A</code> to <code>Z</code> or <code>a</code> to <code>z</code>.</p>
+
+<p>Codex rejected <code>éxample.exe</code>. The test marked it wrong.</p>
+
+<figure class="letter-test" aria-label="Two rules for the same filename">
+<div class="letter-word"><mark>é</mark>xample.exe</div>
+<div class="letter-pair">
+<div>Written rule<strong>Reject</strong><span>Outside A–Z and a–z</span></div>
+<div>Benchmark<strong>Accept</strong><span>Python counts é as a letter</span></div>
+</div>
+</figure>
+
+<p>The benchmark uses a reference program to decide which answers to accept. It asks Python’s <code>isalpha()</code> whether the first character is a letter. <code>é</code> is a letter, but it falls outside the 52 the instructions allow.</p>
+
+<p>Three more filenames started with <code>é</code>. That accounts for every test Codex failed across all six functions.</p>
+
+<h2>How Starling got a perfect score</h2>
+<p>I built <a href="https://github.com/crimeacs/starling">Starling</a> to let coding agents work together. I wanted to know whether it could rescue a useful fix from a patch I’d otherwise have to reject.</p>
+
+<p>The functions came from six independent <a href="https://github.com/evalplus/humanevalplus_release/releases/tag/v0.1.10">HumanEval+</a> exercises, one per file. I ran the experiment twice from the same broken code. First I gave Codex two attempts. Then I gave Claude the first attempt and Codex the second.</p>
+
+<p>The second run passed all four disputed filename tests but broke three other checks. One involved a sentence consisting of just the word “I”. Two involved dates with extra whitespace at the end.</p>
+
+<p>Picking the higher score would have left me with three failures. Instead I asked Starling to try the second run’s files wherever they fixed at least one check and broke none. Only the filename checker qualified. Starling put it alongside the other five files from the first run and tested the combination.</p>
+
+<p><strong>All 5,483 checks passed.</strong> The two runs took four model calls between them. Combining their saved files took about three seconds, with no further calls.</p>
+
+<h2 id="scores">One line reversed the result</h2>
+<p>I kept all the code the agents wrote and every test input. In my copy of the reference program, I changed one line to enforce the stated range of letters. Then I scored the saved answers again.</p>
+
+<table class="route-results letter-results">
+<caption>Failed checks out of 5,483. Lower is better.</caption>
+<thead><tr><th scope="col">Saved answer</th><th scope="col">Original grader</th><th scope="col">Written rule</th></tr></thead>
+<tbody>
+<tr><th scope="row">Codex alone</th><td>4</td><td><strong>0</strong></td></tr>
+<tr><th scope="row">Claude, then Codex</th><td>3</td><td>7</td></tr>
+<tr><th scope="row">Combined files</th><td><strong>0</strong></td><td>4</td></tr>
+</tbody>
+</table>
+
+<p>Under the written rule, <strong>Codex already had the best answer.</strong> I’d used the grader to pick a file. Then I’d asked that same grader to tell me whether I’d picked well.</p>
+
+<p>I also checked who wrote the replacement. It was Codex, after taking over from Claude. The same model had written both versions of the disputed function.</p>
+
+<h2>Would I use this on my own code?</h2>
+<p>I’d use Starling to suggest a patch. Before merging it, I’d want to know what the tests missed and who decided which answers count as correct.</p>
+
+<p>In a <a href="https://github.com/crimeacs/starling/tree/main/bench/recovery/composition">separate replay of 50 earlier repairs</a>, I let Starling use about a fifth of the checks to choose files. On those checks, Starling solved 48 programs and Codex solved 46. When I ran the full suite, <strong>Starling solved 42 and Codex solved 45.</strong></p>
+
+<p>Four broken programs already passed every check Starling could see. It required a measurable improvement before it would replace a file, so it left all four bugs alone.</p>
+
+<p>Holding back tests helps catch missing cases. It can’t fix a mistaken rule. I could generate a thousand more filenames in secret and the same reference program would still accept <code>é</code> as a first letter.</p>
+
+<p>The next time two agents disagree, I’d start a fresh session with just the written requirement. Its job would be to find the smallest pair of examples that distinguishes the two interpretations. Here’s the test I wish I’d written first.</p>
+
+<pre><code>assert file_name_check("example.exe") == "Yes"
+assert file_name_check("éxample.exe") == "No"</code></pre>
+
+<p>Run that against the reference program itself and the second line fails. I could have spotted the problem before I called either agent.</p>
+
+<h2 id="evidence">Check the result</h2>
+<p>I added the one-line comparison after the first version of this post appeared. The <a href="/assets/lab/filename-checks.json">rescore</a> lists the four cases, both rules and the fingerprints of the saved answers. The <a href="https://github.com/crimeacs/starling/tree/main/bench/recovery/live">original experiment</a> includes a replay using recorded grades. These were independent exercises, and I tried combining them after seeing the failures. The larger replay reused older submissions and counted timeouts as failures. Neither experiment establishes a general advantage over a single coding agent.</p>
+
+<details class="route-note" id="routing"><summary>When can we prove that combining answers helps? Try the delivery routes.</summary>
+<p>For a delivery problem I can check that every customer gets served once, every van stays within capacity and the total drive gets shorter. That gives me a way to test the same idea without relying on a program that supplies a preferred answer.</p>
+<p>In one round, 32 proposals tried to shorten a plan costing 96,192 distance units. The best complete proposal saved 124. Two proposals called B8 and C2 were both worse overall. But B8 saved 65 for one group of customers and C2 saved 243 for a different group. Together those changes saved 308.</p>
 <figure id="route-replay">
 <div data-fallback>Two changes saved 243 and 65. Together they lowered the route cost from 96,192 to 95,884. Removing either raises the best possible cost.</div>
 <div data-live hidden>
@@ -22,56 +84,6 @@
 <figcaption>Delivery routes for X-n313-k71, seed 17, round 3. The diamond is the depot. Toggle a plan off to try every compatible combination that remains. The numbers are rounded distance units.</figcaption>
 <script type="application/json"><!-- route-block --></script>
 </figure>
-<p>Try removing B8. The score gets worse by just six units. Where did the other 59 go?</p>
-<p>Another submission, B5, had a slightly worse version of the same idea. As soon as I removed B8, B5 took its place. That’s why counting how many agents contributed to the answer can be so misleading. I wanted to know what I’d have lost without them.</p>
-
-<h2>How far does the proof go?</h2>
-<p>Take one van out of the old plan. Find every van in the new plan that serves one of its customers. Now look up the old vans for all the customers you just picked up. Keep going until the list stops growing.</p>
-<p>At that point the two sets of vans serve exactly the same people. If the new routes are shorter, we have a change worth keeping. The vans have already passed their capacity checks. In this version of the problem we can use as many vans as we need. A fixed fleet size would change the calculation.</p>
-<p>I found nine changes with positive savings. That’s small enough to try all 512 subsets, including the option to do nothing. Only 28 avoid replacing the same route twice. You can even bound the answer by hand. Six changes all need route 8. The other three all need route 4. Pick at most one from each group. Their biggest savings are 243 and 65, and those two fit.</p>
-<p><strong>96,192 − 243 − 65 = 95,884.</strong> Only one combination gets there. It beats the best full proposal by 184. C2’s local change alone would have beaten it by 119. Remove every losing plan and the best combination still scores 95,920. So in this round, letting losing plans back into the room was worth 36.</p>
-<p>I picked this round after seeing the results. The proof covers the changes available at that instant. It says nothing about the shortest possible route for this city. The <a href="https://github.com/crimeacs/starling/blob/main/bench/route-exchange/exhaustive.mjs">independent checker</a> rebuilds the groups from the original tours and checks every customer, load and distance.</p>
-
-<h2>What happens on the next round?</h2>
-<p>I built <a href="/writing/swarm-riding-for-dummies/">Starling</a> to run teams of coding agents. In <a href="/writing/starling-benchmarks/#race">an earlier race</a>, one agent with two helpers beat our swarm. I wanted a problem where I could measure exactly what the agents gave one another. A delivery route has a useful property here. I can put a number on a small part of an answer without asking another model to judge it.</p>
-<p>Codex and Claude designed search strategies once. A shared C++ program ran them. The 32 entries in the diagram came from that program. There were no model calls in the search loop. The experiment asks how to share work when the workers already exist.</p>
-<p>There’s a long history of combining solutions this way. Cavaliere and colleagues use <a href="https://doi.org/10.1007/s12532-022-00224-2">set partitioning</a> to combine routes. Tinós, Whitley and Ochoa study <a href="https://doi.org/10.1162/evco_a_00254">partition crossover</a> for traveling-salesman tours. I wanted to measure what a team gives up by discarding every losing plan.</p>
-<p>My first attempt at sharing complete routes missed its goal of closing 30% of the remaining gap to the best possible distance on 21 public problems. A set of strategies designed in one Codex session did better. I switched to exchanging groups of routes that serve the same customers. The search takes the biggest compatible savings first and checks the new plan against the best complete entry. It can always fall back to that entry.</p>
-<p>There’s a catch. If you take a shortcut now, the next 32 plans start from a different place. You can win this round and lose the race.</p>
-
-<table class="route-results">
-<caption>Distance saved by combining changes instead of selecting one winner per round</caption>
-<thead><tr><th scope="col">Cases</th><th scope="col">Wins</th><th scope="col">Ties</th><th scope="col">Losses</th><th scope="col">Mean saved</th></tr></thead>
-<tbody>
-<tr><td>32 public</td><td>24</td><td>0</td><td>8</td><td>0.067%</td></tr>
-<tr><td>120 synthetic</td><td>71</td><td>8</td><td>41</td><td>0.017%</td></tr>
-<tr><td>10 larger public</td><td>8</td><td>0</td><td>2</td><td>0.132%</td></tr>
-</tbody>
-</table>
-
-<p>The middle row matters most. Before scoring it, I fixed the generator, seeds, analysis and decision rule locally. Each coordination rule got 384 proposals per run, split across four search strategies. I averaged the three random starts for each case and kept them together when estimating uncertainty. Picking a winner used 98.40 CPU seconds. Combining changes used 98.41.</p>
-<p><strong>The replication missed its target.</strong> The 95% interval for mean distance saved ran from −0.002% to +0.035% (two-sided bootstrap p = 0.079). Counting wins gives a more exciting p-value of 0.0059, but a tiny win counts as much as a big loss in that test. I had chosen average distance in advance. That also meant the follow-up test of whether losing proposals helped stayed exploratory.</p>
-<p>Passing improvements along in sequence was just as competitive. Against the single-session Codex strategies, merging saved 0.059% on the synthetic set. That comparison changes both the strategies and how they share work. On the ten larger public problems it split five wins and five losses against that same control. I still can’t say a swarm is generally better than Codex.</p>
-<details><summary>Check the three comparisons</summary>
-<p>For the <a href="https://github.com/crimeacs/starling/tree/main/bench/route-exchange">32 public cases</a>, the original statistic was the fraction of the remaining gap to the optimum that disappeared. That number was 8.58%. The actual distance saving was 0.067%. Those denominators make a big difference.</p>
-<p>The <a href="https://github.com/crimeacs/starling/tree/main/bench/route-exchange/confirmation">synthetic replication</a> crossed three customer layouts, two sizes and two van capacities. It scored 1,800 final plans. The <a href="https://github.com/crimeacs/starling/tree/main/bench/route-exchange/scale">larger test</a> covered every X instance of dimension 400–499 and scored 150. All final routes were rescored from coordinates. The first two rows count wins by distance averaged over seeds. The last uses the mean percentage change over seeds. The groups stay separate.</p>
+<p>Remove B8. The best result gets worse by only six units, because another plan can save 59 of B8’s 65. The <a href="https://github.com/crimeacs/starling/blob/main/bench/route-exchange/exhaustive.mjs">checker</a> tries all 512 subsets of nine improvements. Only 28 avoid replacing a route twice. Just one reaches 95,884.</p>
+<p>I chose that round after seeing the data. Across <a href="https://github.com/crimeacs/starling/tree/main/bench/route-exchange/confirmation">120 fresh synthetic cases</a>, combining changes saved 0.017% on average over choosing a single winner. The 95% interval ranged from a 0.002% increase to a 0.035% saving. A local improvement can change what the search tries next, so winning one round doesn’t guarantee a shorter trip in the end.</p>
 </details>
-
-<h2>Can you do this with code?</h2>
-<p>One of my Python repair runs had four failing checks left. A second run had three. I looked up their names.</p>
-<pre><code>Codex → Codex     141.py   × 4
-Claude → Codex     91.py   × 1
-                  124.py   × 2</code></pre>
-<p>Both answers were incomplete, and their failures were in different files.</p>
-<p>These were six independent programming exercises from an <a href="https://github.com/crimeacs/starling/tree/main/bench/recovery">earlier repair trial</a>. The two runs took four model calls in total. In the second run Claude fixed 168 checks and broke one. Starling tried keeping just three files from that proposal, verified 167 gains with no losses, and handed them to Codex.</p>
-<p>After seeing the remaining failures, I gave Starling both saved outputs. Taking the second output whole would have broken three checks the first had passed. Taking just <code>141.py</code> worked. I reversed the order and it picked <code>91.py</code> and <code>124.py</code> instead. <strong>Both combinations passed all 5,483 checks.</strong> I used those same checks to select the files. The extra step took about three seconds and zero new model calls.</p>
-<p>The files tell a slightly awkward story. The first combination used only Codex-written files. Codex had written the crucial <code>141.py</code> after taking over from Claude. The other combination kept three files from each model. Both worked. The experiment can’t tell me whether I needed Claude.</p>
-<p>You can replay these four decisions from a current checkout of <a href="https://github.com/crimeacs/starling">Starling</a> with Node 22.13 or newer.</p>
-<pre><code>node bench/recovery/live/replay.mjs</code></pre>
-<p>The public replay uses recorded test outcomes and file hashes. The original runs executed the Python solutions in a sandbox. To use your own files, give <a href="https://github.com/crimeacs/starling/blob/main/docs/recovery.md#combine-saved-proposals"><code>starling recover</code></a> a trusted verifier, the candidate folders in <code>proposals</code> and <code>salvageFiles</code> set to true. It leaves your working files alone.</p>
-
-<h2>The four bugs Starling couldn’t see</h2>
-<p>I also replayed an older batch of 50 programs. I let Starling see 7,877 checks and kept 29,016 out of the selection step. I already knew the earlier results, so this was a retrospective test. Every 25-file submission broke something. Rejecting the entire batch left all 50 programs unsolved.</p>
-<p>Keeping individual fixes got 42 programs through the full suite. Accepting fresh Codex outright got 45, at the cost of five regressions on the visible checks. Three submissions hit time limits during full grading. One of those timeouts cost fresh Codex a previously recorded solve.</p>
-<p>Four broken starters passed every test I’d shown Starling. Its rule was to take a file only when it could demonstrate an improvement. For those four, that was impossible.</p>
-<p>That’s the part I keep coming back to. The routing experiment worked because I could say exactly who was still getting a delivery. With code, the first thing I want from another agent is a test that can see a bug the rest of the room missed.</p>

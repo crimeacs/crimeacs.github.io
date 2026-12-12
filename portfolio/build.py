@@ -502,9 +502,9 @@ def signals(only=None):
 
 def homepage():
     features = [
-        ("two-losing-plans", "Two losing plans beat all 32 entries",
-         "I asked what a swarm throws away when it picks a winner. Try removing either of the two losing plans.",
-         "/assets/lab/route-preview.png", "Two disjoint sets of routes highlighted on a delivery map", "Starling research"),
+        ("two-losing-plans", "The four tests Codex was right to fail",
+         "Should a filename start with é? Changing one line in the grader reversed the result of my coding experiment.",
+         "/assets/lab/filename-thumb.svg", "An accented é highlighted in a filename", "Starling research"),
         ("twelve-ai-clay-films", "Twelve AI clay films in five days, for $184",
          "Why did people stop scrolling for a man printing his own money, but skip the man who sold the Eiffel Tower?",
          "/assets/editions/sweat/blog/media/claymation/styled-shot.webp", "Clay figures in the Sweat office", "Sweat AI"),
