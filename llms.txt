@@ -28,6 +28,7 @@
 
 ## Writing
 
+- [Two losing plans beat all 32 entries](https://crimeacs.github.io/writing/two-losing-plans/)
 - [Playing my MacBook like a drum](https://crimeacs.github.io/writing/beat2bit/)
 - [Swarm Riding for Dummies](https://crimeacs.github.io/writing/swarm-riding-for-dummies/)
 - [Agentic swarms: when they help and when they hurt](https://crimeacs.github.io/writing/starling-benchmarks/)
