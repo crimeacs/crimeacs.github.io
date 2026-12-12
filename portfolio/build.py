@@ -1,5 +1,6 @@
 """Build the public portfolio into a new output directory with Python 3."""
 from datetime import date
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from shutil import copy2, copytree
@@ -12,14 +13,18 @@ SOURCE = Path(__file__).resolve().parent
 OUT = Path(argv[1]).resolve()
 URL = "https://crimeacs.github.io"
 NAME = "Artemii Novoselov"
-PROFILE = "Machine learning engineer, founder, and former Stanford geophysics researcher."
+PROFILE = "Geophysicist, machine learning engineer and co-founder of Sweat AI."
 GITHUB = "https://github.com/crimeacs"
 LINKEDIN = "https://www.linkedin.com/in/artemii-novoselov/"
 TELEGRAM = "https://t.me/nn_for_science"
-NAV = [("Work", "/work/"), ("Writing", "/writing/"), ("Research", "/research/"), ("About", "/about/"), ("GitHub", GITHUB)]
+NAV = [("Writing", "/writing/"), ("Projects", "/work/"), ("Films", "/films/"), ("Research", "/research/"), ("About", "/about/")]
 FOOT = [("GitHub", GITHUB), ("LinkedIn", LINKEDIN), ("Telegram", TELEGRAM), ("RSS", "/feed.xml")]
 ROUTES = []
-COVER = "/assets/coast.webp"
+PORTRAIT = "/assets/artemii-novoselov.jpg"
+
+def versioned(asset):
+    digest = sha256((SOURCE / asset.lstrip("/")).read_bytes()).hexdigest()[:10]
+    return f"{asset}?v={digest}"
 
 def load(name):
     return json.loads((SOURCE / name).read_text())
@@ -34,7 +39,7 @@ def links(items):
 def img(src, alt="", attrs=""):
     return f'<img src="{escape(src)}" alt="{escape(alt)}" {attrs}>'
 
-def page(title, route, desc, main, *, active="", image="/assets/social.jpg", script="", kind="website", schema=None):
+def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind="website", schema=None):
     full_title = f"{title} · {NAME}" if title else NAME
     active = active or route
     nav = "".join(
@@ -44,6 +49,8 @@ def page(title, route, desc, main, *, active="", image="/assets/social.jpg", scr
     social_image = URL + image if image.startswith("/") else image
     serialized = json.dumps(schema).replace("<", "\\u003c")
     structured = f'<script type="application/ld+json">{serialized}</script>' if schema else ""
+    name = "" if route == "/" else f'<span>{NAME}</span>'
+    brand = f'<a href="/" aria-label="{NAME}, home" class="wordmark"><img src="{versioned("/assets/icon.svg")}" width="44" height="28" alt="">{name}</a>'
     document = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -58,15 +65,16 @@ def page(title, route, desc, main, *, active="", image="/assets/social.jpg", scr
 <meta property="og:url" content="{URL}{route}">
 <meta property="og:image" content="{escape(social_image)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="{versioned("/assets/icon.svg")}" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
+<link rel="stylesheet" href="{versioned("/assets/site.css")}">
 <link rel="alternate" type="application/atom+xml" title="{NAME} · Writing" href="/feed.xml">
 {structured}
 </head>
-<body>
+<body class="{'front' if route == '/' else 'inside'}">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
-{link(NAME, "/", "wordmark")}
+{brand}
 <nav aria-label="Main">{nav}</nav>
 </header>
 <main id="main">
@@ -76,7 +84,7 @@ def page(title, route, desc, main, *, active="", image="/assets/social.jpg", scr
 {link(NAME, "/", "wordmark")}
 {links(FOOT)}
 </footer>
-{f'<script src="{script}" defer></script>' if script else ''}
+{f'<script src="{versioned(script)}" defer></script>' if script else ''}
 </body>
 </html>
 """
@@ -101,10 +109,6 @@ def section(title, body, *, more=None, css="", anchor=""):
 def resources(entry):
     repo = next((href for _,href in entry.get("links",[]) if href.startswith(GITHUB + "/") and len(href.strip("/").split("/")) == 5), None)
     actions = [("GitHub", repo)] if repo else []
-    if entry.get("edition") and not repo:
-        actions.append(("Read the illustrated article", article_url(entry)))
-    elif entry.get("source") and not repo:
-        actions.append(("Original post",entry["source"]))
     return links(actions) if actions else ""
 
 def index(items):
@@ -179,7 +183,7 @@ def article(entry, related):
     data = {"@context": "https://schema.org", "@type": "Article", "headline": entry["title"], "url": URL + article_url(entry)}
     if entry.get("date"):
         data["datePublished"] = entry["date"]
-    page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=entry.get("social","/assets/social.jpg"), schema=data, script="/assets/stories.js")
+    page(entry["title"], article_url(entry), entry["summary"], main, active="/writing/", kind="article", image=entry.get("social",PORTRAIT), schema=data, script="/assets/stories.js")
 
 def paper_url(paper):
     return f'/research/{paper["slug"]}/'
@@ -244,7 +248,7 @@ def film_page(film, story):
         {links([("Watch on YouTube",film["youtube"]),("How the films were made",article_url(story))])}</header>
         <div class="article-body"><figure class="episode-poster"><a href="{film["youtube"]}">
         {img(film["poster"],"Watch " + film["title"] + " on YouTube")}</a></figure>{body}</div></article>""",
-        active="/work/", image=film["poster"], kind="article")
+        active="/films/", image=film["poster"], kind="article")
         return
     track = ""
     if film.get("captionsLocal"):
@@ -259,7 +263,7 @@ def film_page(film, story):
     {link("Open the video file", film["video"])}
     </video>
     </figure><div class="article-body">{links(([("Original publication", film["url"])] if not film["url"].startswith("/writing/") else []) + [("Open video file", film["video"])])}
-    </div></div>""", active="/work/", image=film.get("poster") or COVER)
+    </div></div>""", active="/films/", image=film.get("poster") or PORTRAIT)
 
 def aliases():
     for old, (new, label) in {
@@ -268,7 +272,7 @@ def aliases():
         "/msu.ai/": ("/about/#experience", "Teaching and experience"), "/blog/": ("/writing/", "Writing"),
         "/200.html": ("/", NAME),
     }.items():
-        write(old, f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{label} · {NAME}</title><link rel="canonical" href="{URL}{new}"><meta http-equiv="refresh" content="0; url={new}"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap page-intro"><h1>{label}</h1><p>{link("Continue to " + label, new)}</p></main></body></html>''')
+        write(old, f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{label} · {NAME}</title><link rel="canonical" href="{URL}{new}"><meta http-equiv="refresh" content="0; url={new}"><link rel="stylesheet" href="{versioned("/assets/site.css")}"></head><body><main class="wrap page-intro"><h1>{label}</h1><p>{link("Continue to " + label, new)}</p></main></body></html>''')
 
 def feeds(articles):
     atom = "http://www.w3.org/2005/Atom"
@@ -296,6 +300,88 @@ def feeds(articles):
     ) + "</urlset>")
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
 
+def seismogram():
+    """Draw the original PhaseHunter tutorial window at its native sample rate."""
+    record = load("assets/ridgecrest-ci-wbs.json")
+    signal = record["channels"]["BHZ"]
+    peak = max(abs(value) for value in signal)
+    span = (len(signal) - 1) / record["sampleRateHz"]
+    trace = ' '.join(f'{i},{(-value/peak*64):.2f}' for i,value in enumerate(signal))
+    markers = "".join(
+        f'<span class="arrival" style="left:{a["seconds"]/span*100:.5f}%"><b>{a["phase"]} wave</b>'
+        f'<span>{a["seconds"]:.2f} s</span></span>' for a in record['arrivals'])
+    notebook = record["provenance"]["notebook"]
+    return f"""<figure class="signal" id="ridgecrest">
+    <div class="wave">
+    <svg viewBox="0 -68 {len(signal)-1} 136" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="{trace}" fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-linejoin="round" stroke-width="1.36"/>
+    </svg>
+    {markers}
+    <div class="probe" aria-hidden="true" hidden><output></output></div>
+    <input hidden type="range" aria-label="Inspect time in the earthquake recording" aria-describedby="read-wave" step="0.025" min="0" max="{span}" value="0">
+    </div>
+    <figcaption><span>Ridgecrest, CA <span>·</span> M6.4 <span>·</span> July 4, 2019</span></figcaption>
+    <span id="read-wave" class="sr-only">At station CI.WBS the P wave arrived 5.20 seconds into the recording and the S wave arrived at 12.76 seconds. Use the arrow keys to move one sample at a time.</span>
+    <details class="wave-info"><summary>How to read this</summary>
+    <div><p>Start at the tallest peak and work your way back to the left. Can you see the little wiggle just after five seconds?</p>
+    <p>That’s the P wave. It arrived 5.20 seconds into the recording, squeezing and stretching the rock as it passed. The slower S wave arrived 7.56 seconds later and shook the rock at right angles to its direction of travel.</p>
+    <p>These marks come from a human analyst’s picks at the same station. <a href="/writing/phasehunter/">PhaseHunter</a> estimates those times and how uncertain they are.</p>
+    <p>You’re looking at 30 seconds of vertical motion recorded at CI.WBS in California. The trace uses the original BHZ samples, scaled to fit. The catalog marks come from the HHZ and HHN channels.</p>
+    <p>Data from the <a href="https://doi.org/10.7914/SN/CI">Southern California Seismic Network (Caltech/USGS)</a> via the <a href="https://doi.org/10.7909/C3WD3xH1">Southern California Earthquake Data Center</a>.</p>
+    {links([("Original notebook",notebook),("Recording and picks","/assets/ridgecrest-ci-wbs.json"),("USGS event",record["provenance"]["event"])])}
+    </div></details></figure>"""
+
+def homepage():
+    features = [
+        ("twelve-ai-clay-films", "Twelve AI clay films in five days, for $184",
+         "Why did people stop scrolling for a man printing his own money, but skip the man who sold the Eiffel Tower?",
+         "/assets/editions/sweat/blog/media/claymation/styled-shot.webp", "Clay figures in the Sweat office", "Sweat AI"),
+        ("a-room-in-four-dimensions", "A 4D map of my living room with a $12 camera",
+         "My dog Sandy walks out of the frame. What can the camera remember about the room she’s in?",
+         "/assets/editions/builds/openpetcam/media/blog/film/week-observations.jpg", "OpenPetCam’s reconstruction with a week of sightings", "OpenPetCam"),
+        ("swarm-riding-for-dummies", "Swarm Riding for Dummies",
+         "An agent wrote the code and then wrote its own tests. We gave the job of checking its work to somebody else.",
+         "/assets/journal/starling-launch.jpg", "A scripted replay of the Starling board", "Starling"),
+        ("how-i-started-with-python", "How I started with Python",
+         "I needed a break from studying for my exams. My choices were Python and Game of Thrones.",
+         "/assets/editions/profile/python-cover.webp", "Cover of my original 2018 essay", "2018"),
+    ]
+    clips = {"OpenPetCam": "/assets/room-title.mp4", "Starling": "/assets/journal/starling-launch.mp4",
+             "Sweat AI": "/assets/editions/sweat/blog/media/claymation/styled-shot.mp4"}
+    def preview(photo, alt, project):
+        clip = clips.get(project)
+        video = f'<video aria-hidden="true" muted playsinline preload="none" src="{clip}"></video>' if clip else ""
+        still = img(photo, alt, 'loading="lazy" decoding="async"')
+        return f'<div class="preview">{still}{video}</div>'
+
+    readings = "".join(f"""
+        <li><a class="pick" href="/writing/{slug}/"><div>
+        <span class="pick-source">{escape(project)}</span><h3>{escape(title)}</h3>
+        <p>{escape(blurb)}</p></div>
+        {preview(photo,alt,project)}</a></li>"""
+        for slug,title,blurb,photo,alt,project in features)
+    projects = [
+        ("Starling", "A shared board for Claude Code, Codex and Antigravity.", "starling", "/writing/starling-benchmarks/"),
+        ("OpenPetCam", "A camera that pans around the room looking for my dog.", "OpenPetCam", "/writing/openpetcam-finds-the-dog/"),
+        ("Product Demo Director", "A video editor that cuts to the rhythm of the narration.", "product-demo-director", "/writing/product-demo-director/"),
+        ("PhaseHunter", "A model for timing seismic waves and measuring uncertainty.", "PhaseHunter", "/writing/phasehunter/"),
+    ]
+    tools = "".join(f'<li><h3>{link(name,story)}</h3><span>{escape(blurb)}</span>{link("GitHub", GITHUB+"/"+repo)}</li>' for name,blurb,repo,story in projects)
+    return f"""<div class="wrap front-page">
+    <section class="identity" aria-labelledby="person">
+    {img(PORTRAIT, "Artemii Novoselov", 'class="headshot" width="1254" height="1254" fetchpriority="high"')}
+    <div class="identity-text">
+    <h1 id="person">{NAME}</h1>
+    <p>I’m a geophysicist and co-founder of <a href="https://getsweat.ai/">Sweat AI</a>. I worked on risk at <a href="/writing/stripe-compliance-agents/">Stripe</a>. At Stanford, I built <a href="/writing/phasehunter/">PhaseHunter</a> to measure when seismic waves arrive. Here’s one of the recordings I used.</p>
+    {links([("GitHub",GITHUB),("LinkedIn",LINKEDIN),("Telegram",TELEGRAM),("CV","/cv/")])}
+    </div></section>
+    {seismogram()}
+    <section class="reading"><div class="section-heading"><h2>Selected writing</h2>{link("All writing","/writing/")}</div><ul>{readings}</ul></section>
+    <section class="home-projects"><div class="section-heading"><h2>Open source</h2>{link("All projects","/work/")}</div>
+    <ul>{tools}</ul></section>
+    </div>"""
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=False)
     copytree(SOURCE / "assets", OUT / "assets", ignore=lambda _, names: {"artemii-legacy.jpg"} if "artemii-legacy.jpg" in names else set())
@@ -311,33 +397,11 @@ def main():
     assert len({item["slug"] for item in films}) == len(films)
     assert all(re.fullmatch(r"[a-z0-9-]+", item["slug"]) for item in [*articles, *films])
 
-    hero = f"""<section class="hero wrap">
-    <div><h1><span>Artemii</span><span>Novoselov</span></h1>
-    <p><span>I build AI products and open-source tools.</span> <span>I started out studying how earthquakes work.</span></p>
-    {links([("Explore the work", "/work/"), ("Read the journal", "/writing/")])}
-    </div>
-    {img(COVER, "Illustration of coastal headlands in marine fog", 'class="hero-art" width="940" height="1175" srcset="/assets/coast-small.webp 480w, /assets/coast.webp 940w" sizes="(max-width:700px) 95vw, 31vw" fetchpriority="high"')}
-    </section>"""
-    cards = '<div class="work-grid">' + "".join(
-        f'<article class="work-card"><h3>{link(work["name"], "/work/#" + work["slug"])}</h3><p>{escape(work["short"])}</p>{links([("GitHub" if url.startswith(GITHUB) else label, url) for label,url in work["links"][:2]])}</article>'
-        for work in works[:3]
-    ) + '</div>'
-    feature = [next(item for item in articles if item["slug"] == slug) for slug in archive["featured"] if any(item["slug"] == slug for item in articles)]
-    if not feature:
-        feature = articles[:4]
     movie = films[0]
-    film_intro = f"""<section class="film-section"><div class="film-feature wrap"><div>
-    <div class="section-heading"><h2>Films</h2></div>
-    <p>Clay shorts about financial fraud, product demos built from real footage, and a short film about riding a swarm of coding agents.</p>
-    {links([("Browse films", "/films/"), ("Read how the clay films were made", "/writing/twelve-ai-clay-films/")])}
-    </div><a class="media-preview" href="/films/" aria-label="Explore the film archive">{img(movie["poster"], "", 'loading="lazy" decoding="async"')}</a>
-    </div></section>"""
-    home = hero + '<div class="wrap">' + section("Selected work", cards, more=("All projects", "/work/")) + section(
-        "From the journal", index(feature), more=("All writing", "/writing/")
-    ) + "</div>" + film_intro
-    person = {"@context": "https://schema.org", "@type": "Person", "name": NAME, "url": URL, "description": PROFILE, "image": URL + "/assets/artemii.webp",
+    person = {"@context": "https://schema.org", "@type": "Person", "name": NAME, "url": URL,
+              "description": PROFILE, "image": URL + PORTRAIT,
               "sameAs": [GITHUB, LINKEDIN, TELEGRAM, "https://orcid.org/0000-0002-4079-0807"]}
-    page("", "/", PROFILE, home, schema=person)
+    page("", "/", PROFILE, homepage(), schema=person, script="/assets/seismogram.js")
 
     tabs = ["All", "Engineering", "Product", "Film", "Research"]
     filters = "".join(f'<button type="button" data-topic="{topic}" aria-pressed="{str(topic == "All").lower()}">{topic}</button>' for topic in tabs)
@@ -345,8 +409,8 @@ def main():
     <div class="filters" role="group" aria-label="Filter by topic">{filters}</div>
     <label class="search"><span class="sr-only">Search writing</span><input type="search" placeholder="Search writing"><span class="search-icon" aria-hidden="true"></span></label>
     </div><p class="sr-only" data-status role="status"></p>"""
-    journal_desc = "Experiments with coding agents, films made one shot at a time, and the occasional detour into wave physics."
-    journal = '<div class="wrap">' + intro("Writing", journal_desc, links([("Film archive", "/films/"), ("Open-source projects", GITHUB), ("Telegram in Russian", TELEGRAM), ("RSS", "/feed.xml")])) + controls + index(articles)
+    journal_desc = "Notes on building software, making films and doing geophysics."
+    journal = '<div class="wrap">' + intro("Writing", journal_desc, links([("GitHub", GITHUB), ("Telegram in Russian", TELEGRAM), ("RSS", "/feed.xml")])) + controls + index(articles)
     journal += '<p class="empty" data-empty hidden>No entries match your search.</p>'
     if archive.get("elsewhere"):
         external = '<ul>' + "".join(f'<li>{link(label, href)}</li>' for label, href in archive["elsewhere"]) + '</ul>'
@@ -369,14 +433,14 @@ def main():
         related = [by_slug[key] for key in dict.fromkeys(neighbors)][:3]
         article(entry, related)
 
-    work_desc = "Applied AI, tools for developers, and experiments that made it out of the workshop."
+    work_desc = "Software I’ve built, from seismic analysis to a camera for my dog."
     featured_projects, other_projects = works[:4], works[4:]
     tiles = []
     for item in featured_projects:
         tile = row_gallery(item["name"], item["description"], item.get("cover"), item["links"][0][1], item["links"], alt=item.get("alt", ""))
         tiles.append(tile.replace('class="gallery-card"', f'class="gallery-card" id="{item["slug"]}"', 1))
     others = [row_gallery(item["name"], item["description"], None, item["links"][0][1], item["links"], heading="h3") for item in other_projects]
-    work = '<div class="wrap">' + intro("Work", work_desc, links([("Film archive", "/films/"), ("GitHub", GITHUB)]))
+    work = '<div class="wrap">' + intro("Projects", work_desc, links([("Film archive", "/films/"), ("GitHub", GITHUB)]))
     work += '<section class="gallery" aria-label="Featured projects">' + "".join(tiles) + '</section>'
     work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>') + '</div>'
     page("Work", "/work/", work_desc, work)
@@ -388,7 +452,7 @@ def main():
     film_main += '<div class="gallery">' + "".join(video_card(film) for film in primary) + '</div>'
     if fraud:
         film_main += section("The Fraud Files", '<div class="gallery compact">' + "".join(video_card(film, "h3") for film in fraud) + '</div>',anchor="fraud-files")
-    page("Films", "/films/", film_desc, film_main + '</div>', active="/work/", image=movie["poster"])
+    page("Films", "/films/", film_desc, film_main + '</div>', active="/films/", image=movie["poster"])
     for film in films:
         if film.get("video") or film.get("episode"):
             film_page(film,by_slug[film["article"]])
@@ -416,15 +480,17 @@ def main():
     research += section("Recognition", role_rows(profile["recognitions"], roles=False)) + "</div>"
     page("Research", "/research/", desc, research)
 
-    about = f"""<div class="wrap">{intro("About", "Machine learning engineer and geophysicist by training.")}
+    about = f"""<div class="wrap">{intro(NAME, "")}
     <div class="bio"><div class="bio-copy">
-    <p>I worked in seismic interpretation in Norway. I went on to study how thunder moves the ground for a PhD in Vienna, then built probabilistic tools for reading earthquake signals at Stanford.</p>
-    <p>I moved from research into applied machine learning at Nooks and Stripe, and co-founded Sweat AI to help business onboarding teams review evidence. I also build open-source tools, including Starling for coordinating coding agents and OpenPetCam for keeping an eye on my dog.</p>
+    <p>I learned <a href="/writing/how-i-started-with-python/">Python in Trondheim</a> while studying geoscience. After a few years interpreting seismic data in Norway, I moved to Vienna to study how <a href="/research/thunderseis-doctoral-thesis/">thunder shakes the ground</a>.</p>
+    <p>Look at the <a href="/#ridgecrest">Ridgecrest recording</a>. Where would you put your finger if I asked you to mark the first sign of the earthquake? At Stanford, I built <a href="/writing/phasehunter/">PhaseHunter</a> to make that call and estimate how far off it might be.</p>
+    <p>I went on to work on speech at Nooks, risk at Stripe and pet wearables at Fi. I co-founded <a href="https://getsweat.ai/">Sweat AI</a> to help people who check the records of businesses applying for financial services.</p>
+    <p>At home my dog Sandy has inspired a <a href="/writing/openpetcam-finds-the-dog/">camera that can find her</a> and a much harder problem, <a href="/writing/a-robot-that-picks-up-toys/">putting away her toys</a>.</p>
     <p>I write about AI and engineering here and in Russian on <a href="{TELEGRAM}">AI для Всех</a>.</p>
     <div id="contact">{links([("See the CV", "/cv/"), ("GitHub", GITHUB), ("LinkedIn", LINKEDIN), ("Telegram DM", "https://t.me/crimeacs")])}</div>
-    </div>{img("/assets/artemii.webp", "Portrait of Artemii Novoselov", 'class="portrait" width="640" height="800"')}</div>
+    </div>{img(PORTRAIT, "Artemii Novoselov", 'class="portrait" width="1254" height="1254"')}</div>
     <div id="experience" class="bio-experience">{section("Experience", role_rows(profile["experience"]))}</div></div>"""
-    page("About", "/about/", PROFILE, about, image="/assets/artemii.webp")
+    page("About", "/about/", PROFILE, about, image=PORTRAIT)
 
     cv_links = '<div class="no-print">' + links([("Download PDF", "/assets/artemii-novoselov-cv.pdf"), ("Research and publications", "/research/")]) + '</div>'
     cv_links += '<div class="cv-print-links"><a href="' + URL + '">' + URL + '</a> · <a href="' + LINKEDIN + '">LinkedIn</a> · <a href="' + GITHUB + '">GitHub</a></div>'

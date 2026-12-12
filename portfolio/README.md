@@ -14,4 +14,10 @@ The homepage and archive are live at [crimeacs.github.io](https://crimeacs.githu
 
 From this directory, run `python3 build.py /path/to/new-output`. The output directory must be new. Preview it with `python3 -m http.server --directory /path/to/new-output` at http://localhost:8000.
 
-The CV PDF is printed from `/cv/` with the site’s print stylesheet. After a CV update, regenerate `assets/artemii-novoselov-cv.pdf` before publishing. Paper explainers also have a print layout. The home illustration was made with ImageGen. Project and film images derive from the work represented on the corresponding page.
+The CV PDF is printed from `/cv/` with the site’s print stylesheet. After a CV update, regenerate `assets/artemii-novoselov-cv.pdf` before publishing. Paper explainers also have a print layout. The home and about pages use Artemii’s supplied portrait. The three optional video previews come from the corresponding projects. They play on intent and respect reduced motion and data saving preferences.
+
+## The Ridgecrest recording
+
+The homepage plots the original 40 Hz vertical samples from the [PhaseHunter example](https://github.com/crimeacs/PhaseHunter/blob/e4639aff45f2ed37766d2be9fe9ded80dbf01ccc/notebooks/PhaseHunter_intro.ipynb). The 30-second window at station CI.WBS includes both endpoints. The build script draws the waveform as an inline SVG. The slider in `assets/seismogram.js` moves one sample at a time.
+
+The P and S marks were picked by a human analyst on HHZ and HHN at the same station. See `assets/ridgecrest-ci-wbs.json` for exact times, channels, source links, and the three raw traces. Credit to the [Southern California Seismic Network (Caltech/USGS)](https://doi.org/10.7914/SN/CI) and the [Southern California Earthquake Data Center](https://doi.org/10.7909/C3WD3xH1).
