@@ -1,0 +1,119 @@
+{
+  "study": "After-the-fact rescore of six saved HumanEval+ repairs, December 12, 2026",
+  "archive": "https://github.com/crimeacs/starling/blob/b1bbe7627e03a710c83330e25f266339cac31cc6/bench/recovery/live/grades.json",
+  "dataset": "HumanEval+ v0.1.10",
+  "dataset_gzip_sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+  "task": "HumanEval/141",
+  "all_checks": 5483,
+  "method": "Run the same saved files and inputs through the original sandbox a second time. Replace only the first-letter condition in a local copy of the reference program. Keep all other checks unchanged. Count failed checks against the original and modified answers separately. This tests sensitivity to one rule. Neither score is a full specification audit.",
+  "benchmark": "if not f_list[0][0].isalpha(): return \"No\"",
+  "letter_rule": "if f_list[0][0] not in \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\": return \"No\"",
+  "changed_expected_answers": [
+    {
+      "index": 104,
+      "input": "éxample.exe",
+      "benchmark": "Yes",
+      "letter_rule": "No"
+    },
+    {
+      "index": 624,
+      "input": "éxaemple.exe",
+      "benchmark": "Yes",
+      "letter_rule": "No"
+    },
+    {
+      "index": 721,
+      "input": "éxxample.exe",
+      "benchmark": "Yes",
+      "letter_rule": "No"
+    },
+    {
+      "index": 838,
+      "input": "éxaemplee.exe",
+      "benchmark": "Yes",
+      "letter_rule": "No"
+    }
+  ],
+  "indexing": "Zero-based plus_input indices in HumanEval/141. Each SHA-256 identifies the whole saved file set in the original grades archive. The public data records grades and fingerprints, omitting the proposed source code.",
+  "saved_answers": [
+    {
+      "benchmark": {
+        "passed": 5479,
+        "failed": [
+          "141.py/plus_input/104",
+          "141.py/plus_input/624",
+          "141.py/plus_input/721",
+          "141.py/plus_input/838"
+        ]
+      },
+      "letter_rule": {
+        "passed": 5483,
+        "failed": []
+      },
+      "sha256": "c34f53c922b24dae90fad54f009a360eb07f9fc3d0fb421e9436ee990756af95",
+      "label": "Codex twice",
+      "archive_key": "codex"
+    },
+    {
+      "benchmark": {
+        "passed": 5480,
+        "failed": [
+          "91.py/plus_input/124",
+          "124.py/plus_input/530",
+          "124.py/plus_input/532"
+        ]
+      },
+      "letter_rule": {
+        "passed": 5476,
+        "failed": [
+          "91.py/plus_input/124",
+          "124.py/plus_input/530",
+          "124.py/plus_input/532",
+          "141.py/plus_input/104",
+          "141.py/plus_input/624",
+          "141.py/plus_input/721",
+          "141.py/plus_input/838"
+        ]
+      },
+      "sha256": "e364e147bc4841767b79625fb94b5b40baffcefcb37f0fb8599657031923214f",
+      "label": "Claude then Codex",
+      "archive_key": "claude"
+    },
+    {
+      "benchmark": {
+        "passed": 5483,
+        "failed": []
+      },
+      "letter_rule": {
+        "passed": 5479,
+        "failed": [
+          "141.py/plus_input/104",
+          "141.py/plus_input/624",
+          "141.py/plus_input/721",
+          "141.py/plus_input/838"
+        ]
+      },
+      "sha256": "ecd8eade39dafb731f68d1db5d5b245ee701fa2d4c1f397a2c98d1fc36742ab6",
+      "label": "Combined with Codex run first",
+      "archive_key": "codex-combine"
+    },
+    {
+      "benchmark": {
+        "passed": 5483,
+        "failed": []
+      },
+      "letter_rule": {
+        "passed": 5479,
+        "failed": [
+          "141.py/plus_input/104",
+          "141.py/plus_input/624",
+          "141.py/plus_input/721",
+          "141.py/plus_input/838"
+        ]
+      },
+      "sha256": "d4b5b66cdaf342600d1b76e57bc690145656592c27aeab40d711517c1effeb3b",
+      "label": "Combined with Claude run first",
+      "archive_key": "claude-combine"
+    }
+  ]
+}
