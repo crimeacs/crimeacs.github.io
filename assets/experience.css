@@ -1,0 +1,42 @@
+/* Keep the same text and date columns in the print CV. */
+@media print{
+  .role-thumb{display:none}
+}
+@media screen{
+  .roles li{
+    grid-template-columns:clamp(7rem,12vw,8.5rem) minmax(0,1fr) auto;
+    grid-template-areas:"art body date";
+    gap:0 clamp(1.15rem,2.15vw,1.75rem);
+    align-items:start;
+  }
+  .roles .role-thumb{
+    grid-area:art;
+    width:100%;
+    aspect-ratio:1;
+    background:#eef3fa;
+    border-radius:.48rem;
+    margin-top:.12rem;
+  }
+  .roles .meta{grid-area:date;white-space:nowrap;text-align:right}
+  .roles .role-copy{grid-area:body}
+  .roles .role-copy p{text-wrap:pretty}
+}
+@media screen and (max-width:680px){
+  .roles li{
+    grid-template-columns:clamp(4.5rem,22vw,6.4rem) minmax(0,1fr);
+    grid-template-areas:"art date" "art name" "art title" "details details" "links links";
+    grid-template-rows:auto auto 1fr auto auto;
+    column-gap:clamp(.8rem,4vw,1.15rem);
+  }
+  .roles .role-copy{display:contents}
+  .roles .role-thumb{margin:0}
+  .roles .meta{text-align:left;font-size:.78rem;line-height:1.25}
+  .roles .meta:not(:empty){margin-bottom:.24rem}
+  .roles h3{grid-area:name;line-height:1.14;text-wrap:pretty}
+  .roles strong{grid-area:title;margin-top:.22rem;line-height:1.3;font-size:1rem}
+  .roles p{grid-area:details;margin-top:.82rem}
+  .roles .link-row{grid-area:links}
+}
+@media screen and (max-width:360px){
+  .roles h3{font-size:1.14rem}
+}
