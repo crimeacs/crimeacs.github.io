@@ -32,8 +32,8 @@
   {
     "slug": "starling",
     "name": "Starling",
-    "short": "An open-source way to run Claude Code, Codex, and Antigravity together on one job.",
-    "description": "Starling gives coding agents shared assignments, a live board, and a place to ask for help. It lets them explore independently, then share evidence and review each other’s changes. The public benchmark records show where coordination paid off and what it cost.",
+    "short": "Swarm riding with Claude Code, Codex and Antigravity.",
+    "description": "I built Starling to run teams of coding agents. I can give three agents a problem, let them try different approaches, then ask them to share their evidence and bring in a separate reviewer.",
     "cover": "/assets/starling-board.webp",
     "alt": "Interface from the Starling swarm film",
     "links": [
@@ -44,6 +44,10 @@
       [
         "Swarm riding",
         "/writing/swarm-riding-for-dummies/"
+      ],
+      [
+        "The 15-minute run",
+        "/#swarm"
       ],
       [
         "Benchmark notes",

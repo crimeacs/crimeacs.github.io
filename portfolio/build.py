@@ -13,7 +13,7 @@ SOURCE = Path(__file__).resolve().parent
 OUT = Path(argv[1]).resolve()
 URL = "https://crimeacs.github.io"
 NAME = "Artemii Novoselov"
-PROFILE = "Geophysicist, machine learning engineer and co-founder of Sweat AI."
+PROFILE = "Artemii Novoselov works on foundation models, AI agents, swarm riding and signal processing. Co-founder of Sweat AI and creator of Starling."
 GITHUB = "https://github.com/crimeacs"
 LINKEDIN = "https://www.linkedin.com/in/artemii-novoselov/"
 TELEGRAM = "https://t.me/nn_for_science"
@@ -331,17 +331,94 @@ def seismogram():
     {links([("Original notebook",notebook),("Recording and picks","/assets/ridgecrest-ci-wbs.json"),("USGS event",record["provenance"]["event"])])}
     </div></details></figure>"""
 
+def swarm_timeline():
+    """Render per-call timing and usage without exposing any session content."""
+    run = load("assets/starling-session.json")
+    batches = run["calls"]
+    calls = sorted((t, key, tokens) for key, rows in batches.items() for t, tokens in rows)
+    assert len(calls) == 79 and sum(n for _, _, n in calls) == 144455
+    lines = []
+    for key, title in zip(("z1", "z2", "z3", "zjudge"), ("Builder 1", "Builder 2", "Builder 3", "Judge")):
+        marks = ""
+        for i, (time, owner, size) in enumerate(calls):
+            if owner != key:
+                continue
+            diameter = max(4, (size / 13800)**.5 * 23)
+            marks += f'<i data-call="{i}" data-time="{time}" data-size="{size}" style="left:{time/9:.3f}%;--d:{diameter:.1f}px"></i>'
+        lines.append(f'<div class="track"><span>{title}</span><div class="rail">{marks}</div></div>')
+    ticks = "".join(f'<span style="left:{m/15*100}%">{m} min</span>' for m in (0, 5, 10, 15))
+    return f"""<figure class="signal swarm" id="swarm">
+    <div class="run">
+      {''.join(lines)}
+      <div class="tick-line" aria-hidden="true">{ticks}</div>
+      <input hidden type="range" min="0" max="{len(calls)-1}" step="1" value="0" aria-label="Inspect model calls in time order" aria-describedby="run-legend">
+    </div>
+    <figcaption><span id="run-legend">Starling · 79 calls in 15 minutes</span><output hidden aria-hidden="true"></output></figcaption>
+    <details class="wave-info"><summary>How to read this</summary>
+    <div><p>Each blue dot marks a model call. Bigger dots mean more output tokens. The fourth row stays quiet for eleven minutes. That’s the judge, the one agent we asked to keep its hands off the code.</p>
+    <p>We gave three agents the same program to speed up. They had four minutes to try different approaches before sharing what worked. The first builder combined their changes, and the judge checked the result. Move along the chart or use the arrow keys to inspect a call.</p>
+    <p>In this run, the best solo attempt needed 1,304 processor cycles. The swarm got it down to 1,131. One agent with two subagents did slightly better at 1,124 and used fewer tokens. That’s why I’m interested in <a href="/writing/swarm-riding-for-dummies/">when to bring agents together</a>.</p>
+    <p>Times are rounded to the nearest second from the last log entry for each call. Dot area scales with output tokens, with a minimum size for readability.</p>
+    {links([("Benchmark notes", "/writing/starling-benchmarks/"), ("Results on GitHub", run["source"]), ("Chart data", "/assets/starling-session.json")])}
+    </div></details></figure>"""
+
+
+def table_signals():
+    records = load("assets/tap-examples.json")["signals"]
+    examples = []
+    for location in ("C", "A", "B"):
+        readings = records[location]
+        peak = max(abs(n) for series in readings.values() for n in series)
+        strongest = max(readings, key=lambda k:max(map(abs,readings[k])))
+        def waveform(label, series):
+            points = ' '.join(f'{i},{(-n/peak*22):.2f}' for i, n in enumerate(series))
+            return f"""<div class="sensor"><span>{label}</span>
+            <svg viewBox="0 -24 {len(series)-1} 48" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="{points}" fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            </svg><span>{max(map(abs,series)):.2f}</span></div>"""
+        rows = ''.join(waveform(label, readings[label]) for label in "ABC")
+        examples.append(f'<div data-location="{location}" {"" if location=="C" else "hidden"} aria-label="Tap beside {location}, largest peak at {strongest}">{rows}</div>')
+    buttons = ''.join(f'<button type="button" data-pick="{k}" aria-pressed="{str(k=="C").lower()}" aria-label="Show the signals from a tap beside sensor {k}">{k}</button>' for k in "ABC")
+    return f"""<figure class="signal tap" id="tabletop">
+    <div class="apparatus">
+    <div class="sensor-map" role="group" aria-label="Choose where I tapped">
+    <svg viewBox="0 0 248 177" aria-hidden="true"><path d="M0 177 L124 0 L248 177 Z" vector-effect="non-scaling-stroke" stroke-width="1" stroke-dasharray="3 3" stroke="currentColor" fill="none"/></svg>
+    {buttons}</div>
+    <div class="readings">{''.join(examples)}</div>
+    </div>
+    <figcaption><span aria-live="polite">Tap near C · Biggest peak at A</span></figcaption>
+    <details class="wave-info"><summary>How to read this</summary>
+    <div><p>I tapped a stone countertop beside C. Look at A, almost 25 cm away. It felt a bigger jolt than the sensor right by my finger. Try A or B on the triangle to see what changed when I moved my hand.</p>
+    <p>Each line shows the vibration recorded by one accelerometer over about 300 milliseconds. The number at the right is its largest absolute change in acceleration magnitude from the mean, in m/s². All three lines share a scale within each tap.</p>
+    <p>Seismologists use small differences in arrival time to locate an earthquake. I tried the same trick here, then pre-trained a neural network on simulated vibrations and fine-tuned it on real ones.</p>
+    {links([("The experiment", "/writing/localizing-a-tap/"), ("Original demo", "https://t.me/nn_for_science/2714"), ("Chart data", "/assets/tap-examples.json")])}
+    </div></details></figure>"""
+
+
+def signals():
+    names = [("swarm", "AI swarm"), ("tabletop", "Tabletop tap"), ("ridgecrest", "Earthquake")]
+    tabs = "".join(f'<a href="#{key}" aria-controls="{key}">{name}</a>' for key,name in names)
+    return f"""<section class="signals" aria-label="Interactive experiments">
+    <div class="switcher" aria-label="Choose an experiment">{tabs}</div>
+    {swarm_timeline()}{table_signals()}{seismogram()}
+    </section>"""
+
+
+
 def homepage():
     features = [
         ("twelve-ai-clay-films", "Twelve AI clay films in five days, for $184",
          "Why did people stop scrolling for a man printing his own money, but skip the man who sold the Eiffel Tower?",
          "/assets/editions/sweat/blog/media/claymation/styled-shot.webp", "Clay figures in the Sweat office", "Sweat AI"),
+        ("swarm-riding-for-dummies", "Swarm Riding for Dummies",
+         "The agent wrote the code. Then it wrote the tests. When should you bring in a second pair of eyes?",
+         "/assets/journal/starling-launch.jpg", "A scripted replay of the Starling board", "Starling"),
+        ("beat2bit", "Playing my MacBook like a drum",
+         "A knock makes the laptop move and twist. Those two signals tell me which note to send to a music model.",
+         "/assets/beat2bit.svg", "The six notes on my MacBook", "Beat2Bit"),
         ("a-room-in-four-dimensions", "A 4D map of my living room with a $12 camera",
          "My dog Sandy walks out of the frame. What can the camera remember about the room she’s in?",
          "/assets/editions/builds/openpetcam/media/blog/film/week-observations.jpg", "OpenPetCam’s reconstruction with a week of sightings", "OpenPetCam"),
-        ("swarm-riding-for-dummies", "Swarm Riding for Dummies",
-         "An agent wrote the code and then wrote its own tests. We gave the job of checking its work to somebody else.",
-         "/assets/journal/starling-launch.jpg", "A scripted replay of the Starling board", "Starling"),
         ("how-i-started-with-python", "How I started with Python",
          "I needed a break from studying for my exams. My choices were Python and Game of Thrones.",
          "/assets/editions/profile/python-cover.webp", "Cover of my original 2018 essay", "2018"),
@@ -372,10 +449,11 @@ def homepage():
     {img(PORTRAIT, "Artemii Novoselov", 'class="headshot" width="1254" height="1254" fetchpriority="high"')}
     <div class="identity-text">
     <h1 id="person">{NAME}</h1>
-    <p>I’m a geophysicist and co-founder of <a href="https://getsweat.ai/">Sweat AI</a>. I worked on risk at <a href="/writing/stripe-compliance-agents/">Stripe</a>. At Stanford, I built <a href="/writing/phasehunter/">PhaseHunter</a> to measure when seismic waves arrive. Here’s one of the recordings I used.</p>
+    <p>I work on <a href="/about/#models">foundation models</a>, from pre-training to post-training. At <a href="/writing/fine-tuning-for-risk-assessment/">Stripe</a>, I fine-tuned language models to assess risk. I co-founded <a href="https://getsweat.ai/">Sweat AI</a> and built <a href="/writing/swarm-riding-for-dummies/">Starling</a> to run teams of AI agents. I call it <span style="white-space:nowrap">swarm riding</span>.</p>
+    <p class="second-line">I’m also a geophysicist. I used seismology to <a href="/writing/beat2bit/">play my MacBook like a drum</a>.</p>
     {links([("GitHub",GITHUB),("LinkedIn",LINKEDIN),("Telegram",TELEGRAM),("CV","/cv/")])}
     </div></section>
-    {seismogram()}
+    {signals()}
     <section class="reading"><div class="section-heading"><h2>Selected writing</h2>{link("All writing","/writing/")}</div><ul>{readings}</ul></section>
     <section class="home-projects"><div class="section-heading"><h2>Open source</h2>{link("All projects","/work/")}</div>
     <ul>{tools}</ul></section>
@@ -409,7 +487,7 @@ def main():
     <div class="filters" role="group" aria-label="Filter by topic">{filters}</div>
     <label class="search"><span class="sr-only">Search writing</span><input type="search" placeholder="Search writing"><span class="search-icon" aria-hidden="true"></span></label>
     </div><p class="sr-only" data-status role="status"></p>"""
-    journal_desc = "Notes on building software, making films and doing geophysics."
+    journal_desc = "Notes on training models, working with agents, making films and picking signals out of noise."
     journal = '<div class="wrap">' + intro("Writing", journal_desc, links([("GitHub", GITHUB), ("Telegram in Russian", TELEGRAM), ("RSS", "/feed.xml")])) + controls + index(articles)
     journal += '<p class="empty" data-empty hidden>No entries match your search.</p>'
     if archive.get("elsewhere"):
@@ -426,14 +504,14 @@ def main():
         ["chappe","meta-graph-cli","predicting-hacker-news","auto-improve"],
         ["stripe-compliance-agents","fine-tuning-for-risk-assessment","from-geophysics-to-ai"],
         ["tech-week-event-search","funnel-tech-week","conversion-audit","from-mobbin-to-a-working-dashboard"],
-        ["localizing-a-tap","phasehunter","how-i-started-with-python","from-geophysics-to-ai"],
+        ["localizing-a-tap","beat2bit","phasehunter","how-i-started-with-python","from-geophysics-to-ai"],
     ]
     for entry in articles:
         neighbors = [key for group in groups if entry["slug"] in group for key in group if key in by_slug and key != entry["slug"]]
         related = [by_slug[key] for key in dict.fromkeys(neighbors)][:3]
         article(entry, related)
 
-    work_desc = "Software I’ve built, from seismic analysis to a camera for my dog."
+    work_desc = "A few things I’ve built, from tools for AI agents to a musical instrument you play by tapping a laptop."
     featured_projects, other_projects = works[:4], works[4:]
     tiles = []
     for item in featured_projects:
@@ -442,6 +520,14 @@ def main():
     others = [row_gallery(item["name"], item["description"], None, item["links"][0][1], item["links"], heading="h3") for item in other_projects]
     work = '<div class="wrap">' + intro("Projects", work_desc, links([("Film archive", "/films/"), ("GitHub", GITHUB)]))
     work += '<section class="gallery" aria-label="Featured projects">' + "".join(tiles) + '</section>'
+    lab_notes = [
+        ("Training a model for risk", "What did a language model learn from past decisions by human reviewers at Stripe?", "/writing/fine-tuning-for-risk-assessment/", "Stripe study", "https://stripe.dev/blog/training-llms-for-risk-assessment"),
+        ("Beat2Bit", "I used my laptop’s accelerometer and gyroscope to steer a music model with my fingertips.", "/writing/beat2bit/", "Play six notes", "/writing/beat2bit/#play"),
+        ("Finding a tap", "I pre-trained a model on simulated vibrations and fine-tuned it with taps on a stone countertop.", "/writing/localizing-a-tap/", "Try the recordings", "/#tabletop"),
+        ("Counting a dog’s steps", "I developed a step counter in Python and used Codex to test the firmware that reads a collar’s accelerometer.", "https://t.me/nn_for_science/2614", "Original post · Русский", "https://t.me/nn_for_science/2614"),
+    ]
+    notes = "".join(row_gallery(name, desc, None, url, [(label, more)], heading="h3") for name, desc, url, label, more in lab_notes)
+    work += section("Models and sensors", '<div class="gallery compact">' + notes + '</div>', anchor="models-and-sensors")
     work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>') + '</div>'
     page("Work", "/work/", work_desc, work)
 
@@ -482,11 +568,21 @@ def main():
 
     about = f"""<div class="wrap">{intro(NAME, "")}
     <div class="bio"><div class="bio-copy">
-    <p>I learned <a href="/writing/how-i-started-with-python/">Python in Trondheim</a> while studying geoscience. After a few years interpreting seismic data in Norway, I moved to Vienna to study how <a href="/research/thunderseis-doctoral-thesis/">thunder shakes the ground</a>.</p>
-    <p>Look at the <a href="/#ridgecrest">Ridgecrest recording</a>. Where would you put your finger if I asked you to mark the first sign of the earthquake? At Stanford, I built <a href="/writing/phasehunter/">PhaseHunter</a> to make that call and estimate how far off it might be.</p>
-    <p>I went on to work on speech at Nooks, risk at Stripe and pet wearables at Fi. I co-founded <a href="https://getsweat.ai/">Sweat AI</a> to help people who check the records of businesses applying for financial services.</p>
-    <p>At home my dog Sandy has inspired a <a href="/writing/openpetcam-finds-the-dog/">camera that can find her</a> and a much harder problem, <a href="/writing/a-robot-that-picks-up-toys/">putting away her toys</a>.</p>
-    <p>I write about AI and engineering here and in Russian on <a href="{TELEGRAM}">AI для Всех</a>.</p>
+    <p id="models">At <a href="/writing/fine-tuning-for-risk-assessment/">Stripe</a>, I led a team working on foundation models for risk. We fine-tuned an open-weight language model on past review decisions. Then we looked inside it. A simple classifier could now pick up more evidence that a business was legitimate, including whether its description was consistent.</p>
+    <p>My part of the post-training work included co-designing a tokenizer, fine-tuning models at different scales and building tools to compare them on the same cases. I also worked on <a href="/writing/stripe-compliance-agents/">AI agents for compliance reviews</a>.</p>
+    <p>At <a href="https://getsweat.ai/">Sweat AI</a>, which I co-founded, we built software to check business records and show reviewers where each claim came from.</p>
+    <h2 id="agents">Swarm riding</h2>
+    <p>Give three coding agents the same problem and let them talk from the start. What happens if the first one to speak has a bad idea?</p>
+    <p>That’s the sort of question I built <a href="https://github.com/crimeacs/starling">Starling</a> to explore. I call it <a href="/writing/swarm-riding-for-dummies/">swarm riding</a>. Let agents try things their own way. When one figures something out, help the others build on it.</p>
+    <p>Sometimes a simpler setup wins. In <a href="/writing/starling-benchmarks/#race">one 15-minute race</a>, one agent with two helpers beat our swarm by seven processor cycles and spent fewer tokens doing it.</p>
+    <h2 id="signals">Signal processing and IMUs</h2>
+    <p>I’m also a geophysicist. I learned <a href="/writing/how-i-started-with-python/">Python in Trondheim</a>, interpreted seismic data in Norway, and went to Vienna for a PhD on how <a href="/research/thunderseis-doctoral-thesis/">thunder shakes the ground</a>. In Vienna, I studied how pre-trained seismic models transfer between regions and instruments. At Stanford I built <a href="/writing/phasehunter/">PhaseHunter</a> to estimate when a wave arrived and how uncertain that estimate was.</p>
+    <p>At <a href="https://www.nooks.ai/blog-posts/low-latency-human-detection-at-scale">Nooks</a>, I adapted a seismic detector to answer a very different question. Did a person just say “hello,” or did we reach voicemail?</p>
+    <p>I keep finding uses for signal processing in everyday objects. At Fi, I trained models on video and motion data from dog collars. I’ve written about <a href="https://t.me/nn_for_science/2614">counting a dog’s steps</a> from a collar accelerometer.</p>
+    <p>I’ve also tried running that problem backwards. Start with a video of a dog. Track the collar in three dimensions, smooth its path, and take two derivatives. Now you have an estimate of the acceleration from video alone. Getting the scale right is a separate calibration problem.</p>
+    <p>I also built <a href="/writing/beat2bit/">Beat2Bit</a>, a musical instrument that reads the inertial measurement unit (IMU) inside my MacBook. Its accelerometer picks up the knock and its gyroscope helps me figure out which side I tapped.</p>
+    <p>For another experiment I put three accelerometers on a stone countertop. I could simulate as many taps as I liked. Real ones required standing there and tapping the counter. I <a href="/writing/localizing-a-tap/#pretraining">pre-trained a model on simulated waves</a> and fine-tuned it on recordings from my fingers.</p>
+    <p>My dog Sandy inspired a <a href="/writing/openpetcam-finds-the-dog/">camera that looks for her</a> and a much harder problem, <a href="/writing/a-robot-that-picks-up-toys/">putting away her toys</a>. I write here and in Russian on <a href="{TELEGRAM}">AI для Всех</a>.</p>
     <div id="contact">{links([("See the CV", "/cv/"), ("GitHub", GITHUB), ("LinkedIn", LINKEDIN), ("Telegram DM", "https://t.me/crimeacs")])}</div>
     </div>{img(PORTRAIT, "Artemii Novoselov", 'class="portrait" width="1254" height="1254"')}</div>
     <div id="experience" class="bio-experience">{section("Experience", role_rows(profile["experience"]))}</div></div>"""
@@ -494,7 +590,7 @@ def main():
 
     cv_links = '<div class="no-print">' + links([("Download PDF", "/assets/artemii-novoselov-cv.pdf"), ("Research and publications", "/research/")]) + '</div>'
     cv_links += '<div class="cv-print-links"><a href="' + URL + '">' + URL + '</a> · <a href="' + LINKEDIN + '">LinkedIn</a> · <a href="' + GITHUB + '">GitHub</a></div>'
-    cv = '<div class="wrap cv">' + intro(NAME, "Machine learning engineer · Founder · PhD in Geophysics", cv_links)
+    cv = '<div class="wrap cv">' + intro(NAME, "Foundation model pre-training and post-training · AI agents and swarm riding · Signal processing", cv_links)
     cv += section("Experience", role_rows(profile["experience"]))
     cv += section("Education", role_rows(profile["education"]))
     cv += '</div>'

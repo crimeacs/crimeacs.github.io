@@ -7,6 +7,41 @@
   ],
   "articles": [
     {
+      "slug": "beat2bit",
+      "title": "Playing my MacBook like a drum",
+      "date": "2026-12-12",
+      "topic": "Engineering",
+      "summary": "The accelerometer hears a knock. The gyroscope gives me a clue about which side I hit. Six pitches connect those two signals to a music model.",
+      "credit": "Artemii Novoselov · Project note",
+      "links": [
+        [
+          "Play the six notes",
+          "#play"
+        ],
+        [
+          "Related tabletop experiment",
+          "/writing/localizing-a-tap/"
+        ]
+      ],
+      "sources": [
+        [
+          "Magenta RealTime 2 and its note controls",
+          "https://magenta.withgoogle.com/magenta-realtime-2"
+        ],
+        [
+          "Magenta RealTime on GitHub",
+          "https://github.com/magenta/magenta-realtime"
+        ],
+        [
+          "Six-component polarization analysis of translational and rotational motion",
+          "https://academic.oup.com/gji/article/213/1/77/4757072"
+        ]
+      ],
+      "keywords": "Beat2Bit IMU inertial measurement unit signal processing accelerometer gyroscope seismology music Magenta generative audio",
+      "social": "/assets/beat2bit.svg",
+      "words": 535
+    },
+    {
       "slug": "swarm-riding-for-dummies",
       "title": "Swarm Riding for Dummies",
       "date": "2026-12-07",
@@ -34,6 +69,10 @@
         [
           "Starling on GitHub",
           "https://github.com/crimeacs/starling"
+        ],
+        [
+          "Trace of a swarm",
+          "/#swarm"
         ],
         [
           "Full essay",
@@ -751,6 +790,10 @@
           "https://github.com/crimeacs/PhaseHunter"
         ],
         [
+          "Explore a recording",
+          "/#ridgecrest"
+        ],
+        [
           "Run the introduction notebook in Colab",
           "https://colab.research.google.com/github/crimeacs/PhaseHunter/blob/main/notebooks/PhaseHunter_intro.ipynb"
         ],
@@ -833,8 +876,12 @@
           "http://www.incompleteideas.net/IncIdeas/BitterLesson.html"
         ]
       ],
-      "credit": "Artemii Novoselov · Telegram field note",
+      "credit": "Artemii Novoselov · Field note with new measurements and original Telegram post",
       "links": [
+        [
+          "Explore three real taps",
+          "/#tabletop"
+        ],
         [
           "Open the original tabletop demo",
           "https://t.me/nn_for_science/2714"
@@ -848,8 +895,9 @@
           "#original"
         ]
       ],
-      "words": 613,
-      "social": "/assets/editions/profile/tap-original-video-still.webp"
+      "words": 857,
+      "social": "/assets/editions/profile/tap-original-video-still.webp",
+      "keywords": "signal processing accelerometers IMU seismology pre-training model training simulation transfer learning fine-tuning"
     },
     {
       "slug": "fine-tuning-for-risk-assessment",
@@ -888,7 +936,7 @@
       ],
       "words": 482,
       "social": "/assets/editions/profile/stripe-precision-at-matched-recall.webp",
-      "keywords": "Stripe"
+      "keywords": "Stripe foundation models post-training tokenization language models supervised fine-tuning"
     },
     {
       "slug": "from-geophysics-to-ai",

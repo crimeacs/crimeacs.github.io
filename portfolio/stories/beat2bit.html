@@ -1,0 +1,29 @@
+<p>Rest your hands on a laptop and tap out a rhythm with your thumbs. Left, left, right. Which part of the machine could tell those taps apart?</p>
+<p>I wanted to play the case of my MacBook. The space bar was already doing a perfectly good job as a key. I was interested in all that unused aluminium around it.</p>
+<figure class="beat" id="play">
+<div class="beat-surface" role="group" aria-label="Six playable notes">
+  <img src="/assets/beat2bit-base.svg" alt="Top view of the laptop with six playable spots on the case." width="720" height="418">
+  <button data-tone="36" style="left:19%;top:18%" aria-label="Play C2, deep body" disabled>C2</button>
+  <button data-tone="60" style="left:50%;top:18%" aria-label="Play C4, glass" disabled>C4</button>
+  <button data-tone="43" style="left:20%;top:54%" aria-label="Play G2, wood" disabled>G2</button>
+  <button data-tone="48" style="left:50%;top:54%" aria-label="Play C3, membrane" disabled>C3</button>
+  <button data-tone="55" style="left:80%;top:54%" aria-label="Play G3, metal" disabled>G3</button>
+  <button data-tone="67" style="left:67%;top:84%" aria-label="Play G4, edge" disabled>G4</button>
+</div>
+<p class="beat-report"><output aria-live="polite">Six notes from Beat2Bit</output></p>
+<figcaption>Try G2, G2, G3. These are the six pitches I send to the music model. This little browser instrument synthesizes them locally. It doesn’t read your sensors or run the model.</figcaption>
+</figure>
+<h2>Which end of the line?</h2>
+<p>When I worked with earthquakes, I spent a lot of time looking at three squiggly lines. They tell you how the ground moves along three axes. A laptop has a surprisingly good substitute for that little seismic station. Its inertial measurement unit, or IMU, has both an accelerometer and a gyroscope.</p>
+<p>The accelerometer gives me the three lines. A knock stands out against the quiet part of the recording. The fun starts when I ask which side I hit.</p>
+<p>Imagine drawing the motion of the laptop as a cloud of points in 3D. For a clean enough knock the cloud stretches into a little cigar. Draw a line down its length. You’ve found the direction along which most of the motion happened.</p>
+<p>Now turn the line around. It still fits perfectly.</p>
+<figure><img src="/assets/tap-axis.svg" width="700" height="235" alt="Illustration of motion samples spread along a diagonal line. Either end fits the same samples. A rotation measurement helps pick a side." loading="lazy">
+<figcaption>A sketch of the ambiguity. From the accelerometer alone, the two arrows describe the same axis of motion.</figcaption></figure>
+<p>In the code I subtract the local mean on each axis, compute a three-by-three covariance matrix and take its principal eigenvector. That’s a <a href="https://academic.oup.com/gji/article/213/1/77/4757072">polarization measurement</a>. The sign of an eigenvector is arbitrary. It would be a shame if a little detail of linear algebra kept swapping my left and right hands.</p>
+<p>So I look at the gyroscope, too. Push down on the left of a tray, then on the right. It tips in opposite directions. When the rotational signal is strong enough, I use that twist to choose between the two ends of the line. I can also calibrate against knocks at known locations. A change in how the machine is supported can change the motion, so the estimate is approximate.</p>
+<h2>What the model gets</h2>
+<p>In one version of Beat2Bit, I send the tempo I’m tapping to a music generator. The catch is that “left, left, right” and “right, right, left” have exactly the same tempo. I wanted to keep the difference.</p>
+<p>In the version I built around <a href="https://magenta.withgoogle.com/magenta-realtime-2">Magenta RealTime 2</a>, I use the estimated position, the strength of the tap and how sharp it was to choose a note. A tap on the left can give me a low G. Move across to the right and I can get a G an octave higher. A sharp knock near the front edge can go higher still.</p>
+<p>I pass the note to the model as it generates its next chunk of audio. I can hold some of the lower notes a little longer. That way the knock has a say in what the model plays next.</p>
+<p>Try the three notes again, this time in reverse order. Same tempo. Different phrase.</p>

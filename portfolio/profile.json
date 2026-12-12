@@ -4,35 +4,35 @@
       "title": "Co-founder & CTO",
       "organization": "Sweat AI",
       "period": "2026",
-      "summary": "Co-founded the company and led engineering on evidence-backed business onboarding, including document checks, research, and case reports for human reviewers.",
+      "summary": "Co-founded Sweat AI and led engineering. Built agents that check business records, flag inconsistencies and link findings to source documents for human reviewers.",
       "url": "https://getsweat.ai/"
     },
     {
       "title": "Senior Machine Learning Engineer",
       "organization": "Fi",
       "period": "2026",
-      "summary": "Worked on machine learning for pet wearables, using motion sensors and video to recognize behavior in real-world settings.",
+      "summary": "Trained models to recognize how dogs move and behave using video and signals from collar-mounted inertial measurement units (IMUs).",
       "url": "https://tryfi.com/"
     },
     {
-      "title": "Senior Machine Learning Engineer & Tech Lead",
+      "title": "Senior Machine Learning Engineer & Tech Lead, Foundation Models",
       "organization": "Stripe",
       "period": "2024–2025",
-      "summary": "Led work on model training and evaluation infrastructure for applied ML and contributed to AI-assisted compliance review. Stripe reported a 26% reduction in median handling time and over 96% helpfulness ratings from reviewers.",
-      "url": "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
+      "summary": "Led a team working on language models for risk. Co-designed a tokenizer, fine-tuned open-weight models and built shared training and evaluation tools. Contributed to compliance agents that cut median review time by 26% in Stripe’s study.",
+      "url": "https://stripe.dev/blog/training-llms-for-risk-assessment"
     },
     {
       "title": "Founding Applied ML Engineer",
       "organization": "Nooks",
       "period": "2024",
-      "summary": "Built production audio classification and the pipeline from training data through live inference, evaluation, and monitoring.",
-      "url": "https://www.linkedin.com/posts/nooksapp_please-welcome-our-newest-applied-ml-engineer-activity-7170851123417866240-jJln"
+      "summary": "Adapted a seismic detector to tell a live answer from voicemail or a phone menu in real time. Built the audio training and inference pipeline.",
+      "url": "https://www.nooks.ai/blog-posts/low-latency-human-detection-at-scale"
     },
     {
       "title": "Postdoctoral AI Researcher",
       "organization": "Stanford University",
       "period": "2022–2024",
-      "summary": "Developed PhaseHunter, an open-source system that estimates when seismic waves arrive and quantifies uncertainty in those estimates.",
+      "summary": "Built and open-sourced PhaseHunter to estimate seismic wave arrival times and quantify uncertainty in each prediction.",
       "url": "https://earthquake.usgs.gov/contactus/menlo/seminars/1451"
     },
     {
@@ -54,7 +54,7 @@
       "title": "PhD, Geophysics",
       "organization": "University of Vienna",
       "period": "2019–2022",
-      "summary": "Studied how thunder appears in seismic recordings and developed machine learning methods for overlapping and noisy waveforms.",
+      "summary": "Studied how thunder shakes the ground and how pre-training and transfer learning help models work across seismic networks.",
       "url": "https://visess.univie.ac.at/doctoral-programme/public-presentation-at-the-faculty"
     },
     {
