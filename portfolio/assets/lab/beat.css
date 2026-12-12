@@ -5,7 +5,7 @@
 .b2 button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;z-index:3}
 .b2-case{position:relative;max-width:32rem;aspect-ratio:720/430;margin-inline:auto}
 .story .b2-case img{display:block;width:100%;max-height:none;pointer-events:none;filter:drop-shadow(0 5px 4px #1f334615)}
-.b2-case button{position:absolute;top:var(--y);left:var(--x);translate:-50% -50%;width:clamp(2.6rem,10.4cqw,3.7rem);aspect-ratio:1;border-radius:50%;color:#fff;background:#184ec6;box-shadow:inset 0 1px 0 #76a0ff,inset 0 -3px 0 #143892,0 0 0 3px #fff,0 3px 9px 3px #14254633;font:400 clamp(.86rem,3cqw,1.05rem)/1 var(--mono);touch-action:none;-webkit-tap-highlight-color:transparent}
+.b2-case button{position:absolute;top:var(--y);left:var(--x);translate:-50% -50%;width:clamp(2.75rem,10.4cqw,3.7rem);aspect-ratio:1;border-radius:50%;color:#fff;background:#184ec6;box-shadow:inset 0 1px 0 #76a0ff,inset 0 -3px 0 #143892,0 0 0 3px #fff,0 3px 9px 3px #14254633;font:400 clamp(.86rem,3cqw,1.05rem)/1 var(--mono);touch-action:none;-webkit-tap-highlight-color:transparent}
 .b2-case button:focus-visible{outline-offset:6px}
 .b2-case button:disabled{cursor:default}
 .b2-case button::after{content:"";position:absolute;inset:-2px;border:2px solid #d2e5ff;border-radius:50%;opacity:0;pointer-events:none}
@@ -13,9 +13,7 @@
 .b2-case button.struck{background:#fff;color:var(--blue);box-shadow:0 0 0 4px var(--blue),0 0 20px 5px #568bfa88}
 @media(prefers-reduced-motion:no-preference){
  .b2-case button.struck::after{animation:b2-ripple .43s ease-out}
- .b2-case button.struck{animation:b2-hit .25s ease-out}
  @keyframes b2-ripple{0%{opacity:1;scale:1}100%{opacity:0;scale:2.25}}
- @keyframes b2-hit{0%{scale:.9}60%{scale:1.06}100%{scale:1}}
 }
 .b2-meter{height:3.5rem;display:flex;align-items:center;gap:1.2rem;margin:.4rem 0 .24rem}
 .b2-meter svg{height:100%;flex:1;min-width:0;stroke:var(--blue);stroke-width:1.4;fill:none}
@@ -83,3 +81,53 @@
  .b2-edit{flex-wrap:wrap;justify-content:space-between;gap:0 .6rem}
  .b2-hint{width:100%;padding-top:.45rem}
 }
+/* Echo. The same six pads switch to finger numbers for the memory game. */
+.b2{scroll-margin-top:.3rem}
+.b2 [hidden]{display:none!important}
+.b2 .b2-case img{width:100%;max-height:none;height:auto}
+.b2-modes{display:flex;align-items:center;gap:1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.25rem}
+.b2 .b2-modes button{min-height:2.75rem;font-size:1rem;font-weight:620;border-bottom:2px solid transparent}
+.b2 .b2-modes [aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.b2-round{margin-left:auto;color:var(--muted);font:400 .78rem/1.4 var(--mono)}
+.b2-echo{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:center;margin-bottom:1rem}
+.b2-title{display:block;font:670 1.45rem/1.2 var(--sans);letter-spacing:-.025em}
+.b2-instruction{display:block;color:var(--muted);margin-top:.2rem}
+.b2 .b2-hear{color:white;background:var(--blue);border-radius:.35rem;min-width:7.7rem;min-height:2.85rem;font-weight:630;line-height:1.1;white-space:nowrap}
+.b2 .b2-hear[aria-disabled=true]{cursor:default;color:var(--blue);background:#e8f0ff}
+.b2 .b2-hear:active{transform:scale(.98)}
+.b2.echo-on .b2-case button{font:620 clamp(1.15rem,4cqw,1.45rem)/1 var(--sans)}
+.b2.echo-on .b2-case button.guide{outline:3px dashed #9d481d;outline-offset:5px;background:#994319}
+.b2.echo-on .b2-case button.guide:focus-visible{outline-style:solid}
+.b2-notes{display:flex;gap:clamp(.375rem,1.5cqw,.625rem)}
+.b2-notes span{display:grid;place-items:center;border-radius:50%;width:clamp(1.55rem,7.4cqw,2.25rem);aspect-ratio:1;font:600 1rem/1 var(--sans);background:#edf1f8;box-shadow:inset 0 0 0 1px #cdd6e3;color:var(--blue)}
+.b2-notes .filled{background:var(--blue);color:white;box-shadow:none}
+.b2-notes .next{box-shadow:inset 0 0 0 2px var(--blue);background:white}
+.b2-notes .guide{box-shadow:inset 0 0 0 2px #994319;color:#994319;background:white}
+.b2.echo-on .b2-meter{min-height:3.2rem;gap:.75rem;border-bottom:1px solid var(--line)}
+.b2.echo-on .b2-meter svg{height:2.5rem}
+@media(hover:hover){
+ .b2 .b2-modes button:hover{color:var(--blue)}
+ .b2 .b2-hear:not([aria-disabled=true]):hover{background:#103993}
+}
+@container(max-width:560px){
+ .b2-modes{gap:1.15rem;margin-bottom:.85rem}
+ .b2-echo{margin-bottom:.7rem;align-items:start;gap:.5rem}
+ .b2-title{font-size:1.24rem}
+ .b2-instruction{font-size:.95rem;line-height:1.35;min-height:2.7em}
+ .b2 .b2-hear{font-size:.96rem;min-width:6.6rem}
+ .b2-round{font-size:.73rem}
+}
+@container(max-width:375px){
+ .b2 .b2-modes button{font-size:.94rem}
+ .b2-modes{gap:.75rem}
+ .b2-round{font-size:.68rem}
+ .b2-echo>div{display:contents}
+ .b2-echo{align-items:center;row-gap:.25rem}
+ .b2-instruction{grid-row:2;grid-column:1/-1;margin:0;font-size:.93rem;min-height:2.7em}
+ .b2-title{font-size:1.25rem}
+ .b2 .b2-hear{grid-row:1;grid-column:2}
+}
+@media print{.b2-modes,.b2-echo{display:none}}
+.b2 .b2-case button:not(.struck),.b2 .b2-hear:not([aria-disabled=true]){color:white}
+.b2 .b2-case button.struck{color:var(--blue)}
+.b2 .b2-instruction a{text-decoration:underline;white-space:nowrap;color:var(--blue)}

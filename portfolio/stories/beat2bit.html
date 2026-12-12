@@ -1,6 +1,15 @@
 <p>Rest your hands on a laptop and tap out a rhythm with your thumbs. Left, left, right. Which part of the machine could tell those taps apart?</p>
 <p>I wanted to play the case of my MacBook. The space bar was already doing a perfectly good job as a key. I was interested in all that unused aluminium around it.</p>
 <figure id="play" class="b2" aria-label="Beat2Bit, six-note laptop instrument">
+  <div class="b2-modes" role="group" aria-label="Choose how to play" hidden>
+    <button type="button" class="b2-game" aria-pressed="true">Echo game</button>
+    <button type="button" class="b2-studio" aria-pressed="false">Loop studio</button>
+    <span class="b2-round"></span>
+  </div>
+  <div class="b2-echo" hidden>
+    <div role="status" aria-atomic="true"><strong class="b2-title"></strong><span class="b2-instruction"></span></div>
+    <button type="button" class="b2-hear"></button>
+  </div>
   <div class="b2-case" role="group" aria-label="Play a note. With focus inside the instrument, press 1 to 6.">
     <img src="/assets/beat-case.svg" width="720" height="430" alt="Illustration of the top of a laptop, with six playable regions." draggable="false">
     <button type="button" data-midi="36" style="--x:18%;--y:20%" aria-label="Play C2, deep body, key 1" aria-keyshortcuts="1" disabled>C2</button>
@@ -12,6 +21,7 @@
   </div>
   <div class="b2-meter">
     <svg viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25 H400"/></svg>
+    <div class="b2-notes" aria-hidden="true" hidden></div>
     <span class="b2-read" role="status">Tap a note above</span>
   </div>
   <div class="b2-controls" hidden>
@@ -31,7 +41,8 @@
     <input type="text" class="b2-url" readonly hidden aria-label="Link to this loop">
   </div>
   <noscript>Enable JavaScript to play this instrument.</noscript>
-  <figcaption>Try G2, G2, G3. Then reverse it. Tap the laptop or press 1–6 with a note in focus. Record starts a fresh loop on your first tap. These six pitches play locally in your browser, without sensors or a music model.</figcaption>
+  <figcaption><span class="b2-game-caption" hidden>Tap the laptop or use keys 1–6. I used the same six notes in my prototype. Here, your browser plays them without reading any sensors.</span>
+  <span class="b2-studio-caption">Try G2, G2, G3. Then reverse it. Tap the laptop or press 1–6 with a note in focus. Record starts a fresh loop on your first tap. These six pitches play locally in your browser, without sensors or a music model.</span></figcaption>
 </figure>
 <h2>Which end of the line?</h2>
 <p>When I worked with earthquakes, I spent a lot of time looking at three squiggly lines. They tell you how the ground moves along three axes. A laptop has a surprisingly good substitute for that little seismic station. Its inertial measurement unit, or IMU, has both an accelerometer and a gyroscope.</p>

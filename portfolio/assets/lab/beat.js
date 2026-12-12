@@ -10,7 +10,6 @@
   const tempo = find('.b2-tempo input'), hint = find('.b2-hint'), readout = find('.b2-read');
   const trace = find('.b2-meter path'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) { readout.textContent = 'Audio unavailable'; return; }
 
   // Fundamental + resonant modes. Frequency ratio, relative level and ring time in seconds.
   const voices = [
@@ -24,6 +23,7 @@
   let ctx, mix, analyser, samples, noise, frame, until = 0;
   const active = new Set();
   function unlock() {
+    if (!Audio) return false;
     try {
       if (!ctx) {
         ctx = new Audio({latencyHint:'interactive'});
@@ -113,16 +113,21 @@
   const copy = find('.b2-copy'), midi = find('.b2-midi'), fallback=find('.b2-url');
   const pattern = new URLSearchParams(location.search).get('loop');
   const saved = /^(\d{2,3})-((?:[0-3][0-9a-f]){8})$/i.exec(pattern||'');
-  if(saved && +saved[1]>=+tempo.min && +saved[1]<=+tempo.max){
+  const savedLoop = location.pathname === '/writing/beat2bit/' && saved && +saved[1]>=+tempo.min && +saved[1]<=+tempo.max;
+  if(savedLoop){
     bar=saved[2].match(/../g).map(v=>parseInt(v,16));
     tempo.value=saved[1];
     find('.b2-tempo output').textContent=tempo.value+' BPM';
     readout.textContent='Loop loaded';
   }
-  copy.onclick=async()=>{
-    const url=new URL(location.pathname,location.origin);
-    url.searchParams.set('loop',tempo.value+'-'+bar.map(v=>v.toString(16).padStart(2,'0')).join(''));
+  function loopURL(notes,bpm) {
+    const url=new URL('/writing/beat2bit/',location.origin);
+    url.searchParams.set('loop',bpm+'-'+notes.map(v=>v.toString(16).padStart(2,'0')).join(''));
     url.hash='play';
+    return url;
+  }
+  copy.onclick=async()=>{
+    const url=loopURL(bar,tempo.value);
     try {
       await navigator.clipboard.writeText(url.href);
       copy.textContent='Copied';
@@ -211,7 +216,171 @@
     highlight(-1);
     paint();
   }
+  // Each tune starts with a simple call and ends with a phrase that fills one bar.
+  // One-based finger numbers are also the keys printed on the laptop.
+  const tunes = [
+    ['224','4242','32543','156536','13243543'],
+    ['345','5353','21432','436453','22354432'],
+    ['153','2452','13653','536431','15435321']
+  ];
+  const modes = find('.b2-modes'), game = find('.b2-game'), studio = find('.b2-studio');
+  const echo = find('.b2-echo'), title = find('.b2-title'), prompt = find('.b2-instruction');
+  const hear = find('.b2-hear'), notes = find('.b2-notes'), round = find('.b2-round');
+  const pitches = pads.map(pad => pad.textContent);
+  const labels = pads.map(pad => pad.getAttribute('aria-label'));
+  let tune = 0, level = 0, index = 0, score = 0, clean = true, inGame = false;
+  let phase = 'ready', cueTimer;
+  const melody = () => tunes[tune][level];
+  const number = () => +melody()[index];
+  const caption = (heading,text,action) => {
+    title.textContent = heading;
+    prompt.textContent = text;
+    hear.textContent = action;
+    hear.setAttribute('aria-disabled', String(phase === 'demo'));
+  };
+
+  function clearCue() {
+    clearTimeout(cueTimer);
+    pads.forEach((pad,i) => {
+      clearTimeout(rings[i]);
+      pad.classList.remove('struck','guide');
+    });
+  }
+  function slots() {
+    notes.replaceChildren(...Array.from(melody(),() => document.createElement('span')));
+  }
+  function ready(paused = false) {
+    phase = 'ready';
+    index = 0;
+    round.textContent = 'Round '+(level+1)+' of '+tunes[tune].length;
+    slots();
+    caption(paused ? 'Ready again?' : 'Play it back',
+      'Start the tune, then repeat the flashing pads.',
+      (Audio ? 'Hear ' : 'Watch ')+melody().length+' notes');
+  }
+  function showCue() {
+    root.dispatchEvent(new CustomEvent('game-score',{bubbles:true}));
+    clearCue();
+    const audible = Audio && unlock();
+    slots();
+    phase = 'demo';
+    index = 0;
+    let position = 0;
+    caption('Watch the pads', 'When the lights go out, it’s your turn.', 'Playing…');
+    // A single pending callback keeps visuals and notes together even on slower devices.
+    function tick() {
+      if (position === melody().length) {
+        phase = 'answer';
+        slots();
+        notes.firstChild.className = 'next';
+        caption('Your turn', 'Play the '+melody().length+' notes in order, at any speed.', Audio ? 'Hear again' : 'Watch again');
+        // Give screen-reader users the same one-time cue as the flash sequence.
+        const spoken = document.createElement('span');
+        spoken.className = 'sr-only';
+        spoken.textContent = ' Pads '+[...melody()].join(', ')+'.';
+        prompt.append(spoken);
+        return;
+      }
+      const key = +melody()[position];
+      if (audible) sound(key-1,ctx.currentTime);
+      pulse(key-1);
+      const slot = notes.children[position];
+      slot.textContent = key;
+      slot.className = 'filled';
+      position++;
+      // Accent two-note groups and give repeated notes a clear gap.
+      const beat = 580-level*38;
+      cueTimer = setTimeout(tick, position % 2 === 0 ? beat*1.16 : beat);
+    }
+    cueTimer = setTimeout(tick,260);
+  }
+  function answer(key) {
+    if (phase !== 'answer') return;
+    const slot = notes.children[index];
+    if (key !== number()) {
+      clean = false;
+      pads[number()-1].classList.add('guide');
+      slot.textContent = number();
+      slot.className = 'guide';
+      caption('Try pad '+number(), 'You hit '+key+'. Keep going from the outlined pad.', hear.textContent);
+      return;
+    }
+    pads[key-1].classList.remove('guide');
+    slot.textContent = key;
+    slot.className = 'filled';
+    index++;
+    if (index < melody().length) {
+      notes.children[index].className = 'next';
+      caption('Your turn',index+' of '+melody().length+' right. Keep going.',hear.textContent);
+      return;
+    }
+    if (clean) score++;
+    const last = level === tunes[tune].length-1;
+    phase = last ? 'won' : 'next';
+    caption(last ? 'All five!' : clean ? 'First try!' : 'You got it',
+      last ? score+' of 5 on your first try. ' :
+        'You played all '+index+' notes. Next up, '+tunes[tune][level+1].length+' notes.',
+      last ? 'Play again' : 'Next tune');
+    if (last) {
+      root.dispatchEvent(new CustomEvent('game-score',{bubbles:true,detail:'I played back '+score+' of 5 tunes on my first try. How many can you remember?'}));
+      // Open an independent eight-step copy. The visitor's studio stays intact.
+      const remix = document.createElement('a');
+      remix.href = loopURL(Array.from(melody(),key => 1 << (+key-1)),80).href;
+      remix.textContent = 'Remix the last tune';
+      remix.target = '_blank';
+      remix.rel = 'noopener';
+      remix.setAttribute('aria-label','Remix the last tune in a new tab');
+      prompt.append(remix);
+    }
+  }
+  hear.onclick = () => {
+    if (phase === 'demo') return;
+    if (phase === 'answer') clean = false;
+    if (phase === 'won') {
+      tune = (tune+1) % tunes.length;
+      level = score = 0;
+      clean = true;
+    } else if (phase === 'next') {
+      level++;
+      clean = true;
+    }
+    round.textContent = 'Round '+(level+1)+' of '+tunes[tune].length;
+    showCue();
+  };
+  function pauseInstrument() {
+    stop();
+    clearCue();
+    if (phase === 'demo') ready(true);
+  }
+  function mode(gameOn) {
+    pauseInstrument();
+    inGame = gameOn;
+    root.classList.toggle('echo-on',gameOn);
+    game.setAttribute('aria-pressed', String(gameOn));
+    studio.setAttribute('aria-pressed', String(!gameOn));
+    echo.hidden = notes.hidden = round.hidden = find('.b2-game-caption').hidden = !gameOn;
+    find('.b2-controls').hidden = readout.hidden = find('.b2-studio-caption').hidden = gameOn;
+    pads.forEach((pad,i) => {
+      pad.textContent = gameOn ? i+1 : pitches[i];
+      pad.setAttribute('aria-label',gameOn ? 'Pad '+(i+1)+', '+voices[i][0] : labels[i]);
+      if (gameOn && phase === 'answer' && notes.children[index].classList.contains('guide') && i+1 === number()) pad.classList.add('guide');
+    });
+    readout.textContent = !Audio ? 'Audio unavailable' : 'Tap a note above';
+  }
+  game.onclick = () => { if (!inGame) mode(true); };
+  studio.onclick = () => { if (inGame) mode(false); };
+
   function strike(i) {
+    if (inGame) {
+      if (phase === 'demo') return;
+      if (Audio && unlock()) sound(i,ctx.currentTime);
+      pulse(i);
+      if (phase === 'ready') {
+        prompt.textContent = 'Pad '+(i+1)+'. Press “'+hear.textContent+'” to start the game.';
+      }
+      answer(i+1);
+      return;
+    }
     if (!unlock()) return;
     sound(i,ctx.currentTime);
     pulse(i);
@@ -270,7 +439,7 @@
   }
   root.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target === tempo) return;
-    if (e.key === 'Escape') { stop(); return; }
+    if (e.key === 'Escape') { pauseInstrument(); return; }
     if (!/^[1-6]$/.test(e.key)) return;
     e.preventDefault();
     if (!e.repeat) strike(Number(e.key)-1);
@@ -294,11 +463,15 @@
     find('.b2-tempo output').textContent = '96 BPM';
     readout.textContent = 'Tap a note above'; paint();
   });
-  window.addEventListener('pagehide',stop);
-  document.addEventListener('visibilitychange',() => { if (document.hidden) stop(); });
-  if(location.hash==='#play')document.fonts.ready.then(()=>{
+  root.addEventListener('labpause',pauseInstrument);
+  window.addEventListener('pagehide',pauseInstrument);
+  document.addEventListener('visibilitychange',() => { if (document.hidden) pauseInstrument(); });
+  if(location.pathname==='/writing/beat2bit/' && location.hash==='#play')document.fonts.ready.then(()=>{
     if(location.hash==='#play'&&!root.contains(document.activeElement))root.scrollIntoView({block:'start'});
   });
-  find('.b2-controls').hidden = false;
-  paint();
+  modes.hidden = false;
+  ready();
+  mode(!savedLoop);
+  if (savedLoop) readout.textContent = 'Loop loaded';
+  if (!Audio) go.disabled = rec.disabled = true;
 })();

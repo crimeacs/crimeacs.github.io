@@ -272,36 +272,59 @@ async function listen(values,hz,rate,done) {
 }
 function initTap(el,rounds,records){
   const stations=Object.entries(records.positions_mm).map(([name,[x,y]])=>({name,x,y}));
-  const sequence=[2,4,0,5,7,1,3,6];
-  const observations=[
-    'Here the largest jolt really did come from the nearest sensor, A. The matcher pulled the estimate back toward the middle of the counter.',
-    'B was right beside the tap. Its peak beat A’s by only 0.33 m/s².',
-    'I tapped beside C. The biggest jolt was at A, nearly 25 cm away. Picking the loudest sensor would put you on the wrong side of the table.',
-    'Halfway from A to B, all three peaks fall in the same time bin. The matcher also uses the vibrations that follow.',
-    'This tap was exactly halfway between A and C. Their peak sizes differ by about 30%.',
-    'B and C were equally close to my finger. A was farthest away and still had the largest peak.',
-    'A and C nearly agree. Their peaks differ by less than 3%. The tap was in the middle of the triangle.',
-    'This tap was outside the triangle. A weighted average of the three orange points can never get all the way out to it.'
+  // The rings are puzzle clues from the labelled positions. The matcher never gets them.
+  // For two possible intersections the written clue distinguishes the correct one.
+  const clues=[
+    ['BC','Tap the crossing on the left.'],
+    ['AC','Find the point where the two rings cross.'],
+    ['AB','On the map, tap the right-hand crossing of the two rings.'],
+    ['BC','Choose the crossing closer to A.'],
+    ['AB','Find the crossing on the bottom edge of the triangle.'],
+    ['AB','Choose the crossing closer to C.'],
+    ['AC','Pick the crossing inside the triangle.'],
+    ['AC','Choose the crossing farther from B.']
   ];
-  let count=0, guess=null, checked=false, row=rounds[2], mode='quiz', explored=2, matches=false;
-  let results=[], reveal=0, timer=0;
+  const sequence=[2,1,4,0,3,6,5,7];
+  const observations=[
+    'A felt the hardest jolt. This time, it really was the closest sensor.',
+    'The tap landed at B. A felt a jolt almost as strong, even from 22 cm away.',
+    'I tapped next to C, but A felt nearly twice the jolt, 25 cm away.',
+    'The tap was halfway from A to B. All three sensors peaked almost at once.',
+    'A and C were equally close. A still felt a 30% bigger jolt.',
+    'B and C were equally close. A was farthest away and felt the strongest jolt.',
+    'Right in the middle. The peaks at A and C differed by less than 3%.',
+    'Outside the triangle. Even the computer’s closest examples fell short of my tap.'
+  ];
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const cm=n=>(n/10).toFixed(1)+'\u00a0cm';
+  const sensors=[blue,ochre,green];
+  let count=0,guess=null,checked=false,mode='quiz',explored=2,matches=false;
+  let results=[],reveal=-5000,ringStart=-5000,timer=0,blind=false;
+  const current=()=>sequence[count];
+  const sample=()=>mode==='quiz'?rounds[current()]:{...rounds[explored],traces:records.signals[stations[explored].name]};
   el.innerHTML=`<div class="trial-top"><strong>Where did I tap?</strong><button type="button" class="practice"></button></div>
+    <div class="t-intro" aria-live="polite"></div>
     <div class="bench">
-      <canvas class="desk" tabindex="0" role="application" aria-label="Guess a position on the tabletop with arrow keys. Press Enter to check." aria-describedby="desk-help"></canvas>
+      <div class="t-map">
+        <canvas class="desk" tabindex="0" role="application" aria-describedby="desk-help"></canvas>
+        <div class="t-result"><div id="desk-help" aria-live="polite"></div><button type="button" class="action primary"></button></div>
+      </div>
       <div class="measure">
-        <div class="t-mode"></div><canvas class="traces" role="img" aria-label="Simultaneous acceleration traces and peak values"></canvas>
+        <div class="t-score"><div class="t-mode"></div><div class="t-trail"></div></div>
+        <canvas class="traces" role="img" aria-label="Simultaneous acceleration traces and peak values"></canvas>
         <div class="listen"><span>300 ms · m/s²</span><button type="button">${icon('sound')} Hear tap</button></div>
       </div>
     </div>
-    <div class="t-result"><div id="desk-help" aria-live="polite"></div><button type="button" class="action primary"></button></div>
-    <div class="detail-line"><span class="totals"></span><button type="button" class="matches" hidden>Show matches</button></div>
+    <div class="detail-line"><span class="totals"></span><button type="button" class="matches" aria-expanded="false" hidden>How it guessed</button><button type="button" class="t-level"></button></div>
     <div class="near" hidden></div>
-    `+foot('Eight taps on a stone counter',`<p>I fixed three accelerometers to the counter. A and C are 24.8 cm apart. Each trace shows how much the magnitude of the acceleration changed from its mean. All three share a scale per tap. The numbers are absolute peaks in m/s².</p>
-    <p>Place your guess on the map. The dashed lines join my sensors. The rings mark the true spot after the reveal. They illustrate the tap and do not represent a measured wave speed. To hear a tap, I turn the strongest trace on screen into sound at twice its original speed.</p>
-    <p>Your opponent is a simple waveform matcher. I left out <em>every</em> tap from the target location. It slides all three channels together by up to 20 ms, comparing their shapes with 23 or 24 other recordings. The three best matches at different positions give a weighted guess. This baseline is separate from the neural network in the article.</p>
-    <p>The eight rounds use eight distinct positions in one test setup. In the blind rounds I show the largest excursion in each of 180 time bins. <a href="/assets/lab/rounds.json">Round data</a> · <a href="/assets/lab/locator.mjs">Matcher code</a> · <a href="https://t.me/nn_for_science/2714">Original demo</a></p>`,'/writing/localizing-a-tap/#pretraining','Training on simulated taps');
+    `+foot('Eight taps on a stone counter',`<p>I stuck three motion sensors to my counter. A and C are 24.8 cm apart. To turn each tap into a puzzle I used the known location to draw two circles. Each radius is the distance from that sensor to my finger. A clue helps you choose between crossings.</p>
+    <p>Move your marker with a finger, mouse or arrow keys. Shift and an arrow move one millimetre. Press Enter to place a marker at the centre or check your guess. Score a point for each guess within 2 cm. You can also play all eight rounds without distance clues.</p>
+    <p>The three lines are real vibrations, drawn on a common scale for each tap. Each shows the change in acceleration magnitude from its mean. The numbers are absolute peaks in m/s². Each game trace keeps the largest excursion in each of 180 time bins. To hear a tap I play the strongest trace at twice its original speed.</p>
+    <p>The computer gets only the vibrations. I left out every example at the target location. A waveform matcher slides all three traces together by up to 20 ms to compare them with 23 or 24 other taps. Its guess is a weighted average of the three best matches from different places. This simple baseline is separate from the neural network in the article.</p>
+    <p><a href="/assets/lab/rounds.json">Round data</a> · <a href="/assets/lab/locator.mjs">Matcher code</a> · <a href="https://t.me/nn_for_science/2714">Original demo</a></p>`,'/writing/localizing-a-tap/#pretraining','How I trained it');
   const desk=$(el,'.desk'), waves=$(el,'.traces'), title=$(el,'.trial-top strong'), toggle=$(el,'.practice');
   const info=$(el,'#desk-help'), check=$(el,'.t-result button'), status=$(el,'.totals'), more=$(el,'.matches'), hint=$(el,'.near'), modeBox=$(el,'.t-mode');
+  const intro=$(el,'.t-intro'), trail=$(el,'.t-trail'), level=$(el,'.t-level'),audioBtn=$(el,'.listen button');
   function geometry(w,h){
     const factor=Math.min((w-30)/415,(h-35)/386);
     return {factor,at:p=>[w/2+p.x*factor, h/2-(p.y+12)*factor]};
@@ -309,7 +332,7 @@ function initTap(el,rounds,records){
   function drawDesk(now=performance.now()){
     const s=surface(desk);if(!s)return;
     const {c,w,h}=s, {factor,at}=geometry(w,h);
-    const pts=stations.map(at);
+    const row=sample(),pts=stations.map(at);
     c.save();
     const grad=c.createLinearGradient(0,0,w,h);
     grad.addColorStop(0,'#f7f9fd');grad.addColorStop(1,'#edf3fa');
@@ -317,8 +340,25 @@ function initTap(el,rounds,records){
     for(let i=w/2%16;i<w;i+=16)for(let j=h/2%16;j<h;j+=16)dot(c,i,j,.73,'#b4c6df');
     c.beginPath();c.moveTo(...pts[0]);c.lineTo(...pts[1]);c.lineTo(...pts[2]);c.closePath();
     c.fillStyle='#184ec608';c.fill();c.lineWidth=1;c.setLineDash([3,4]);c.strokeStyle='#83a5d8';c.stroke();c.setLineDash([]);
-    const show=checked||mode==='explore';
+    const playing=mode==='quiz',show=playing&&checked||mode==='explore';
     const truth=at(row.truth);
+    if(!blind&&playing){
+      // Keep the actual crossing fixed while a short wavefront travels to it.
+      const p=reduced.matches?1:clamp((now-ringStart)/500,0,1);
+      if(p<1&&!checked){cancelAnimationFrame(timer);timer=requestAnimationFrame(drawDesk)}
+      stations.forEach((station,i)=>{
+        if(!clues[current()][0].includes(station.name))return;
+        const r=distance(station,row.truth)*factor;
+        if(!checked&&p<1){
+          c.globalAlpha=.75*(1-p);
+          dot(c,...pts[i],r*(1-Math.pow(1-p,2)),'transparent',sensors[i],1.5);
+        }
+        c.globalAlpha=checked ? .16 : 1;
+        dot(c,...pts[i],r,sensors[i]+'09',sensors[i]+'20',8);
+        dot(c,...pts[i],r,'transparent',sensors[i],1.75);
+        c.globalAlpha=1;
+      });
+    }
     if(show){
       const seconds=(now-reveal)/1000;
       for(let i=0;i<4;i++){
@@ -328,9 +368,9 @@ function initTap(el,rounds,records){
           dot(c,...truth,r*w*.92,'transparent',green,1.2); c.globalAlpha=1;
         }
       }
-      if(seconds<1.28){cancelAnimationFrame(timer);timer=requestAnimationFrame(drawDesk)}
+      if(!reduced.matches&&seconds<1.28){cancelAnimationFrame(timer);timer=requestAnimationFrame(drawDesk)}
     }
-    if(checked){
+    if(checked&&playing){
       if(matches){
         row.neighbors.forEach((point,i)=>{
           const p=at(point);
@@ -342,25 +382,42 @@ function initTap(el,rounds,records){
     }
     pts.forEach(([x,y],i)=>{
       const high=i===1;
-      dot(c,x,y,6.4,'white',ink,1.5);
-      dot(c,x,y,2.65,ink);
-      c.font='600 14px Hanken,sans-serif'; c.textAlign='center';c.fillStyle=ink;
+      dot(c,x,y,6.4,'white',sensors[i],1.8);
+      dot(c,x,y,2.65,sensors[i]);
+      c.font='600 14px Hanken,sans-serif'; c.textAlign='center';c.strokeStyle='#f7f9fd';c.lineWidth=4;
+      c.strokeText(stations[i].name,x,y+(high?-13:24));
+      c.fillStyle=sensors[i];
       c.fillText(stations[i].name,x,y+(high?-13:24));
     });
     if(show){
-      dot(c,...truth,11,'transparent',green,2.2);
+      // Tag the actual tap on the map, clear of sensor letters and competing marks.
+      const [tx,ty]=truth;
+      const obstacles=[...pts,...pts.map(([x,y],i)=>[x,y+(i===1?-18:20)])];
+      if(playing)obstacles.push(at(row.prediction),at(guess));
+      const offsets=[[44,0],[-44,0],[0,-34],[0,34],[38,-28],[-38,-28],[38,28],[-38,28]];
+      const label=offsets.map(([u,v])=>[tx+u,ty+v]).find(([x,y])=>
+        x>31&&x<w-31&&y>14&&y<h-21&&obstacles.every(([a,b])=>Math.abs(a-x)>37||Math.abs(b-y)>17));
+      if(label){
+        const [x,y]=label;
+        line(c,tx,ty,x,y,green,1);
+        c.fillStyle=green;
+        c.beginPath();c.roundRect(x-25,y-10,50,20,5);c.fill();
+        c.font='600 12px Hanken,sans-serif'; c.textAlign='center'; c.fillStyle='white';
+        c.fillText('My tap',x,y+4);
+      }
+      dot(c,...truth,factor*20,'#00786215',green,2.2);
       dot(c,...truth,4,green,'white',1);
     }
-    if(checked){
+    if(checked&&playing){
       const [x,y]=at(row.prediction);
       c.beginPath(); c.moveTo(x,y-7);c.lineTo(x+7,y);c.lineTo(x,y+7);c.lineTo(x-7,y);
       c.closePath(); c.fillStyle=ochre;c.fill();c.lineWidth=1;c.strokeStyle='white';c.stroke();
     }
-    if(guess){
+    if(guess&&playing){
       const [x,y]=at(guess); dot(c,x,y,5,blue,'white');
       if(!show){
         line(c,0,y,w,y,'#184ec677',1,[3,5]);line(c,x,0,x,h,'#184ec677',1,[3,5]);
-        dot(c,x,y,10,'transparent',blue,1);
+        dot(c,x,y,factor*20,'#184ec611',blue,1);
       }
     }
     const len=factor*100;
@@ -371,7 +428,7 @@ function initTap(el,rounds,records){
   }
   function drawWaves() {
     const s=surface(waves);if(!s)return;
-    const {c,w,h}=s, step=h/3, top=Math.max(...Object.values(row.peaks)), colors=[blue,ochre,green];
+    const row=sample(),{c,w,h}=s, step=h/3, top=Math.max(...Object.values(row.peaks)), colors=sensors;
     stations.forEach(({name},i)=>{
       const sig=row.traces[name], mid=(i+.5)*step;
       const left=22,right=w-48;
@@ -386,37 +443,74 @@ function initTap(el,rounds,records){
   }
   function resize(){drawDesk();drawWaves()}
   function radar(){reveal=reduced.matches?-5000:performance.now();drawDesk()}
-  const avg=k=>results.reduce((sum,r)=>sum+r[k],0)/results.length;
-  const cm=n=>(n/10).toFixed(1)+' cm';
+  const points=()=>results.filter(([d])=>d<=20).length;
+  const complete=()=>results.length===sequence.length;
+  const avg=k=>cm(results.reduce((sum,r)=>sum+r[k],0)/results.length);
   function round(){
-    const quiz=mode==='quiz';
-    desk.setAttribute('aria-label',quiz?'Guess a position on the tabletop with arrow keys. Press Enter to check.':'Tabletop with the known tap marked beside '+stations[explored].name);
-    checked=false;guess=null;more.hidden=hint.hidden=true;matches=false;more.textContent='Show matches';
-    title.textContent=quiz?'Where did I tap?':'Three taps, one table';
-    toggle.textContent=quiz?'Explore known taps':'Try a blind tap';
-    check.hidden=!quiz;
-    check.disabled=true;check.textContent='Check guess';
-    desk.tabIndex=quiz?0:-1;desk.style.cursor=quiz?'crosshair':'default';
+    pause();
+
+    const quiz=mode==='quiz',row=sample(),n=results.length;
+    const directions=blind?'Use the three vibrations to guess where I tapped.':clues[current()][1];
+    const rings=stations.filter(p=>clues[current()][0].includes(p.name))
+      .map(p=>cm(distance(row.truth,p))+' from '+p.name).join(', ');
+    const instruction=quiz?directions+' '+(blind?'':rings+'. ')+
+      'A is bottom left, B is top centre, C is bottom right. Move with arrows and check with Enter.':'Tap beside '+stations[explored].name;
+    desk.setAttribute('aria-label',instruction);
+    desk.tabIndex=quiz?0:-1;
+    desk.style.cursor=quiz&&!checked?'crosshair':'default';
     desk.setAttribute('role',quiz?'application':'img');
+    matches=false;
+    more.hidden=!quiz||!checked;
+    more.textContent='How it guessed';
+    more.setAttribute('aria-expanded','false');
+    hint.hidden=true;
+    level.hidden=!quiz||(count>0&&!complete())||(checked&&!complete());
+    level.textContent=blind?'Play with rings':'Play without rings';
+    title.textContent=!quiz?'Three real taps':complete()?'You found '+points()+' of 8 taps':'Where did I tap?';
+    toggle.textContent=quiz?'Try examples':'Back to game';
+    check.hidden=trail.hidden=!quiz;
+    check.disabled=!guess;
+    check.textContent=checked?(complete()?'Play again':'Next tap'):'Check guess';
     if(quiz){
-      row=rounds[sequence[count]];
       modeBox.textContent='Tap '+(count+1)+' of 8';
-      info.textContent='Read the three traces. Place your guess on the table.';
-      status.textContent=count?'Mean miss so far · You '+cm(avg(0))+' · Matcher '+cm(avg(1)):'Can you beat a waveform matcher?';
+      trail.innerHTML=sequence.map((_,i)=>'<i class="'+(i<n?(results[i][0]<=20?'hit':'miss'):i===count?'now':'')+'"></i>').join('');
+      trail.setAttribute('aria-label',points()+' points from '+n+' guesses');
+      if(!checked){
+        ringStart=performance.now();
+        intro.textContent=directions+' Get within 2 cm for a point.';
+        info.textContent=guess?'Drag to adjust.':'Mark a spot on the map.';
+        status.textContent=n?points()+' of '+n+' within 2 cm · Average miss '+avg(0):
+          blind?'Hard mode. You get only the recordings.':'Each ring shows the distance to my tap. The lines show the vibrations each sensor felt.';
+      }else{
+        const miss=results[count][0],base=results[count][1];
+        const feedback=miss<=5?'Bullseye!':miss<=20?'On target!':'Off by '+cm(miss)+'.';
+        intro.innerHTML='<b>'+feedback+'</b> '+observations[current()];
+        info.innerHTML='<span class="mine">● You '+cm(miss)+'</span><span class="est">◆ Computer '+cm(base)+'</span>';
+        const total=points()+' of '+n+' within 2 cm';
+        status.textContent=(complete()?'Final average miss ':total+' · Average miss ')+avg(0)+(blind?' · Computer '+avg(1):'');
+        hint.textContent='The green circle marks the real tap. The computer only saw the vibrations. Its three closest matches contributed '+row.neighbors.map(m=>(100*m.weight).toFixed(1)+'%').join(', ')+'. Bigger orange circles had more influence.';
+      }
     } else {
-      modeBox.innerHTML='Tap near '+stations.map(({name},i)=>`<button type="button" aria-pressed="${i===explored}">${name}</button>`).join('');
+      modeBox.innerHTML='Tap near '+stations.map(({name},i)=>'<button type="button" aria-pressed="'+(i===explored)+'">'+name+'</button>').join('');
       all(modeBox,'button').forEach((b,i)=>b.onclick=()=>{explored=i;round();all(modeBox,'button')[i].focus({preventScroll:true})});
-      row={...rounds[explored],traces:records.signals[stations[explored].name]};
-      info.textContent=['A recorded the largest jolt when I tapped next to A.','B peaked at 4.65 m/s². Even with my finger right beside it, A was close.','I tapped beside C. Sensor A, nearly 25 cm away, recorded almost twice the jolt.'][explored];
+      intro.textContent='Pick a sensor. Compare what all three recorded when I tapped beside it.';
+      info.textContent=observations[explored];
       status.textContent='';
-      radar();
     }
+    const summary=complete()&&quiz ? 'I found '+points()+' of 8 taps within 2 cm '+(blind?'using vibrations alone.':'with the ring clues.') : '';
+    el.dispatchEvent(new CustomEvent('game-score',{bubbles:true,detail:summary}));
+    if(!quiz||checked)radar();
     resize();
   }
   function place(x,y){
     if(checked||mode!=='quiz')return;
     guess={x:clamp(Math.round(x),-203,203),y:clamp(Math.round(y),-202,178)};
-    check.disabled=false; info.textContent='Your guess · '+Math.abs(guess.x)+' mm '+(guess.x<0?'west':'east')+', '+Math.abs(guess.y)+' mm '+(guess.y<0?'south':'north')+' of centre.';
+    check.disabled=false;
+    info.textContent='Drag to adjust.';
+    const detail=document.createElement('span');
+    detail.className='t-sr';
+    detail.textContent='Guess in millimetres from centre. '+guess.x+' east, '+guess.y+' north.';
+    info.append(detail);
     drawDesk();
   }
   drag(desk,e=>{
@@ -425,64 +519,76 @@ function initTap(el,rounds,records){
   });
   desk.onkeydown=e=>{
     if(mode!=='quiz')return;
-    if(e.key==='Enter'){e.preventDefault(); if(!guess)place(0,0);else check.click();return}
+    if(e.key==='Enter'){e.preventDefault(); if(e.repeat)return; if(!guess)place(0,0);else check.click();return}
     const moves={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
     const move=moves[e.key],step=e.shiftKey?1:10;
     if(move){e.preventDefault();place((guess?.x||0)+move[0]*step,(guess?.y||0)+move[1]*step)}
   };
+  function reset(playBlind){
+    // Each replay contains all eight measured taps exactly once.
+    for(let i=sequence.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [sequence[i],sequence[j]]=[sequence[j],sequence[i]];
+    }
+    blind=playBlind;count=0;results=[];guess=null;checked=false;
+    round();
+    desk.focus({preventScroll:true});
+  }
+  level.onclick=()=>reset(!blind);
   check.onclick=()=>{
     if(checked){
-      if(++count===8){count=0;results=[]}
+      if(complete()){reset(blind);return}
+      count++;guess=null;checked=false;
       round();desk.focus({preventScroll:true});return;
     }
     if(!guess)return;
     checked=true;
-    const error=p=>Math.hypot(row.truth.x-p.x,row.truth.y-p.y);
-    const user=error(guess), base=error(row.prediction);
-    results.push([user,base]);radar();
-    check.textContent=count===7?'Play again':'Next tap';
-    info.innerHTML=`<span class="mine">● You · ${cm(user)}</span> <span class="est">◆ Matcher · ${cm(base)}</span> <span class="truth">Actual tap</span>`;
-    status.textContent=(count===7?'Final mean miss':'Mean miss')+' · You '+cm(avg(0))+' · Matcher '+cm(avg(1));
-    more.hidden=false;
-    hint.textContent=observations[sequence[count]]+' The three closest matches contributed '+row.neighbors.map(m=>(100*m.weight).toFixed(1)+'%').join(', ')+'. Orange circles mark their locations. Larger circles had more influence.';
+    const row=sample();
+    results.push([distance(guess,row.truth),distance(row.prediction,row.truth)]);
+    round();
   };
-  more.onclick=()=>{matches=!matches;hint.hidden=!matches;more.textContent=matches?'Hide matches':'Show matches';drawDesk()};
-  toggle.onclick=()=>{
-    if(checked){count++;if(count>=8){count=0;results=[]}}
-    mode=mode==='quiz'?'explore':'quiz';round();
+  more.onclick=()=>{
+    matches=!matches;hint.hidden=!matches;more.textContent=matches?'Hide explanation':'How it guessed';
+    more.setAttribute('aria-expanded',String(matches));drawDesk();
   };
-  const audioBtn=$(el,'.listen button');
+  toggle.onclick=()=>{mode=mode==='quiz'?'explore':'quiz';round()};
   audioBtn.onclick=async()=>{
-    const strongest=Object.keys(row.peaks).sort((a,b)=>row.peaks[b]-row.peaks[a])[0];
+    const row=sample(),strongest=Object.keys(row.peaks).sort((a,b)=>row.peaks[b]-row.peaks[a])[0];
     const sig=row.traces[strongest];
     try {if(await listen(sig, sig.length/.3, 2,()=>audioBtn.classList.remove('sound-on')))audioBtn.classList.add('sound-on')}
     catch{audioBtn.textContent='Sound unavailable'}
   };
+  function pause(){cancelAnimationFrame(timer);silence();audioBtn.classList.remove('sound-on')}
   round();
-  return {resize,pause(){cancelAnimationFrame(timer);silence();audioBtn.classList.remove('sound-on')}};
+  return {resize,pause};
 }
-
 
 function initQuake(el,record,model) {
   const phases=['P','S'], refs=record.arrivals.map(r=>r.seconds), axes=['Z','N','E'], colors=[blue,green,ochre];
   const series=axes.map(k=>record.channels['BH'+k]), hz=record.sampleRateHz, duration=(series[0].length-1)/hz;
   const fmtTime=t=>t.toFixed(2)+' s';
-  let mask='ENZ', mode='compare', zoom=-1, active=0, cursor=null, selections=[null,null], pinned=false, span=[0,duration], frame=0, sounding=false;
+  let mask='ENZ', mode='pick', zoom=-1, active=0, cursor=null, selections=[null,null], pinned=false, span=[0,duration], frame=0, sounding=false;
+  let hint=false, run=0, held=false, best=Infinity, edit=false;
+  const cuts=[[0,duration],[2,23],[.75,20],[3,28],[1,26]];
   const res=()=>model.results[mask];
   const xAt=(t,w)=>(t-span[0])/(span[1]-span[0])*w;
   const onScreen=t=>t!==null&&t>=span[0]&&t<=span[1];
   const delta=(n,ref)=>Math.abs(n-ref)<.005?'within 0.01 s':fmtTime(Math.abs(n-ref))+(n<ref?' early':' late');
-  el.innerHTML=`<div class="quake-head"><strong>Ridgecrest, California</strong><button type="button" class="attempt">Pick the arrivals</button></div>
+  el.innerHTML=`<div class="quake-head"><strong>Can you beat my AI?</strong><button type="button" class="attempt">See answer</button></div>
+    <div id="q-guide" aria-live="polite"></div>
+    <div class="q-board" hidden></div>
     <div class="q-tools">
       <div class="sources" role="group" aria-label="Components available to PhaseHunter">${['Vertical','North','East'].map((name,i)=>`<button type="button" data-axis="${axes[i]}" aria-pressed="true">${name}</button>`).join('')}</div>
-      <button type="button" class="sonify">${icon('sound')} Hear 50×</button>
+      <span class="q-where"></span>
+      <button type="button" class="sonify" title="Hear the motion at 50 times its original speed">${icon('sound')} Hear quake at 50×</button>
     </div>
-    <canvas tabindex="0" class="motion" role="slider" aria-label="Time in the seismic recording. Use arrow keys, then Enter to mark an arrival." aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-describedby="q-guide"></canvas>
-    <div class="q-actions"><span class="q-position">M6.4 · July 4, 2019</span><div class="q-views"></div></div>
-    <div class="q-picks" hidden><div></div><button type="button" class="action primary" disabled>Check picks</button></div>
-    <div id="q-guide" aria-live="polite"></div>
-    <div class="q-pair">${phases.map(p=>`<div><div class="q-strip"><strong>${p} wave</strong><span></span></div><canvas role="img" class="spread"></canvas><div class="pick-values"></div></div>`).join('')}</div>
-    `+foot('A 30-second window at station CI.WBS',`<p>The P wave squeezes the rock along its path. Look for the first small wiggle. The S wave shakes the rock sideways and arrives later. Try marking both on the recording. Drag to refine a pick, or move with the arrow keys and press Enter. Shift moves a second at a time.</p>
+    <canvas tabindex="0" class="motion" role="slider" aria-label="Time in the seismic recording. Use arrow keys, then Enter to mark a wave." aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-describedby="q-guide"></canvas>
+    <div class="q-actions"><span class="q-position"></span><button type="button" class="q-clue">Hint</button><div class="q-views"></div></div>
+    <div class="q-picks"><div></div><button type="button" class="action primary" disabled>Check picks</button></div>
+    <div class="q-insight" hidden></div>
+    <div class="q-pair" hidden>${phases.map(p=>`<div><div class="q-strip"><strong>${p} wave</strong><span></span></div><canvas role="img" class="spread"></canvas><div class="pick-values"></div></div>`).join('')}</div>
+    `+foot('A 30-second window at station CI.WBS',`<p>These traces show two waves from the magnitude 6.4 Ridgecrest earthquake on July 4, 2019. Try to match the analyst who marked them. Your score is the average of your two absolute timing errors, rounded to milliseconds. Lower wins. PhaseHunter always plays with all three channels. Replays show different cuts of the same recording, with the clock still starting at the original zero. The hint shades a broad search area. Hold the trace to magnify three seconds.</p>
+    <p>The P wave squeezes the rock along its path. Look for the first small wiggle. The S wave shakes the rock sideways and arrives later. Try marking both on the recording. Drag to refine a pick, or move with the arrow keys and press Enter. Shift moves a second at a time.</p>
     <p>I used the same three traces as in my <a href="${record.provenance.notebook}">PhaseHunter notebook</a>. The display shows original 40 Hz samples. Zooming scales all three by the largest visible amplitude. The analyst marked the arrivals on the same station’s high-rate HHZ and HHN channels. Those picks are a reference, with uncertainty of their own.</p>
     <p>Turn components off to see what the model does with missing data. I ran the <a href="https://huggingface.co/crimeacs/PhaseHunter/tree/main/ckpts">published STEAD checkpoint</a> here seven times, once for each combination. I resampled to 100 Hz, centered each channel, normalized by the overall peak, and zeroed the omitted channels. The page switches between saved results.</p>
     <p>Each blue dot is one of 128 estimates. The blue line marks the peak of their smoothed distribution, the dashed line the analyst. Both plots cover one second. These estimates share model weights. Their spread is not a calibrated probability. Close agreement among the estimates can still leave a large timing error. Sound plays the first active component at 50 times its recorded speed.</p>
@@ -491,14 +597,46 @@ function initQuake(el,record,model) {
   const wave=$(el,'.motion'), guide=$(el,'#q-guide'), pair=$(el,'.q-pair'), plots=all(pair,'.spread'), head=$(el,'.attempt');
   const loc=$(el,'.q-position'), views=$(el,'.q-views'), options=all(el,'[data-axis]'), listenBtn=$(el,'.sonify');
   const picks=$(el,'.q-picks'), pointBox=$(picks,'div'), check=$(picks,'.action');
+  const title=$(el,'.quake-head strong'), board=$(el,'.q-board'), clue=$(el,'.q-clue');
+  const where=$(el,'.q-where'), insight=$(el,'.q-insight'), sources=$(el,'.sources');
+  function lens(c,w,h,t) {
+    // Keep the enlarged signal clear of the finger, including near either edge.
+    const width=Math.min(224,w*.46), height=Math.min(h*.57,134);
+    const x=xAt(t,w)<w/2?w-width-3:3, y=(h-height)/2;
+    const center=Math.round(t*hz), half=Math.round(hz*1.5);
+    const first=Math.max(center-half,Math.round(span[0]*hz)), last=Math.min(center+half,Math.round(span[1]*hz));
+    const max=Math.max(1,...series.map(v=>Math.max(...v.slice(first,last+1).map(Math.abs))));
+    const dx=(width-12)/(2*half), dy=(height-23)/3;
+    c.save();
+    c.fillStyle='#ffffff';c.fillRect(x,y,width,height);
+    c.strokeStyle='#9eb3db';c.lineWidth=1;c.strokeRect(x,y,width,height);
+    c.fillStyle=ink;c.textAlign='center';c.font='12px PlexMono,monospace';
+    c.fillText(t.toFixed(3)+' s',x+width/2,y+14);
+    line(c,x+width/2,y+19,x+width/2,y+height-3,ochre,1);
+    series.forEach((v,i)=>{
+      const base=y+19+dy*(i+.5);
+      line(c,x+5,base,x+width-5,base,'#e3e7ef');
+      c.beginPath();
+      for(let j=first;j<=last;j++) c.lineTo(x+width/2+(j-center)*dx,base-v[j]*dy*.49/max);
+      c.lineWidth=1.25;c.strokeStyle=colors[i];c.stroke();
+    });
+    c.restore();
+  }
   function drawWave(){
     const s=surface(wave);if(!s)return;
     const {c,w,h}=s, top=25, bottom=h-23, dy=(bottom-top)/3, [lo,hi]=span;
     const start=Math.round(lo*hz), stop=Math.round(hi*hz);
     const max=Math.max(1,...series.map(v=>Math.max(...v.slice(start,stop+1).map(Math.abs))));
     c.font='11px PlexMono,monospace';
-    const step=(hi-lo)/(w<500?5:10);
-    for(let j=0;j<=(w<500?5:10);j++){
+    if(hint&&mode==='pick') {
+      const [from,to]=active?[10,16]:[3,9], x=xAt(from,w), end=xAt(to,w);
+      c.fillStyle='#e8f0ff';c.fillRect(x,top,end-x,bottom-top);
+      c.textAlign='center';c.fillStyle=blue;c.font='600 12px Hanken,sans-serif';
+      if(end-x>70&&!onScreen(selections[active]))c.fillText('Look here',x+(end-x)/2,15);
+      c.font='11px PlexMono,monospace';
+    }
+    const divisions=w<400?4:w<580?5:10, step=(hi-lo)/divisions;
+    for(let j=0;j<=divisions;j++){
       const t=lo+step*j,x=xAt(t,w);
       line(c,x,top,x,bottom,'#dbe2ed',.9,[2,4]);
       c.textAlign=j===0?'left':x>w-15?'right':'center';
@@ -518,14 +656,17 @@ function initQuake(el,record,model) {
       if(mode!=='pick'&&onScreen(ref)){
         const x=xAt(ref,w);
         line(c,x,top-4,x,bottom,ink,1.25,[3.5,4]);
-        c.fillStyle=ink;c.font='600 14px Hanken,sans-serif';c.textAlign='center';c.fillText(phases[i],x,14);
+        c.fillStyle=ink;c.font='600 14px Hanken,sans-serif';c.textAlign='center';c.fillText(mode==='result'?['First','Second'][i]:phases[i],x,14);
       }
       if(onScreen(pick)){
         const x=xAt(pick,w);
         line(c,x,top-3,x,bottom,ochre,1.65);
         dot(c,x,top,3.3,ochre,'white',.95);
         c.fillStyle=ochre;c.textAlign='center';c.font='600 14px Hanken,sans-serif';
-        if(mode==='pick')c.fillText(phases[i],clamp(x,7,w-7),14);
+        if(mode==='pick') {
+          const px=clamp(x,10,w-10);
+          dot(c,px,11,10,ochre);c.fillStyle='white';c.fillText(i+1,px,15.6);
+        }
       }
     }
     if(onScreen(cursor)&&(!sounding||!reduced.matches)){
@@ -535,8 +676,17 @@ function initQuake(el,record,model) {
         if(mask.includes(axes[i]))dot(c,x,top+dy*(i+.5)-sig[Math.round(cursor*hz)]*dy*.47/max,3.15,colors[i],'white',1);
       });
     }
-    loc.textContent=onScreen(cursor)?cursor.toFixed(3)+' s · CI.WBS':'M6.4 · July 4, 2019';
-    wave.setAttribute('aria-valuenow',String(cursor??lo));
+    if(mode==='pick'&&onScreen(cursor)&&!sounding&&(held||pinned)&&zoom<0)lens(c,w,h,cursor);
+    loc.textContent=onScreen(cursor)?cursor.toFixed(3)+' s':mode==='pick'?(zoom===-1?'Hold to magnify':'3 s detail'):'CI.WBS';
+    const moment=onScreen(cursor)?cursor:lo;
+    wave.setAttribute('aria-valuenow',String(moment));
+    // Describe measured local motion while stepping through the 40 Hz traces.
+    if(mode==='pick'){
+      const j=Math.round(moment*hz);
+      const level=series.map(v=>Math.max(...v.slice(Math.max(start,j-3),j+1).map(Math.abs)));
+      const intensity=level.map(a=>a<max*.001?'quiet':a<max*.12?'faint':a<max*.62?'moderate':'strong');
+      wave.setAttribute('aria-valuetext',moment.toFixed(3)+' seconds. Top to bottom, '+intensity.join(', '));
+    }else wave.removeAttribute('aria-valuetext');
     wave.setAttribute('aria-valuemin',String(lo));wave.setAttribute('aria-valuemax',String(hi));
   }
   function drawStrip(canvas,i){
@@ -561,53 +711,137 @@ function initQuake(el,record,model) {
     }
   }
   function resize(){drawWave(); if(!pair.hidden)plots.forEach(drawStrip)}
+  const buttons=phases.map((name,i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.onclick=()=>{
+      pause();active=i;edit=true;hint=false;pinned=false;cursor=null;
+      if(zoom!==-1)view(-1);
+      readout();wave.focus({preventScroll:true});
+    };
+    pointBox.append(b);
+    return b;
+  });
+  function stamp(){
+    buttons.forEach((b,i)=>{
+      const time=selections[i]===null?['First','Second'][i]:selections[i].toFixed(3)+' s';
+      b.innerHTML=`<span>${i+1}</span>${time}`;
+      b.classList.toggle('q-set',selections[i]!==null);
+      b.setAttribute('aria-label','Move '+['first','second'][i]+' wave'+(selections[i]===null?'':' at '+time));
+      b.setAttribute('aria-pressed',String(i===active));
+    });
+  }
+  function score(){
+    const errors=times=>times.map((t,i)=>Math.abs(t-refs[i]));
+    const meanMs=e=>Math.round((e[0]+e[1])*500);
+    const human=errors(selections), machine=errors(phases.map(p=>model.results.ENZ[p].peak));
+    const you=meanMs(human), ai=meanMs(machine), prev=best;
+    const diff=fmt(Math.abs(you-ai))+' ms';
+    best=Math.min(best,you);
+    el.dispatchEvent(new CustomEvent('game-score',{bubbles:true,detail:`On a real earthquake, my marks were off by ${fmt(you)} ms on average. PhaseHunter missed by ${fmt(ai)} ms. Can you beat us?`}));
+    title.textContent=you===ai?'A tie to the millisecond':(you<ai?'You win by ':'AI wins by ')+diff;
+    const width=Math.max(you,ai,1);
+    board.innerHTML=[['You',you],['PhaseHunter',ai]].map(([name,n])=>
+      `<div><span>${name}</span><i style="width:${100*n/width}%"></i><strong>${fmt(n)} ms</strong></div>`
+    ).join('');
+    const rescued=human[1]<machine[1];
+    const feedback=rescued?'You beat the AI on the second wave.':'The AI caught the first wave within a millisecond.';
+    const directions=selections.map((v,i)=>{
+      const ms=Math.round(human[i]*10000)/10;
+      return (ms<1000?ms+' ms':fmtTime(human[i]))+(v<refs[i]?' early':' late');
+    });
+    guide.textContent='Average miss from the analyst’s marks in milliseconds. Lower wins.';
+    insight.textContent=`${feedback} Your first mark was ${directions[0]} and your second was ${directions[1]}.`;
+    if(Number.isFinite(prev)) insight.textContent+=you<prev?' A new personal best.':' Your best so far is '+fmt(best)+' ms.';
+    const more=document.createElement('button');
+    more.type='button';more.textContent='Explore the model';
+    more.onclick=()=>{change('compare');head.focus({preventScroll:true})};
+    insight.append(' ',more);
+    head.setAttribute('aria-label',title.textContent+'. You missed by '+fmt(you)+' milliseconds on average. PhaseHunter missed by '+fmt(ai)+' milliseconds. Play again');
+  }
   function readout(){
     const p=res().P.peak,s=res().S.peak;
     if(mode==='pick'){
-      guide.textContent=selections[active]===null&&active===1?'Mark the start of the later, stronger shaking. That’s the S wave.':selections[0]===null?'Mark the first faint motion on the trace. That’s the P wave.':selections[1]===null?'Select S and mark the start of the later, stronger shaking.':selections[0]>=selections[1]?'The P wave should come first. Select a pick to move it.':'Drag to refine either time, then compare with the analyst.';
-      check.disabled=selections.includes(null)||selections[0]>=selections[1];
-      all(pointBox,'button').forEach((b,i)=>{
-        b.textContent=phases[i]+' · '+(selections[i]===null?'—':fmtTime(selections[i]));
-        b.setAttribute('aria-pressed',String(i===active));
-      });
-    } else {
-      const a=mask==='ENZ'?'The model agrees with the analyst on P. All 128 estimates for S land more than half a second late. Try switching off a channel.':'With '+options.filter(b=>mask.includes(b.dataset.axis)).map(b=>b.textContent.toLowerCase()).join(' and ')+' motion, the model puts P '+delta(p,refs[0])+' and S '+delta(s,refs[1])+'.';
-      guide.textContent=mode==='result'?'Your picks are '+fmtTime(selections[1]-selections[0])+' apart. The analyst measured '+fmtTime(refs[1]-refs[0])+'. PhaseHunter got '+fmtTime(s-p)+'.':a;
+      const complete=!selections.includes(null), valid=complete&&selections[0]<selections[1];
+      const hintText=active?'Look for a jump in both lower lines inside the blue band.':'Look for the first tiny ripple in the blue band.';
+      const ask=active?'Tap where the lower two lines start shaking harder.':'Tap where the first faint ripple breaks the flat line.';
+      const invalid=complete&&!valid&&!edit;
+      const ready=valid&&!edit&&!hint;
+      const text=invalid?'The second wave needs to come later. Move mark 2.':hint?hintText:ready?'Drag a mark to adjust it. Closest to the analyst wins.':ask;
+      const step=invalid?2:active+1;
+      guide.innerHTML=`<span>${ready?'Ready':'Wave '+step+' of 2'}</span>${text}`;
+      check.disabled=!valid;
+      clue.setAttribute('aria-pressed',String(hint));
+      clue.textContent=hint?'Hide hint':'Hint';
+      where.textContent=run?'Same quake, new cut':'Ridgecrest · M6.4';
+      stamp();
+      const zoomBtn=$(views,'button');
+      zoomBtn.hidden=selections[active]===null;
+      zoomBtn.textContent=zoom===-1?'Zoom in':'Zoom out';
+    }else if(mode==='compare'){
+      const a=mask==='ENZ'?'PhaseHunter matched the first wave, but all 128 guesses for the second were over half a second late. Switch off a direction to test it again.':'With '+options.filter(b=>mask.includes(b.dataset.axis)).map(b=>b.textContent.toLowerCase()).join(' and ')+' motion, the model puts P '+delta(p,refs[0])+' and S '+delta(s,refs[1])+'.';
+      guide.textContent=a;
       plots.forEach((canvas,i)=>{
         const box=canvas.parentElement, peak=res()[phases[i]].peak;
         $(box,'.q-strip span').textContent=delta(peak,refs[i]);
-        $(box,'.pick-values').innerHTML=`<span>Analyst ${fmtTime(refs[i])}</span> <span>Model ${fmtTime(peak)}</span>`+(mode==='result'?`<span>You ${fmtTime(selections[i])} · ${delta(selections[i],refs[i])}</span>`:'');
+        $(box,'.pick-values').innerHTML=`<span>Analyst ${fmtTime(refs[i])}</span> <span>Model ${fmtTime(peak)}</span>`+
+          (selections[i]!==null?`<span>You ${fmtTime(selections[i])} · ${delta(selections[i],refs[i])}</span>`:'');
         canvas.setAttribute('aria-label',phases[i]+' wave. '+$(box,'.pick-values').textContent);
       });
     }
     resize();
   }
-
   function pause(){if(sounding)cursor=null;sounding=false;silence();cancelAnimationFrame(frame);listenBtn.classList.remove('sound-on')}
-  function view(which) {
+  function view(which){
     zoom=which;
-    const center=mode==='pick'?(selections[active]??cursor??duration/2):refs[which];
-    const left=Math.round(clamp(center-1.5,0,duration-3)*10)/10;
-    span=which===-1?[0,duration]:[left,left+3];
+    const game=mode==='pick', bounds=game?cuts[run]:[0,duration];
+    if(which===-1)span=bounds;
+    else{
+      const center=game?selections[active]:refs[which];
+      const left=Math.round(clamp(center-1.5,bounds[0],bounds[1]-3)*hz)/hz;
+      span=[left,left+3];
+    }
     if(!onScreen(cursor))cursor=null;
-    all(views,'button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===which+1)));
+    all(views,'button').forEach((b,i)=>b.setAttribute('aria-pressed',String(game?zoom!==-1:i===which+1)));
     drawWave();
   }
   function change(next){
-    pause();mode=next;active=0;pinned=false;cursor=null;
-    if(mode!=='result')selections=[null,null];
-    pair.hidden=mode==='pick';picks.hidden=!pair.hidden;
-    head.textContent=mode==='pick'?'Reveal model':mode==='result'?'Try again':'Pick the arrivals';
-    views.innerHTML=(mode==='pick'?['30 s','Zoom 10×']:['30 s','Zoom P','Zoom S']).map(name=>`<button type="button">${name}</button>`).join('');
-    all(views,'button').forEach((b,i)=>b.onclick=()=>{pause();view(i-1)});
+    pause();mode=next;active=0;pinned=held=hint=edit=false;cursor=null;
+    const game=mode==='pick', comparing=mode==='compare';
+    if(game)selections=[null,null];
+    if(mode!=='result')el.dispatchEvent(new CustomEvent('game-score',{bubbles:true}));
+    mask='ENZ';options.forEach(b=>{b.setAttribute('aria-pressed','true');b.disabled=false});
+    pair.hidden=sources.hidden=!comparing;
+    where.hidden=comparing;picks.hidden=clue.hidden=!game;
+    board.hidden=insight.hidden=mode!=='result';
+    head.removeAttribute('aria-label');
+    head.textContent=game?'See answer':'Play again';
+    head.classList.toggle('action',!game);head.classList.toggle('primary',!game);
+    title.textContent=game?'Can you beat my AI?':'How PhaseHunter did';
+    if(mode==='result'){
+      where.textContent='Analyst’s marks · dashed';
+      score();
+    }
+    wave.setAttribute('aria-label',game?'Time in the earthquake recording. Use arrows to move, Shift for whole seconds and Enter to mark.':'Time in the seismic recording');
+    views.innerHTML=(game?['Zoom in']:mode==='result'?['30 s','Zoom 1','Zoom 2']:['30 s','Zoom P','Zoom S']).map(name=>`<button type="button">${name}</button>`).join('');
+    all(views,'button').forEach((b,i)=>b.onclick=()=>{
+      pause();hint=false;pinned=false;cursor=null;
+      view(game?(zoom===-1?active:-1):i-1);
+      if(game)readout();
+    });
     view(-1);readout();
   }
-  head.onclick=()=>change(mode==='pick'?'compare':'pick');
-  pointBox.innerHTML='<button type="button"></button><button type="button"></button>';
-  all(pointBox,'button').forEach((b,i)=>b.onclick=()=>{
-    active=i;cursor=selections[i];if(!onScreen(cursor))view(-1);readout();
-  });
-  check.onclick=()=>{change('result');head.focus({preventScroll:true})};
+  head.onclick=()=>{
+    if(mode==='pick'){selections=[null,null];change('compare')}
+    else{run=(run+1)%cuts.length;change('pick');wave.focus({preventScroll:true})}
+  };
+  clue.onclick=()=>{
+    pause();hint=!hint;pinned=false;cursor=null;
+    if(zoom!==-1)view(-1);
+    readout();
+  };
+  check.onclick=()=>{change('result');head.focus({preventScroll:true});title.scrollIntoView({block:'nearest'})};
+
   options.forEach(b=>b.onclick=()=>{
     const key=b.dataset.axis, set=new Set(mask);
     if(set.has(key))set.delete(key);else set.add(key);
@@ -625,21 +859,25 @@ function initQuake(el,record,model) {
     return seek(span[0]+(e.clientX-r.left)/r.width*(span[1]-span[0]));
   }
   function setPick(){
-    if(mode==='pick'&&cursor!==null){
+    if(mode==='pick'&&cursor!==null&&!sounding){
       selections[active]=cursor;
-      if(selections[1-active]===null){active=1-active;cursor=null;if(zoom!==-1)view(-1)}
+      if(selections[1-active]===null)active=1-active;
+      else if(selections[0]>=selections[1])active=1;
+      edit=false;hint=false;pinned=false;cursor=null;
+      if(zoom!==-1)view(-1);
       readout();
     }
   }
-  let held=false;
+
   drag(wave,e=>{
     pause();cursor=under(e);pinned=true;
-    if(!held&&!selections.includes(null)&&mode==='pick'){
+    if(!held&&!edit&&!selections.includes(null)&&mode==='pick'){
       const closest=Math.abs(cursor-selections[0])<Math.abs(cursor-selections[1])?0:1;
       if(Math.abs(cursor-selections[closest])<(span[1]-span[0])*.045)active=closest;
     }
     held=true;
-    if(mode==='pick'){selections[active]=cursor;readout()}else drawWave();
+    if(mode==='pick'&&selections[active]!==cursor){selections[active]=cursor;stamp()}
+    drawWave();
   },()=>{held=false;setPick()});
   wave.onpointermove=e=>{
     if(e.pointerType!=='mouse'||held||sounding)return;
@@ -651,24 +889,25 @@ function initQuake(el,record,model) {
     const keys={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1}, by=keys[e.key];
     if(!by&&!['Home','End'].includes(e.key))return;
     pause();pinned=true;e.preventDefault();
-    cursor=by?seek((cursor??span[0])+by*(e.shiftKey?1:1/hz)):span[e.key==='Home'?0:1];
+    cursor=by?seek((cursor??(mode==='pick'?selections[active]:null)??span[0])+by*(e.shiftKey?1:1/hz)):span[e.key==='Home'?0:1];
     drawWave();
   };
   listenBtn.onclick=async()=>{
     pause();sounding=true;listenBtn.classList.add('sound-on');
-    const values=series[axes.findIndex(a=>mask.includes(a))];
+    const [lo,hi]=mode==='pick'?cuts[run]:[0,duration];
+    const values=series[axes.findIndex(a=>mask.includes(a))].slice(Math.round(lo*hz),Math.round(hi*hz)+1);
     try {
-      await listen(values,hz,50,()=>{pause();cursor=null;drawWave()});
+      if(!await listen(values,hz,50,()=>{pause();cursor=null;drawWave()}))return;
       if(!sounding)return;
       const start=performance.now();
       function move(now){
         if(!sounding)return;
-        cursor=Math.min(duration,(now-start)*.05);drawWave();frame=requestAnimationFrame(move);
+        cursor=Math.min(hi,lo+(now-start)*.05);drawWave();frame=requestAnimationFrame(move);
       }
       if(!reduced.matches&&zoom===-1)frame=requestAnimationFrame(move);
     } catch{pause();listenBtn.textContent='Sound unavailable'}
   };
-  change('compare');
+  change('pick');
   return {pause,resize};
 }
 
@@ -680,8 +919,53 @@ const expand=$(root,'.enlarge');
 expand.hidden=false;
 button(expand,'Expand','expand',true);
 let current;
+root.classList.add('play-ready');
 function refresh(){instances.get(current)?.resize()}
 const redraw=new ResizeObserver(refresh);redraw.observe(root);
+// Keep the invitation next to the result, without a modal or an account.
+const games = {
+  flock:      ['Starlings', 'tabletop'],
+  tabletop:   ['Hidden tap', 'ridgecrest'],
+  ridgecrest: ['Quake', 'echo'],
+  echo:       ['Echo', 'flock']
+};
+root.addEventListener('game-score',e=>{
+  const section=e.target.closest('.experiment');
+  if (!section || !controls.length || !games[section.id]) return;
+  const old=$(section,'.game-ending');
+  old?.remove();
+  if (!e.detail) return;
+  const [name,to]=games[section.id];
+  const ending=document.createElement('div');
+  ending.className='game-ending';
+  ending.innerHTML=`<button type="button">Copy challenge</button><a href="#${to}" data-swap>Play ${games[to][0]} ${icon('arrow')}</a>`;
+  const copy=$(ending,'button');
+  const message=e.detail+'\nTry '+name+' here '+new URL('/#'+section.id,location.origin).href;
+  copy.onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(message);
+      copy.textContent='Challenge copied';
+      setTimeout(()=>copy.textContent='Copy challenge',2400);
+    } catch {
+      const field=$(ending,'textarea')||document.createElement('textarea');
+      field.readOnly=true;
+      field.setAttribute('aria-label','Copy this challenge');
+      field.value=message;
+      ending.append(field);
+      field.select();
+    }
+  };
+  const anchor=$(section,'.fly-after,.lab-foot');
+  section.insertBefore(ending,anchor);
+});
+
+
+function initInline(el) {
+  return {
+    pause() { $(el,'.b2')?.dispatchEvent(new Event('labpause')) },
+    resize() {}
+  };
+}
 function select(id) {
   const panel=panels.find(p=>p.id===id)||panels[0];
   if(current===panel)return;
@@ -691,19 +975,40 @@ function select(id) {
   controls.forEach(a=>a.hash==='#'+panel.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   current=panel;
   if(!instances.has(panel)){
-    const init={swarm:initSwarm,tabletop:initTap,ridgecrest:initQuake}[panel.id];
-    instances.set(panel,init(panel,...payload[panel.id]));
+    const init={swarm:initSwarm,tabletop:initTap,ridgecrest:initQuake,flock:initInline,echo:initInline}[panel.id];
+    instances.set(panel,init(panel,...(payload[panel.id]||[])));
+    if(panel.id==='swarm'&&controls.length){
+      const back = document.createElement('a');
+      back.href='#flock';
+      back.dataset.swap='';
+      back.className='return-flock';
+      back.textContent='← Back to the puzzle';
+      panel.prepend(back);
+    }
   }
   refresh();
 }
-for (const tab of controls)tab.onclick=e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+root.addEventListener('click',e=>{
+  const tab=e.target.closest('.lab-top nav a,[data-swap]');
+  if(!tab||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   e.preventDefault();
-  select(tab.hash.slice(1));history.replaceState(null,'',tab.hash);
-};
+  select(tab.hash.slice(1));
+  history.replaceState(null,'',tab.hash);
+  const swap=tab.hasAttribute('data-swap');
+  if(swap){
+    current.tabIndex=-1;
+    current.focus({preventScroll:true});
+  }
+  if(!reader.open){
+    const rect=root.getBoundingClientRect();
+    if(swap||rect.top<0||rect.bottom>innerHeight)
+      mount.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+  }
+});
 let previousY=0;
 function leave(){
   if(root.parentElement!==reader)return;
+  instances.get(current)?.pause();
   mount.append(root);mount.style.height='';
   button(expand,'Expand','expand',true);expand.focus({preventScroll:true});window.scrollTo(0,previousY);
   refresh();

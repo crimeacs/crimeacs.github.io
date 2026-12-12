@@ -56,6 +56,8 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
         if marker in main:
             css, js = [versioned(f"/assets/lab/{part}.{ext}") for ext in ("css", "js")]
             extra += f'<link rel="stylesheet" href="{css}">\n<script src="{js}" defer></script>'
+    if 'id="flock"' in main:
+        extra += f'<script src="{versioned("/assets/lab/flight.js")}" defer></script>'
     if "data-queue" in main or "data-validator" in main:
         extra += f'<link rel="stylesheet" href="{versioned("/assets/lab/extras.css")}">'
     document = f"""<!doctype html>
@@ -399,6 +401,8 @@ def discovery_files():
 
 ## Experiments and data
 
+- [Starlings puzzle]({URL}/#flock), [hidden tap]({URL}/#tabletop), [earthquake picks]({URL}/#ridgecrest) and [melody memory]({URL}/#echo)
+
 - [Starling benchmark]({URL}/writing/starling-benchmarks/#race) and [model call counts and checkpoints]({URL}/assets/lab/starling.json)
 - [Locating taps]({URL}/writing/localizing-a-tap/#tabletop) and [held-out examples]({URL}/assets/lab/rounds.json)
 - [PhaseHunter]({URL}/writing/phasehunter/#ridgecrest), [Ridgecrest recording]({URL}/assets/ridgecrest-ci-wbs.json) and [model estimates]({URL}/assets/lab/phasehunter-estimates.json)
@@ -424,6 +428,29 @@ These articles explain published work. Each includes the bibliographic record, o
 """)
 
 
+def game_shell():
+    return """<section id="flock" class="experiment" aria-label="Guide the starlings home">
+    <div class="fly-head"><strong>Guide the starlings home</strong><span class="fly-level"></span></div>
+    <p class="fly-intro" id="fly-help">Tap a circle to switch paths. Match the birds to their numbered houses.</p>
+    <div class="sky" role="group" aria-label="Flight paths" aria-describedby="fly-help flights">
+    <svg aria-hidden="true" focusable="false"></svg>
+    </div>
+    <div class="fly-tools">
+      <span role="status" aria-atomic="true"><span class="fly-result"></span><span class="fly-description" id="flights"></span></span>
+      <button type="button" class="fly-undo">Undo</button><button type="button" class="fly-hint">Hint</button>
+      <button type="button" class="fly-next action primary" hidden></button>
+    </div>
+    <div class="fly-after"><span>I borrowed these birds from my AI project, <a href="/writing/swarm-riding-for-dummies/">Starling</a>.</span>
+      <a href="#swarm" data-swap>Watch the AI race <span aria-hidden="true">→</span></a></div>
+    </section>"""
+
+
+def echo_game():
+    article = (SOURCE / "stories" / "beat2bit.html").read_text()
+    instrument = re.search(r'<figure id="play".*?</figure>', article, re.S).group()
+    return f"""<section id="echo" class="experiment" aria-label="Echo a melody">{instrument}
+    <div class="fly-after"><a href="/writing/beat2bit/">How I turned my MacBook into a drum <span aria-hidden="true">→</span></a></div></section>"""
+
 def signals(only=None):
     """Provide meaningful source links and inline data so no external service is needed."""
     specs = {
@@ -444,9 +471,13 @@ def signals(only=None):
         payload[key] = [load(f"assets/{path}.json") for path in assets]
         displays.append(f'<section id="{key}" aria-label="{name}" class="experiment"><p>{fallback[key]} <a href="{href}">{label}</a></p></section>')
     names = ''.join(tabs) if not only else f'<strong>{specs[only][0]}</strong>'
+    if not only:
+        names = '<span class="games-title">Games</span>' + "".join(f'<a href="#{key}" aria-controls="{key}">{label}</a>' for key, label in
+                        [('flock','Starlings'),('tabletop','<span class="hide-small">Hidden&nbsp;</span>tap'),('ridgecrest','Quake'),('echo','Echo')])
+        displays = ['<noscript><p>Turn on JavaScript to play the four games, or read about <a href="/writing/beat2bit/">the six-note laptop</a> and the experiments below.</p></noscript>', game_shell(), *displays, echo_game()]
     data = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace("<","\\u003c")
-    return f"""<div class="lab-slot"><section class="lab" aria-label="Interactive experiments">
-    <div class="lab-top"><nav aria-label="Experiments">{names}</nav><button type="button" class="enlarge" hidden aria-label="Expand experiment"></button></div>
+    return f"""<div class="lab-slot"><section class="lab" aria-label="Games and experiments">
+    <div class="lab-top"><nav aria-label="Games and experiments">{names}</nav><button type="button" class="enlarge" hidden aria-label="Expand experiment"></button></div>
     {''.join(displays)}
     <script type="application/json" class="lab-data">{data}</script>
     </section></div>"""
