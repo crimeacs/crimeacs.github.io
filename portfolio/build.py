@@ -51,6 +51,8 @@ def page(title, route, desc, main, *, active="", image=PORTRAIT, script="", kind
     name = "" if route == "/" else f'<span>{NAME}</span>'
     brand = f'<a href="/" aria-label="{NAME}, home" class="wordmark"><img src="{versioned("/assets/icon.svg")}" width="44" height="28" alt="">{name}</a>'
     extra = ""
+    if route in ("/about/", "/cv/"):
+        extra = f'<link rel="stylesheet" href="{versioned("/assets/experience.css")}">'
     if route == "/research/":
         extra = f'<link rel="stylesheet" href="{versioned("/assets/research.css")}">'
     if route == "/work/":
@@ -172,10 +174,11 @@ def role_rows(items):
         detail = item["title"]
         evidence = " · ".join(link(label, href) for label, href in item.get("references", []))
         rows.append(f"""<li>
+<img class="role-thumb" src="{versioned(item["thumbnail"])}" width="136" height="136" alt="" loading="lazy" decoding="async">
 <span class="meta">{escape(str(item["period"]))}</span>
-<div><h3>{title}</h3><strong>{escape(detail)}</strong><p>{escape(item["summary"])}{(" " + evidence) if evidence else ""}</p>
+<div class="role-copy"><h3>{title}</h3><strong>{escape(detail)}</strong><p>{escape(item["summary"])}{(" " + evidence) if evidence else ""}</p>
 {links(trail) if trail else ''}</div></li>""")
-    return '<ul class="ledger">' + "\n".join(rows) + "</ul>"
+    return '<ul class="ledger roles">' + "\n".join(rows) + "</ul>"
 
 def reading_assets():
     return f'<link rel="stylesheet" href="{versioned("/assets/reading.css")}">\n<script src="{versioned("/assets/reading.js")}" defer></script>'
@@ -737,8 +740,8 @@ def main():
     cv_links = '<div class="no-print">' + links([("Download PDF", versioned("/assets/artemii-novoselov-cv.pdf")), ("Research and publications", "/research/")]) + '</div>'
     cv_links += '<div class="cv-print-links"><a href="' + URL + '">' + URL + '</a> · <a href="' + LINKEDIN + '">LinkedIn</a> · <a href="' + GITHUB + '">GitHub</a></div>'
     cv = '<div class="wrap cv">' + intro(NAME, "Foundation model pre-training and post-training · AI agents and swarm riding · Signal processing", cv_links)
-    cv += section("Experience", role_rows(profile["experience"]))
-    cv += section("Education", role_rows(profile["education"]))
+    cv += section("Experience", role_rows(profile["experience"]), anchor="experience")
+    cv += section("Education", role_rows(profile["education"]), anchor="education")
     cv += '</div>'
     page("CV", "/cv/", "Artemii Novoselov’s experience in foundation models, machine learning and scientific research, with a downloadable CV and links to publications.", cv, active="/about/")
 

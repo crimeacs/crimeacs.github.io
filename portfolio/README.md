@@ -8,7 +8,7 @@ The homepage and archive are live at [crimeacs.github.io](https://crimeacs.githu
 - `editions/` contains seven complete standalone articles. The site copies each edition intact so it can keep its own typography, diagrams, players, and controls. Its resources live under `assets/editions/`. The historical Sweat articles use their longer published revisions. The views chart uses the article’s data at publication.
 - `episodes/` contains the original Fraud Files notes, transcripts, and references. These share the film slugs.
 - `assets/journal/` contains project illustrations, release films, and media from the author’s public channel. The small interactive examples in `assets/stories.js` run entirely in the browser.
-- `profile.json` contains the profile, education, talks, and recognitions.
+- `profile.json` contains the profile, education, talks, and recognitions. Give every experience and degree a `thumbnail` path to its square illustration. About and the CV reuse the Projects and Research covers where they match. These illustrations are hidden in print.
 - `papers.json` contains the original publication metadata and the plain-English one-pagers.
 - `assets/` contains the stylesheet, page scripts, fonts, and media. The typefaces use the included SIL Open Font Licenses.
 

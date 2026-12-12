@@ -5,14 +5,16 @@
       "organization": "Sweat AI",
       "period": "2026",
       "summary": "Co-founded Sweat AI and led engineering. Built agents that check business records, flag inconsistencies and link findings to source documents for human reviewers.",
-      "url": "https://getsweat.ai/"
+      "url": "https://getsweat.ai/",
+      "thumbnail": "/assets/experience/business-review.webp"
     },
     {
       "title": "Senior Machine Learning Engineer",
       "organization": "Fi",
       "period": "2026",
       "summary": "Trained models to recognize how dogs move and behave using video and signals from collar-mounted inertial measurement units (IMUs).",
-      "url": "https://tryfi.com/"
+      "url": "https://tryfi.com/",
+      "thumbnail": "/assets/projects/dog-steps.webp"
     },
     {
       "title": "Senior Machine Learning Engineer",
@@ -28,34 +30,39 @@
           "Compliance agents",
           "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/"
         ]
-      ]
+      ],
+      "thumbnail": "/assets/projects/risk-reviews.webp"
     },
     {
       "title": "Founding Applied ML Engineer",
       "organization": "Nooks",
       "period": "2024",
       "summary": "Adapted a seismic detector to tell a live answer from voicemail or a phone menu in real time. Built the audio training and inference pipeline.",
-      "url": "https://www.nooks.ai/blog-posts/low-latency-human-detection-at-scale"
+      "url": "https://www.nooks.ai/blog-posts/low-latency-human-detection-at-scale",
+      "thumbnail": "/assets/experience/voice-detection.webp"
     },
     {
       "title": "Postdoctoral AI Researcher",
       "organization": "Stanford University",
       "period": "2022–2024",
       "summary": "Built and open-sourced PhaseHunter to estimate seismic wave arrival times and quantify uncertainty in each prediction.",
-      "url": "https://earthquake.usgs.gov/contactus/menlo/seminars/1451"
+      "url": "https://earthquake.usgs.gov/contactus/menlo/seminars/1451",
+      "thumbnail": "/assets/projects/phasehunter.webp"
     },
     {
       "title": "Lecturer",
       "organization": "Lomonosov Moscow State University",
       "period": "2021–2022",
       "summary": "Developed and taught a course on using neural networks for scientific research.",
-      "url": "https://t.me/nn_for_science"
+      "url": "https://t.me/nn_for_science",
+      "thumbnail": "/assets/experience/teaching.webp"
     },
     {
       "title": "Geoscientist",
       "organization": "Lukoil Overseas North Shelf",
       "period": "2017–2019",
-      "summary": "Worked in Oslo on quantitative seismic interpretation and geophysical analysis for offshore exploration."
+      "summary": "Worked in Oslo on quantitative seismic interpretation and geophysical analysis for offshore exploration.",
+      "thumbnail": "/assets/research/barents-sea-uplift-erosion.webp"
     }
   ],
   "education": [
@@ -64,21 +71,24 @@
       "organization": "University of Vienna",
       "period": "2019–2022",
       "summary": "Studied how thunder shakes the ground and how pre-training and transfer learning help models work across seismic networks.",
-      "url": "https://visess.univie.ac.at/doctoral-programme/public-presentation-at-the-faculty"
+      "url": "https://visess.univie.ac.at/doctoral-programme/public-presentation-at-the-faculty",
+      "thumbnail": "/assets/research/thunderseis-doctoral-thesis.webp"
     },
     {
       "title": "MSc, Petroleum Geoscience",
       "organization": "Norwegian University of Science and Technology",
       "period": "2015–2017",
       "summary": "Specialized in geophysics.",
-      "url": "https://www.ntnu.edu/"
+      "url": "https://www.ntnu.edu/",
+      "thumbnail": "/assets/research/fedynsky-high-seismic-echoes.webp"
     },
     {
       "title": "BSc, Geology",
       "organization": "Lomonosov Moscow State University",
       "period": "2011–2015",
       "summary": "Studied geology, including sedimentary systems and geochemistry.",
-      "url": "https://www.msu.ru/en/"
+      "url": "https://www.msu.ru/en/",
+      "thumbnail": "/assets/research/barrandian-devonian-source-rocks.webp"
     }
   ],
   "otherTalks": [
