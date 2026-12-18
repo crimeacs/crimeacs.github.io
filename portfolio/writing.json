@@ -1,11 +1,62 @@
 {
   "featured": [
+    "ai-agent-swarms-3-tier-rule",
     "swarm-riding-for-dummies",
     "a-room-in-four-dimensions",
-    "twelve-ai-clay-films",
-    "memory-engineering"
+    "twelve-ai-clay-films"
   ],
   "articles": [
+    {
+      "slug": "ai-agent-swarms-3-tier-rule",
+      "title": "How to Use AI Teams Without Wasting Money: Mix Cheap & Smart AIs on Small Jobs, Use One Smart AI on Big Builds, Save Full Teams for Hard Puzzles",
+      "date": "2026-12-18",
+      "topic": "Research",
+      "summary": "Across 163 live tests, pairing one smart AI with cheap AIs cuts cost 31%–58% on small jobs, one smart AI wins multi-part builds (16/16 vs. 3/16), and a top-AI team runs a famous speed puzzle 151× faster (979 steps) where 96 cheap AIs scored 0/96.",
+      "credit": "Artemii Novoselov · Starling experiments",
+      "links": [
+        [
+          "3-Tier Playbook",
+          "#three-tiers"
+        ],
+        [
+          "Cost Calculator",
+          "#setup-calculator"
+        ],
+        [
+          "Starling on GitHub",
+          "https://github.com/crimeacs/starling"
+        ],
+        [
+          "SmolSwarm-9B on Hugging Face",
+          "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+        ]
+      ],
+      "sources": [
+        [
+          "Starling open-source multi-agent harness",
+          "https://github.com/crimeacs/starling"
+        ],
+        [
+          "Hugging Face SmolSwarm-9B model card",
+          "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+        ],
+        [
+          "Paradigm Anthropic Performance Challenge",
+          "https://www.paradigm.xyz/puzzles/anthropic-challenge"
+        ],
+        [
+          "Earlier Starling benchmarks & 15-minute replay",
+          "/writing/starling-benchmarks/"
+        ],
+        [
+          "Coding agent swarms reading guide",
+          "/guides/coding-agent-swarms/"
+        ]
+      ],
+      "keywords": "AI agent swarms multi-agent systems SmolSwarm-9B Starling AI cost calculator hybrid AI routing Claude Gemini Paradigm Anthropic performance challenge when to use AI swarms LLM orchestration",
+      "social": "/assets/journal/ai-agent-swarms-3-tier-rule/hero-smolswarm-vs-starling.jpg",
+      "words": 1180
+    },
     {
       "slug": "two-losing-plans",
       "title": "The four tests Codex was right to fail",

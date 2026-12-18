@@ -80,6 +80,11 @@
     "summary": "In one 15-minute programming race, a lead agent with two helpers beat the Starling swarm by seven processor cycles and used 42% fewer tokens. The three solo runs varied by 25 cycles. I’d pay more attention to the cost.",
     "entries": [
       {
+        "href": "/writing/ai-agent-swarms-3-tier-rule/",
+        "title": "The 3-Tier Rule for AI teams (163 live tests)",
+        "text": "Mix cheap and smart AIs on small jobs to cut cost 31%–58%, use one smart AI alone on multi-part builds (16/16 vs. 3/16), and save full top-AI teams for hard puzzles where they ran 151× faster (979 steps) while 96 cheap AIs scored 0/96."
+      },
+      {
         "href": "/writing/starling-benchmarks/#race",
         "title": "Replay the Starling benchmark",
         "text": "Watch the shared file between minutes three and six. It jumps from the starter to 1,198 cycles. By the end, both teams had beaten the best solo result by more than 170 cycles. We ran each team setup once, so I wouldn’t rank two team designs on a seven-cycle difference."
@@ -105,6 +110,7 @@
     "image": "/assets/starling-board.webp",
     "description": "Compare a solo agent, two subagents and the Starling swarm on the same programming task. Replay all 79 calls and inspect the cycle and token counts.",
     "links": [
+      "The 3-Tier Rule (163 live tests)",
       "The 15-minute replay",
       "Swarm Riding for Dummies",
       "The worker counter",

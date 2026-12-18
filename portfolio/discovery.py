@@ -31,6 +31,7 @@ SECTION_TITLES = {
     "/cv/": "Artemii Novoselov · Machine learning CV",
     "/about/": "About Artemii Novoselov · Machine learning and geophysics",
     "/writing/beat2bit/": "Beat2Bit · Playing a MacBook with its motion sensors",
+    "/writing/ai-agent-swarms-3-tier-rule/": "How to Use AI Teams Without Wasting Money (163 Live Tests)",
     "/writing/starling-benchmarks/": "Starling benchmark · Solo coding agents vs. swarms",
     "/writing/starling-flock-sizing/": "How many coding agents does a job need? Starling’s worker count",
     "/writing/stripe-compliance-agents/": "How Stripe uses AI agents in compliance reviews",

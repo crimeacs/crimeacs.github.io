@@ -1,0 +1,546 @@
+<style>
+.sw3-lead{font-size:1.06rem;line-height:1.62;margin:0 0 1.4rem}
+.sw3-figure{margin:1.6rem 0 2.2rem;border:1px solid #d9dfe7;background:#f7f4ed;overflow:hidden}
+.sw3-figure img{display:block;width:100%;height:auto}
+.sw3-figure figcaption{padding:.85rem 1.1rem;font-size:.88rem;line-height:1.48;color:#4a5360;border-top:1px solid #d9dfe7}
+.sw3-tier-visual{margin:1.8rem 0 2.6rem;border-top:1.5px solid #171b23;border-bottom:1.5px solid #171b23}
+.sw3-tier-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.65rem 0;border-bottom:1px solid #e1e5eb;font:500 .76rem/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#535c6a}
+.sw3-tier-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sw3-tier-unit{padding:1.25rem 1.15rem 1.2rem;border-right:1px solid #e1e5eb;display:flex;flex-direction:column}
+.sw3-tier-unit:first-child{padding-left:0}
+.sw3-tier-unit:last-child{border-right:0;padding-right:0}
+.sw3-svg{background:#f7f4ed;border:1px solid #e1e5eb;padding:.45rem .5rem;margin-bottom:.85rem}
+.sw3-kicker{font:500 .74rem/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#535c6a;margin-bottom:.3rem}
+.sw3-winner{font:700 1.26rem/1.15 inherit;letter-spacing:-.025em;color:#14213d;margin-bottom:.35rem}
+.sw3-winner.em{color:#176b4c}
+.sw3-rule{margin:0 0 .9rem;font-size:.88rem;line-height:1.44;color:#4a5360}
+.sw3-bars{display:flex;flex-direction:column;gap:.45rem;margin-top:auto;padding:.65rem 0;border-top:1px solid #e1e5eb;border-bottom:1px solid #e1e5eb}
+.sw3-brow{display:grid;grid-template-columns:4.8rem minmax(0,1fr) 3.2rem;gap:.45rem;align-items:center}
+.sw3-bname{font-size:.77rem;color:#535c6a;white-space:nowrap}
+.sw3-bname strong{color:#171b23}
+.sw3-btrack{height:.52rem;background:#efeae0;width:100%;overflow:hidden}
+.sw3-bfill{height:100%}
+.sw3-bfill.em{background:#176b4c}.sw3-bfill.nv{background:#14213d}.sw3-bfill.cr{background:#c83e2b}.sw3-bfill.mu{background:#8c95a3}
+.sw3-bval{font:600 .76rem/1 "IBM Plex Mono",ui-monospace,monospace;text-align:right;color:#171b23;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw3-bval.em{color:#176b4c}.sw3-bval.cr{color:#c83e2b}
+.sw3-ex{margin-top:.6rem;font-size:.78rem;color:#535c6a}
+.sw3-chart{margin:1.5rem 0 2rem;padding:1.1rem 0 1.2rem;border-top:1.5px solid #171b23;border-bottom:1px solid #bbc3ce}
+.sw3-chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1rem;margin-bottom:.95rem}
+.sw3-ctitle{font:700 1rem/1.2 inherit;color:#171b23}
+.sw3-cnote{font-size:.84rem;color:#535c6a}
+.sw3-crows{display:flex;flex-direction:column;gap:.65rem}
+.sw3-crow{display:grid;grid-template-columns:13rem minmax(0,1fr) 10.5rem;gap:.65rem .9rem;align-items:center}
+.sw3-clabel{font-size:.88rem;color:#171b23;line-height:1.25}
+.sw3-ctrack{height:1.7rem;background:#f7f4ed;width:100%}
+.sw3-cfill{height:100%;display:flex;align-items:center;padding-inline:.55rem;font:600 .78rem/1 "IBM Plex Mono",ui-monospace,monospace;color:#fff;white-space:nowrap}
+.sw3-cfill.em{background:#176b4c}.sw3-cfill.nv{background:#14213d}.sw3-cfill.mu{background:#6b7482}.sw3-cfill.cr{background:#c83e2b}
+.sw3-cmeta{font:500 .78rem/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#535c6a;text-align:right;font-variant-numeric:tabular-nums}
+.sw3-callout{background:#f7f4ed;border-left:3px solid #14213d;padding:1rem 1.2rem;margin:1.5rem 0;font-size:.96rem;line-height:1.55}
+.sw3-callout.em{border-left-color:#176b4c;background:#e6f4ee}
+.sw3-callout.cr{border-left-color:#c83e2b;background:#fbeae7}
+.sw3-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr);gap:1.8rem;align-items:start;margin:1.8rem 0 2.4rem}
+.sw3-calc{margin:2rem 0 2.8rem;border:1px solid #bbc3ce;background:#fff}
+.sw3-calc-intro{padding:1.3rem 1.5rem 1.1rem;border-bottom:1px solid #e1e5eb}
+.sw3-calc-intro h3{margin:0 0 .3rem;font-size:1.25rem;line-height:1.2}
+.sw3-calc-intro p{margin:0;font-size:.9rem;color:#535c6a}
+.sw3-calc-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.sw3-calc-in{padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:1.5rem;border-right:1px solid #e1e5eb}
+.sw3-step-lbl{display:flex;align-items:center;gap:.5rem;font:600 .85rem/1.2 inherit;color:#171b23;margin-bottom:.7rem}
+.sw3-dot{width:1.25rem;height:1.25rem;border-radius:50%;border:1px solid #bbc3ce;display:inline-grid;place-items:center;font:600 .72rem/1 "IBM Plex Mono",ui-monospace,monospace;color:#535c6a}
+.sw3-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.sw3-chip{appearance:none;border:1px solid #bbc3ce;background:#fff;color:#535c6a;padding:.48rem .75rem;border-radius:3px;font:500 .82rem/1.2 inherit;cursor:pointer}
+.sw3-chip.active{border-color:#171b23;color:#171b23;background:#f7f4ed;font-weight:700;box-shadow:inset 0 0 0 1px #171b23}
+.sw3-swrap{position:relative;height:2.45rem}
+.sw3-sbg{position:relative;width:100%;height:100%;background:#f7f4ed;border:1px solid #e1e5eb;border-radius:3px;overflow:hidden;display:flex;align-items:center}
+.sw3-sfill{height:100%;background:#176b4c;transition:width .08s ease-out}
+.sw3-sval{position:absolute;left:.8rem;font:600 .82rem/1 "IBM Plex Mono",ui-monospace,monospace;color:#171b23;background:rgba(255,255,255,.9);padding:.2rem .45rem;border-radius:2px;pointer-events:none}
+.sw3-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.sw3-scale{display:flex;justify-content:space-between;margin-top:.3rem;font:500 .74rem/1 "IBM Plex Mono",ui-monospace,monospace;color:#535c6a}
+.sw3-calc-out{background:#f7f4ed;padding:1.4rem 1.5rem;display:flex;flex-direction:column}
+.sw3-okick{font-size:.78rem;color:#535c6a;margin-bottom:.3rem}
+.sw3-ohead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem .8rem;padding-bottom:.9rem;border-bottom:1px solid #bbc3ce}
+.sw3-oname{font:700 1.45rem/1.12 inherit;letter-spacing:-.025em;color:#171b23}
+.sw3-ostat{font:600 .88rem/1 "IBM Plex Mono",ui-monospace,monospace;color:#176b4c}
+.sw3-ostat.nv{color:#14213d}
+.sw3-orows{display:flex;flex-direction:column;margin:.2rem 0 .8rem}
+.sw3-orow{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;padding:.6rem 0;border-bottom:1px solid #e1e5eb;font-size:.84rem;color:#535c6a}
+.sw3-orow strong{color:#171b23;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.sw3-owarn{margin:auto 0 0;font-size:.83rem;line-height:1.46;color:#4a5360}
+.sw3-owarn strong{color:#c83e2b}
+.sw3-details{margin:2rem 0;border-top:1.5px solid #171b23;border-bottom:1px solid #bbc3ce}
+.sw3-details summary{padding:.95rem 0;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.sw3-details summary::-webkit-details-marker{display:none}
+.sw3-faq{margin:1.2rem 0 2rem;border-top:1px solid #bbc3ce}
+.sw3-faq details{border-bottom:1px solid #e1e5eb;padding:.9rem 0}
+.sw3-faq summary{font-weight:650;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.sw3-faq summary::-webkit-details-marker{display:none}
+.sw3-faq p{margin:.65rem 0 0;font-size:.94rem;line-height:1.55;color:#4a5360}
+@media (max-width:740px){
+  .sw3-tier-cards,.sw3-split,.sw3-calc-grid{grid-template-columns:1fr}
+  .sw3-tier-unit{padding:1.1rem 0;border-right:0;border-bottom:1px solid #e1e5eb}
+  .sw3-tier-unit:last-child{border-bottom:0}
+  .sw3-crow{grid-template-columns:1fr;gap:.25rem}
+  .sw3-cmeta{text-align:left}
+  .sw3-calc-in{border-right:0;border-bottom:1px solid #e1e5eb}
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When does a team of AI agents actually beat one smart AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Across 163 live tests, teams follow a 3-tier rule: on small, self-contained jobs, mixing one smart AI with cheap AIs cuts cost 31% to 58% at 100% accuracy; on multi-part software builds, one smart AI alone beats cheap teams (16/16 vs 3/16); and on hard open-ended optimization puzzles where a single AI stalls, a team of top AIs broke through to 979 verified steps (151x faster), beating single-AI records."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can 100 cheap AI models collaborating together solve a hard optimization puzzle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. When we wired 96 cheap SmolSwarm-9B models onto a live shared message board for 18 cents total on Paradigm's public speed puzzle, zero of 96 improved even a single step and zero posted a note to the board."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run cheap AI teams on my laptop instead of renting a cloud GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For one or two small AIs, modern laptops handle it fine. Once you run 4 to 16 concurrent agents with long notes, laptop memory bandwidth slows down fast, whereas a single rented cloud GPU batches 8 agents in almost the same wall time as 4 for pennies per task."
+      }
+    }
+  ]
+}
+</script>
+
+<p class="sw3-lead">
+  <strong>The short answer:</strong> Running a team of AIs together on one shared message board is neither a magic shortcut nor a giant waste of money—it depends on the size of the job. Across <strong>163 live tests</strong>, pairing one top AI with cheap, fast AIs cut usage by <strong>31% to 58%</strong> on small jobs with perfect accuracy; on bigger multi-part apps, cheap teams fell apart (<strong>3/16</strong>) while one top AI nailed <strong>16/16</strong> alone; and on a famous speed puzzle, a team of top AIs beat single-AI records by running <strong>151× faster</strong>—where 96 cheap AIs working together made zero progress.
+</p>
+<p>
+  <em>Disclosure:</em> I build <a href="https://github.com/crimeacs/starling">Starling</a>, an open-source tool for running AI teams, so I tested every honest objection head-on—measuring real accuracy, speed, and total dollars. (All technical model names, GPU specs, and flags sit in the expandable note at the bottom.)
+</p>
+
+<figure class="sw3-figure">
+  <img src="/assets/journal/ai-agent-swarms-3-tier-rule/hero-smolswarm-vs-starling.jpg" alt="Editorial illustration comparing four small identical birds sharing notes around a bulletin board on the left with three specialized birds passing work through an arch to a crimson owl judge on the right." width="1280" height="720">
+  <figcaption>
+    <strong>Two ways to organize an AI team.</strong> Left: let small, cheap AIs chat as equals on a bulletin board. Right: give each AI a clear job—some build, and a separate judge checks the work. The dotted bridge combines both.
+  </figcaption>
+</figure>
+
+<h2 id="three-tiers">The 3-Tier Rule, at a Glance</h2>
+<p>
+  Normally, you open one AI chat, ask a question, and wait. An <strong>AI team</strong> (often called a <em>swarm</em>) lets several AIs work at the same time on the same goal, leaving notes for each other on a shared board. Everyone asks the same sensible question: <em>won’t running ten AIs at once just burn my budget and multiply mistakes?</em> Across <strong>163 live tests</strong> comparing cheap, lightweight AIs (pennies per run) against top-tier AIs (smarter, slower, and much pricier), every test landed cleanly in one of three buckets:
+</p>
+
+<figure class="sw3-tier-visual" aria-label="Visual 3-Tier AI Team Playbook">
+  <div class="sw3-tier-head">
+    <span>Pick Your Setup by Job Difficulty</span>
+    <span>Harder jobs → move right</span>
+  </div>
+  <div class="sw3-tier-cards">
+    <div class="sw3-tier-unit">
+      <div class="sw3-svg" aria-hidden="true">
+        <svg viewBox="0 0 240 88" width="100%" height="88">
+          <rect x="8" y="28" width="50" height="32" rx="4" fill="#14213d"/>
+          <text x="33" y="48" text-anchor="middle" fill="#f7f4ed" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">SMART</text>
+          <line x1="58" y1="38" x2="94" y2="23" stroke="#14213d" stroke-width="1.5"/>
+          <line x1="58" y1="50" x2="94" y2="65" stroke="#14213d" stroke-width="1.5"/>
+          <rect x="96" y="10" width="46" height="26" rx="4" fill="#f7f4ed" stroke="#14213d" stroke-width="1.3"/>
+          <text x="119" y="27" text-anchor="middle" fill="#14213d" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">CHEAP</text>
+          <rect x="96" y="52" width="46" height="26" rx="4" fill="#f7f4ed" stroke="#14213d" stroke-width="1.3"/>
+          <text x="119" y="69" text-anchor="middle" fill="#14213d" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">CHEAP</text>
+          <line x1="142" y1="23" x2="176" y2="41" stroke="#176b4c" stroke-width="1.5"/>
+          <line x1="142" y1="65" x2="176" y2="47" stroke="#176b4c" stroke-width="1.5"/>
+          <rect x="178" y="28" width="54" height="32" rx="4" fill="#e6f4ee" stroke="#176b4c" stroke-width="1.4"/>
+          <text x="205" y="48" text-anchor="middle" fill="#176b4c" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">100%</text>
+        </svg>
+      </div>
+      <div class="sw3-kicker">Tier 1 · Small, contained jobs</div>
+      <div class="sw3-winner em">Mix Smart + Cheap</div>
+      <p class="sw3-rule">Let one smart AI guide, check, or backstop cheap AIs.</p>
+      <div class="sw3-bars">
+        <div class="sw3-brow">
+          <span class="sw3-bname">Cheap alone</span>
+          <div class="sw3-btrack"><div class="sw3-bfill mu" style="width:65%"></div></div>
+          <span class="sw3-bval">56–75%</span>
+        </div>
+        <div class="sw3-brow">
+          <span class="sw3-bname"><strong>Mixed team</strong></span>
+          <div class="sw3-btrack"><div class="sw3-bfill em" style="width:100%"></div></div>
+          <span class="sw3-bval em"><strong>100%</strong></span>
+        </div>
+      </div>
+      <div class="sw3-ex">Saves 31%–58% · Single-file code, math</div>
+    </div>
+
+    <div class="sw3-tier-unit">
+      <div class="sw3-svg" aria-hidden="true">
+        <svg viewBox="0 0 240 88" width="100%" height="88">
+          <rect x="12" y="26" width="58" height="36" rx="4" fill="#14213d"/>
+          <text x="41" y="48" text-anchor="middle" fill="#f7f4ed" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">1 SMART</text>
+          <line x1="70" y1="44" x2="108" y2="44" stroke="#14213d" stroke-width="1.6"/>
+          <rect x="110" y="16" width="22" height="24" rx="2" fill="#f7f4ed" stroke="#14213d" stroke-width="1.2"/>
+          <rect x="138" y="16" width="22" height="24" rx="2" fill="#f7f4ed" stroke="#14213d" stroke-width="1.2"/>
+          <rect x="110" y="48" width="22" height="24" rx="2" fill="#f7f4ed" stroke="#14213d" stroke-width="1.2"/>
+          <rect x="138" y="48" width="22" height="24" rx="2" fill="#f7f4ed" stroke="#14213d" stroke-width="1.2"/>
+          <line x1="132" y1="28" x2="138" y2="28" stroke="#14213d" stroke-width="1.2"/>
+          <line x1="121" y1="40" x2="121" y2="48" stroke="#14213d" stroke-width="1.2"/>
+          <line x1="149" y1="40" x2="149" y2="48" stroke="#14213d" stroke-width="1.2"/>
+          <line x1="160" y1="44" x2="178" y2="44" stroke="#14213d" stroke-width="1.6"/>
+          <rect x="180" y="28" width="50" height="32" rx="4" fill="#edf1f7" stroke="#14213d" stroke-width="1.4"/>
+          <text x="205" y="48" text-anchor="middle" fill="#14213d" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">16/16</text>
+        </svg>
+      </div>
+      <div class="sw3-kicker">Tier 2 · Multi-part builds</div>
+      <div class="sw3-winner">Use 1 Smart AI</div>
+      <p class="sw3-rule">Skip cheap teams—their pieces stop fitting together.</p>
+      <div class="sw3-bars">
+        <div class="sw3-brow">
+          <span class="sw3-bname">3× Cheap</span>
+          <div class="sw3-btrack"><div class="sw3-bfill cr" style="width:19%"></div></div>
+          <span class="sw3-bval cr">3/16</span>
+        </div>
+        <div class="sw3-brow">
+          <span class="sw3-bname"><strong>1 Smart AI</strong></span>
+          <div class="sw3-btrack"><div class="sw3-bfill nv" style="width:100%"></div></div>
+          <span class="sw3-bval"><strong>16/16</strong></span>
+        </div>
+      </div>
+      <div class="sw3-ex">Under 2 min · Multi-file apps &amp; features</div>
+    </div>
+
+    <div class="sw3-tier-unit">
+      <div class="sw3-svg" aria-hidden="true">
+        <svg viewBox="0 0 240 88" width="100%" height="88">
+          <rect x="10" y="10" width="46" height="22" rx="4" fill="#14213d"/>
+          <text x="33" y="25" text-anchor="middle" fill="#f7f4ed" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">SMART</text>
+          <rect x="10" y="56" width="46" height="22" rx="4" fill="#14213d"/>
+          <text x="33" y="71" text-anchor="middle" fill="#f7f4ed" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">SMART</text>
+          <rect x="74" y="28" width="66" height="32" rx="4" fill="#f7f4ed" stroke="#14213d" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <text x="107" y="48" text-anchor="middle" fill="#14213d" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">BOARD</text>
+          <line x1="56" y1="21" x2="74" y2="38" stroke="#14213d" stroke-width="1.4"/>
+          <line x1="56" y1="67" x2="74" y2="50" stroke="#14213d" stroke-width="1.4"/>
+          <line x1="140" y1="44" x2="168" y2="44" stroke="#176b4c" stroke-width="1.6"/>
+          <rect x="170" y="26" width="60" height="36" rx="4" fill="#e6f4ee" stroke="#176b4c" stroke-width="1.4"/>
+          <text x="200" y="43" text-anchor="middle" fill="#176b4c" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">151×</text>
+          <text x="200" y="56" text-anchor="middle" fill="#176b4c" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">FASTER</text>
+        </svg>
+      </div>
+      <div class="sw3-kicker">Tier 3 · Hard open puzzles</div>
+      <div class="sw3-winner em">Use a Smart Team</div>
+      <p class="sw3-rule">The only tier where a team of top AIs beats one alone.</p>
+      <div class="sw3-bars">
+        <div class="sw3-brow">
+          <span class="sw3-bname">96× Cheap</span>
+          <div class="sw3-btrack"><div class="sw3-bfill cr" style="width:0%"></div></div>
+          <span class="sw3-bval cr">0/96</span>
+        </div>
+        <div class="sw3-brow">
+          <span class="sw3-bname"><strong>Top Team</strong></span>
+          <div class="sw3-btrack"><div class="sw3-bfill em" style="width:92%"></div></div>
+          <span class="sw3-bval em"><strong>151×</strong></span>
+        </div>
+      </div>
+      <div class="sw3-ex">Beats single-AI records · <a href="https://www.paradigm.xyz/puzzles/anthropic-challenge">Speed puzzle</a></div>
+    </div>
+  </div>
+</figure>
+
+<h2 id="tier-1">Small Jobs: Where Cheap AIs Actually Save You Money</h2>
+<p>
+  Start with a small, self-contained job—like writing a single helper script or solving a hard math question with one exact answer. A tiny, cheap AI (like Hugging Face’s open-source <a href="https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B">SmolSwarm</a>, which costs pennies to run) gets surprisingly close on its own, getting 56% to 75% right before tripping on a tricky edge case.
+</p>
+<p>
+  What surprised us was how little help from a top AI it took to turn those cheap workers into a <strong>100% reliable team</strong>. On a coding test, having one top AI post a single short game plan onto the shared board lifted two cheap workers to a perfect <strong>10 out of 10 score</strong> while cutting total AI usage by <strong>58%</strong> compared to four unguided cheap AIs. And when we instead let three cheap AIs write separate drafts and asked one top AI—acting as an outside reviewer—to pick the best one, it fixed a broken run from <strong>0% to 100% in under a minute</strong> and caught two hidden bugs that our own starter checks missed.
+</p>
+<p>
+  Even better, on problems with one exact answer, you don’t have to pay the top AI upfront at all. Across <strong>16 hard math problems</strong>, we asked two cheap AIs to solve each problem side by side. Whenever both wrote down the exact same answer, we kept it. Whenever they disagreed or got stuck, we sent <em>only</em> that problem to a top AI. Every single time the two cheap AIs agreed (5 out of 5), they were 100% right—cutting expensive AI calls by <strong>31%</strong> while still scoring a perfect 16 out of 16.
+</p>
+
+<figure class="sw3-chart" aria-label="16 Hard Math Problems comparison">
+  <div class="sw3-chead">
+    <span class="sw3-ctitle">16 Hard Math Problems · Accuracy vs. Expensive AI Calls</span>
+    <span class="sw3-cnote">Every time two cheap AIs agreed (5/5), they were 100% right.</span>
+  </div>
+  <div class="sw3-crows">
+    <div class="sw3-crow">
+      <span class="sw3-clabel"><strong>Mixed Team (Check Agreement)</strong></span>
+      <div class="sw3-ctrack"><div class="sw3-cfill em" style="width:100%">100% (16/16)</div></div>
+      <span class="sw3-cmeta">11 top calls (−31%) · $0.22 cheap</span>
+    </div>
+    <div class="sw3-crow">
+      <span class="sw3-clabel">1 Top AI Alone</span>
+      <div class="sw3-ctrack"><div class="sw3-cfill nv" style="width:100%">100% (16/16)</div></div>
+      <span class="sw3-cmeta">16 top calls · 3.4 min</span>
+    </div>
+    <div class="sw3-crow">
+      <span class="sw3-clabel">4 Top AIs Together</span>
+      <div class="sw3-ctrack"><div class="sw3-cfill mu" style="width:100%">100% (16/16)</div></div>
+      <span class="sw3-cmeta">64 AI runs (4×) · 4.3 min</span>
+    </div>
+    <div class="sw3-crow">
+      <span class="sw3-clabel">Cheap AIs Alone</span>
+      <div class="sw3-ctrack"><div class="sw3-cfill cr" style="width:56%">56% (9/16)</div></div>
+      <span class="sw3-cmeta">0 top calls · $0.22 cheap</span>
+    </div>
+  </div>
+</figure>
+
+<div class="sw3-callout em">
+  <strong>One important catch:</strong> Two interns can double-check each other’s arithmetic—not each other’s essays. On open-ended writing or complex code, two cheap AIs can easily agree on the same mistake. Also, cap the cheap tier at <strong>45 seconds</strong>: every answer they agreed on finished fast, so escalate anything stuck right away.
+</div>
+
+<h2 id="tier-2">Big Builds: Where Cheap Teams Fall Apart</h2>
+<p>
+  Encouraged by those small-job wins, we tried something closer to real work: building a complete app made of several connected files that all have to fit together like puzzle pieces. That is where cheap AIs hit a brick wall.
+</p>
+<p>
+  On a 4-part app with 16 automated checks, one cheap AI working alone passed only <strong>6 out of 16</strong>. Splitting the four parts across a team of three cheap AIs actually made things <em>worse</em>—dropping to <strong>3 out of 16</strong> because each worker named things slightly differently and broke the connections between files. On a larger 7-part project with 201 checks, both one cheap AI and a team of three crashed immediately (<strong>0 out of 201</strong>). Meanwhile, a single top AI working completely alone nailed <strong>16 out of 16 in under two minutes</strong> on the first project and <strong>201 out of 201</strong> on the second.
+</p>
+<p>
+  The lesson is refreshingly simple: if one top AI can finish a multi-part build in under two minutes, just use one top AI. Don’t add team overhead only to get broken work.
+</p>
+
+<h2 id="tier-3">Hard Puzzles: Where a Team of Top AIs Breaks Through</h2>
+<p>
+  So when does a full team of top AIs genuinely beat one top AI working alone? When the problem has no easy finish line and a single AI gets stuck in a rut.
+</p>
+<p>
+  We tested this on <a href="https://www.paradigm.xyz/puzzles/anthropic-challenge">Paradigm’s public speed puzzle</a>: you’re given a slow computer program that takes <strong>147,734 steps</strong> to finish, and your job is to rewrite it to run in as few steps as possible (the #1 human score on the public leaderboard is <strong>855 steps</strong>). One top AI working alone typically stalls around <strong>1,304 steps</strong>. When we put a team of top AIs together—having them explore completely different ideas and then combine their best breakthroughs—they pushed the program all the way down to <strong>979 verified steps (151× faster)</strong>, beating even single-AI benchmark records (999 steps).
+</p>
+<p>
+  Then we asked the obvious question: if cheap AIs cost pennies, could <em>100</em> cheap AIs collaborating on a shared board do the same thing? We wired <strong>96 cheap AIs onto a live shared board</strong> for 18 cents total—32 starting from scratch, and 64 handed an already-fast solution and told to improve it.
+</p>
+
+<figure class="sw3-chart" aria-label="Speed puzzle comparison">
+  <div class="sw3-chead">
+    <span class="sw3-ctitle">Public Speed Puzzle · How Much Faster Than Starting Code</span>
+    <span class="sw3-cnote">Starting program takes 147,734 steps. Higher bar = faster program.</span>
+  </div>
+  <div class="sw3-crows">
+    <div class="sw3-crow">
+      <span class="sw3-clabel">World #1 Human (ref)</span>
+      <div class="sw3-ctrack"><div class="sw3-cfill nv" style="width:100%">173× faster</div></div>
+      <span class="sw3-cmeta">855 steps</span>
+    </div>
+    <div class="sw3-crow">
+      <span class="sw3-clabel"><strong>Our Team of Top AIs</strong></span>
+      <div class="sw3-ctrack"><div class="sw3-cfill em" style="width:87%">151× faster</div></div>
+      <span class="sw3-cmeta">979 steps (verified)</span>
+    </div>
+    <div class="sw3-crow">
+      <span class="sw3-clabel">Best Single-AI Benchmark (ref)</span>
+      <div class="sw3-ctrack"><div class="sw3-cfill mu" style="width:85%">148× faster</div></div>
+      <span class="sw3-cmeta">999 steps</span>
+    </div>
+    <div class="sw3-crow">
+      <span class="sw3-clabel">Typical Single Top AI</span>
+      <div class="sw3-ctrack"><div class="sw3-cfill mu" style="width:65%">113× faster</div></div>
+      <span class="sw3-cmeta">~1,304 steps</span>
+    </div>
+    <div class="sw3-crow">
+      <span class="sw3-clabel">96 Cheap AIs on a Shared Board</span>
+      <div class="sw3-ctrack"><div class="sw3-cfill cr" style="width:0%"></div></div>
+      <span class="sw3-cmeta">0/96 improved · 0 notes</span>
+    </div>
+  </div>
+</figure>
+
+<div class="sw3-callout cr">
+  <strong>Not a single one of the 96 cheap AIs shaved off even one step—and not a single one posted a note to the shared board.</strong> When a problem sits above what a small AI can understand, adding 96 teammates can’t create a breakthrough out of thin air. <strong>96 × 0 is still 0.</strong>
+</div>
+
+<h2 id="war-stories">What Actually Goes Wrong Inside an AI Team</h2>
+<p>
+  People often assume AI teams are just clever roleplay—giving chatbots cute job titles like “builder” or “judge.” Watching 163 live runs taught us the opposite. Good teamwork has nothing to do with personality; it comes down to separating who does the work from who checks it, and making sure teammates actually read the shared board. Every surprising failure we saw came from breaking one of those rules.
+</p>
+
+<div class="sw3-split">
+  <figure class="sw3-figure" style="margin:0">
+    <img src="/assets/journal/ai-agent-swarms-3-tier-rule/bottleneck-inversion.jpg" alt="Editorial illustration of three clean blueprints clogging a narrow crimson funnel held by a small overwhelmed judge figure." width="1024" height="768">
+    <figcaption>
+      <strong>The Overwhelmed Reviewer.</strong> A weak AI acting as judge can burn through all its time double-checking—and forget to save the winning answer.
+    </figcaption>
+  </figure>
+  <div>
+    <h3 style="margin-top:0">Three Cheap AIs Got 100%. A Fourth One Wiped It Out.</h3>
+    <p>
+      Our funniest—and most expensive—failure happened when the workers did everything right. Three cheap AIs each wrote clean code that passed every single starter test. Then a fourth cheap AI acting as the judge got so busy writing extra tests that it ran out of turns before saving the winning file—turning <strong>100% into 0%</strong>.
+    </p>
+    <p>
+      Swapping in a top AI as the judge fixed the exact same run back to <strong>100% in 56 seconds</strong>, and its extra checks even caught two hidden bugs lurking in two of the three “passing” drafts. The rule is ironclad: <strong>never put a weaker AI in charge of grading stronger work.</strong>
+    </p>
+  </div>
+</div>
+
+<div class="sw3-split">
+  <div>
+    <h3 style="margin-top:0">Busy AIs Stop Reading the Message Board</h3>
+    <p>
+      A quieter trap hides right in front of you: silence. When four cheap AIs switched from math problems to writing code, they posted <strong>zero messages</strong> to the shared board. Once a small AI gets deep into fixing its own errors, it completely forgets it has teammates—turning a team into four redundant solo runs.
+    </p>
+    <p>
+      Adding a simple reminder every few steps to glance at the board broke the silence and immediately cut total AI usage by <strong>28%</strong>.
+    </p>
+  </div>
+  <figure class="sw3-figure" style="margin:0">
+    <img src="/assets/journal/ai-agent-swarms-3-tier-rule/silent-swarm-loop.jpg" alt="Editorial illustration of four bird-engineers sitting at desks with their backs turned to a blank message board, absorbed in their own looping terminals." width="1024" height="768">
+    <figcaption>
+      <strong>The Silent Team.</strong> When small AIs get absorbed in trial-and-error loops, they turn their backs on the message board completely.
+    </figcaption>
+  </figure>
+</div>
+
+<h3>Two Quiet Traps: Lucky First Runs and Hidden Settings</h3>
+<p>
+  Two final surprises kept us humble. First, on our very first run of a tough probability puzzle, one cheap AI failed (<strong>0%</strong>) while a team of four got <strong>75%</strong> right. Had we stopped there, it would have looked like a slam dunk. Repeating the exact same test twice more flipped the story: the solo AI won both repeats (averaging <strong>67% solo vs. 58% for the team</strong>). The team’s real edge wasn’t a higher average—it was that <em>at least one</em> teammate solved it every single time, which only helps if you have a reliable way to pick the winning answer.
+</p>
+<p>
+  Second, tiny hidden settings can silently ruin an AI’s performance. The cheap model we tested was trained specifically on math with its internal “step-by-step thinking” switched off. That made it <strong>30% more efficient on math</strong> than its untrained parent—but actually slightly <em>worse</em> on coding (3/4 vs. 4/4). Worse still, when we plugged it into a popular coding app, the “turn thinking off” switch never reached the server—quietly crashing its coding score from <strong>9 out of 10 down to 1 out of 10</strong>. Before you blame an AI for being dumb, double-check that your tools actually passed its settings through.
+</p>
+
+<section class="sw3-calc" id="setup-calculator" aria-labelledby="sw3-calc-h">
+  <div class="sw3-calc-intro">
+    <h3 id="sw3-calc-h">Should You Actually Use an AI Team? Quick Cost Calculator</h3>
+    <p>Pick your type of job and monthly volume to compare total monthly cost (including both top-AI calls and cheap-AI server time) against just using one smart AI.</p>
+  </div>
+  <div class="sw3-calc-grid">
+    <div class="sw3-calc-in">
+      <div>
+        <div class="sw3-step-lbl"><span class="sw3-dot">1</span> Pick your type of job</div>
+        <div class="sw3-chips" role="radiogroup" aria-label="Job type">
+          <button class="sw3-chip active" type="button" data-tier="tier1" aria-checked="true">Small, contained job</button>
+          <button class="sw3-chip" type="button" data-tier="tier2" aria-checked="false">Multi-part build</button>
+          <button class="sw3-chip" type="button" data-tier="tier3" aria-checked="false">Hard open puzzle</button>
+        </div>
+      </div>
+      <div>
+        <div class="sw3-step-lbl"><span class="sw3-dot">2</span> Jobs per month</div>
+        <div class="sw3-swrap">
+          <div class="sw3-sbg">
+            <div class="sw3-sfill" id="sw3-sfill" style="width:23%"></div>
+            <span class="sw3-sval" id="sw3-svol">500 jobs / mo</span>
+          </div>
+          <input class="sw3-range" id="sw3-range" type="range" min="50" max="2000" step="50" value="500" aria-label="Jobs per month">
+        </div>
+        <div class="sw3-scale"><span>50</span><span>2,000+</span></div>
+      </div>
+    </div>
+    <div class="sw3-calc-out" aria-live="polite">
+      <div class="sw3-okick">Recommended setup</div>
+      <div class="sw3-ohead">
+        <div class="sw3-oname" id="sw3-oname">Mix Smart + Cheap AIs</div>
+        <div class="sw3-ostat" id="sw3-ostat">−31% top calls</div>
+      </div>
+      <div class="sw3-orows">
+        <div class="sw3-orow"><span>1 top AI alone (~$0.08/job)</span><strong id="sw3-osolo">$40.00 / mo (500 calls)</strong></div>
+        <div class="sw3-orow"><span>Recommended total cost / mo</span><strong id="sw3-otot">$34.40 / mo (344 top + $6.88 cheap)</strong></div>
+        <div class="sw3-orow"><span>What we measured live</span><strong id="sw3-oproof">16/16 right · 5/5 agreed answers right</strong></div>
+      </div>
+      <p class="sw3-owarn" id="sw3-owarn"><strong>Honest bottom line:</strong> At $0.08 per top-AI call, mixing saves ~$5.60/mo per 500 jobs—mainly worth setting up at high volume or when you hit weekly subscription limits.</p>
+    </div>
+  </div>
+</section>
+
+<details class="sw3-details" id="repro-spec">
+  <summary>
+    <span>For Engineers: Exact 163-Run Breakdown, Models, GPU Hardware &amp; Flags</span>
+    <span>Expand</span>
+  </summary>
+  <div style="padding:.4rem 0 1.2rem">
+    <p><strong>How the 163 live runs add up:</strong></p>
+    <ul>
+      <li><strong>13 baseline runs:</strong> <code>math_comb</code>, <code>math_nt</code>, <code>math_markov</code>, and <code>swe_cache</code> across solo, 4× flat Legion, and 4× Starling judge arms (plus 1 bash-tool ablation).</li>
+      <li><strong>34 follow-up controls:</strong> Untrained <code>Qwen/Qwen3.5-9B</code> control, Gemini 4 Neon solo &amp; 4-agent swarm, real <code>pi</code> CLI test (<code>--thinking off</code> omitting vLLM’s <code>enable_thinking: false</code>), thinking-on ablation, 4-turn board injection, 3-seed Markov repeats, N=1/2/4/8 scaling, and Planner-First / Outside-Judge hybrid runs.</li>
+      <li><strong>96 Paradigm small-model runs:</strong> 32 <code>HuggingFaceSwarms/SmolSwarm-9B</code> from scratch (100.1s, $0.11) + 64 mutating our verified 1,045-step kernel (63.9s, $0.07) on a shared <code>LegionBoard</code> across 8 roles.</li>
+      <li><strong>20 SmallMath-16, multi-file &amp; Paradigm frontier runs:</strong> 4-arm SmallMath-16 race, 4-file SQLite <code>sqqueue</code> (16 tests) &amp; 7-file Commit0 <code>tinydb</code> (201 tests), plus our multi-wave Frontier Paradigm swarm reaching 979 verified cycles (150.9×, 16/16 fresh random seeds).</li>
+    </ul>
+    <p><strong>Hardware &amp; serving:</strong> Modal 1× NVIDIA H100 80GB ($3.95/hr billed per second), vLLM BF16, <code>chat_template_kwargs: {"enable_thinking": false}</code> for SmolSwarm-9B (~130 tok/s single-stream decode). See also <a href="/writing/starling-benchmarks/">Starling benchmarks</a> and <a href="/guides/coding-agent-swarms/">the coding agent swarms guide</a>.</p>
+  </div>
+</details>
+
+<h2 id="faq">Three Quick Questions Everyone Asks</h2>
+<div class="sw3-faq">
+  <details open>
+    <summary>Can I run cheap AI teams on my own laptop instead of renting a cloud server?</summary>
+    <p>For one or two small AIs, yes—modern laptops handle that fine. Once you run 4 to 16 AIs side by side with long back-and-forth notes, a laptop’s memory slows down fast, whereas a single rented cloud GPU runs 8 agents in almost the same time as 4 for pennies per task.</p>
+  </details>
+  <details>
+    <summary>Does this matter if I pay for a monthly Claude or ChatGPT subscription instead of per-use billing?</summary>
+    <p>It matters <em>even more</em>. Monthly plans have strict weekly usage caps. Handing routine single-file jobs and exact-answer checks to cheap open AIs saves your top-AI quota for the big builds and hard puzzles where it actually makes a difference.</p>
+  </details>
+  <details>
+    <summary>What if I’m not a programmer—do AI teams help with writing, research, or strategy?</summary>
+    <p>Yes, as long as a strong reviewer checks the final result. We even ran four cheap AIs as editors on an earlier draft of this post for 3 cents: one caught a real flaw in our math claims, while a top AI acting as editor threw out three made-up complaints.</p>
+  </details>
+</div>
+
+<script>
+(() => {
+  const TOP = 0.08, CHEAP = 0.22 / 16;
+  const TIERS = {
+    tier1: {
+      name: 'Mix Smart + Cheap AIs', stat: '−31% top calls', cls: '',
+      proof: '16/16 right · 5/5 agreed answers right',
+      calc: (v) => {
+        const solo = v * TOP, topC = Math.round(v * 11 / 16), chp = v * CHEAP, tot = topC * TOP + chp;
+        return {
+          solo: `$${solo.toFixed(2)} / mo (${v.toLocaleString()} calls)`,
+          tot: `$${tot.toFixed(2)} / mo (${topC.toLocaleString()} top + $${chp.toFixed(2)} cheap)`,
+          warn: `<strong>Honest bottom line:</strong> At $0.08 per top-AI call, mixing saves ~$${Math.max(0, solo - tot).toFixed(2)}/mo at this volume—mainly worth setting up at high volume or when you hit weekly subscription limits.`
+        };
+      }
+    },
+    tier2: {
+      name: 'Use 1 Smart AI Alone', stat: '16/16 right', cls: 'nv',
+      proof: '16/16 in under 2 min (vs. 3/16 for 3 cheap AIs)',
+      calc: (v) => ({
+        solo: `$${(v * TOP).toFixed(2)} / mo (${v.toLocaleString()} calls)`,
+        tot: `$${(v * TOP).toFixed(2)} / mo (skip cheap AIs)`,
+        warn: '<strong>Why skip cheap AIs here:</strong> Splitting a multi-part build across 3 cheap AIs dropped accuracy to 3/16 on a 4-part app and 0/201 on a 7-part project because their pieces stopped fitting together.'
+      })
+    },
+    tier3: {
+      name: 'Use a Team of Top AIs', stat: '151× faster', cls: '',
+      proof: '979 steps (beats single-AI 999–1,304)',
+      calc: (v) => ({
+        solo: `$${(v * TOP).toFixed(2)} / mo (stalls ~1,304 steps)`,
+        tot: `$${(v * 4 * TOP).toFixed(0)}–$${(v * 16 * TOP).toFixed(0)} / mo (4–16 top AIs)`,
+        warn: '<strong>Why pay for a top team:</strong> 96 cheap AIs sharing a board ($0.18) scored 0/96 improved and posted 0 notes. Save full top-AI teams for hard puzzles where one smart AI gets stuck.'
+      })
+    }
+  };
+  const chips = document.querySelectorAll('.sw3-chip[data-tier]');
+  const range = document.getElementById('sw3-range');
+  if (!chips.length || !range) return;
+  let cur = 'tier1';
+  const render = () => {
+    const v = Number(range.value) || 500;
+    const pct = ((v - 50) / 1950) * 100;
+    document.getElementById('sw3-sfill').style.width = `${Math.max(4, pct)}%`;
+    document.getElementById('sw3-svol').textContent = `${v.toLocaleString()} jobs / mo`;
+    const cfg = TIERS[cur], r = cfg.calc(v);
+    document.getElementById('sw3-oname').textContent = cfg.name;
+    const st = document.getElementById('sw3-ostat');
+    st.textContent = cfg.stat;
+    st.className = `sw3-ostat ${cfg.cls}`;
+    document.getElementById('sw3-osolo').textContent = r.solo;
+    document.getElementById('sw3-otot').textContent = r.tot;
+    document.getElementById('sw3-oproof').textContent = cfg.proof;
+    document.getElementById('sw3-owarn').innerHTML = r.warn;
+    chips.forEach((c) => {
+      const a = c.dataset.tier === cur;
+      c.classList.toggle('active', a);
+      c.setAttribute('aria-checked', String(a));
+    });
+  };
+  chips.forEach((c) => c.addEventListener('click', () => { cur = c.dataset.tier; render(); }));
+  range.addEventListener('input', render);
+  render();
+})();
+</script>
