@@ -28,6 +28,7 @@
 
 ## Writing
 
+- [How to Use AI Teams Without Wasting Money: Mix Cheap & Smart AIs on Small Jobs, Use One Smart AI on Big Builds, Save Full Teams for Hard Puzzles](https://crimeacs.github.io/writing/ai-agent-swarms-3-tier-rule/)
 - [The four tests Codex was right to fail](https://crimeacs.github.io/writing/two-losing-plans/)
 - [Playing my MacBook like a drum](https://crimeacs.github.io/writing/beat2bit/)
 - [Swarm Riding for Dummies](https://crimeacs.github.io/writing/swarm-riding-for-dummies/)
