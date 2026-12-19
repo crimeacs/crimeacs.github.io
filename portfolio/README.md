@@ -45,6 +45,12 @@ Run `python3 audit.py /path/to/new-output` after the build. The audit uses Beaut
 - `videos.json` holds release dates and measured lengths of hosted films. Add a row when publishing a video. Keep the first publication date distinct from the date of a later blog post.
 - Keep the public Google verification tag in the homepage head and the public `indexnow.txt` ownership key in the build. The sitemap excludes redirects, the error page and two editions that credit other domains as canonical. Only notify IndexNow of changed public URLs after deployment. `llms.txt` is a human-readable directory of public links.
 
+## Analytics
+
+Every published page loads `assets/analytics.js`, which sends page views, session replays, web vitals and JavaScript errors to the PostHog project `crimeacs.github.io`. The build adds the script to each HTML file, including editions and redirects, using the public project token in `analytics.json`. Local previews on `localhost` send nothing. The script also records `article_read` (the reader reached the end and stayed 30 seconds), `article_shared`, `feed_clicked` and `outbound_click`. Replays mask what people type.
+
+The homepage lists the six newest articles from `writing.json`, newest first. The `cards` table in `build.py` only supplies a shorter headline, blurb and picture for an article.
+
 ## Public sources for Stripe
 
 Use only public material for Stripe. Link technical descriptions and results to the relevant parts of [the risk study](https://stripe.dev/blog/training-llms-for-risk-assessment), [the follow-up on explanations](https://stripe.dev/blog/learning-from-explanations) or [the Stripe and AWS article](https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/). Keep personal contributions within what Artemii publicly described in his [risk](https://www.linkedin.com/posts/artemii-novoselov_fine-tuning-llms-for-risk-assessment-activity-7515819740825591808-NBb8) and [compliance](https://www.linkedin.com/posts/artemii-novoselov_production-grade-ai-agents-for-financial-activity-7478460381368147968-9Ug9) posts. Keep the bylines separate. Check the homepage, work, profile, reading guide, article metadata and feed when changing these entries. Reprint the CV from `/cv/` with print styles and verify the PDF links before rebuilding.

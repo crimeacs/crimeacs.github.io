@@ -31,6 +31,16 @@ def versioned(asset):
 def load(name):
     return json.loads((SOURCE / name).read_text())
 
+def analytics():
+    """Add PostHog to every published page, including editions and redirects."""
+    config = load("analytics.json")
+    tag = (f'<script src="{versioned("/assets/analytics.js")}" data-token="{escape(config["token"])}" '
+           f'data-host="{escape(config["host"])}" data-defaults="{escape(config["defaults"])}" defer></script>\n</head>')
+    for document in OUT.rglob("*.html"):
+        html = document.read_text()
+        assert "</head>" in html and "analytics.js" not in html, document
+        document.write_text(html.replace("</head>", tag, 1))
+
 def link(label, href, css=""):
     class_attr = f' class="{css}"' if css else ""
     return f'<a{class_attr} href="{escape(href)}">{escape(label)}</a>'
@@ -548,8 +558,10 @@ def tap_pages():
 </div>"""
         page(title, route, description, main, image=versioned(f"/assets/lab/tap-{lang}.jpg"))
 
-def homepage():
-    features = [
+def homepage(articles):
+    # The six newest articles, newest first. An entry here only replaces the card’s
+    # headline, blurb, picture and label. A new article needs no entry to appear.
+    cards = {row[0]: row for row in [
         ("two-losing-plans", "The four tests Codex was right to fail",
          "Should a filename start with é? Changing one line in the grader reversed the result of my coding experiment.",
          "/assets/lab/filename-thumb.svg", "An accented é highlighted in a filename", "Starling research"),
@@ -568,7 +580,13 @@ def homepage():
         ("how-i-started-with-python", "How I started with Python",
          "I needed a break from studying for my exams. My choices were Python and Game of Thrones.",
          "/assets/editions/profile/python-cover.webp", "Cover of my original 2018 essay", "2018"),
-    ]
+    ]}
+    def card(entry):
+        if entry["slug"] in cards:
+            return cards[entry["slug"]]
+        title = entry["title"].split(": ")[0] if len(entry["title"]) > 70 else entry["title"]
+        return (entry["slug"], title, entry["summary"], entry.get("social") or PORTRAIT, "", entry["topic"])
+    features = [card(entry) for entry in articles[:6]]
     clips = {"OpenPetCam": "/assets/room-title.mp4", "Starling": "/assets/journal/starling-launch.mp4",
              "Sweat AI": "/assets/editions/sweat/blog/media/claymation/styled-shot.mp4"}
     def preview(photo, alt, project):
@@ -602,7 +620,7 @@ def homepage():
     {links([("GitHub",GITHUB),("LinkedIn",LINKEDIN),("Telegram",TELEGRAM),("CV","/cv/")])}
     </div></section>
     {signals()}
-    <section class="reading"><div class="section-heading"><h2>Selected writing</h2>{link("All writing","/writing/")}</div><ul>{readings}</ul></section>
+    <section class="reading"><div class="section-heading"><h2>Latest writing</h2>{link("All writing","/writing/")}</div><ul>{readings}</ul></section>
     <section class="home-projects"><div class="section-heading"><h2>Open source</h2>{link("All projects","/work/")}</div>
     <ul>{tools}</ul></section>
     {guide_links()}
@@ -625,7 +643,7 @@ def main():
     assert all(re.fullmatch(r"[a-z0-9-]+", item["slug"]) for item in [*articles, *films])
 
     movie = films[0]
-    page("", "/", PROFILE, homepage(), script="/assets/seismogram.js")
+    page("", "/", PROFILE, homepage(articles), script="/assets/seismogram.js")
     guide_pages()
     tap_pages()
 
@@ -748,6 +766,7 @@ def main():
     page("Page not found", "/404.html", "The requested page could not be found.", '<div class="wrap">' + intro("Page not found", "Try the writing archive or return to the home page.", links([("Home", "/"), ("Writing", "/writing/")])) + '</div>')
     aliases()
     feeds(articles)
+    analytics()
 
 if __name__ == "__main__":
     main()
