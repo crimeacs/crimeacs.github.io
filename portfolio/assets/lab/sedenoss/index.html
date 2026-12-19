@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two earthquakes, one seismogram · Artemii Novoselov</title>
+<meta name="description" content="Mix two real earthquake recordings and watch a small neural network pull them apart in your browser. With the benchmarks behind SEDENOSS 1.0.">
+<link rel="canonical" href="https://crimeacs.github.io/assets/lab/sedenoss/">
+<link rel="icon" href="/assets/icon.svg">
+<meta name="robots" content="noindex,follow">
+<meta property="og:url" content="https://crimeacs.github.io/assets/lab/sedenoss/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Two earthquakes, one seismogram">
+<meta property="og:description" content="Mix two real earthquake recordings and watch a small neural network pull them apart in your browser.">
+<meta property="og:image" content="https://crimeacs.github.io/assets/journal/sedenoss/visual-abstract.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker"><a href="/writing/sedenoss-rebuilt/">← The story behind this page</a> · SEDENOSS 1.0</p>
+    <h1>Two earthquakes, one seismogram</h1>
+    <p class="lede">After a large earthquake, smaller ones arrive on top of each other and automatic
+      detectors lose most of them. This model takes the single recorded trace and returns each
+      earthquake on its own. It runs here, in your browser, on real recordings.</p>
+  </header>
+
+  <section class="lab" aria-label="Separation demo">
+    <div class="stage">
+      <div class="track" data-track="mix">
+        <div class="track-head"><strong>What the station records</strong><span id="mix-note"></span></div>
+        <canvas id="c-mix" height="130" aria-label="Recorded trace: both earthquakes summed. Drag to move the second earthquake."></canvas>
+      </div>
+      <div class="arrow" aria-hidden="true"><span id="status">Loading the model…</span></div>
+      <div class="track">
+        <div class="track-head"><strong class="a">Earthquake A, recovered</strong><span id="score-a"></span></div>
+        <canvas id="c-a" height="104" aria-label="Model output matched to earthquake A"></canvas>
+      </div>
+      <div class="track">
+        <div class="track-head"><strong class="b">Earthquake B, recovered</strong><span id="score-b"></span></div>
+        <canvas id="c-b" height="104" aria-label="Model output matched to earthquake B"></canvas>
+      </div>
+      <div class="ticks" aria-hidden="true"><span>0 s</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+
+    <aside class="controls">
+      <div class="presets" role="group" aria-label="Scenarios">
+        <button class="action" data-preset="apart">Well apart</button>
+        <button class="action" data-preset="close">Seconds apart</button>
+        <button class="action" data-preset="buried">Buried</button>
+      </div>
+
+      <div class="pick">
+        <span class="dot a"></span>
+        <div><strong>Earthquake A</strong><span id="meta-a"></span></div>
+        <button class="step" data-step="a" aria-label="Another earthquake A">↻</button>
+      </div>
+      <div class="pick">
+        <span class="dot b"></span>
+        <div><strong>Earthquake B</strong><span id="meta-b"></span></div>
+        <button class="step" data-step="b" aria-label="Another earthquake B">↻</button>
+      </div>
+
+      <label class="slider">
+        <span>B arrives <output id="o-gap"></output> after A</span>
+        <input id="gap" type="range" min="0" max="30" step="0.5" value="10">
+      </label>
+      <label class="slider">
+        <span>B is <output id="o-size"></output></span>
+        <input id="size" type="range" min="-30" max="6" step="1" value="-10">
+      </label>
+      <label class="slider">
+        <span>Background noise <output id="o-noise"></output></span>
+        <input id="noise" type="range" min="-40" max="-6" step="1" value="-40">
+      </label>
+
+      <label class="check"><input id="truth" type="checkbox" checked> Show the true signal behind each output</label>
+
+      <div class="race">
+        <div class="race-head"><strong>Model race on this mix</strong><span>match A · B</span></div>
+        <ol id="race"></ol>
+        <p class="fine" id="timing"></p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="bench" id="grid">
+    <p class="kicker">Benchmark 1 · 3,000 synthetic overlaps</p>
+    <h2>Where it works and where it breaks</h2>
+    <p class="sub">How often a standard earthquake detector (PhaseNet) finds the <em>second</em> earthquake's first arrival,
+      for every combination of spacing and size. Click a cell to load that case into the lab above.</p>
+    <div class="grids">
+      <figure><figcaption>Detector on the recording</figcaption><div class="heat" id="heat-recorded"></div></figure>
+      <figure><figcaption>Detector after separation</figcaption><div class="heat" id="heat-dprnn"></div></figure>
+    </div>
+    <p class="fine">Rows: how much smaller the second earthquake is. Columns: seconds between the two. 150 mixtures per cell.</p>
+  </section>
+
+  <section class="bench" id="board">
+    <p class="kicker">Benchmark 2 · 5,994 held-out mixtures per task</p>
+    <h2>Leaderboard</h2>
+    <p class="sub">Improvement in signal quality over doing nothing (SI-SDR, in dB; higher is better), with 95% intervals.
+      Models in one tab had the same training time on the same GPU, and each was trained once.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="bars"></div>
+    <div class="legend" id="legend"></div>
+    <details class="table"><summary>Show as a table</summary><div id="board-table"></div></details>
+  </section>
+
+  <section class="bench" id="ridgecrest">
+    <p class="kicker">Benchmark 3 · real data, Ridgecrest 2019</p>
+    <h2>The first hour after a magnitude 6.4</h2>
+    <p class="sub">Fourteen stations, sixty-one minutes, 176 catalogued aftershocks arriving on top of each other.</p>
+    <div class="tiles" id="tiles"></div>
+    <h3>How big does a hidden earthquake have to be to get found?</h3>
+    <p class="sub">We added 13,000 known small earthquakes to the real records and counted how many the detector found.</p>
+    <div id="curve"></div>
+    <details class="table"><summary>Show as a table</summary><div id="curve-table"></div></details>
+  </section>
+
+  <section class="notes">
+    <h2>What you are looking at</h2>
+    <p>Each earthquake in the lab is a real recording of a small event (magnitude 2 to 4) from the STEAD
+      collection, on the vertical component at 100 samples per second. The page adds two of them
+      together, the way they add in the ground, and hands only the sum to each model. The grey line
+      behind an output is the recording the model never saw.</p>
+    <p>The race compares three versions of the same dual-path recurrent network: the settings published
+      in 2021, the same network trained with a different loss, and the released three-block model, which
+      was trained to pull a small earthquake out from under a larger one and so has a third output for
+      noise. They all run on your device.</p>
+    <p>What it does not do: it was trained on nearby earthquakes only, it reads a whole minute at once
+      and so is not a live method, and the separated records give the detector more false picks, so
+      events are counted only when many stations agree. Code, weights and every number on this page are in
+      <a href="https://github.com/crimeacs/source-separation">the repository</a>.</p>
+    <p class="fine">Recordings: STEAD (Mousavi et al., 2019),
+      subset distributed with CDiffSD (Trappolini et al., 2024). Ridgecrest waveforms and picks: Southern California
+      Seismic Network (Caltech/USGS) and the Southern California Earthquake Data Center. Nothing you do here leaves your browser.</p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

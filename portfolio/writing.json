@@ -7,6 +7,49 @@
   ],
   "articles": [
     {
+      "slug": "sedenoss-rebuilt",
+      "title": "An AI model rebuilt my PhD paper in two days",
+      "date": "2026-12-19",
+      "topic": "Research",
+      "summary": "Claude Fable 5.2 found the bug that held back my 2021 earthquake-separation model, retrained it and tested it on real aftershocks. What improved, what did not, and a version you can run in your browser.",
+      "credit": "Artemii Novoselov · Written with Claude Fable 5.2",
+      "links": [
+        [
+          "Try it in your browser",
+          "/assets/lab/sedenoss/"
+        ],
+        [
+          "SEDENOSS on GitHub",
+          "https://github.com/crimeacs/source-separation"
+        ],
+        [
+          "The 2022 paper, in plain English",
+          "/research/sedenoss/"
+        ]
+      ],
+      "sources": [
+        [
+          "SEDENOSS 1.0 release, code, weights and result files",
+          "https://github.com/crimeacs/source-separation/releases/tag/v1.0.0"
+        ],
+        [
+          "Original journal article",
+          "https://doi.org/10.1029/2021JB023183"
+        ],
+        [
+          "Stanford Earthquake Dataset",
+          "https://github.com/smousavi05/STEAD"
+        ],
+        [
+          "Southern California Seismic Network",
+          "https://doi.org/10.7914/SN/CI"
+        ]
+      ],
+      "keywords": "seismology source separation earthquake aftershocks Ridgecrest DPRNN Claude Fable 5.2 AI research assistant reproducibility PhaseNet",
+      "social": "/assets/journal/sedenoss/visual-abstract.png",
+      "words": 921
+    },
+    {
       "slug": "ai-agent-swarms-3-tier-rule",
       "title": "How to Use AI Teams Without Wasting Money: Mix Cheap & Smart AIs on Small Jobs, Use One Smart AI on Big Builds, Save Full Teams for Hard Puzzles",
       "date": "2026-12-18",
