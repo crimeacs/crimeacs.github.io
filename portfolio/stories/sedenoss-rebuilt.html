@@ -1,5 +1,5 @@
 <p>In 2021 I published <a href="https://doi.org/10.1029/2021JB023183">a small neural network</a> that takes one seismogram and splits it into the signals added together in it: an earthquake and noise, or two earthquakes on top of each other. It was a chapter of my PhD (there is a <a href="/research/sedenoss/">plain-English summary</a>). <a href="https://github.com/crimeacs/source-separation">The code</a> then sat on GitHub for five years with open issues I never answered.</p>
-<p>This week I handed the repository to <a href="https://www.anthropic.com/claude/fable">Claude Fable 5.2</a> inside <a href="https://claude.com/claude-code">Claude Code</a> and asked it to fix everything, retrain on cloud GPUs and test on real earthquakes. Two days later the same network scores about twice as high on its own benchmark, and on real aftershock records it finds almost twice as many earthquakes as a detector working alone. This note is what changed and how.</p>
+<p>This week I handed the repository to <a href="https://www.anthropic.com/claude/fable">Claude Fable 5.2</a> inside <a href="https://claude.com/claude-code">Claude Code</a> and asked it to fix everything, retrain on cloud GPUs and test on real earthquakes. A day later the same network scores about twice as high on its own benchmark, and on real aftershock records it finds almost twice as many earthquakes as a detector working alone. This note is what changed and how.</p>
 <h2>Try it first</h2>
 <p><a href="https://github.com/crimeacs/source-separation/releases/tag/v1.0.0">The released model</a> is small enough to run in your browser. Below, two real recordings are added together and only the sum goes to the model. Drag the top trace to move the second earthquake, or make it smaller until the model loses it.</p>
 <style>.sedenoss-frame{aspect-ratio:auto!important;height:67rem!important;border:1px solid #e0e6ee!important;border-radius:.4rem;padding:.75rem;background:#fff}@media(max-width:640px){.sedenoss-frame{height:70rem!important}}</style>
@@ -31,4 +31,20 @@
 <p>That last measurement also answered an old question for this sequence. Aftershock counts <a href="https://en.wikipedia.org/wiki/Aftershock#Omori's_law">seem to start late</a> after a large earthquake. Once the earthquakes the detector could not have seen are accounted for, the delay after the magnitude 6.4 is consistent with zero.</p>
 <h2>What working this way was like</h2>
 <p>I did not write the code. I set the direction, asked for evidence, and said no a lot. Fable read the old repository line by line, ran training on <a href="https://modal.com">Modal</a>, logged every run in <a href="https://github.com/gradio-app/trackio">Trackio</a>, built the real-data tests and wrote down the rules for reading a result before running it. When I pushed for a bigger claim, it ran the check and reported when the claim failed. That happened more than once, and it is the part I would not have expected from a tool.</p>
-<p>The result is not a breakthrough. It is a five-year-old paper whose main model now does what the paper said it did, with tests on real data, open weights and honest limits. That took two days, where it would have taken me months that I was never going to spend.</p>
+<h2>The session in numbers</h2>
+<p>It was one conversation. These counts come from its own log, the Git history and the training records.</p>
+<table>
+<thead><tr><th>What</th><th>How much</th></tr></thead>
+<tbody>
+<tr><td>From my first message to this page going live</td><td>28 hours, about 11 of them with the model actively working</td></tr>
+<tr><td>Messages I typed</td><td>70</td></tr>
+<tr><td>Commands and file operations it ran itself</td><td>about 600, of which 473 were shell commands</td></tr>
+<tr><td>Research assistants it started in parallel</td><td>35, which made 1,656 further calls and worked through about 6 million tokens of papers, data pages and code</td></tr>
+<tr><td>Text it wrote: code, commands, reports</td><td>about 680,000 tokens</td></tr>
+<tr><td>Code that reached the repository</td><td>5,700 lines of package, tests and benchmark in 26 files, with 112 tests</td></tr>
+<tr><td>Training on rented GPUs</td><td>19 finished runs, 38 GPU-hours, 830,000 training steps</td></tr>
+<tr><td>Cloud bill</td><td>roughly $200, by my own estimate</td></tr>
+</tbody>
+</table>
+<p>The number I find most interesting is the smallest one. Seventy messages is less typing than a single day of email. Most of them were a line or two: a question, a doubt, or “no, that is not valuable.”</p>
+<p>The result is not a breakthrough. It is a five-year-old paper whose main model now does what the paper said it did, with tests on real data, open weights and stated limits.</p>

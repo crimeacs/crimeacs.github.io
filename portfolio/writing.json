@@ -8,10 +8,10 @@
   "articles": [
     {
       "slug": "sedenoss-rebuilt",
-      "title": "An AI model rebuilt my PhD paper in two days",
+      "title": "An AI model rebuilt my PhD paper in 28 hours",
       "date": "2026-12-19",
       "topic": "Research",
-      "summary": "Claude Fable 5.2 found the bug that held back my 2021 earthquake-separation model, retrained it and tested it on real aftershocks. What improved, and a version you can run in your browser.",
+      "summary": "Claude Fable 5.2 found the bug that held back my 2021 earthquake-separation model, retrained it and tested it on real aftershocks. What improved, the session in numbers, and a version you can run in your browser.",
       "credit": "Artemii Novoselov · Written with Claude Fable 5.2",
       "links": [
         [
@@ -47,7 +47,7 @@
       ],
       "keywords": "seismology source separation earthquake aftershocks Ridgecrest DPRNN Claude Fable 5.2 AI research assistant reproducibility PhaseNet",
       "social": "/assets/journal/sedenoss/visual-abstract.png",
-      "words": 754
+      "words": 911
     },
     {
       "slug": "ai-agent-swarms-3-tier-rule",
