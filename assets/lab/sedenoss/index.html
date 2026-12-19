@@ -14,6 +14,8 @@
 <meta property="og:description" content="Mix two real earthquake recordings and watch a small neural network pull them apart in your browser.">
 <meta property="og:image" content="https://crimeacs.github.io/assets/journal/sedenoss/visual-abstract.png">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/events.i16" as="fetch" crossorigin>
+<link rel="preload" href="assets/dprnn-3.onnx" as="fetch" crossorigin>
 <script src="/assets/analytics.js?v=da72c20afb" data-token="phc_Dnxh5Pbh4PTUQNBqViR2xDV8eBnuX6rJHWJcXkHTgyHd" data-host="https://us.i.posthog.com" data-defaults="2026-08-30" defer></script>
 </head>
 <body>
@@ -139,7 +141,6 @@
       Seismic Network (Caltech/USGS) and the Southern California Earthquake Data Center. Nothing you do here leaves your browser.</p>
   </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

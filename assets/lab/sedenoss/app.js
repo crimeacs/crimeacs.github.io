@@ -1,6 +1,8 @@
 // Mixes two real earthquake recordings and separates the sum with a small DPRNN, all in the browser.
 (() => {
-  if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");
+  const embedded = new URLSearchParams(location.search).has("embed");
+  if (embedded) document.documentElement.classList.add("embed");
+  let ready = false;
   const N = 6000, RATE = 100;
   const $ = (id) => document.getElementById(id);
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -100,7 +102,7 @@
     else if (good(result.cb)) text = `<b class="bad">B recovered, A lost.</b>`;
     else text = `<b class="bad">Neither comes out cleanly.</b> Move them apart or change their sizes.`;
     $("verdict").innerHTML = text;
-    $("timing").textContent = `Shown: ${MODELS.find((m) => m.id === shown).name.toLowerCase()}, 60 s of signal in ${result.ms.toFixed(0)} ms on your device.`;
+    $("timing").textContent = result.stored ? "Shown: a stored result while the model loads." : `Shown: ${MODELS.find((m) => m.id === shown).name.toLowerCase()}, 60 s of signal in ${result.ms.toFixed(0)} ms on your device.`;
   }
 
   const MODELS = [
@@ -312,14 +314,36 @@
     meta = m;
     events = meta.events.map((_, i) => Float32Array.from(e.subarray(i * N, (i + 1) * N)));
     noise = Array.from({ length: meta.n_noise }, (_, i) => Float32Array.from(n.subarray(i * N, (i + 1) * N)));
-    wire(); labels(); separate();
-    fetch("assets/benchmarks.json").then((r) => r.json()).then(benchmarks).catch(console.error);
-    ort.env.wasm.numThreads = 1;
-    ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
-    for (const model of MODELS) {
+    wire(); labels();
+    // Show the opening example at once from a stored result; the model replaces it when it has loaded.
+    scene = build();
+    const opening = key();
+    paint();
+    fetch("assets/first.f32").then((r) => r.arrayBuffer()).then((buffer) => {
+      if (key() !== opening || results[shown]) return;
+      const stored = new Float32Array(buffer), outA = stored.slice(0, N), outB = stored.slice(N);
+      results[shown] = { key: opening, outA, outB, ca: Math.abs(corr(outA, scene.a)), cb: Math.abs(corr(outB, scene.b)), flipped: false, ms: 0, stored: true };
+      paint(); race();
+    }).catch(console.error);
+    $("status").textContent = "loading the model so you can change the mix…";
+    if (!embedded) fetch("assets/benchmarks.json").then((r) => r.json()).then(benchmarks).catch(console.error);
+    try {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "ort/ort.wasm.min.js"; script.onload = resolve; script.onerror = reject;
+        document.head.append(script);
+      });
+      ort.env.wasm.numThreads = 1;
+      ort.env.wasm.wasmPaths = new URL("ort/", location.href).href;
+    } catch (error) {
+      $("status").textContent = "The model could not be loaded in this browser.";
+      console.error(error);
+      return;
+    }
+    for (const model of embedded ? MODELS.filter((m) => m.id === shown) : MODELS) {
       try {
         model.session = await ort.InferenceSession.create(model.file, { executionProviders: ["wasm"] });
-        $("status").textContent = "separated in your browser";
+        if (model.id === shown) { ready = true; $("status").textContent = "separated in your browser"; }
         separate();
       } catch (error) {
         if (model.id === shown) $("status").textContent = "The model could not be loaded in this browser.";
