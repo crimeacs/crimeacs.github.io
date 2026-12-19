@@ -1,15 +1,15 @@
-<p>In 2021 I published a small neural network that takes one seismogram and splits it into the signals added together in it: an earthquake and noise, or two earthquakes on top of each other. It was a chapter of my PhD. The code then sat on GitHub for five years with open issues I never answered.</p>
-<p>This week I handed the repository to Claude Fable 5.2 inside Claude Code and asked it to fix everything, retrain on cloud GPUs and test on real earthquakes. Two days later the same network scores about twice as high on its own benchmark, and on real aftershock records it finds almost twice as many earthquakes as a detector working alone. This note is what changed, what did not work, and where the limits are.</p>
+<p>In 2021 I published <a href="https://doi.org/10.1029/2021JB023183">a small neural network</a> that takes one seismogram and splits it into the signals added together in it: an earthquake and noise, or two earthquakes on top of each other. It was a chapter of my PhD (there is a <a href="/research/sedenoss/">plain-English summary</a>). <a href="https://github.com/crimeacs/source-separation">The code</a> then sat on GitHub for five years with open issues I never answered.</p>
+<p>This week I handed the repository to <a href="https://www.anthropic.com/claude/fable">Claude Fable 5.2</a> inside <a href="https://claude.com/claude-code">Claude Code</a> and asked it to fix everything, retrain on cloud GPUs and test on real earthquakes. Two days later the same network scores about twice as high on its own benchmark, and on real aftershock records it finds almost twice as many earthquakes as a detector working alone. This note is what changed, what did not work, and where the limits are.</p>
 <h2>Try it first</h2>
-<p>The released model is small enough to run in your browser. Below, two real recordings are added together and only the sum goes to the model. Drag the top trace to move the second earthquake, or make it smaller until the model loses it.</p>
+<p><a href="https://github.com/crimeacs/source-separation/releases/tag/v1.0.0">The released model</a> is small enough to run in your browser. Below, two real recordings are added together and only the sum goes to the model. Drag the top trace to move the second earthquake, or make it smaller until the model loses it.</p>
 <style>.sedenoss-frame{aspect-ratio:auto!important;height:67rem!important;border:1px solid #e0e6ee!important;border-radius:.4rem;padding:.75rem;background:#fff}@media(max-width:640px){.sedenoss-frame{height:70rem!important}}</style>
 <figure>
-  <iframe class="sedenoss-frame" src="/assets/lab/sedenoss/?embed=1" title="Separate two overlapping earthquakes in your browser" loading="lazy"></iframe>
-  <figcaption>Recordings from the STEAD collection, vertical component, 100 samples per second. Nothing leaves your browser. <a href="/assets/lab/sedenoss/">Open the full page</a> to race the 2021 model against the new one and to see every benchmark.</figcaption>
+  <iframe class="sedenoss-frame" src="/assets/lab/sedenoss/?embed=1" title="Separate two overlapping earthquakes in your browser"></iframe>
+  <figcaption>Recordings from the <a href="https://github.com/smousavi05/STEAD">STEAD collection</a>, vertical component, 100 samples per second. Nothing leaves your browser. <a href="/assets/lab/sedenoss/">Open the full page</a> to race the 2021 model against the new one and to see every benchmark.</figcaption>
 </figure>
 <h2>The bug that held the paper back</h2>
 <p>Most of the gain came from one line. The loss I trained with in 2021 ignored the size and the sign of the output. The network was free to return an earthquake upside down, and it did: on two overlapping events its outputs had almost no correlation with the truth. Fable found this by measuring correlation next to the score I had always reported, which hid the problem.</p>
-<p>Training the same one-block network on plain signal-to-noise ratio lifted it from 4.3 to 8.5 dB. Along the way it fixed a second bug that put the outputs in the wrong order whenever there were three or more sources, and a crash on any machine where the model was not on the first GPU.</p>
+<p>Training the same one-block network on plain signal-to-noise ratio lifted it from 4.3 to 8.5 dB. Along the way it fixed <a href="https://github.com/crimeacs/source-separation/blob/master/CHANGELOG.md">a second bug</a> that put the outputs in the wrong order whenever there were three or more sources, and a crash on any machine where the model was not on the first GPU.</p>
 <table>
 <thead><tr><th>Task, 5,994 held-out mixtures</th><th>2021 settings</th><th>Now</th></tr></thead>
 <tbody>
@@ -20,25 +20,25 @@
 </table>
 <p>The score is the gain in signal quality over doing nothing. Every model was trained once, for the same time on the same GPU, so read differences of a few tenths as ties.</p>
 <h2>Does it matter on real earthquakes?</h2>
-<p>Synthetic scores are easy to improve and easy to fool yourself with, so the model that ships was chosen on real data. The test is the first hour after the magnitude 6.4 Ridgecrest earthquake of July 4, 2019: fourteen stations, and 176 catalogued aftershocks arriving on top of each other.</p>
-<figure><img src="/assets/journal/sedenoss/visual-abstract.png" alt="One seismogram in, the earthquakes hidden in it out, with three measurements on real aftershock records" loading="lazy" decoding="async"><figcaption>The summary figure from the repository.</figcaption></figure>
+<p>Synthetic scores are easy to improve and easy to fool yourself with, so the model that ships was chosen on real data. The test is the first hour after the magnitude 6.4 <a href="https://earthquake.usgs.gov/earthquakes/eventpage/ci38443183/executive">Ridgecrest earthquake of July 4, 2019</a>: fourteen stations, and 176 catalogued aftershocks arriving on top of each other.</p>
+<figure><img src="/assets/journal/sedenoss/visual-abstract.png" alt="One seismogram in, the earthquakes hidden in it out, with three measurements on real aftershock records" loading="lazy" decoding="async"><figcaption>The summary figure from <a href="https://github.com/crimeacs/source-separation#results">the repository</a>. Waveforms and analyst picks: <a href="https://doi.org/10.7914/SN/CI">Southern California Seismic Network</a>.</figcaption></figure>
 <ul>
-<li>A standard automatic picker recovers 55% of the arrivals marked by analysts. On separated records the same picker recovers 77%.</li>
+<li>A standard automatic picker, <a href="https://doi.org/10.1093/gji/ggy423">PhaseNet</a>, recovers 55% of the arrivals marked by analysts. On separated records the same picker recovers 77%.</li>
 <li>Counting only events that many stations agree on, the picker alone finds 60 of the 176 catalogued earthquakes. After separation it finds 112. The analysts’ own picks give 92 under the same rule.</li>
 <li>For the smallest earthquakes, below magnitude 2, recovery goes from 26% to 51%.</li>
 <li>Thirteen thousand known earthquakes added to the real records show the gain is about a quarter of a magnitude unit.</li>
 </ul>
-<p>That last measurement also answered an old question for this sequence. Aftershock counts seem to start late after a large earthquake. Once the earthquakes the detector could not have seen are accounted for, the delay after the magnitude 6.4 is consistent with zero.</p>
+<p>That last measurement also answered an old question for this sequence. Aftershock counts <a href="https://en.wikipedia.org/wiki/Aftershock#Omori's_law">seem to start late</a> after a large earthquake. Once the earthquakes the detector could not have seen are accounted for, the delay after the magnitude 6.4 is consistent with zero.</p>
 <h2>What did not work</h2>
 <p>I asked for the negatives to be kept, and there are several.</p>
 <ul>
 <li>A newer transformer scores slightly higher on synthetic mixtures and lower on Ridgecrest. Deeper versions of my network were worse than three blocks.</li>
 <li>A model that reads all three components of a station at once is no better than one component at a time: 77.5% against 77.4% of analyst picks.</li>
-<li>On a published denoising table, rebuilt from the paper because its code was not released, the denoisers here do not beat the diffusion model that set it.</li>
+<li>On a published denoising table, rebuilt from the paper because its code was not released, the denoisers here do not beat <a href="https://doi.org/10.1029/2024JH000179">the diffusion model that set it</a>.</li>
 <li>Separation gives the picker almost twice as many picks, and more of them are false. Count events only when stations agree.</li>
 <li>The model was trained on nearby earthquakes at one sampling rate, and it reads a whole minute at once, so it is not a live method.</li>
 </ul>
 <p>We also spent a day looking for a use beyond aftershock sequences: real-time monitoring, whale calls, the Moon and Mars, robot self-noise, pretraining for larger models. Each came back narrow, or already covered by something cheaper. I would rather say so than oversell it.</p>
 <h2>What working this way was like</h2>
-<p>I did not write the code. I set the direction, asked for evidence, and said no a lot. Fable read the old repository line by line, ran training on Modal, logged every run, built the real-data tests and wrote down the rules for reading a result before running it. When I pushed for a bigger claim, it ran the check and reported when the claim failed. That happened more than once, and it is the part I would not have expected from a tool.</p>
+<p>I did not write the code. I set the direction, asked for evidence, and said no a lot. Fable read the old repository line by line, ran training on <a href="https://modal.com">Modal</a>, logged every run in <a href="https://github.com/gradio-app/trackio">Trackio</a>, built the real-data tests and wrote down the rules for reading a result before running it. When I pushed for a bigger claim, it ran the check and reported when the claim failed. That happened more than once, and it is the part I would not have expected from a tool.</p>
 <p>The result is not a breakthrough. It is a five-year-old paper whose main model now does what the paper said it did, with tests on real data, open weights and honest limits. That took two days, where it would have taken me months that I was never going to spend.</p>
