@@ -414,9 +414,9 @@
       <div>
         <div class="sw3-step-lbl"><span class="sw3-dot">1</span> Pick your type of job</div>
         <div class="sw3-chips" role="radiogroup" aria-label="Job type">
-          <button class="sw3-chip active" type="button" data-tier="tier1" aria-checked="true">Small, contained job</button>
-          <button class="sw3-chip" type="button" data-tier="tier2" aria-checked="false">Multi-part build</button>
-          <button class="sw3-chip" type="button" data-tier="tier3" aria-checked="false">Hard open puzzle</button>
+          <button class="sw3-chip active" type="button" data-tier="tier1" aria-pressed="true">Small, contained job</button>
+          <button class="sw3-chip" type="button" data-tier="tier2" aria-pressed="false">Multi-part build</button>
+          <button class="sw3-chip" type="button" data-tier="tier3" aria-pressed="false">Hard open puzzle</button>
         </div>
       </div>
       <div>
@@ -536,7 +536,7 @@
     chips.forEach((c) => {
       const a = c.dataset.tier === cur;
       c.classList.toggle('active', a);
-      c.setAttribute('aria-checked', String(a));
+      c.setAttribute('aria-pressed', String(a));
     });
   };
   chips.forEach((c) => c.addEventListener('click', () => { cur = c.dataset.tier; render(); }));

@@ -49,6 +49,8 @@ Run `python3 audit.py /path/to/new-output` after the build. The audit uses Beaut
 
 Every published page loads `assets/analytics.js`, which sends page views, session replays, web vitals and JavaScript errors to the PostHog project `crimeacs.github.io`. The build adds the script to each HTML file, including editions and redirects, using the public project token in `analytics.json`. Local previews on `localhost` send nothing. The script also records `article_read` (the reader reached the end and stayed 30 seconds), `article_shared`, `feed_clicked` and `outbound_click`. Replays mask what people type.
 
+Card and list pictures use small WebP copies in `assets/thumbs/`. Run `python3 thumbs.py` (needs `cwebp`) after adding or changing an article picture, then commit the result. Without a thumbnail the build uses the original picture. Tracking starts after the page has loaded, so it does not delay reading.
+
 The homepage lists the six newest articles from `writing.json`, newest first. The `cards` table in `build.py` only supplies a shorter headline, blurb and picture for an article.
 
 ## Public sources for Stripe

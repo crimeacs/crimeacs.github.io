@@ -31,6 +31,14 @@ def versioned(asset):
 def load(name):
     return json.loads((SOURCE / name).read_text())
 
+def thumb(src):
+    """The small WebP copy from thumbs.py when there is one, else the picture itself."""
+    small = "/assets/thumbs/" + re.sub(r"[^a-z0-9]+", "-", src.lower().rsplit(".", 1)[0]).strip("-") + ".webp"
+    return versioned(small) if (SOURCE / small.lstrip("/")).exists() else src
+
+def short_date(day):
+    return date.fromisoformat(day).strftime("%b %d, %Y").replace(" 0", " ")
+
 def analytics():
     """Add PostHog to every published page, including editions and redirects."""
     config = load("analytics.json")
@@ -146,7 +154,7 @@ def index(items):
         minutes = max(1, round(entry["words"]/220))
         artwork = entry.get("social", "")
         preview = (f'<a href="{article_url(entry)}" class="journal-art" aria-hidden="true" tabindex="-1">'
-                   + img(artwork, "", 'loading="lazy" decoding="async"') + '</a>') if artwork else ""
+                   + img(thumb(artwork), "", 'loading="lazy" decoding="async"') + '</a>') if artwork else ""
         rows.append(f"""<li data-entry data-topic="{escape(entry['topic'])}" data-tags="{entry['slug'].replace('-',' ')} {escape(entry.get('keywords',''))}">
 <div class="index-row">
 <div class="index-date">{time}<span>{minutes} min read</span>{preview}</div>
@@ -224,9 +232,9 @@ def article(entry, related):
     ) + '</ul></div>' if related else ""
     if guide:
         more += '<p class="caption">Reading guide · ' + link(guide[1]["title"],guide[0]) + '</p>'
-    time = f'<time datetime="{entry["date"]}">{entry["date"]}</time>' if entry.get("date") else ""
+    time = f'<time datetime="{entry["date"]}">{short_date(entry["date"])}</time>' if entry.get("date") else ""
     if entry.get("updated"):
-        time += f'<span>Updated <time datetime="{entry["updated"]}">{entry["updated"]}</time></span>'
+        time += f'<span>Updated <time datetime="{entry["updated"]}">{short_date(entry["updated"])}</time></span>'
     byline = escape(entry.get("credit", NAME))
     author = discovery.byline(article_url(entry))
     if author and author["name"] == NAME:
@@ -580,7 +588,17 @@ def homepage(articles):
         ("how-i-started-with-python", "How I started with Python",
          "I needed a break from studying for my exams. My choices were Python and Game of Thrones.",
          "/assets/editions/profile/python-cover.webp", "Cover of my original 2018 essay", "2018"),
+        ("ai-agent-swarms-3-tier-rule", "How to use AI teams without wasting money",
+         "Won’t ten AIs cost ten times as much? I ran 163 tests to find out when a team beats one smart model.",
+         "/assets/journal/ai-agent-swarms-3-tier-rule/hero-smolswarm-vs-starling.jpg", "Four small birds sharing notes beside one large bird", "Starling research"),
+        ("starling-flock-sizing", "How many agents does this job need?",
+         "Eight reports to check, or one report with a mistake somewhere. The two requests look the same in a chat box.",
+         "/assets/starling.webp", "The Starling board with five workers", "Starling"),
+        ("starling-benchmarks", "Agentic swarms: when they help and when they hurt",
+         "Put several coding agents on one goal and you get a team or a crowd. What decides which?",
+         "/assets/starling-board.webp", "The Starling board", "Starling"),
     ]}
+    dates = {entry["slug"]: entry for entry in articles}
     def card(entry):
         if entry["slug"] in cards:
             return cards[entry["slug"]]
@@ -592,12 +610,12 @@ def homepage(articles):
     def preview(photo, alt, project):
         clip = clips.get(project)
         video = f'<video aria-hidden="true" muted playsinline preload="none" src="{clip}"></video>' if clip else ""
-        still = img(photo, alt, 'loading="lazy" decoding="async"')
+        still = img(thumb(photo), alt, 'loading="lazy" decoding="async"')
         return f'<div class="preview">{still}{video}</div>'
 
     readings = "".join(f"""
         <li><a class="pick" href="/writing/{slug}/"><div>
-        <span class="pick-source">{escape(project)}</span><h3>{escape(title)}</h3>
+        <span class="pick-source">{escape(project)} · <span style="white-space:nowrap"><time datetime="{dates[slug]["date"]}">{short_date(dates[slug]["date"]).split(",")[0]}</time> · {max(1, round(dates[slug]["words"]/220))} min</span></span><h3>{escape(title)}</h3>
         <p>{escape(blurb)}</p></div>
         {preview(photo,alt,project)}</a></li>"""
         for slug,title,blurb,photo,alt,project in features)
@@ -612,7 +630,7 @@ def homepage(articles):
     tools = "".join(f'<li><h3>{link(name,story)}</h3><span>{escape(blurb)}</span>{link("GitHub", GITHUB+"/"+repo)}</li>' for name,blurb,repo,story in projects)
     return f"""<div class="wrap front-page">
     <section class="identity" aria-labelledby="person">
-    {img(PORTRAIT, "Artemii Novoselov", 'class="headshot" width="1254" height="1254" fetchpriority="high"')}
+    {img(thumb(PORTRAIT), "Artemii Novoselov", 'class="headshot" width="560" height="560" fetchpriority="high"')}
     <div class="identity-text">
     <h1 id="person">{NAME}</h1>
     <p>I work on <a href="/about/#models">foundation models</a>, from pre-training to post-training. At Stripe, I contributed to <a href="/writing/fine-tuning-for-risk-assessment/">risk assessment</a> and <a href="/writing/stripe-compliance-agents/">compliance reviews</a>. I co-founded <a href="https://getsweat.ai/">Sweat AI</a> and built <a href="/writing/swarm-riding-for-dummies/">Starling</a> to run teams of AI agents. I call it <span style="white-space:nowrap">swarm riding</span>.</p>
@@ -751,7 +769,7 @@ def main():
     <p>For another experiment I put three accelerometers on a stone countertop. I could simulate as many taps as I liked. Real ones required standing there and tapping the counter. I <a href="/writing/localizing-a-tap/#pretraining">pre-trained a model on simulated waves</a> and fine-tuned it on recordings from my fingers.</p>
     <p>My dog Sandy inspired a <a href="/writing/openpetcam-finds-the-dog/">camera that looks for her</a> and a much harder problem, <a href="/writing/a-robot-that-picks-up-toys/">putting away her toys</a>. I write here and in Russian on <a href="{TELEGRAM}">AI для Всех</a>.</p>
     <div id="contact">{links([("See the CV", "/cv/"), ("GitHub", GITHUB), ("LinkedIn", LINKEDIN), ("Telegram DM", "https://t.me/crimeacs")])}</div>
-    </div>{img(PORTRAIT, "Artemii Novoselov", 'class="portrait" width="1254" height="1254"')}</div>
+    </div>{img(thumb(PORTRAIT), "Artemii Novoselov", 'class="portrait" width="560" height="560"')}</div>
     <div id="experience" class="bio-experience">{section("Experience", role_rows(profile["experience"]))}</div></div>"""
     page("About", "/about/", "What I learned from Stripe’s published research, how I built Starling for coding agents, and what earthquake research taught me about motion sensors.", about, image=PORTRAIT)
 

@@ -67,8 +67,8 @@ button:active{transform:scale(.98)}
 .headshot{order:2;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
 .identity h1{font-size:clamp(2.35rem,5vw,3.05rem);line-height:1.05}
 .identity p{font-size:clamp(1.16rem,1.85vw,1.30rem);letter-spacing:-.013em;line-height:1.46;margin:.85rem 0 1rem;max-width:33em;text-wrap:pretty}
-.identity p a{white-space:nowrap;text-decoration:none;font-weight:510}
-.identity p a:hover{text-decoration:underline}
+.identity p a{white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);font-weight:510}
+.identity p a:hover{text-decoration-color:currentColor}
 .pick:hover h3,.home-projects h3 a:hover{color:var(--link)}
 .identity .link-row a{font-weight:580;color:var(--ink)}
 .front-page ul{list-style:none;margin:0;padding:0}
@@ -347,3 +347,4 @@ button:active{transform:scale(.98)}
 .identity .second-line{margin-top:-.45rem}
 @media(max-width:640px){.identity .second-line{margin-top:-.5rem}}
 @media print{.cv .page-intro p:not(:empty){max-width:none}}
+.fly-after span a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
