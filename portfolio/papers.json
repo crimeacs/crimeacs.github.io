@@ -258,6 +258,31 @@
     ]
   },
   {
+    "slug": "onset-time-regression-report",
+    "title": "Deep learning probabilistic regression for onset time determination",
+    "plainTitle": "Asking a model the same question many times to see how sure it is",
+    "year": 2023,
+    "venue": "Defense Technical Information Center · Report AD1211554",
+    "authors": "Jesse Williams, Gregory C. Beroza, John Pace, and Artemii Novoselov",
+    "type": "Technical report",
+    "summary": "The report behind the first PhaseHunter. A neural network predicts when a seismic wave arrived, and the spread between repeated predictions shows how far to trust the answer.",
+    "body": "<h2>Why automate the first reading</h2>\n<p>Locating an earthquake starts with the moment its waves reach each station. Analysts often mark these moments by hand. The report describes a software tool that takes over part of that work and says how certain it is of each time.</p>\n<h2>One network, many answers</h2>\n<p>The tool reads the raw signal with a convolutional neural network and predicts the arrival time as a continuous number, so it can fall between two samples of the recording. It makes the prediction several times with different parts of the network masked. If the answers agree, the uncertainty is small. If they scatter, it is large.</p>\n<h2>What the team measured</h2>\n<p>The models were trained on data from the International Data Center. On the test set, the final model was off by 0.574 seconds on average. When the spread was used to judge confidence, the average error fell to 0.439 seconds. The tool started with P waves. It was later extended to tell whether P or S waves are present and to time both.</p>\n<h2>What came next</h2>\n<p>Agreement between repeated answers is not the same as being right. A 2026 check of the two public PhaseHunter models from 2023 found that their stated error ranges were several times too narrow, although a wider spread did point to larger errors. <a href=\"/writing/phasehunter-live/\">PhaseHunter 1.0</a> replaced the repeated predictions with one probability for every moment in the recording, corrected against analysts’ readings.</p>",
+    "sources": [
+      [
+        "Report record, Defense Technical Information Center",
+        "https://apps.dtic.mil/sti/html/trecms/AD1211554/index.html"
+      ],
+      [
+        "Google Scholar record with the abstract",
+        "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=PA1mcxIAAAAJ&citation_for_view=PA1mcxIAAAAJ:0EnyYjriUFMC"
+      ],
+      [
+        "PhaseHunter source code",
+        "https://github.com/crimeacs/PhaseHunter"
+      ]
+    ]
+  },
+  {
     "slug": "phasehunter-ssa-2023",
     "title": "Phasehunter: Seismic Wave Onset Time Determination Through Probabilistic Deep Learning Regression",
     "plainTitle": "Teaching a model when an earthquake wave arrived",
