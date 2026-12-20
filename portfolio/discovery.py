@@ -27,7 +27,6 @@ SECTION_TITLES = {
     "/writing/": "Writing on AI agents, model training and experiments",
     "/research/": "Research papers on machine learning and seismology",
     "/work/": "Projects · Starling, OpenPetCam and open-source AI tools",
-    "/films/": "AI short films, product demos and Fraud Files",
     "/cv/": "Artemii Novoselov · Machine learning CV",
     "/about/": "About Artemii Novoselov · Machine learning and geophysics",
     "/writing/beat2bit/": "Beat2Bit · Playing a MacBook with its motion sensors",
@@ -49,7 +48,7 @@ SECTION_TITLES = {
     "/writing/meta-graph-cli/": "Meta Graph CLI · Как я научил Claude постить в Instagram",
     "/films/charles-ponzi/": "Charles Ponzi and the postal coupon scheme · Fraud Files",
 }
-SECTIONS = {"/writing/":"Writing", "/research/":"Research", "/work/":"Projects", "/films/":"Films"}
+SECTIONS = {"/writing/":"Writing", "/research/":"Research", "/work/":"Projects"}
 CREDIT = {
     "starling-benchmarks": "Starling team",
     "swarm-riding-for-dummies": "Starling team",
@@ -89,6 +88,8 @@ def sections(route):
         return "/writing/"
     if route == "/cv/":
         return "/about/"
+    if route in FILMS:
+        return "/writing/"
     return next((p for p in SECTIONS if route.startswith(p) and p != route), None)
 
 def person(full=False):
@@ -127,8 +128,6 @@ def listing(route):
         items = [(k,a["title"]) for k,a in sorted(ARTICLES.items(),key=lambda x:x[1].get('date',''), reverse=True)]
     elif route == "/research/":
         items = [(k,a["plainTitle"]) for k,a in PAPERS.items()]
-    elif route == "/films/":
-        items = [(k,a["title"]) for k,a in FILMS.items()]
     else:
         items = [(p["links"][0][1],p["name"]) for p in read("projects.json")]
     return {"@type":"ItemList","itemListOrder":"https://schema.org/ItemListUnordered",
@@ -208,7 +207,7 @@ def metadata(route, title, desc, image, content_type):
             if citations:
                 article["citation"] = citations
         elif route in FILMS:
-            article.update({"isPartOf":{"@type":"CreativeWorkSeries","name":"Fraud Files","url":URL+"/films/#fraud-files"},
+            article.update({"isPartOf":{"@type":"CreativeWorkSeries","name":"Fraud Files","url":URL+"/writing/twelve-ai-clay-films/"},
                             "articleSection":"Fraud Files"})
             published = "2026-09-30"
         else:

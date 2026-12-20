@@ -19,7 +19,7 @@ PROFILE = "Artemii Novoselov works on foundation models, AI agents, swarm riding
 GITHUB = "https://github.com/crimeacs"
 LINKEDIN = "https://www.linkedin.com/in/artemii-novoselov/"
 TELEGRAM = "https://t.me/nn_for_science"
-NAV = [("Writing", "/writing/"), ("Projects", "/work/"), ("Films", "/films/"), ("Research", "/research/"), ("About", "/about/")]
+NAV = [("Writing", "/writing/"), ("Projects", "/work/"), ("Research", "/research/"), ("About", "/about/")]
 FOOT = [("GitHub", GITHUB), ("LinkedIn", LINKEDIN), ("Telegram", TELEGRAM), ("RSS", "/feed.xml")]
 ROUTES = []
 PORTRAIT = "/assets/artemii-novoselov.jpg"
@@ -310,56 +310,14 @@ def paper_page(paper):
 </div></article>"""
     page(paper["plainTitle"], paper_url(paper), paper["summary"], main, active="/research/", script="/assets/print.js", image=research_cover(paper["slug"]))
 
-def video_card(film, heading="h2"):
-    actions = []
-    if film.get("youtube"):
-        actions.append(("Watch on YouTube", film["youtube"]))
-    if film.get("video"):
-        actions.append(("Watch here", f"/films/{film['slug']}/"))
-    actions.append((film.get("linkLabel", "Film and source notes"), film["url"]))
-    if not film.get("episode") and not film["url"].startswith("/writing/"):
-        actions.append(("Read the story", "/writing/" + film["article"] + "/"))
-    target = film["url"] if film.get("episode") else actions[0][1]
-    return row_gallery(film["title"], film["summary"], film.get("poster"), target, actions, heading=heading)
-
-def film_page(film, story):
-    actions = [(story["title"], article_url(story))]
-    if film.get("repo"):
-        actions.append(("GitHub",film["repo"]))
-    if film.get("episode"):
-        body = (SOURCE / "episodes" / (film["slug"] + ".html")).read_text()
-        body = re.sub(r'<p><a [^>]*>Watch the original short on YouTube</a></p>', '', body)
-        body = body.replace("<table>", '<div class="table-scroll" tabindex="0"><table>').replace("</table>", "</table></div>")
-        page(film["title"],film["url"],film["summary"],f"""
-        <article class="wrap entry story"><header class="entry-head">{link("All episodes","/films/#fraud-files","entry-back")}
-        <p class="topic">Sweat AI · Fraud Files</p><h1>{escape(film["title"])}</h1>
-        <p class="standfirst">{escape(film["summary"])}</p>
-        {links([("Watch on YouTube",film["youtube"]),("How the films were made",article_url(story))])}</header>
-        <div class="article-body"><figure class="episode-poster"><a href="{film["youtube"]}">
-        {img(film["poster"],"Watch " + film["title"] + " on YouTube")}</a></figure>{body}</div></article>""",
-        active="/films/", image=film["poster"], kind="article")
-        return
-    track = ""
-    if film.get("captionsLocal"):
-        track = f'<track kind="captions" srclang="en" label="English" src="{escape(film["captionsLocal"])}">'
-    page(film["title"], f'/films/{film["slug"]}/', film["summary"], f"""
-    <div class="wrap entry"><div class="entry-head">{link("All films", "/films/", "entry-back")}
-    <h1>{escape(film["title"])}</h1><p class="standfirst">{escape(film["summary"])}</p>
-    <div class="meta"><time datetime="{discovery.VIDEOS[film['slug']]['uploadDate']}">{discovery.VIDEOS[film['slug']]['uploadDate']}</time></div>
-    {links(actions)}</div>
-    <figure class="entry-lead">
-    <video controls playsinline preload="none" {'poster="' + escape(film["poster"]) + '"' if film.get("poster") else ""} aria-label="{escape(film["title"])}">
-    <source src="{escape(film["video"])}" type="video/mp4">{track}
-    {link("Open the video file", film["video"])}
-    </video>
-    </figure><div class="article-body">{links(([("Original publication", film["url"])] if not film["url"].startswith("/writing/") else []) + [("Open video file", film["video"])])}
-    </div></div>""", active="/films/", image=film.get("poster") or PORTRAIT)
-
-def aliases():
-    for old, (new, label) in {
+def aliases(films=()):
+    moved = {f"/films/{film['slug']}/": (f"/writing/{film['article']}/", film["title"])
+             for film in films if film.get("video") or film.get("episode")}
+    for old, (new, label) in moved.items() | {
         "/resume/": ("/cv/", "CV"), "/projects/": ("/work/", "Work"),
         "/contact/": ("/about/#contact", "Contact"), "/stats/": ("/about/", "About"),
         "/msu.ai/": ("/about/#experience", "Teaching and experience"), "/blog/": ("/writing/", "Writing"),
+        "/films/": ("/writing/?topic=Film", "Film write-ups"),
         "/200.html": ("/", NAME),
     }.items():
         write(old, f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{label} · {NAME}</title><link rel="canonical" href="{URL}{new.split('#')[0]}"><meta http-equiv="refresh" content="0; url={new}"><link rel="stylesheet" href="{versioned("/assets/site.css")}"></head><body><main class="wrap page-intro"><h1>{label}</h1><p>{link("Continue to " + label, new)}</p></main></body></html>''')
@@ -478,7 +436,6 @@ These articles explain published work. Each includes the bibliographic record, o
 
 ## Archives
 
-- [Films and transcripts]({URL}/films/)
 - [Writing]({URL}/writing/)
 - [Publications and talks]({URL}/research/)
 - [Atom feed]({URL}/feed.xml)
@@ -660,7 +617,6 @@ def main():
     assert len({item["slug"] for item in films}) == len(films)
     assert all(re.fullmatch(r"[a-z0-9-]+", item["slug"]) for item in [*articles, *films])
 
-    movie = films[0]
     page("", "/", PROFILE, homepage(articles), script="/assets/seismogram.js")
     guide_pages()
     tap_pages()
@@ -702,7 +658,7 @@ def main():
         tile = row_gallery(item["name"], item["description"], item.get("cover"), item["links"][0][1], item["links"], alt=item.get("alt", ""))
         tiles.append(tile.replace('class="gallery-card"', f'class="gallery-card" id="{item["slug"]}"', 1))
     others = [project_row(item["slug"], item["name"], item["description"], item["links"][0][1], item["links"]) for item in other_projects]
-    work = '<div class="wrap">' + intro("Projects", work_desc, links([("Film archive", "/films/"), ("GitHub", GITHUB)]))
+    work = '<div class="wrap">' + intro("Projects", work_desc, links([("Film write-ups", "/writing/?topic=Film"), ("GitHub", GITHUB)]))
     work += '<section class="gallery" aria-label="Featured projects">' + "".join(tiles) + '</section>'
     lab_notes = [
         ("risk-reviews", "Learning from risk reviews", "What did Stripe’s study find when a language model trained on past review decisions?", "/writing/fine-tuning-for-risk-assessment/", "Stripe study", "https://stripe.dev/blog/training-llms-for-risk-assessment"),
@@ -715,17 +671,6 @@ def main():
     work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>', anchor="open-source") + '</div>'
     page("Projects", "/work/", work_desc, work, image="/assets/starling-board.webp")
 
-    film_desc = "Project films, Sweat AI’s claymation experiments, and the complete Fraud Files series."
-    film_main = '<div class="wrap">' + intro("Films", film_desc, links([("Film write-ups", "/writing/?topic=Film"), ("Fraud Files episodes", "#fraud-files")]))
-    primary = [film for film in films if film.get("group") != "Fraud Files"]
-    fraud = [film for film in films if film.get("group") == "Fraud Files"]
-    film_main += '<div class="gallery">' + "".join(video_card(film) for film in primary) + '</div>'
-    if fraud:
-        film_main += section("The Fraud Files", '<div class="gallery compact">' + "".join(video_card(film, "h3") for film in fraud) + '</div>',anchor="fraud-files")
-    page("Films", "/films/", film_desc, film_main + '</div>', active="/films/", image=movie["poster"])
-    for film in films:
-        if film.get("video") or film.get("episode"):
-            film_page(film,by_slug[film["article"]])
 
     desc = "From earthquakes and thunder to tracking the stars. The one-pagers explain what each study asked, what it found, and what remains open."
     research_links = [("Google Scholar", "https://scholar.google.com/citations?user=PA1mcxIAAAAJ"), ("ORCID", "https://orcid.org/0000-0002-4079-0807")]
@@ -782,7 +727,7 @@ def main():
     page("CV", "/cv/", "Artemii Novoselov’s experience in foundation models, machine learning and scientific research, with a downloadable CV and links to publications.", cv, active="/about/")
 
     page("Page not found", "/404.html", "The requested page could not be found.", '<div class="wrap">' + intro("Page not found", "Try the writing archive or return to the home page.", links([("Home", "/"), ("Writing", "/writing/")])) + '</div>')
-    aliases()
+    aliases(films)
     feeds(articles)
     analytics()
 
