@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawaii, live, read by a neural network · Artemii Novoselov</title>
+<meta name="description" content="Live ground motion from a seismometer on Mauna Loa, Hawaii. PhaseHunter finds the P and S waves of small earthquakes in your browser.">
+<link rel="canonical" href="https://crimeacs.github.io/assets/lab/phasehunter-live/">
+<link rel="icon" href="/assets/icon.svg">
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://service.earthscope.org">
+<link rel="preload" href="phasehunter-v1.onnx" as="fetch" crossorigin>
+<script src="/assets/analytics.js?v=da72c20afb" data-token="phc_Dnxh5Pbh4PTUQNBqViR2xDV8eBnuX6rJHWJcXkHTgyHd" data-host="https://us.i.posthog.com" data-defaults="2026-08-30" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <p class="kicker"><a href="/writing/phasehunter-live/">← The story behind this page</a> · PhaseHunter 1.0</p>
+    <h1>Hawaii, live</h1>
+    <p class="lede">This is the ground on the slope of Mauna Loa, a volcano in Hawaii, a few seconds ago. A neural network in
+      your browser looks for small earthquakes in it.</p>
+  </header>
+
+  <section class="lab" aria-label="Live earthquake picking">
+    <div class="status">
+      <span id="state" class="state" role="status">Connecting to Hawaii…</span>
+      <span id="work" class="fine"></span>
+    </div>
+
+    <div class="track-head"><strong>The last hour</strong><span id="hour-note"></span></div>
+    <canvas id="hour" tabindex="0" role="slider" aria-label="The last hour. Click, or use the arrow keys, to look at any minute." aria-valuemin="-60" aria-valuemax="0" aria-valuenow="0"></canvas>
+    <div class="ticks" id="hour-ticks" aria-hidden="true"></div>
+
+    <div class="track-head detail-head"><strong id="detail-title">Up close</strong><span class="buttons"><button class="action" id="zoom" aria-pressed="false" hidden>Zoom in</button><button class="action" id="live" aria-pressed="true">Follow live</button></span></div>
+    <canvas id="detail" aria-label="One minute of ground motion in three directions, with the arrivals the model found"></canvas>
+    <div class="ticks" id="detail-ticks" aria-hidden="true"></div>
+    <ul class="key" aria-label="Key"><li><i class="p"></i>P wave, with 68% interval</li><li><i class="s"></i>S wave, with 68% interval</li><li><i class="c"></i>Probability of each, over time</li></ul>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+
+    <div class="found">
+      <div><h2>Found in the last hour</h2><ol id="events"></ol></div>
+      <div><h2>In the USGS catalog</h2><ol id="catalogue"></ol></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>What you are looking at</h2>
+    <p>An earthquake sends out a fast P wave and a slower S wave. The gap between them grows with distance, about 8 km for
+      every second. The distances here use that rule of thumb, so treat them as rough.</p>
+    <p>The station is AIND, at ʻĀinapō Ranch, about 17 km west of the summit of Kīlauea. It is run by the USGS <a href="https://www.usgs.gov/observatories/hvo">Hawaiian Volcano Observatory</a>
+      (network <a href="https://doi.org/10.7914/SN/HV">HV</a>). Your browser gets the data straight from
+      <a href="https://www.earthscope.org/">EarthScope</a> and the <a href="https://earthquake.usgs.gov/">USGS</a>.
+      There is no server of mine in between.</p>
+    <p>The finds are automatic and unchecked. Wind, rockfall, people and the volcano itself can fool the model. This is not a
+      warning system. For official information, see the observatory.</p>
+    <p class="fine"><a href="https://github.com/crimeacs/PhaseHunter">Code and benchmarks</a> · <a href="https://huggingface.co/crimeacs/PhaseHunter">Weights</a></p>
+  </section>
+</main>
+<script src="seismic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
