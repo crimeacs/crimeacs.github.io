@@ -1,0 +1,37 @@
+<p>There is a seismometer on a ranch in Hawaii, on the slope of Mauna Loa. Below is what the ground under it was doing a few seconds ago. A neural network I trained is reading that signal in your browser and marking the earthquakes.</p>
+<style>.live-frame{aspect-ratio:auto!important;height:59rem!important;border:1px solid #e0e6ee!important;border-radius:.4rem;padding:.75rem;background:#fff}@media(max-width:640px){.live-frame{height:65.5rem!important}}</style>
+<figure>
+  <iframe class="live-frame" src="/assets/lab/phasehunter-live/?embed=1" title="Live earthquake picking on a seismometer in Hawaii"></iframe>
+  <figcaption>Station <a href="https://doi.org/10.7914/SN/HV">HV.AIND</a>, run by the USGS <a href="https://www.usgs.gov/observatories/hvo">Hawaiian Volcano Observatory</a>. Data from <a href="https://www.earthscope.org/">EarthScope</a> and the <a href="https://earthquake.usgs.gov/">USGS</a>. The finds are automatic and unchecked, and this is not a warning system. <a href="/assets/lab/phasehunter-live/">Open the full page</a>.</figcaption>
+</figure>
+<p>If the last hour was quiet, pick an earthquake from the USGS list. Then press “Zoom in”. The colored bands are the part I care about most: they show how sure the model is about each time.</p>
+<h2>What it is looking for</h2>
+<p>An earthquake sends out two main waves. The P wave is faster and arrives first. The S wave follows. The gap between them tells you how far away the earthquake was, and the arrival times at several stations tell you where it was. A few hundredths of a second matter, so the time needs an error bar.</p>
+<p>That was the idea behind <a href="/writing/phasehunter/">PhaseHunter</a>, the picker I built at Stanford in 2023. It gave every arrival a time and an uncertainty.</p>
+<h2>The old error bars were wrong</h2>
+<p>Before building anything new, we checked the 2023 model against analysts’ picks it had never seen. An honest error bar of this kind should contain the analyst’s time about 68% of the time. The old one managed 12 to 29%. One of the two published models also worked only when the P wave came about a second after the recording started.</p>
+<p>So <a href="https://github.com/crimeacs/PhaseHunter">PhaseHunter 1.0</a> is a new model. It gives a probability to every hundredth of a second, plus one for “nothing arrived here”. The pick is the middle of that distribution, and the error bar comes from its width, corrected on earthquakes held back for that purpose.</p>
+<h2>How it compares</h2>
+<table>
+<thead><tr><th>Test set</th><th>Best other model, P / S</th><th>PhaseHunter 1.0, P / S</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/smousavi05/STEAD">STEAD</a>, worldwide</td><td>0.056 / 0.093 s</td><td>0.049 / 0.084 s</td></tr>
+<tr><td>ETHZ, Switzerland</td><td>0.088 / 0.137 s</td><td>0.041 / 0.086 s</td></tr>
+<tr><td>INSTANCE, Italy</td><td>0.205 / 0.221 s</td><td>0.168 / 0.184 s</td></tr>
+<tr><td>GEOFON, distant earthquakes</td><td>0.385 / 0.693 s</td><td>0.343 / 0.555 s</td></tr>
+</tbody>
+</table>
+<p>These are average errors against an analyst’s pick, so smaller is better. “Best other model” is the lowest of the <a href="https://doi.org/10.1029/2021JB023499">scores published in 2022</a> and the PhaseNet and EQTransformer models you can download today. The rules were fixed before training, and each test set was scored once. Three versions trained from different random starts all came out ahead.</p>
+<p>The error bars now hold the analyst’s time 63 to 70% of the time on these sets. The comparison is not perfectly even: my model learned from five datasets together, and each of the others from one.</p>
+<h2>What it does not do</h2>
+<ul>
+<li><strong>It does not beat a person.</strong> We compared pairs of nearly identical earthquakes in California, where the waveforms themselves give the timing. The model placed arrivals as accurately as the routine human picks, not more accurately.</li>
+<li><strong>It is no better in the worst minutes.</strong> In the first hour after the 2019 magnitude 6.4 Ridgecrest earthquake, it found about as many arrivals as older models.</li>
+<li><strong>Its error bars can be too narrow on unfamiliar data.</strong> With the general-purpose setting used on this page, they held only 59% of S waves on two of the validation sets.</li>
+</ul>
+<h2>A day on the mountain</h2>
+<p>I ran the model over 24 hours from this station, up to the morning of December 20, 2026. It found 43 pairs of P and S waves. The USGS catalog listed three earthquakes within 60 km for the same hours.</p>
+<p>Were the rest real? I checked four neighboring stations. For 27 of the 43, at least one neighbor also picked an arrival within seconds. Random times would match less than once. Nobody has reviewed the other 16. They may be tiny earthquakes close to the station, or mistakes.</p>
+<h2>How the page works</h2>
+<p>Your browser opens a connection to EarthScope’s public feed, which carries the data about ten seconds after the ground moves. It unpacks the signal and runs the model on your own device. The model is a 5.5 MB download. There is no server of mine in between, so the page costs nothing to run.</p>
+<p>I built this with Claude, which wrote the code and ran the tests. The <a href="https://github.com/crimeacs/PhaseHunter/releases/tag/v1.0.0">code</a> and the <a href="https://huggingface.co/crimeacs/PhaseHunter">weights</a> are open. If you run a seismic network and it fails on your data, I would like to know.</p>

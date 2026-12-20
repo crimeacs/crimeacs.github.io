@@ -174,19 +174,23 @@
   {
     "slug": "phasehunter",
     "name": "PhaseHunter",
-    "description": "Estimates the arrival time of a seismic phase, along with the uncertainty in that estimate.",
+    "description": "Finds when P and S waves arrive, with an error bar. Runs live in the browser.",
     "links": [
       [
         "GitHub",
         "https://github.com/crimeacs/PhaseHunter"
       ],
       [
-        "Research",
-        "/research/"
+        "Watch it live",
+        "/assets/lab/phasehunter-live/"
       ],
       [
-        "The model and talk",
-        "/writing/phasehunter/"
+        "How it works",
+        "/writing/phasehunter-live/"
+      ],
+      [
+        "Research",
+        "/research/"
       ]
     ]
   },

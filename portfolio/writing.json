@@ -7,6 +7,53 @@
   ],
   "articles": [
     {
+      "slug": "phasehunter-live",
+      "title": "A neural network is listening to Hawaii in your browser",
+      "date": "2026-12-20",
+      "topic": "Research",
+      "summary": "Live ground motion from Mauna Loa, read by PhaseHunter 1.0 on your own device. What the new model does better, how we checked its error bars, and where it still falls short.",
+      "credit": "Artemii Novoselov · Written with Claude",
+      "links": [
+        [
+          "Open the live page",
+          "/assets/lab/phasehunter-live/"
+        ],
+        [
+          "PhaseHunter on GitHub",
+          "https://github.com/crimeacs/PhaseHunter"
+        ],
+        [
+          "Download the weights",
+          "https://huggingface.co/crimeacs/PhaseHunter"
+        ],
+        [
+          "The 2023 model and talk",
+          "/writing/phasehunter/"
+        ]
+      ],
+      "sources": [
+        [
+          "PhaseHunter 1.0 release, code and results",
+          "https://github.com/crimeacs/PhaseHunter/releases/tag/v1.0.0"
+        ],
+        [
+          "Which picker fits my data? (Münchmeyer et al., 2022)",
+          "https://doi.org/10.1029/2021JB023499"
+        ],
+        [
+          "Hawaiian Volcano Observatory Network",
+          "https://doi.org/10.7914/SN/HV"
+        ],
+        [
+          "USGS earthquake catalog",
+          "https://earthquake.usgs.gov/earthquakes/search/"
+        ]
+      ],
+      "keywords": "seismology earthquake phase picking uncertainty calibration Hawaii Mauna Loa Kilauea live seismometer PhaseNet EQTransformer ONNX browser",
+      "social": "/assets/journal/phasehunter/live.png",
+      "words": 758
+    },
+    {
       "slug": "sedenoss-rebuilt",
       "title": "An AI model rebuilt my PhD paper in 28 hours",
       "date": "2026-12-19",
@@ -927,6 +974,10 @@
       ],
       "credit": "Artemii Novoselov · Seminar and LinkedIn post",
       "links": [
+        [
+          "PhaseHunter 1.0, running live",
+          "/writing/phasehunter-live/"
+        ],
         [
           "PhaseHunter on GitHub",
           "https://github.com/crimeacs/PhaseHunter"
