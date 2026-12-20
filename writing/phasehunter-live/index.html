@@ -58,14 +58,15 @@
 <table>
 <thead><tr><th>Test set</th><th>Best other model, P / S</th><th>PhaseHunter 1.0, P / S</th></tr></thead>
 <tbody>
-<tr><td><a href="https://github.com/smousavi05/STEAD">STEAD</a>, worldwide</td><td>0.056 / 0.093 s</td><td>0.049 / 0.084 s</td></tr>
-<tr><td>ETHZ, Switzerland</td><td>0.088 / 0.137 s</td><td>0.041 / 0.086 s</td></tr>
+<tr><td><a href="https://github.com/smousavi05/STEAD">STEAD</a>, worldwide</td><td>0.050 / 0.093 s</td><td>0.049 / 0.084 s</td></tr>
+<tr><td>ETHZ, Switzerland</td><td>0.081 / 0.110 s</td><td>0.041 / 0.086 s</td></tr>
 <tr><td>INSTANCE, Italy</td><td>0.205 / 0.221 s</td><td>0.168 / 0.184 s</td></tr>
-<tr><td>GEOFON, distant earthquakes</td><td>0.385 / 0.693 s</td><td>0.343 / 0.555 s</td></tr>
+<tr><td>GEOFON, distant earthquakes</td><td>0.385 / 0.619 s</td><td>0.343 / 0.555 s</td></tr>
 </tbody>
 </table>
-<p>These are average errors against an analyst’s pick, so smaller is better. “Best other model” is the lowest of the <a href="https://doi.org/10.1029/2021JB023499">scores published in 2022</a> and the PhaseNet and EQTransformer models you can download today. The rules were fixed before training, and each test set was scored once. Three versions trained from different random starts all came out ahead.</p>
-<p>The error bars now hold the analyst’s time 63 to 70% of the time on these sets. The comparison is not perfectly even: my model learned from five datasets together, and each of the others from one.</p>
+<p>These are average errors against an analyst’s pick, so smaller is better. “Best other model” is the lowest of the <a href="https://doi.org/10.1029/2021JB023499">scores published in 2022</a> and three kinds of model you can download today: PhaseNet, EQTransformer and <a href="https://doi.org/10.1109/TGRS.2024.3371503">SeisT</a>. P waves on STEAD are a tie with SeisT. On the other seven averages, all three versions of my model, trained from different random starts, came out ahead. The rules were fixed before training.</p>
+<p><em>Corrected on December 20, 2026: the first version of this table left out SeisT, a newer model that beats the other two on several scores.</em></p>
+<p>The error bars now hold the analyst’s time 63 to 70% of the time on these sets. The comparison is not perfectly even: my model learned from five datasets together, including all four in the table. SeisT learned from four, but only two of these. Each of the others learned from one.</p>
 <h2>What it does not do</h2>
 <ul>
 <li><strong>It does not beat a person.</strong> We compared pairs of nearly identical earthquakes in California, where the waveforms themselves give the timing. The model placed arrivals as accurately as the routine human picks, not more accurately.</li>
