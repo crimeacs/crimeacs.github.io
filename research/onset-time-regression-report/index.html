@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asking a model the same question many times to see how sure it is · Artemii Novoselov</title>
+<meta name="description" content="The report behind the first PhaseHunter. A neural network predicts when a seismic wave arrived, and the spread between repeated predictions shows how far to trust the answer.">
+<link rel="canonical" href="https://crimeacs.github.io/research/onset-time-regression-report/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Artemii Novoselov">
+<meta property="og:site_name" content="Artemii Novoselov">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Asking a model the same question many times to see how sure it is · Artemii Novoselov">
+<meta property="og:description" content="The report behind the first PhaseHunter. A neural network predicts when a seismic wave arrived, and the spread between repeated predictions shows how far to trust the answer.">
+<meta property="og:url" content="https://crimeacs.github.io/research/onset-time-regression-report/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/research/onset-time-regression-report.webp?v=e5dc41efc6">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://crimeacs.github.io/#website","url":"https://crimeacs.github.io/","name":"Artemii Novoselov","publisher":{"@id":"https://crimeacs.github.io/#artemii"},"inLanguage":["en","ru"]},{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},{"@type":"WebPage","@id":"https://crimeacs.github.io/research/onset-time-regression-report/#page","url":"https://crimeacs.github.io/research/onset-time-regression-report/","name":"Asking a model the same question many times to see how sure it is","description":"The report behind the first PhaseHunter. A neural network predicts when a seismic wave arrived, and the spread between repeated predictions shows how far to trust the answer.","inLanguage":"en","isPartOf":{"@id":"https://crimeacs.github.io/#website"},"image":"https://crimeacs.github.io/assets/research/onset-time-regression-report.webp?v=e5dc41efc6","breadcrumb":{"@id":"https://crimeacs.github.io/research/onset-time-regression-report/#breadcrumbs"},"mainEntity":{"@id":"https://crimeacs.github.io/research/onset-time-regression-report/#article"}},{"@type":"BreadcrumbList","@id":"https://crimeacs.github.io/research/onset-time-regression-report/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Artemii Novoselov","item":"https://crimeacs.github.io/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://crimeacs.github.io/research/"},{"@type":"ListItem","position":3,"name":"Asking a model the same question many times to see how sure it is","item":"https://crimeacs.github.io/research/onset-time-regression-report/"}]},{"@type":"Article","@id":"https://crimeacs.github.io/research/onset-time-regression-report/#article","url":"https://crimeacs.github.io/research/onset-time-regression-report/","headline":"Asking a model the same question many times to see how sure it is","description":"The report behind the first PhaseHunter. A neural network predicts when a seismic wave arrived, and the spread between repeated predictions shows how far to trust the answer.","inLanguage":"en","image":"https://crimeacs.github.io/assets/research/onset-time-regression-report.webp?v=e5dc41efc6","mainEntityOfPage":{"@id":"https://crimeacs.github.io/research/onset-time-regression-report/#page"},"publisher":{"@id":"https://crimeacs.github.io/#artemii"},"author":{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov","url":"https://crimeacs.github.io/about/"},"about":{"@id":"https://crimeacs.github.io/research/onset-time-regression-report/#publication"},"citation":{"@id":"https://crimeacs.github.io/research/onset-time-regression-report/#publication"},"articleSection":"Research explainers"},{"@id":"https://crimeacs.github.io/research/onset-time-regression-report/#publication","@type":"Report","name":"Deep learning probabilistic regression for onset time determination","author":[{"@type":"Person","name":"Jesse Williams"},{"@type":"Person","name":"Gregory C. Beroza"},{"@type":"Person","name":"John Pace"},{"@type":"Person","@id":"https://crimeacs.github.io/#artemii","name":"Artemii Novoselov"}],"genre":"Technical report","datePublished":"2023","url":"https://apps.dtic.mil/sti/html/trecms/AD1211554/index.html"}]}</script>
+<link rel="icon" href="/assets/icon.svg?v=ddab477be0" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/editions/sweat/assets/type/hanken-var-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=c7c6f3b9f5">
+
+<link rel="alternate" type="application/atom+xml" title="Artemii Novoselov · Writing" href="/feed.xml">
+<script src="/assets/analytics.js?v=da72c20afb" data-token="phc_Dnxh5Pbh4PTUQNBqViR2xDV8eBnuX6rJHWJcXkHTgyHd" data-host="https://us.i.posthog.com" data-defaults="2026-08-30" defer></script>
+</head>
+<body class="inside">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="wrap site-header">
+<a href="/" aria-label="Artemii Novoselov, home" class="wordmark"><img src="/assets/icon.svg?v=ddab477be0" width="44" height="28" alt=""><span>Artemii Novoselov</span></a>
+<nav aria-label="Main"><a href="/writing/">Writing</a><a href="/work/">Projects</a><a href="/research/" aria-current="page">Research</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+<article class="wrap entry paper">
+<header class="entry-head">
+<a class="entry-back no-print" href="/research/">All research</a>
+<p class="topic">2023 · Technical report · Defense Technical Information Center · Report AD1211554</p>
+<h1>Asking a model the same question many times to see how sure it is</h1>
+<p class="standfirst">The report behind the first PhaseHunter. A neural network predicts when a seismic wave arrived, and the spread between repeated predictions shows how far to trust the answer.</p>
+<div class="paper-reference">
+<cite>Deep learning probabilistic regression for onset time determination</cite>
+<p>Jesse Williams, Gregory C. Beroza, John Pace, and Artemii Novoselov</p>
+</div>
+<button class="print-action no-print" type="button" hidden>Print one-pager</button>
+</header>
+<div class="article-body"><h2>Why automate the first reading</h2>
+<p>Locating an earthquake starts with the moment its waves reach each station. Analysts often mark these moments by hand. The report describes a software tool that takes over part of that work and says how certain it is of each time.</p>
+<h2>One network, many answers</h2>
+<p>The tool reads the raw signal with a convolutional neural network and predicts the arrival time as a continuous number, so it can fall between two samples of the recording. It makes the prediction several times with different parts of the network masked. If the answers agree, the uncertainty is small. If they scatter, it is large.</p>
+<h2>What the team measured</h2>
+<p>The models were trained on data from the International Data Center. On the test set, the final model was off by 0.574 seconds on average. When the spread was used to judge confidence, the average error fell to 0.439 seconds. The tool started with P waves. It was later extended to tell whether P or S waves are present and to time both.</p>
+<h2>What came next</h2>
+<p>Agreement between repeated answers is not the same as being right. A 2026 check of the two public PhaseHunter models from 2023 found that their stated error ranges were several times too narrow, although a wider spread did point to larger errors. <a href="/writing/phasehunter-live/">PhaseHunter 1.0</a> replaced the repeated predictions with one probability for every moment in the recording, corrected against analysts’ readings.</p>
+<section class="entry-end"><h2>Original sources</h2><ul><li><a href="https://apps.dtic.mil/sti/html/trecms/AD1211554/index.html">Report record, Defense Technical Information Center</a></li><li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=PA1mcxIAAAAJ&amp;citation_for_view=PA1mcxIAAAAJ:0EnyYjriUFMC">Google Scholar record with the abstract</a></li><li><a href="https://github.com/crimeacs/PhaseHunter">PhaseHunter source code</a></li></ul></section>
+</div></article>
+</main>
+<footer class="site-footer wrap">
+<a class="wordmark" href="/">Artemii Novoselov</a>
+<div class="link-row"><a href="https://github.com/crimeacs">GitHub</a><a href="https://www.linkedin.com/in/artemii-novoselov/">LinkedIn</a><a href="https://t.me/nn_for_science">Telegram</a><a href="/feed.xml">RSS</a></div>
+</footer>
+<script src="/assets/print.js?v=a85cc5d3b7" defer></script>
+</body>
+</html>

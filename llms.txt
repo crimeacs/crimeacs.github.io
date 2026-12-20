@@ -74,6 +74,7 @@ These articles explain published work. Each includes the bibliographic record, o
 - [Can you untangle two trains from one ground recording?](https://crimeacs.github.io/research/untangling-train-vibrations/)
 - [What a tram schedule can tell a seismometer](https://crimeacs.github.io/research/seismic-noise-and-tram-schedules/)
 - [Making realistic earthquake recordings from scratch](https://crimeacs.github.io/research/this-earthquake-doesnt-exist/)
+- [Asking a model the same question many times to see how sure it is](https://crimeacs.github.io/research/onset-time-regression-report/)
 - [Teaching a model when an earthquake wave arrived](https://crimeacs.github.io/research/phasehunter-ssa-2023/)
 - [How a timing error can send an earthquake to the wrong place](https://crimeacs.github.io/research/phasehunter-aces-2023/)
 - [Following separate station readings back to one Los Angeles earthquake](https://crimeacs.github.io/research/phasehunter-genie-los-angeles/)
