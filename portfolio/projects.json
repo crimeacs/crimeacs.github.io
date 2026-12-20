@@ -153,6 +153,25 @@
     ]
   },
   {
+    "slug": "sedenoss",
+    "name": "SEDENOSS",
+    "description": "Splits one seismogram into two overlapping earthquakes and the noise. Runs in the browser.",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/crimeacs/source-separation"
+      ],
+      [
+        "Try it",
+        "/assets/lab/sedenoss/"
+      ],
+      [
+        "How it was rebuilt",
+        "/writing/sedenoss-rebuilt/"
+      ]
+    ]
+  },
+  {
     "slug": "phasehunter",
     "name": "PhaseHunter",
     "description": "Estimates the arrival time of a seismic phase, along with the uncertainty in that estimate.",
