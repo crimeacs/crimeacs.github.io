@@ -11,7 +11,7 @@
       "title": "One search found a repeating crack on Mars and 507 misplaced abstracts",
       "date": "2026-12-23",
       "topic": "Research",
-      "summary": "We compared everything with everything in Mars recordings, medical papers and proteins, without saying what to look for. A film of what turned up twice, and how to try it.",
+      "summary": "We compared everything with everything in Mars recordings, medical papers, proteins and genomes, without saying what to look for. A film of what turned up twice, and how to try it.",
       "credit": "Artemii Novoselov",
       "links": [
         [
@@ -37,7 +37,7 @@
           "https://gist.github.com/crimeacs/fd9e28beb54977e0046efac8b2983398"
         ],
         [
-          "All 44,292 matched proteins, by the protein they match",
+          "All 44,292 matched proteins, and the 377 listed for the wrong kind of species",
           "https://gist.github.com/crimeacs/706272c41349c4d47a924a2320685335"
         ],
         [
@@ -49,9 +49,9 @@
           "https://doi.org/10.1126/sciadv.1501057"
         ]
       ],
-      "keywords": "fastscan Mars InSight marsquake PubMed wrong abstract MeSH UniProt protein annotation similarity search all pairs near duplicates film",
+      "keywords": "fastscan Mars InSight marsquake PubMed wrong abstract MeSH UniProt protein annotation genome contamination whipworm E. coli Wolbachia RefSeq plasmid virus similarity search all pairs near duplicates film",
       "social": "/assets/journal/found-twice/cover.jpg",
-      "words": 1300
+      "words": 1900
     },
     {
       "slug": "mars-sunset-crack",
