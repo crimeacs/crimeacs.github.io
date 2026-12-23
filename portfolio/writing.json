@@ -76,7 +76,7 @@
       "title": "Do whales have an alphabet?",
       "date": "2026-12-23",
       "topic": "Research",
-      "summary": "We had AI sort 134,310 sperm whale clicks into six sounds and seven rhythms. How it works, what the letters sound like, and how to rerun it yourself.",
+      "summary": "A sperm whale call, written down click by click: six sounds, seven rhythms and a new open dataset. Press play and hear them.",
       "credit": "Artemii Novoselov",
       "links": [
         [
@@ -102,6 +102,10 @@
           "https://doi.org/10.1162/opmi.a.252"
         ],
         [
+          "Rhythm of the Deep, an earlier sorting of single clicks (Sinha and Chavan, 2026)",
+          "https://arxiv.org/abs/2606.16084"
+        ],
+        [
           "WhAM, a sperm whale audio model and its data (Paradise et al., 2025)",
           "https://arxiv.org/abs/2512.02206"
         ],
@@ -116,7 +120,7 @@
       ],
       "keywords": "sperm whale codas clicks alphabet bioacoustics OpenWhale clustering k-means Project CETI Dominica NOAA reproducible",
       "social": "/assets/journal/whale-alphabet/cover.jpg",
-      "words": 1578
+      "words": 1665
     },
     {
       "slug": "phasehunter-live",
