@@ -7,6 +7,24 @@
   ],
   "articles": [
     {
+      "slug": "mars-sunset-crack",
+      "title": "The same Martian crack, heard again a Mars year later",
+      "date": "2026-12-23",
+      "topic": "Research",
+      "summary": "Near sunset, something near NASA’s InSight lander shook the ground the same way on 234 evenings. Explore where it could be and what may cause it.",
+      "credit": "Artemii Novoselov",
+      "words": 1050,
+      "links": [
+        [
+          "InSight seismic data",
+          "https://doi.org/10.18715/SEIS.INSIGHT.XB_2016"
+        ]
+      ],
+      "edition": true,
+      "social": "/assets/journal/mars-sunset-crack/cover.jpg",
+      "keywords": "Mars InSight marsquake seismology SEIS repeating thermal events sunset crack polarization interactive"
+    },
+    {
       "slug": "whale-alphabet",
       "title": "Do whales have an alphabet?",
       "date": "2026-12-23",

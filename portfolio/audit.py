@@ -15,7 +15,7 @@ BASE = 'https://crimeacs.github.io'
 ROOT = Path(sys.argv[1]).resolve()
 EDITIONS = {'/writing/' + slug + '/' for slug in (
     'a-room-in-four-dimensions', 'conversion-audit', 'from-mobbin-to-a-working-dashboard',
-    'making-our-claymation-ad', 'memory-engineering', 'our-puppet-studio-on-modal',
+    'making-our-claymation-ad', 'mars-sunset-crack', 'memory-engineering', 'our-puppet-studio-on-modal',
     'twelve-ai-clay-films')}
 ORIGINALS = {
     '/writing/a-room-in-four-dimensions/': 'https://openpetcam.com/blog/room-in-4d.html',
