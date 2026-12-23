@@ -7,6 +7,53 @@
   ],
   "articles": [
     {
+      "slug": "whale-alphabet",
+      "title": "Do whales have an alphabet?",
+      "date": "2026-12-23",
+      "topic": "Research",
+      "summary": "We had AI sort 108,436 sperm whale clicks into six sounds and seven rhythms. How it works, how to rerun it yourself, and why the number six isn’t settled.",
+      "credit": "Artemii Novoselov · Written with Claude",
+      "links": [
+        [
+          "Watch the film",
+          "#film-whale-alphabet"
+        ],
+        [
+          "Get the script",
+          "/assets/lab/whale-alphabet/reproduce.py"
+        ],
+        [
+          "Open the data",
+          "https://huggingface.co/datasets/crimeacs/OpenWhale"
+        ]
+      ],
+      "sources": [
+        [
+          "Contextual and combinatorial structure in sperm whale vocalisations (Sharma et al., 2024)",
+          "https://doi.org/10.1038/s41467-024-47221-8"
+        ],
+        [
+          "Vowel- and diphthong-like spectral patterns in sperm whale codas (Beguš et al., 2025)",
+          "https://doi.org/10.1162/opmi.a.252"
+        ],
+        [
+          "WhAM, a sperm whale audio model and its data (Paradise et al., 2025)",
+          "https://arxiv.org/abs/2512.02206"
+        ],
+        [
+          "How a sperm whale’s click changes with angle (Zimmer et al., 2005)",
+          "https://doi.org/10.1121/1.1828501"
+        ],
+        [
+          "The exact data release used here",
+          "https://huggingface.co/datasets/crimeacs/OpenWhale/tree/9fd3c954a503c0ae083a45060957e471cc230f49"
+        ]
+      ],
+      "keywords": "sperm whale codas clicks alphabet bioacoustics OpenWhale clustering k-means Project CETI Dominica NOAA reproducible",
+      "social": "/assets/journal/whale-alphabet/cover.jpg",
+      "words": 994
+    },
+    {
       "slug": "phasehunter-live",
       "title": "A neural network is listening to Hawaii in your browser",
       "date": "2026-12-20",

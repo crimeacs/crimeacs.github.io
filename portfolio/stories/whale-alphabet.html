@@ -1,0 +1,62 @@
+<p>Sperm whales talk in clicks. A short burst of them, called a coda, passes between whales a bit like Morse code. For decades people sorted codas by rhythm. Then two studies found more in them: <a href="https://doi.org/10.1038/s41467-024-47221-8">tempo and small variations that combine like building blocks</a>, and <a href="https://doi.org/10.1162/opmi.a.252">differences in tone that resemble vowels</a>.</p>
+<p>We wanted a way to write those differences down, one click at a time. The result is 42 symbols. Here is how it works in a minute, with the sound on.</p>
+<figure class="piece portrait-film" id="film-whale-alphabet"><video controls playsinline preload="none" poster="/assets/journal/whale-alphabet/poster.jpg" aria-label="A glowing whale made of dots dissolves into a globe of coloured sounds, then letters, then becomes a whale again. Captions explain each step." src="/assets/journal/whale-alphabet/film.mp4"></video><figcaption>Every dot is a click our AI found in real recordings. The whale and the globe are drawings. The sounds in the calls are real.</figcaption></figure>
+<p>First, what this is not. <strong>We did not decode anything.</strong> No symbol has a known meaning, and nobody has shown that whales hear these groups the way we drew them. It is a notation, and an early one.</p>
+<h2>How we did it</h2>
+<h3>1. Find the clicks</h3>
+<p>A neural network went through open recordings and marked every click it could find. The version in the film has 108,436 clicks from 1,038 recordings in the Atlantic, the Pacific and the Caribbean.</p>
+<h3>2. Keep only the first three milliseconds</h3>
+<p>A sperm whale’s click bounces inside its head. The echoes arrive a few milliseconds later, and their spacing gives away the size of the whale. We wanted the sound and not the size, so we cut each click before the first echo.</p>
+<p>We also ignored everything above 7.1 kHz, because some of the recorders can’t hear much higher. Then we removed loudness. What is left is a small fingerprint: which pitches are strong, which are weak, and how fast the click dies away.</p>
+<h3>3. Sort them into sounds</h3>
+<p>An algorithm called k-means put similar fingerprints together. Each ocean region got a similar say, so the biggest archive could not decide alone. We named the six groups A, O, U, E, I and Y, from lower to higher. They are labels. An “A” does not sound like a human A.</p>
+<h3>4. Add the rhythm</h3>
+<p>Each click also gets one of seven marks, based on the gap to the next click.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Mark</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><code>b</code> <code>s</code> <code>m</code> <code>l</code></td><td>Next click within 75 ms, 160 ms, 290 ms, or later</td></tr>
+<tr><td><code>.</code></td><td>Last click of a call</td></tr>
+<tr><td><code>+</code></td><td>Last click, after a stretched gap</td></tr>
+<tr><td><code>!</code></td><td>A click on its own</td></tr>
+</tbody>
+</table></div>
+<p>Six sounds times seven marks makes 42 symbols. All 42 turn up in the data. We chose the cut-offs for the marks ourselves.</p>
+<h2>Why six?</h2>
+<p>This is the weakest part, so it deserves a straight answer. We tried 2 to 10 groups and asked two questions. How much of the variation do the groups explain in recordings they have never seen? And if you run the sorting again from a different random start, do you get the same groups?</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Groups</th><th>Variation explained</th><th>Two runs agree (1 = fully)</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>44%</td><td>0.98</td></tr>
+<tr><td>5</td><td>47%</td><td>0.61</td></tr>
+<tr><td>6</td><td>49%</td><td>0.78</td></tr>
+<tr><td>7</td><td>51%</td><td>0.62</td></tr>
+<tr><td>8</td><td>52%</td><td>0.53</td></tr>
+</tbody>
+</table></div>
+<p>Four groups are the most repeatable. We wanted finer detail, so our rule asked for at least 50% explained and good repeatability. In our original run, on a slightly larger set, only six passed, with 51%. In the public rerun above, six lands just under that line.</p>
+<p>Then we added more recordings, and the same rule picked eight. So don’t read six as a fact about whales. The clicks form a smooth range with a few denser areas, and we drew lines through it.</p>
+<h2>Reproduce it</h2>
+<p>You need Python and about a minute. The script downloads the clicks and their fingerprints, about 10 MB.</p>
+<pre><code>pip install numpy pandas pyarrow
+curl -O https://crimeacs.github.io/assets/lab/whale-alphabet/reproduce.py
+python3 reproduce.py</code></pre>
+<p>Here is what you should see:</p>
+<ul>
+<li><strong>The counts match.</strong> 108,436 clicks, 1,038 recordings, 42 of 42 symbols.</li>
+<li><strong>The rhythm marks match exactly</strong> when recomputed from the gaps.</li>
+<li><strong>The six sounds only partly match.</strong> Sorting from scratch gives 75 to 82% of clicks the same letter as ours, depending on the random start.</li>
+<li><strong>Order carries a little information.</strong> Shuffle the clicks inside each call and neighboring letters predict each other slightly less. The difference is small, 0.02 bits, but none of 1,000 shuffles reached the real value. This pools all three regions. It does not show grammar.</li>
+</ul>
+<p>The script starts from fingerprints we already extracted. You can’t yet repeat the first step, finding clicks in raw audio, because the detector’s weights are not public. The recordings themselves are open.</p>
+<h2>What could be wrong</h2>
+<ul>
+<li><strong>The angle of the whale.</strong> A click sounds duller from the side than from the front. In our data, letter and loudness are linked, which fits that explanation. Depth could matter too. Some of our “letters” may describe where the whale was pointing.</li>
+<li><strong>The recorder.</strong> The regions were recorded with different equipment, so a difference between oceans may be a difference between microphones.</li>
+<li><strong>The detector.</strong> In our latest test it found 143 of 172 marked calls and counted the clicks exactly right in 60% of those it found. An earlier test found only 3 of 13 calls; the same test now finds 11. The clicks in the film were released before that latest test.</li>
+<li><strong>Hunting clicks.</strong> Whales also click to find food. We have not measured how many of those slipped in, and 28% of our clicks stand alone.</li>
+<li><strong>Duplicates.</strong> 43 calls appear twice under different file names. The script removes them for the order test, but not for the sorting.</li>
+</ul>
+<h2>What would convince me</h2>
+<p>The same whale, recorded from several angles at once, keeping its letter. Or whales answering one letter differently from another. If you have recordings like that, or you find a mistake, please <a href="https://huggingface.co/datasets/crimeacs/OpenWhale/discussions">tell us</a>.</p>
+<p>The recordings come from <a href="https://www.ncei.noaa.gov/products/passive-acoustic-data">NOAA’s public archive</a> and from the Dominica Sperm Whale Project, released with <a href="https://arxiv.org/abs/2512.02206">WhAM</a> under CC BY 4.0. I made the analysis, the film and this article with Claude. Part of the work is under open review in <a href="https://github.com/DenisSergeevitch/whales2human/pull/2176">whales2human</a>, where a reviewer has already caught several of our mistakes.</p>
