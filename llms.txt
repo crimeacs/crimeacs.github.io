@@ -28,7 +28,6 @@
 
 ## Writing
 
-- [Do whales have an alphabet?](https://crimeacs.github.io/writing/whale-alphabet/)
 - [A neural network is listening to Hawaii in your browser](https://crimeacs.github.io/writing/phasehunter-live/)
 - [An AI model rebuilt my PhD paper in 28 hours](https://crimeacs.github.io/writing/sedenoss-rebuilt/)
 - [How to Use AI Teams Without Wasting Money: Mix Cheap & Smart AIs on Small Jobs, Use One Smart AI on Big Builds, Save Full Teams for Hard Puzzles](https://crimeacs.github.io/writing/ai-agent-swarms-3-tier-rule/)
