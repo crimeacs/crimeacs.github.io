@@ -28,6 +28,7 @@
 
 ## Writing
 
+- [The same Martian crack, heard again a Mars year later](https://crimeacs.github.io/writing/mars-sunset-crack/)
 - [Do whales have an alphabet?](https://crimeacs.github.io/writing/whale-alphabet/)
 - [A neural network is listening to Hawaii in your browser](https://crimeacs.github.io/writing/phasehunter-live/)
 - [An AI model rebuilt my PhD paper in 28 hours](https://crimeacs.github.io/writing/sedenoss-rebuilt/)

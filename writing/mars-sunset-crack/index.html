@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same Martian crack, heard again a Mars year later · Artemii Novoselov</title>
+<meta name="description" content="Near sunset, something near NASA’s InSight lander shook the ground the same way on 234 evenings. Explore where it could be and what may cause it.">
+<link rel="canonical" href="https://crimeacs.github.io/writing/mars-sunset-crack/">
+<meta name="theme-color" content="#050304">
+<meta property="og:site_name" content="Artemii Novoselov">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The same Martian crack, heard again a Mars year later">
+<meta property="og:description" content="Near sunset, something near NASA’s InSight lander shook the ground the same way on 234 evenings. Explore where it could be and what may cause it.">
+<meta property="og:url" content="https://crimeacs.github.io/writing/mars-sunset-crack/">
+<meta property="og:image" content="https://crimeacs.github.io/assets/journal/mars-sunset-crack/cover.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta property="og:image:alt" content="The ground around InSight seen from orbit near sunset, with two rings and patches marking possible source locations.">
+<meta property="article:published_time" content="2026-12-23T20:00:00Z">
+<meta name="twitter:card" content="summary_large_image">
+<link href="/assets/icon.svg" rel="icon" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050304;--ink:#f6f1ec;--mute:#b3a8a1;--dim:#6d625c;--line:#3a302c;--y1:#c98500;--y2:#3987e5}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,Avenir,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.08;font-weight:600;margin:0;max-width:17em;text-wrap:balance}
+h2{font-size:clamp(23px,2.6vw,32px);line-height:1.15;font-weight:600;margin:0 0 10px;max-width:24em;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}.m{color:var(--mute)}a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--dim)}
+button:hover{text-decoration-color:var(--ink)}button[aria-pressed=true]{text-decoration-color:var(--ink);text-decoration-thickness:2px;font-weight:600}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#stage{position:relative;height:min(54vh,740px);min-height:460px;touch-action:pan-y;cursor:grab;overflow:hidden}#stage canvas{display:block}#blend{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.zctl{position:absolute;right:max(2vw,14px);bottom:14px;z-index:3;display:flex;gap:8px}
+.seg{display:inline-flex;gap:2px;padding:3px;background:#1b1514;border-radius:12px}.seg button{min-height:38px;padding:0 14px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:#f6f1ec;color:#15100e;font-weight:600}
+.zctl .seg{background:#0b0706d9}.zoom button{width:38px;padding:0!important;color:var(--ink)!important}.zoom button:hover{background:#ffffff1f}.zoom button:disabled{opacity:.35;cursor:default}
+.zoom svg,.ib svg,#play svg{margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.zoom svg{width:20px}
+#player{padding:12px 0 6px}#player .bar{display:flex;align-items:center;gap:22px}.tp{display:flex;align-items:center;gap:6px}
+.ib{width:44px;height:44px;border-radius:50%;padding:0}.ib svg{width:24px;fill:currentColor}.ib:hover{background:#ffffff17}.ib:disabled{opacity:.3;cursor:default;background:none}
+#play{width:58px;height:58px;padding:0;border-radius:50%;background:#f6f1ec;color:#15100e;transition:transform .12s,background .15s}#play:hover{background:#fff}#play:active{transform:scale(.95)}#play svg{width:28px;fill:currentColor}
+.ck{width:148px;flex:none}.ck b,.ck span,.rd b,.rd span{display:block}.ck b{font-size:30px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.ck span,.rd span{color:var(--mute);font-size:14px;line-height:1.4}.rd{flex:1}.rd b{font-weight:600;font-size:17px}.rd i{display:inline-block;width:9px;height:9px;border-radius:9px;margin-right:7px}
+.tracks{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 28px;margin-top:10px}.th{display:flex;gap:10px;align-items:baseline;font-size:14px;margin-bottom:6px}.th b{font-weight:600}.th span{color:var(--mute)}
+#dial{height:132px;border-radius:8px}#trace{height:108px;margin-top:4px;cursor:pointer}#tkM{margin-top:8px}#tl{height:104px}.scrub{touch-action:pan-y;cursor:ew-resize}
+.sch{margin:18px 0 14px;gap:26px 40px}.sch figure{margin:0}.sch b,.sch span{display:block}.sch b{font-weight:600;font-size:18px}@media(min-width:821px){.sch figcaption{min-height:104px}}.sch figcaption{margin-bottom:8px}.wx canvas{height:400px!important}.sch canvas{height:330px;touch-action:pan-y}
+.tk{position:relative}.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.tk:has(.vh:focus-visible) canvas{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.kpi{background:#0d0908;border:1px solid var(--line);border-radius:8px;padding:14px 16px}.kpi strong{display:block;font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:4px}.kpi span{color:var(--mute);font-size:14px;line-height:1.45;display:block}
+.ba-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center;margin:20px 0 28px;background:#0b0807;border:1px solid var(--line);border-radius:10px;padding:18px}
+.ba{position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#120d0b;user-select:none;cursor:ew-resize;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba .top{clip-path:inset(0 50% 0 0)}.ba .line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#ffe4a8;box-shadow:0 0 8px #000;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#0b0706e6;border:2px solid #ffe4a8;color:#ffe4a8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;pointer-events:none}
+.ba .tag{position:absolute;top:10px;padding:4px 8px;border-radius:4px;background:#050304cc;border:1px solid var(--line);font-size:12px;color:#f6f1ec;pointer-events:none}
+.ba .tag.l{left:10px}.ba .tag.r{right:10px}
+.ba-ctl{width:100%;margin-top:10px;accent-color:#e0a02c;height:28px}
+.spots img{border-radius:6px;border:1px solid #261e1b}
+@media(max-width:900px){.kpis{grid-template-columns:minmax(0,1fr)}.ba-wrap{grid-template-columns:minmax(0,1fr)}}
+svg{margin-top:14px}#top{position:relative}#top>header{z-index:2;position:absolute;inset:22px max(4vw,16px) auto;pointer-events:none;text-shadow:0 0 14px #1a0c06cc,0 1px 3px #1a0c06}
+#top>header p{margin-top:10px;max-width:40ch}#top>header h1{max-width:11em}@media(max-width:1000px){#top>header{position:static;padding:20px max(4vw,16px) 16px;text-shadow:none}#top>header h1{max-width:none}#top>header p{max-width:60ch}}
+#stage.orb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#050304d9,#05030400 46%)}@media(max-width:1000px){#stage.orb::after{display:none}}.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}.spots figure{margin:0}.spots img{width:100%;display:block;aspect-ratio:1;background:#120d0b}.spots b{display:block;font-weight:600;margin-top:8px}.spots span{color:var(--mute);font-size:15px}@media(max-width:820px){.spots{grid-template-columns:minmax(0,1fr)}}
+.lab{z-index:1;position:absolute;left:0;top:0;pointer-events:none;font-size:13px;letter-spacing:.01em;color:#f6f1ec;white-space:nowrap;text-shadow:0 1px 4px #050304,0 0 10px #050304}
+.lab.pill{background:#0b0706b8;border:1px solid #ffffff26;border-radius:99px;padding:2px 9px;backdrop-filter:blur(4px);font-weight:500}
+.lab.pill.click{pointer-events:auto;cursor:pointer;border-color:#ffffff55}.lab.pill.click:hover{background:#1d1512e6;border-color:#fff}
+.lab.sun{color:#ffe4a8;font-weight:500}.lab.dim{color:#b3a8a1;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#171110;border:1px solid var(--line);padding:7px 10px;font-size:14px;line-height:1.4;border-radius:4px;max-width:260px;display:none}
+.wrap{padding-inline:max(4vw,16px);max-width:1360px;margin-inline:auto}section{padding-block:clamp(36px,5vw,68px)}
+.ctl{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}.ctl input{flex:1 1 200px;accent-color:#f6f1ec;height:44px;max-width:420px}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--mute);margin:6px 0 14px}.key i{display:inline-block;width:10px;height:10px;border-radius:9px;margin-right:7px}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:10px}
+#cards div{padding:14px 18px;border-left:1px solid var(--line)}#cards div:first-child{border:0;padding-left:0}#cards b{display:block;font-weight:600}#cards em{color:var(--mute);font-size:15px;display:block}
+canvas.w{width:100%;display:block}svg{width:100%;display:block;overflow:visible}svg text{fill:var(--mute);font:14px Figtree,Avenir,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px}h3{font-size:18px;font-weight:600;margin:0 0 4px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-top:1px solid var(--line)}th{color:var(--mute);font-weight:500}
+summary{cursor:pointer;min-height:44px;line-height:44px}ul{padding-left:18px;max-width:78ch}li{margin-bottom:7px}
+@media(max-width:820px){.tracks{grid-template-columns:minmax(0,1fr);gap:16px}#dial{height:190px}#trace{height:84px}#tl{height:124px}#player .bar{flex-wrap:wrap;gap:12px 16px}.ck{width:auto;flex:1}.ck b{font-size:26px}.rd{flex:1 0 100%}#player .bar .seg{width:100%}#player .bar .seg button{flex:1;min-height:42px}.zctl{left:14px;right:14px;justify-content:space-between}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#cards div:nth-child(3){border-left:0;padding-left:0}.two{grid-template-columns:minmax(0,1fr)}#stage{height:560px}}
+header h1,header p{transition:font-size .5s,opacity .5s}@media(min-width:1001px){#top:has(#stage:not(.orb)) header h1{font-size:26px;max-width:none}#top:has(#stage:not(.orb)) header p{opacity:0}}@media(prefers-reduced-motion:reduce){header h1,header p{transition:none}}#hintS{position:absolute;right:0;bottom:calc(100% + 8px)}@media(max-width:719px){#hintS{right:auto;left:0}}.hy{width:100%;border-collapse:collapse;margin-top:18px}.hy th,.hy td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-top:1px solid #ffffff1f;font-weight:400}.hy thead th{border:0;color:#b3a8a1;padding-bottom:6px}.hy tbody th{font-weight:600;width:24%;color:#f6f1ec}.hy td:last-child{white-space:nowrap;padding-right:0}[hidden]{display:none!important}@media(max-width:719px){.hy thead{display:none}.hy tr{display:block;border-top:1px solid #ffffff1f;padding:12px 0}.hy th,.hy td,.hy tbody th{display:block;border:0;padding:2px 0;width:auto}.hy td:last-child{color:#b3a8a1}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The same Martian crack, heard again a Mars year later", "description": "Near sunset, something near NASA’s InSight lander shook the ground the same way on 234 evenings. Explore where it could be and what may cause it.", "url": "https://crimeacs.github.io/writing/mars-sunset-crack/", "mainEntityOfPage": "https://crimeacs.github.io/writing/mars-sunset-crack/", "datePublished": "2026-12-23", "image": "https://crimeacs.github.io/assets/journal/mars-sunset-crack/cover.jpg", "author": {"@type": "Person", "name": "Artemii Novoselov", "url": "https://crimeacs.github.io/about/"}}</script>
+<style>html body>.reading-tools{background:none;--rule:#ffffff1f;--link:#ffbe46;--paper:#050304;--ink:#f6f1ec;--muted:#b3a8a1;--strong-rule:#ffffff40;border-top:1px solid var(--rule)}</style>
+<link rel="stylesheet" href="/assets/reading.css?v=138a813193">
+<script src="/assets/reading.js?v=611132bcc5" defer></script><script src="/assets/analytics.js?v=da72c20afb" data-token="phc_Dnxh5Pbh4PTUQNBqViR2xDV8eBnuX6rJHWJcXkHTgyHd" data-host="https://us.i.posthog.com" data-defaults="2026-08-30" defer></script>
+</head><body>
+<div id="top"><header><h1>The same Martian crack, heard again a Mars year later</h1>
+<p id="lede"></p></header><div id="stage" class="orb"><canvas id="blend" aria-hidden="true"></canvas><div class="zctl"><div class="seg" id="hintS"><button id="hint" type="button" aria-pressed="true">P-wave direction</button></div><div class="seg" role="group" aria-label="Camera"><button id="vO" type="button" aria-pressed="true">From orbit</button><button id="vG" type="button" aria-pressed="false">On the ground</button></div><div class="seg zoom" role="group" aria-label="Zoom"><button id="zOut" type="button" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><button id="zIn" type="button" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button></div></div></div></div>
+<div class="wrap">
+ <div id="player" role="group" aria-label="Player">
+  <div class="bar"><div class="tp"><button id="pv" type="button" class="ib" title="Previous event" aria-label="Previous event"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5.5v13L8 12zM6 5.5v13" /></svg></button><button id="play" type="button" aria-label="Play this evening"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playI" d="M8 5l12 7-12 7z"/></svg></button><button id="nx" type="button" class="ib" title="Next event" aria-label="Next event"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13L16 12zM18 5.5v13"/></svg></button></div>
+   <div class="ck"><b id="ck"></b><span id="ckS"></span><span id="ckT"></span></div>
+   <div class="rd"><b id="now"></b><span id="now2"></span></div>
+   <div class="seg" role="group" aria-label="What Play plays"><button id="mE" type="button" aria-pressed="true">This evening</button><button id="mA" type="button" aria-pressed="false">Every evening</button></div></div>
+  <div class="tracks"><div class="tk" id="tkE"><div class="th"><b>This evening</b><span>Drag the Sun</span></div><canvas id="dial" class="w scrub" aria-hidden="true"></canvas><input id="hr" class="vh" type="range" min="14.4" max="20.8" step="0.05" value="17.35" aria-label="Time of evening"></div>
+   <div class="tk" id="tkW"><div class="th"><b id="wT">Ground shaking</b><span>Click to replay</span></div><canvas id="trace" class="w" role="img" aria-label="Ground motion recorded for this event"></canvas></div></div>
+  <div class="tk" id="tkM"><div class="th"><b>Whole mission</b><span>Drag to another evening</span></div><canvas id="tl" class="w scrub" aria-hidden="true"></canvas><input id="sol" class="vh" type="range" min="76" max="1440" value="214" aria-label="Martian evening"></div>
+ </div>
+ <p class="m" id="expl"></p>
+ <div id="cards"></div>
+</div>
+<section class="wrap"><h2>Each source keeps its own schedule</h2>
+<p id="sunGeoP"></p>
+<div class="seg" role="group" aria-label="How to place the events" id="schB"><button id="sc0" type="button" aria-pressed="true">On the clock</button><button id="sc1" type="button" aria-pressed="false">From sunset</button></div>
+<div class="two sch"><figure><figcaption><b>Main source</b><span class="m" id="schA"></span></figcaption><canvas id="schM" class="w" role="img" aria-label="Main source events. Measured from sunset, they come about an hour before sunset early in the season, about ten minutes before in the middle, and earlier again late in the season, in both 2019 and 2021."></canvas></figure><figure><figcaption><b>Second source</b><span class="m" id="schC"></span></figcaption><canvas id="schG" class="w" role="img" aria-label="Second source events. Measured from sunset, they stay about an hour after sunset all season."></canvas></figure></div>
+<p class="m" id="schP"></p><div class="kpis"><div class="kpi"><strong id="k_a"></strong><span id="k_at"></span></div><div class="kpi"><strong id="k_b"></strong><span id="k_bt"></span></div><div class="kpi"><strong id="k_c"></strong><span id="k_ct"></span></div></div>
+</section>
+<section class="wrap"><h2>The main source wakes in the coldest season</h2>
+<p>InSight also carried a ground thermometer, a weather station, a pressure sensor and a magnetometer. Lined up with the events, they show two things: the main source is active only while the midday ground is at its coldest, and it fires as the evening air cools fastest.</p>
+<div class="two sch wx"><figure><figcaption><b>Through the year</b><span class="m" id="wxA"></span></figcaption><canvas id="wxY" class="w" role="img" aria-label="Midday ground temperature through the Martian year with the active seasons of both sources. The main source's two seasons are centered on the coldest part of the year. The second source starts as the ground warms and stops near the equinox."></canvas></figure><figure><figcaption><b>Through the evening</b><span class="m" id="wxB"></span></figcaption><canvas id="wxE" class="w" role="img" aria-label="Average evening air temperature, cooling speed and wind with the timing of both sources. The main source fires around the fastest cooling, the second about an hour and a half later."></canvas></figure></div>
+<p class="m">Cold fits the season and the hour, but not the exact minute. On unusually warm, cold or windy days, neither source fired noticeably earlier or later. Shrinking, cooling rock fits this pattern, but it is not proven.</p></section>
+<section class="wrap"><h2>Our hypothesis: cold ground shrinking until a crack slips</h2>
+<p>As evening comes, the top of the ground cools and shrinks. Shrinking pulls it tight, and a weak spot in rock or hard crust gives way with a small slip. The next day's warmth resets it. That would explain why the main source fires about once an evening, near the fastest cooling, in the coldest season, with nearly the same shaking each time. Dahmen and colleagues first proposed thermal cracking for this class of events in <a href="https://doi.org/10.1029/2020JE006599">2021</a>.</p>
+<table class="hy"><thead><tr><th>Possible cause</th><th>What we found</th><th>Verdict</th></tr></thead><tbody>
+<tr><th>Cooling ground cracks</th><td>One event per evening on 233 of 234 evenings. Typically fires close to the average moment of fastest cooling, in the coldest season, and returns to the same spot a Mars year later.</td><td>Best fit</td></tr>
+<tr><th>The lander creaking</th><td>Two separate waves about a second apart, then more than 10 seconds of scattered shaking. That points to a source in the ground, some distance away.</td><td>Unlikely</td></tr>
+<tr><th>Wind or dust devils</th><td>Events come when the evening wind has dropped to about 1 m/s, with no pressure pulse.</td><td>Doesn't fit</td></tr>
+<tr><th>The daily pressure cycle</th><td>Event times scatter by about 70 minutes around the evening pressure low, but only 35 around sunset.</td><td>Doesn't fit</td></tr>
+<tr><th>Tides from the moon Phobos</th><td>Event times show no link to its position.</td><td>Doesn't fit</td></tr>
+<tr><th>A shadow crossing one spot</th><td>When the Sun takes the same path early and late in the season, events differ by 27 to 56 minutes.</td><td>Doesn't fit alone</td></tr>
+<tr><th>Ice or brine freezing</th><td>Main events come at air temperatures from 202 to 235 K, not at one freezing point. We have no thermometer at the source itself.</td><td>Unlikely</td></tr>
+<tr><th>Rockfalls</th><td>Falling rocks would not repeat the same shaking hundreds of times.</td><td>Unlikely</td></tr>
+</tbody></table>
+<p class="m">The second source may be the same process deeper down, because cold takes time to sink in. Its 95-minute delay would match roughly 1.5 cm of loose soil or 6 cm of rock. Three things are still unexplained: why the second source starts as the ground warms, why the main source fires earlier late in its season, and what drifts by about 50 meters.</p></section>
+<section class="wrap"><h2>A Mars year later, it returned to the same spot</h2>
+<p>If a source moves even a little, the late, scattered part of its shaking changes. That makes it a sensitive ruler. Through each season the shaking drifts as if the source had moved about 50 to 60 meters. The next Mars year it starts over and follows nearly the same path.</p>
+<div class="two sch"><figure><figcaption><b>Main source</b><span class="m">From midseason on, the two years stay within about 15 meters of each other. The earliest 2021 evenings are the exception, about 30 meters off.</span></figcaption><canvas id="wkM" class="w" role="img" aria-label="Apparent shift of the main source from its first 2019 evenings, by season. Both years rise to about 50 meters along nearly the same curve, except the earliest 2021 evenings."></canvas></figure><figure><figcaption><b>Second source</b><span class="m">Both years follow the same curve, typically within 5 to 20 meters, and reach about 60 meters by the end.</span></figcaption><canvas id="wkG" class="w" role="img" aria-label="Apparent shift of the second source from its first evenings, by season. Both years rise to about 60 meters along the same curve."></canvas></figure></div>
+<p class="m">Either the crack works its way along and back, or the ground near it changes with the season and recovers. A uniform change in the speed of the ground explains only part of it. The meters assume waves travel 1 km per second. The likely range, 0.5 to 1.9, would halve or nearly double every value.</p></section>
+<section class="wrap"><h2>How we locate each source with one station</h2><p id="poP"></p>
+<svg id="po1" role="img" aria-label="Stacked ground motion on the vertical, north and east components, with the first and second arrivals marked"></svg>
+<div class="key"><span><i style="background:#e0a02c"></i>2019 season, stacked</span><span><i style="background:#8cc2ff"></i>2021 season, stacked</span></div>
+<div class="two"><div><h3>P-wave push gives the direction</h3><p class="m">Path of the ground seen from above, over the first 0.6 seconds. The dashed line is the best fit across filters and time windows: 310° (northwest) for the main source, give or take 12°. The two years agree within 6°. The second source points to 71° (east-northeast), give or take 14°.</p><svg id="po2" role="img" aria-label="Particle motion of the first arrival in the horizontal plane for both years"></svg></div>
+<div><h3>Time between the two waves</h3><p class="m" id="gapP"></p><svg id="po4" role="img" aria-label="Vertical and east motion for both sources, aligned on the first wave, showing the gap before the second wave"></svg></div></div></section>
+<section class="wrap"><h2>What the ground looks like at that distance</h2><p id="loP"></p>
+<div class="ba-wrap">
+ <div>
+  <div class="ba" id="baBox" aria-label="Before and after comparison of Crater B at 25 cm per pixel, Sol 219 vs Sol 936">
+   <img src="data/site/crater_b_sol936.jpg" alt="Crater B on Sol 936 (2021 Main shaking day)" loading="lazy">
+   <img class="top" id="baTop" src="data/site/crater_b_sol219.jpg" alt="Crater B on Sol 219 (2019 Main shaking day)" loading="lazy">
+   <div class="line" id="baLine"></div><div class="knob" id="baKnob">↔</div>
+   <span class="tag l">Sol 219 · 2019</span><span class="tag r">Sol 936 · 2021</span>
+  </div>
+  <input id="baRng" class="ba-ctl" type="range" min="0" max="100" value="50" aria-label="Slide to compare Sol 219 (2019) and Sol 936 (2021) at Crater B">
+ </div>
+ <div>
+  <h3>One Mars year apart, same season</h3>
+  <p>Drag the divider across <b>Crater B</b> (3.03 km from InSight, about 140 m wide), photographed at 25 cm per pixel on two days in the main source's season (<b>sol 219</b>, ESP_060695, and <b>sol 936</b>, ESP_070152).</p>
+  <p class="m">Between these images we recorded the source 141 times. We saw no new rockfalls, slope streaks or impacts at this crater. Changes smaller than about a meter would not show, and this may not be where the source is.</p>
+ </div>
+</div>
+<h3>Three rocky craters in the main source's likely patch</h3>
+<div class="spots">
+ <figure><img src="data/site/crater_a_25cm.jpg" alt="Crater A at 25 cm/pixel, 3.61 km northwest of InSight, showing steep rocky walls and meter-scale boulders" loading="lazy"><b>Crater A · 3.61 km NW (az 316°)</b><span>About 110 m wide, with boulders along its rim.</span></figure>
+ <figure><img src="data/site/crater_b_sol219.jpg" alt="Crater B at 25 cm/pixel, 3.03 km northwest of InSight" loading="lazy"><b>Crater B · 3.03 km NW (az 322°)</b><span>About 140 m wide, with a bright southeast wall and a smaller crater of about 20 m inside it.</span></figure>
+ <figure><img src="data/site/crater_c_25cm.jpg" alt="Crater C at 25 cm/pixel, 2.91 km northwest of InSight" loading="lazy"><b>Crater C · 2.91 km NW (az 307°)</b><span>A smaller crater rimmed with boulders.</span></figure>
+</div>
+<p class="m">Each view is 220 to 240 m across. NASA/JPL/University of Arizona (HiRISE ESP_060695, ESP_061684, ESP_070152).</p><h3 style="margin-top:28px">When one stops, the other starts</h3><p id="seP"></p><svg id="se" role="img" aria-label="Evenings with each source by season, for both Mars years"></svg></section>
+<section class="wrap"><h2 id="cmpH"></h2><p id="cmpP"></p>
+<canvas id="cmp" class="w" style="height:348px;touch-action:pan-y;cursor:ew-resize" role="img" aria-label="Two recordings from different Mars years on the same scale, and what is left after subtracting one from the other"></canvas>
+<h3 id="zT" style="margin-top:22px"></h3><canvas id="zoom" class="w" style="height:250px" role="img" aria-label="Close-up of the two recordings overlaid"></canvas>
+<div class="key"><span><i style="background:#e0a02c"></i><span id="k1"></span></span><span><i style="background:#8cc2ff"></i><span id="k2"></span></span><span><i style="background:#f6f1ec"></i>difference</span></div>
+<div class="ctl"><button id="snd">Listen to both, sped up 40 times</button><button id="bestB">Back to the closest pair</button></div></section>
+<section class="wrap"><h2 id="rasH"></h2><p id="rasP"></p>
+<div class="ctl"><button id="rA" aria-pressed="true">As recorded</button><button id="rB" aria-pressed="false">Subtract the closest match from the other year</button></div>
+<canvas id="ras" class="w" style="height:640px;cursor:crosshair" role="img" aria-label="Aligned waveforms of all matches"></canvas></section>
+<section class="wrap"><h2>The pattern shifts through the season, and the shift repeats too</h2><p id="drP"></p><svg id="dr" role="img" aria-label="Season of each 2021 evening against the season of its closest 2019 match"></svg></section>
+<section class="wrap"><h2>It keeps to the same season, two years running</h2>
+<p id="calP"></p><p class="m" id="calQ"></p><svg id="cal" role="img" aria-label="Calendar of evenings with and without the source, by season, for two Mars years"></svg></section>
+<section class="wrap"><h2>Chance does not come close</h2>
+<p>We searched every second of the four-year archive for this pattern, then searched again with the pattern played backwards. The reversed version has the same pitch and loudness, so it shows how well chance alone can score. Above a score of 0.55 the real pattern was found hundreds of times and the reversed one never.</p>
+<svg id="s1" role="img" aria-label="Number of matches by score, forward and backward"></svg>
+<details style="margin-top:18px"><summary>Method, limits and references</summary><ul>
+<li id="meth"></li>
+<li>Status: this is an independent analysis of public NASA data. It has not been peer reviewed.</li><li>Threshold: three-component correlation above 0.55. The best time-reversed score anywhere in the archive was 0.53, so no reversed match passed.</li>
+<li>An evening counts as "could hear it" when a median-strength event would pass the threshold in more than half of the recorded 16:36 to 18:30 windows, given that evening's noise. This is an estimate from measured noise, not an injection test.</li>
+<li>Direction: the main axis of first-wave motion, resampled 600 times over events, four filters and four window lengths, using only motion shared between separate events. The front or back end is chosen by assuming the first motion is up and away from the source. The outlines hold 68% for distance and this measured spread only. They do not include the error found on known impacts, which is larger. As a separate check we used the backward rolling motion that surface waves should have, which gives a full bearing. Between 2 and 7 Hz it gave 105° to 122° for the main source and 94° to 119° for the second, nearly the same for both and roughly opposite the main source's P wave. On four strong impacts at 3 to 5 Hz its error was nearly constant, about 136°. We fixed that correction and tried it on five other impacts: S0533a, S0794a, S1000a, S1094b and S1160a. Their average miss was 48°, against 90° for guessing, and luck does that well 3.6% of the time. We had already seen the results for S0533a and S1160a when we ran this test, so only three were entirely new. Two of the five missed by about 80°. For S0794a we used the bearing range of Cerberus Fossae at the published distance, because its exact position was not available to us. The corrected bearing is about 250° for both sources. It is sensitive to the S arrival time and holds only near 3 to 5 Hz, and the correction was measured on impacts at least 48 km away, much farther than our sources. We tested the method on three meteoroid impacts whose craters were <a href="https://doi.org/10.1038/s41561-022-01014-0">found from orbit</a> (S0793a, S0981c and S0986c). In 37 usable tests above 2 Hz the typical miss was 40°, and guessing gives 45°. We then solved for P and S waves together on six impacts, adding S0533a, S1034a and S1160a, with positions from HiRISE's image pages. The best of 60 variants missed by 14°, but luck does that well a third of the time. Choosing the variant on five impacts and testing on the sixth, the average miss was 36°. The S wave does not help: its line of motion changes with frequency by more than 100° for the clearest impact. The first-wave motion itself is well measured: two seismometers and both years agree within a few degrees. Scattering in the ground is the likely reason it doesn't point back to the source.</li>
+<li>Distance: assumes the two arrivals are P and S waves from a source at the surface. It combines the measured gaps (1.2 and 0.8 s) with about 16,000 ground models, half tracing rays through layers and half using one average speed, with speeds from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8611082">Hobiger et al. 2021</a>. As a check, the six impacts with <a href="https://doi.org/10.1126/sciadv.adk7615">known distances</a> gained 2.8 to 6.5 km for each second of gap. Those waves run deeper and faster, so they suggest upper limits of about 8 km for the main source and 5 km for the second.</li>
+<li>Same-spot test: compares the shaking from about 3 to 10 seconds after the first wave, 4 to 7 Hz, using coda-wave interferometry (Snieder and Vrijlandt 2005), with noise removed by comparing split halves. We checked it by moving a simulated source by known amounts inside real InSight noise. It read about a quarter low between 10 and 60 m, which we corrected for, and it stops responding beyond roughly 60 m, so the largest shifts may be underestimates. Each dot averages 11 to 16 evenings, and its bar shows the scatter from resampling them.</li>
+<li>Sharper recordings: 114 main and 71 second-source events also exist at 100 samples per second, some from InSight's second seismometer. Both instruments show the same waves arriving in the same order.</li>
+<li>Images: HiRISE ESP_058005_1845 and ESP_039135_1845 (NASA/JPL/University of Arizona) over a CTX image and elevation model (NASA/JPL/MSSS/USGS), aligned with each other and centered on InSight's landing blast mark. Color is added; the originals are grayscale.</li>
+<li>Weather check: ground temperature is from InSight's <a href="https://pds-geosciences.wustl.edu/missions/insight/hp3rad.htm">HP³ radiometer</a>, air temperature and wind from its <a href="https://atmos.nmsu.edu/data_and_services/atmospheres_data/INSIGHT/insight.html">TWINS sensors</a> on the lander deck, all from NASA's archive. The weather sensors were off during the main source's 2021 season, so the evening comparison uses 2019 and early 2020. Of 103 main events with weather, 90% came while that evening's cooling was at least half its peak speed, against 2% of 88 second-source events. Wind hides many events earlier than an hour before sunset, so the main source's early side is less certain. A season placed at random would sit this close to the coldest point roughly 1 time in 20, and we looked for the match after seeing the data. Day-to-day changes in temperature and wind did not predict event timing, strength or whether a source fired.</li>
+<li>Lander check: InSight's magnetometer shows no step at the time of 51 events, compared with random moments on the same evenings. The pressure sensor shows no pulse at 98 main events or 86 second-source events either. That argues against lander electronics and passing gusts as the cause, but does not rule out the lander itself creaking.</li>
+<li>Schedule check: predicting each year's main-source times from the other year's bend gives a typical miss of 24 to 25 minutes, against 30 to 35 for a fixed delay from sunset. Shuffling the order of the events did as well in fewer than 1 in 1,000 tries. The second source shows no bend that repeats clearly between years. We also tried a simple cooling model, where the main source fires once the ground cools fast enough or far enough. On flat ground its best miss was 30 minutes, barely better than a fixed Sun height (31), so cooling alone does not explain the bend. Earlier than an hour before sunset, wind hides many events, so the bend may be stronger than it looks.</li>
+<li>Darkness check: we searched the whole archive for the second source's average waveform. Above a score of 0.5 it appears 234 times, all with the Sun at least 2° below the horizon. Played backwards, it never scored above 0.42. In its season, a typical event would have been heard 44% of the time from 16:00 to 17:00, 83% from 17:00 to 18:00, and almost never from 6:00 to 15:00. The demo plays the 160 recordings from the first, catalog-based search.</li>
+<li>The second source came from comparing 1,168 other catalogued thermal events with each other. Links had to beat the same waveform played backwards. "Crack" follows the published interpretation of this event class.</li>
+<li>Sky and light: the sky is computed, not painted. Light scatters repeatedly through dust grains about 1.4 micrometers in effective radius, with absorption set to match <a href="https://doi.org/10.1111/cgf.15010">Schneegans et al. 2024</a>, in the amounts <a href="https://doi.org/10.17189/dc8r-ag55">InSight's cameras measured</a> through the mission. The dust is assumed to be evenly mixed with height, which makes the sky less certain once the Sun is more than about 10° down.</li>
+<li>The Sun is drawn at its true size (0.32° to 0.37° across) and its position agrees with an independent calculation to within about 0.02°. Shadows come from the Sun's disk and from the bright sky around it. A soft halo is added around the disk, because no screen can show how bright the Sun is. Exposure adapts the way eyes do, color fades at night as it does for eyes, and the ground is shown about three times as bright as a single camera exposure would. The view from orbit uses the sky as seen from the ground. We compared the result by eye with <a href="https://www.nasa.gov/image-article/insight-lander-captures-sunset-mars/">InSight's own sunset photo</a>. Stars and planets are in their real positions.</li>
+<li>On the ground, the horizon beyond about 300 m is the measured terrain at true scale. The lander, rocks and nearby ground are drawn.</li>
+<li><a href="https://doi.org/10.1029/2020JE006599">Dahmen et al. 2021</a> first described this event class and grouped the first year's events into 16 waveform families. We found no published link between the same source's waveforms in both years, but we could not read every related paper in full, including <a href="https://doi.org/10.1016/j.icarus.2022.115327">Zhang et al. 2023</a>.</li>
+<li>Data: InSight SEIS station XB.ELYSE, 20 and 100 samples per second; Marsquake Service catalogue version 14.</li>
+<li id="catl"></li><li><a href="https://doi.org/10.1186/s40623-020-01205-2">Igarashi 2020</a>, a catalogue of repeating earthquakes in Japan, requires correlation of 0.95 or more at two or more stations. Mars had only one station, so this is a comparison, not the same test.</li>
+<li>The comparison uses horizontal motion along the source's strongest direction, 3.2 to 7.8 Hz. Residuals allow one loudness factor and a shift of up to 0.03 seconds.</li>
+<li><a href="https://academic.oup.com/gji/article/229/2/776/6462906">Compaire et al. 2021</a> reported seasonal changes in shallow seismic velocity at this site. Whether that causes the drift seen here is not tested.</li>
+<li>Visual reference: <a href="https://ralucanicola.github.io/JSAPI_demos/earthquakes-depth">Raluca Nicola, Earthquakes in 2019</a>.</li></ul></details></section>
+<div id="tip" role="status"></div>
+<script src="data/dusk_source.js"></script><script src="data/mars_sky.js"></script><script src="data/insight_weather.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),WX=window.WX,C=window.CRACK,D=C.det,S0=1543209050,SOL=88775.244,Y1='#c98500',Y2='#3987e5',tip=$('tip'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Ls=s=>{const d=(S0+s*SOL+69.184)/86400+2440587.5-2451545,M=(19.3871+.52402073*d)*Math.PI/180;return 270.3871+.524038496*d+(10.691+3e-7*d)*Math.sin(M)+.623*Math.sin(2*M)+.05*Math.sin(3*M)+.005*Math.sin(4*M)};
+const base=Math.floor(Ls(400)/360)*360,U=s=>(Ls(s)-base)/360; // 0 = start of the first full Mars year heard
+const rad=Math.PI/180,F=Math.floor,hm=h=>{const m=F(h%24*60);return F(m/60)+':'+String(m%60).padStart(2,'0')},date=s=>new Date((S0+s*SOL)*1000).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const n1=D.filter(d=>d[0]<600).length,n2=D.length-n1,A=D[0],B=D[n1-1],Q=D[n1],Z=D[D.length-1],got=new Set(D.map(d=>F(d[0]))),deg=x=>Math.round(x)+'°';
+const quiet=C.hear.filter(h=>h[1]>.5&&!got.has(h[0])),gap=quiet.filter(h=>h[0]>B[0]&&h[0]<Q[0]).length,after=quiet.filter(h=>h[0]>Z[0]).length,inCat=D.filter(d=>d[3]).length;
+$('lede').textContent=`Near sunset, something close to NASA's InSight lander shook the ground with one unmistakable pattern on ${got.size} evenings. It fell silent for ${F(Q[0])-F(B[0])} Martian days, then came back in the same season. A second source nearby fires only after dark.`;
+$('calP').textContent=`It started at solar longitude ${deg(A[1])} in the first year and ${deg(Q[1])} in the second, and stopped at ${deg(B[1])} and ${deg(Z[1])}. The silence is not just wind: between the two seasons there were ${gap} evenings calm enough to hear it, and after the second there were ${after}. It never fired on any of them.`;
+const pause=quiet.filter(h=>h[0]>268&&h[0]<332).length;$('calQ').textContent=`Two cautions. Few evenings were recorded before the first season, so it may have started earlier than ${deg(A[1])}. And in the first year it paused around the summer solstice for ${pause} calm evenings, but kept firing through that stretch the next year.`;
+$('rasH').textContent=`${D.length} matches, one signature`;
+$('catl').textContent=`${inCat} of the ${D.length} matches are already in the Marsquake Service catalogue as individual thermal events. This work links them to one source across both years.`;
+$('meth').textContent=`Seven template recordings from the source, filtered to 3.2–7.8 or 1.6–8.2 Hz, were correlated on all three components with all 92 raw data files (sols 76–1440). Detections within 15 seconds were merged.`;
+const hov=(e,t)=>{tip.style.display=t?'block':'none';if(t){tip.textContent=t;const r=tip.getBoundingClientRect();tip.style.left=Math.max(4,Math.min(innerWidth-r.width-8,e.clientX+14))+'px';tip.style.top=(e.clientY+r.height+24>innerHeight?e.clientY-r.height-10:e.clientY+14)+'px'}};
+const say=d=>`Sol ${F(d[0])}, ${hm(d[0]%1*24)} local time. ${date(d[0])}. Correlation ${d[2].toFixed(2)}${d[3]?', cataloged as '+d[3]:', not in the catalogue'}`;
+
+/* ---- waveforms ---- */
+const n=C.n,raw=atob(C.waves),W=D.map((_,i)=>Float32Array.from({length:n},(_,k)=>(raw.charCodeAt(i*n+k)<<24>>24)/127));
+const cor=(a,b)=>{let s=0,x=0,y=0;for(let k=60;k<440;k++){s+=a[k]*b[k];x+=a[k]*a[k];y+=b[k]*b[k]}return s/Math.sqrt(x*y)};
+const mate=i=>{let b=-1,m=-2;D.forEach((d,j)=>{if((d[0]<600)!==(D[i][0]<600)){const c=cor(W[i],W[j]);if(c>m){m=c;b=j}}});return[b,m]};
+const fit=(c)=>{const r=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);g.font='14px Figtree,Avenir,sans-serif';return[g,w,h]};
+let best=[0,n1,-2];for(let i=0;i<n1;i++)for(let j=n1;j<D.length;j++){const c=cor(W[i],W[j]);if(c>best[2])best=[i,j,c]}
+const at=(b,x)=>{const q=Math.round(x);let s=0,z=0;for(let m=-6;m<=6;m++){const u=x-q-m,w=(u?Math.sin(Math.PI*u)/(Math.PI*u):1)*Math.cos(Math.PI*u/14)**2;s+=(b[q+m]||0)*w;z+=w}return s/z};
+// best single gain and sub-sample shift of b onto a, then what is left
+const fitTo=(a,b)=>{let R=null;for(let d=-1.2;d<1.25;d+=.1){let ab=0,bb=0,aa=0;const c=new Float32Array(n);for(let k=60;k<440;k++){c[k]=at(b,k+d);ab+=a[k]*c[k];bb+=c[k]*c[k];aa+=a[k]*a[k]}const left=1-ab*ab/(aa*bb);if(!R||left<R.left)R={left,d,g:ab/bb}}R.c=Float32Array.from({length:n},(_,k)=>R.g*at(b,k+R.d));return R};
+let sel=best[0],pr=[best[1],best[2]],RG=26,LX=66,rowH=1,ry=0,z0=4.2,sub=false;const ZW=2.4,pc=x=>(100*x).toFixed(x<.095?1:0)+'%';
+let P={};function pair(){const i=D[sel][0]<600?sel:pr[0],j=i===sel?pr[0]:sel,f=fitTo(W[j],W[i]);let m=0;for(let k=40;k<440;k++)m=Math.max(m,Math.abs(W[j][k]),Math.abs(f.c[k]));P={i,j,f,m,d:W[j].map((v,k)=>v-f.c[k])};$('k1').textContent='sol '+F(D[i][0])+', 2019 season';$('k2').textContent='sol '+F(D[j][0])+', 2021 season'}
+function cmp(){const[g,w,H]=fit($('cmp')),X=k=>k/n*w,rh=(H-22)/3;g.textBaseline='middle';
+ g.fillStyle='#17110f';g.fillRect(z0*40/n*w,0,ZW*40/n*w,H-22);
+ [[P.f.c,'#e0a02c',`Sol ${F(D[P.i][0])}, ${date(D[P.i][0])}`],[W[P.j],'#8cc2ff',`Sol ${F(D[P.j][0])}, ${date(D[P.j][0])}`],[P.d,'#f6f1ec',`Difference, same scale: ${pc(P.f.left)} of the energy is left`]].forEach(([a,c,t],q)=>{const y=q*rh+rh/2+8;g.strokeStyle=c;g.lineWidth=1.3;g.beginPath();for(let k=0;k<n;k++)g.lineTo(X(k),y-a[k]/P.m*(rh/2-10));g.stroke();g.fillStyle='#050304cc';g.fillRect(0,q*rh,g.measureText(t).width+8,20);g.fillStyle='#f6f1ec';g.fillText(t,0,q*rh+10)});
+ g.setLineDash([2,4]);g.strokeStyle='#b3a8a1';g.lineWidth=1;g.beginPath();g.moveTo(X(300),0);g.lineTo(X(300),H-22);g.stroke();g.setLineDash([]);g.fillStyle='#b3a8a1';for(let s=0;s<=16;s+=4)g.fillText(s+(s?'':' s'),X(s*40),H-8)}
+function zoom(){const[g,w,H]=fit($('zoom')),y=(H-22)*.42,s=(H-22)*.4,yd=(H-22)*.9;const ln=(a,c,l,o,q)=>{g.strokeStyle=c;g.lineWidth=l;g.lineJoin='round';g.beginPath();for(let x=0;x<=w;x+=1.5)g.lineTo(x,o-at(a,(z0+x/w*ZW)*40)/P.m*q);g.stroke()};
+ ln(P.f.c,'#e0a02c',6,y,s);ln(W[P.j],'#8cc2ff',2,y,s);ln(P.d,'#f6f1ec',1.6,yd,s);g.fillStyle='#b3a8a1';g.textBaseline='middle';for(let t=Math.ceil(z0*2)/2;t<z0+ZW-.05;t+=.5)g.fillText(t.toFixed(1)+' s',(t-z0)/ZW*w,H-8);
+ $('zT').textContent=`Close-up, ${z0.toFixed(1)} to ${(z0+ZW).toFixed(1)} seconds`}
+const img=document.createElement('canvas'),im2=document.createElement('canvas');const raster=(cv,Y,sc)=>{cv.width=n;cv.height=D.length;const g=cv.getContext('2d'),m=g.createImageData(n,D.length);D.forEach((d,i)=>{const c=d[0]<600?[255,190,70]:[110,180,255];for(let k=0;k<n;k++){const v=Math.min(1,Math.max(0,Y[i][k])*1.7),o=(i*n+k)*4;m.data[o]=5+c[0]*v;m.data[o+1]=3+c[1]*v;m.data[o+2]=4+c[2]*v;m.data[o+3]=255}});g.putImageData(m,0,0)};
+raster(img,W);const lefts=[],MT=D.map((d,i)=>mate(i));raster(im2,D.map((d,i)=>{const f=fitTo(W[i],W[MT[i][0]]);lefts.push(f.left);return W[i].map((v,k)=>v-f.c[k])}));const med=a=>[...a].sort((x,y)=>x-y)[F(a.length/2)];
+const b0=fitTo(W[best[1]],W[best[0]]),strong=D.filter((d,i)=>i>=n1&&MT[i][1]>=.95).length;
+$('cmpH').textContent='Subtract one Mars year from the other, and almost nothing is left';
+$('cmpP').textContent=`These two evenings are ${F(D[best[1]][0])-F(D[best[0]][0])} Martian days apart. After adjusting only for loudness and a few hundredths of a second of timing, the 2019 recording accounts for ${pc(1-b0.left)} of the shaking energy in the 2021 one. Drag across the traces to move the close-up. The search used only the shaking before the dotted line; the match continues after it.`;
+$('rasP').textContent=`Each row is one evening, and brighter means the ground moved further one way. The stripes line up because the shaking is the same every time. Subtract each evening's closest match from the other Mars year and the stripes fade: that single recording accounts for ${pc(1-med(lefts))} of the energy in a typical evening. Of the ${n2} evenings in the second season, ${strong} match one from the first at 0.95 or better, a level often used to identify repeating earthquakes on Earth. Point at a row to load it in the comparison above.`;
+function ras(){const[g,w,h]=fit($('ras')),b=22;rowH=(h-RG-b)/D.length;g.imageSmoothingEnabled=false;const pw=w-LX,S=sub?im2:img;
+ g.drawImage(S,0,0,n,n1,LX,0,pw,n1*rowH);g.drawImage(S,0,n1,n,n2,LX,n1*rowH+RG,pw,n2*rowH);
+ g.fillStyle='#b3a8a1';g.textBaseline='middle';g.fillText(`Silent for ${F(Q[0])-F(B[0])} sols`,LX+6,n1*rowH+RG/2);
+ const y=i=>i*rowH+(i>=n1?RG:0);let last=-99;[0,30,60,n1-1,n1,n1+30,n1+60,n1+95,D.length-1].forEach(i=>{const yy=Math.max(8,y(i)+rowH/2);if(yy-last>15){g.fillText('Sol '+F(D[i][0]),0,yy);last=yy}});
+ for(let s=0;s<=16;s+=4)g.fillText(s+(s?'':' s'),LX+s*40/n*pw,h-9);
+ [sel,pr[0]].forEach(i=>{g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(LX-.5,y(i)-1,pw,rowH+2)})}
+function pick(i){sel=i;pr=MT[i];pair();ras();cmp();zoom()}pair();
+$('ras').onpointermove=e=>{const y=e.offsetY,b=n1*rowH;let i=y<b?F(y/rowH):y>b+RG?n1+F((y-b-RG)/rowH):-1;if(i<0||i>=D.length)return hov(e);if(i!==sel)pick(i);hov(e,say(D[i]))};$('ras').onpointerleave=e=>hov(e);
+const setR=v=>{sub=v;$('rA').setAttribute('aria-pressed',!v);$('rB').setAttribute('aria-pressed',v);ras()};$('rA').onclick=()=>setR(false);$('rB').onclick=()=>setR(true);$('bestB').onclick=()=>pick(best[0]);
+{const c=$('cmp'),mv=e=>{z0=Math.max(0,Math.min(n/40-ZW,e.offsetX/c.clientWidth*n/40-ZW/2));cmp();zoom()};let on=false;c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);mv(e)};c.onpointermove=e=>on&&mv(e);c.onpointerup=c.onpointercancel=()=>on=false}
+$('snd').onclick=()=>{const a=new(window.AudioContext||webkitAudioContext)(),r=a.sampleRate;[sel,pr[0]].sort((x,y)=>x-y).forEach((q,z)=>{const L=F(n/1600*r),b=a.createBuffer(1,L,r),o=b.getChannelData(0);for(let k=0;k<L;k++){const x=k/r*1600,f=F(x);o[k]=((W[q][f]||0)*(1-x+f)+(W[q][f+1]||0)*(x-f))*.8}const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(a.currentTime+.05+z*.9)})};
+
+/* ---- direction from particle motion ---- */
+const PO=C.pol,AZ=[306,322],LO=C.loc,SI=C.site,CA='#f2dcc0',CB='#35b39a';
+$('poP').textContent=`Adding up ${PO.n[0]} recordings from the first season and ${PO.n[1]} from the second lifts a faint first wave out of the noise, just before the strong shaking (cut off at the top and bottom here). The second wave travels slower, so the longer the gap, the farther the source. The direction comes from how the first wave pushes the ground.`;
+LO.q=SI.d.map(a=>a.map(x=>x.toFixed(1)));const P2C=x=>Math.round(x*100)+'%';
+$('loP').textContent=`From farther out, the ground around InSight looks like flat plain. At 25 cm per pixel it shows craters with steep, boulder-strewn walls. Exposed rock that heats and cools each day is a plausible place for repeating cracks. These three craters lie inside the main source's likely patch, at 2.9 to 3.6 km and 307° to 322°, but nothing singles one out.`;
+$('gapP').textContent=`Main source: about ${LO.q[0][1]} km (likely ${LO.q[0][0]} to ${LO.q[0][2]}). Second source: about ${LO.q[1][1]} km (likely ${LO.q[1][0]} to ${LO.q[1][2]}).`;
+{const f=LO.b.filter(d=>d[0]<668),g=LO.b.filter(d=>d[0]>=668),R=a=>`${deg(a[0][1])}–${deg(a[a.length-1][1])}`;$('seP').textContent=`The main source fires from late spring to early summer, near sunset. The second begins as the first is ending (${R(f)} in 2019–20, ${R(g)} in 2021), usually about an hour later in the evening. Both kept the same order in both Mars years.`}
+function dirn(){{const v=$('po1'),w=v.clientWidth,H=270,l=70,x=t=>l+(t-1.6)/2.6*(w-l-6),nm=['Up','North','East'];v.setAttribute('height',H);
+ let s=`<rect x="${x(2.4)}" y="22" width="${x(3)-x(2.4)}" height="${H-48}" fill="#2a1f1a"/><text x="${x(2.4)}" y="14">first wave</text><line x1="${x(3.6)}" x2="${x(3.6)}" y1="22" y2="${H-26}" stroke="#6d625c" stroke-dasharray="3 4"/><text x="${x(3.6)}" y="14" text-anchor="middle">${w<600?'second':'second wave'}</text><clipPath id="pc"><rect x="${l}" y="22" width="${w-l-6}" height="${H-48}"/></clipPath>`;
+ nm.forEach((q,c)=>{const y=62+c*74;s+=`<text x="0" y="${y+5}">${q}</text>`;PO.s.forEach((z,k)=>{let m=0;for(const a of z)for(let i=F(1.4*PO.sr);i<2*PO.sr;i++)m=Math.max(m,Math.abs(a[i]));let d='';for(let i=F(.6*PO.sr);i<3.2*PO.sr;i++)d+=(d?'L':'M')+x(PO.t0+i/PO.sr).toFixed(1)+' '+(y-Math.max(-1.9,Math.min(1.9,z[c][i]/m))*19).toFixed(1);s+=`<path clip-path="url(#pc)" d="${d}" fill="none" stroke="${k?'#8cc2ff':'#e0a02c'}" stroke-width="${k?1.5:2.6}"/>`})});
+ for(const t of [2,2.5,3,3.5,4])s+=`<text x="${x(t)}" y="${H-6}" text-anchor="middle">${t} s</text>`;v.innerHTML=s}
+ {const v=$('po2'),w=v.clientWidth,z=Math.min(w,400),c=z/2,k=c-40;v.setAttribute('height',z);const e=a=>[c+Math.sin(a*rad)*k,c-Math.cos(a*rad)*k];let s=`<circle cx="${c}" cy="${c}" r="${k}" fill="none" stroke="#3a302c"/><text x="${c}" y="${c-k-10}" text-anchor="middle">North</text><text x="${c}" y="${c+k+22}" text-anchor="middle">South</text><text x="${c+k+6}" y="${c+5}">East</text><text x="${c-k-6}" y="${c+5}" text-anchor="end">West</text>`;
+ 
+ {const A=e(310),Z_=e(130);s+=`<line x1="${A[0]}" y1="${A[1]}" x2="${Z_[0]}" y2="${Z_[1]}" stroke="#f6f1ec" stroke-dasharray="5 5" stroke-width="1.2"/>`}PO.s.forEach((q,j)=>{const a=F(1.4*PO.sr),b=2*PO.sr;let m=0,d='';for(let i=a;i<=b;i++)m=Math.max(m,Math.hypot(q[1][i],q[2][i]));for(let i=a;i<=b;i++)d+=(d?'L':'M')+(c+q[2][i]/m*k*.95).toFixed(1)+' '+(c-q[1][i]/m*k*.95).toFixed(1);s+=`<path d="${d}" fill="none" stroke="${j?'#8cc2ff':'#e0a02c'}" stroke-width="${j?2:3.4}" stroke-linejoin="round"/>`});v.innerHTML=s}
+ {const v=$('po4'),w=v.clientWidth,H=300,l=8,x=t=>l+(t+.5)/2.3*(w-l-8);v.setAttribute('height',H);let s='';LO.s.forEach((q,j)=>{const y=70+j*140,c=j?CB:CA;s+=`<text x="0" y="${y-48}" style="fill:#f6f1ec">${j?'Second source':'Main source'}: ${LO.dl[j].toFixed(1)} s</text><rect x="${x(0)}" y="${y-38}" width="${x(LO.dl[j])-x(0)}" height="84" fill="${c}" fill-opacity=".16"/>`;[0,2].forEach((k,n)=>{const m=Math.max(...q[k].slice(80,220).map(Math.abs))*.55;let d='';for(let i=40;i<224;i++)d+=(d?'L':'M')+x((i-80)/80).toFixed(1)+' '+(y-16+n*42-Math.max(-1,Math.min(1,q[k][i]/m))*18).toFixed(1);s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="1.6"/>`})});s+=`<text x="${x(0)}" y="${H-6}" text-anchor="middle">first wave</text>`;v.innerHTML=s}
+ {const v=$('se'),w=v.clientWidth,H=190,l=w<600?48:70,x=a=>l+(a-25)/170*(w-l-8);v.setAttribute('height',H);let s='';['2019','2021'].forEach((t,y)=>{const y0=34+y*70;s+=`<text x="0" y="${y0+24}">${t}</text><line x1="${l}" x2="${w-8}" y1="${y0+42}" y2="${y0+42}" stroke="#3a302c"/>`;[[D,CA,0],[LO.b,CB,20]].forEach(([a,c,o])=>a.forEach(d=>{if((d[0]>=668)==!!y)s+=`<rect x="${x(d[1]).toFixed(1)}" y="${y0+o}" width="2" height="18" fill="${c}"/>`}))});
+ [40,80,120,160].forEach(a=>s+=`<text x="${x(a)}" y="${H-22}" text-anchor="middle">${a}°</text>`);s+=`<text x="${w-8}" y="${H-2}" text-anchor="end">Season (solar longitude)</text><text x="${x(35)}" y="18" style="fill:${CA}">Main source</text><text x="${x(150)}" y="18" text-anchor="middle" style="fill:${CB}">Second source</text>`;v.innerHTML=s}}
+
+/* ---- seasonal drift ---- */
+{const dd=[];for(let i=n1;i<D.length;i++)dd.push(Math.abs(D[i][1]-D[MT[i][0]][1]));const lag=Math.round(med(D.map((d,i)=>[d[1],i]).filter(q=>q[1]>=n1&&q[0]>40&&q[0]<72).map(([a,i])=>a-D[MT[i][0]][1])));$('drP').textContent=`Each dot is one evening in 2021, placed against the 2019 evening whose shaking it matches best. Nothing in the matching knows the date, yet the dots climb along the line where both seasons are equal: the typical gap is only ${Math.round(med(dd))}° of solar longitude. Early in the season 2021 ran about ${lag}° behind 2019. Something about the source, or the ground it shakes, changes with the season and then resets.`}
+function drift(){const v=$('dr'),w=v.clientWidth,H=Math.min(460,Math.max(320,w*.5)),l=46,b=48,x=a=>l+(a-30)/102*(w-l-8),y=a=>24+(1-(a-30)/102)*(H-24-b);v.setAttribute('height',H);let s=`<rect x="${l}" width="${w-l-8}" y="${y(100.5)}" height="${y(72.5)-y(100.5)}" fill="#120d0b"/><text x="${w-14}" y="${(y(100.5)+y(72.5))/2+5}" text-anchor="end">no 2019 matches in this stretch</text><line x1="${x(32)}" y1="${y(32)}" x2="${x(130)}" y2="${y(130)}" stroke="#6d625c" stroke-dasharray="5 5"/><text x="${x(119)}" y="${y(126)}" text-anchor="end">same season</text>`;
+ [40,60,80,100,120].forEach(a=>s+=`<text x="${x(a)}" y="${H-28}" text-anchor="middle">${a}°</text><text x="0" y="${y(a)+5}">${a}°</text>`);s+=`<text x="${w-8}" y="${H-6}" text-anchor="end">Season of the 2021 evening (solar longitude)</text><text x="0" y="12">Season of its closest 2019 match</text>`;
+ for(let i=n1;i<D.length;i++)s+=`<circle data-i="${i}" cx="${x(D[i][1]).toFixed(1)}" cy="${y(D[MT[i][0]][1]).toFixed(1)}" r="5" fill="${Y2}" stroke="#050304" stroke-width="1.5"/>`;v.innerHTML=s;
+ v.onpointermove=e=>{const i=e.target.dataset&&e.target.dataset.i;hov(e,i&&`Sol ${F(D[i][0])} (${deg(D[i][1])}) matches sol ${F(D[MT[i][0]][0])} (${deg(D[MT[i][0]][1])}), correlation ${MT[i][1].toFixed(2)}. Click to compare.`)};v.onpointerleave=e=>hov(e);v.onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i){pick(+i);$('cmpH').scrollIntoView({behavior:still?'auto':'smooth'})}}}
+
+/* ---- calendar ---- */
+const NS='http://www.w3.org/2000/svg';
+function cal(){const v=$('cal'),w=v.clientWidth,l=w<600?0:112,pw=w-l,rh=52,top=w<600?26:10,gapY=w<600?40:26,H=top+2*(rh+gapY)+30;v.setAttribute('height',H);let s='';
+ const x=u=>l+u*pw,bar=(sol,c,y,h,t)=>{const u=U(sol),k=F(u);if(k<0||k>1)return;s+=`<rect x="${x(u-k).toFixed(1)}" y="${top+k*(rh+gapY)+y}" width="${Math.max(1,pw/668*.8).toFixed(2)}" height="${h}" fill="${c}"><title>${t}</title></rect>`};
+ for(let k=0;k<2;k++)s+=`<text x="0" y="${w<600?top-8+k*(rh+gapY):top+rh/2+5+k*(rh+gapY)}" style="fill:#f6f1ec">${k?'Second':'First'} Mars year</text>`;
+ C.hear.forEach(([q,f])=>{if(!got.has(q))bar(q+.73,f>.5?'#8f847d':'#2e2522',f>.5?rh-20:rh-8,f>.5?20:8,`Sol ${q}: ${f>.5?'calm enough to hear, silent':'too windy to tell'}`)});
+ D.forEach(d=>bar(d[0],d[0]<600?Y1:Y2,0,rh,say(d)));
+ [['Spring',0],['Summer',.25],['Autumn',.5],['Winter',.75]].forEach(([t,u])=>s+=`<line x1="${x(u)}" x2="${x(u)}" y1="${top}" y2="${H-24}" stroke="#3a302c"/><text x="${x(u)+4}" y="${H-10}">${t}${w<600?'':' '+u*360+'°'}</text>`);
+ v.innerHTML=s;const kx=$('calk')||v.insertAdjacentElement('afterend',Object.assign(document.createElement('div'),{id:'calk',className:'key'}));kx.innerHTML='<span><i style="background:linear-gradient(90deg,var(--y1) 50%,var(--y2) 50%)"></i>source fired that evening</span><span><i style="background:#8f847d"></i>calm evening, silent</span><span><i style="background:#2e2522"></i>too windy to tell</span><span>empty: too little evening data</span><span>Seasons are for the northern hemisphere, by solar longitude</span>'}
+
+/* ---- reversed test ---- */
+function surv(id,o){const v=$(id),w=v.clientWidth,H=260,l=48,b=34,x=c=>l+(c-.3)/.65*(w-l-10),y=q=>10+(1-Math.log10(Math.max(q,.6)/.6)/Math.log10(60000/.6))*(H-b-10);v.setAttribute('height',H);
+ let s='';[1,100,10000].forEach(q=>s+=`<line x1="${l}" x2="${w}" y1="${y(q)}" y2="${y(q)}" stroke="#2a211e"/><text x="0" y="${y(q)+5}">${q.toLocaleString('en')}</text>`);[.3,.5,.7,.9].forEach(c=>s+=`<text x="${x(c)}" y="${H-12}" text-anchor="middle">${c}</text>`);s+=`<text x="${w}" y="${H+6}" text-anchor="end">match score at least</text><text x="0" y="0">Number of matches</text>`;
+ const P=a=>{let e=a.findIndex(q=>!q);if(e<0)e=a.length;return a.slice(0,e).map((q,i)=>x(.3+i*.01).toFixed(1)+','+y(q).toFixed(1)).concat(e<a.length?[x(.3+e*.01).toFixed(1)+','+y(.6)]:[]).join(' ')};
+ s+=`<polyline points="${P(o.fwd)}" fill="none" stroke="#f6f1ec" stroke-width="2"/><polyline points="${P(o.rev)}" fill="none" stroke="#e66767" stroke-width="2" stroke-dasharray="5 4"/>`;
+ s+=`<text x="${x(.62)}" y="${y(150)-14}" style="fill:#f6f1ec">forward</text><text x="${x(.35)}" y="${y(3)}">backward</text>`;v.innerHTML=s;
+ v.onpointermove=e=>{const i=Math.round(((e.clientX-v.getBoundingClientRect().left-l)/(w-l-10)*.65)*100);if(i<0||i>=o.fwd.length)return hov(e);hov(e,`Score ${(.3+i*.01).toFixed(2)} or more: ${o.fwd[i].toLocaleString('en')} forward, ${o.rev[i].toLocaleString('en')} backward`)};v.onpointerleave=e=>hov(e)}
+const flat=()=>{dirn();ras();cmp();zoom();drift();cal();surv('s1',C.crack)};flat();document.fonts&&document.fonts.ready.then(flat);let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wd){wd=innerWidth;flat()}});
+
+/* ---- landing site ---- */
+const sunAz=v=>(Math.atan2(v[0],-v[2])/rad+360)%360;
+const sun=s=>{const d=(S0+s*SOL+69.184)/86400+2440587.5-2451545,M=(19.3871+.52402073*d)*rad,c=(10.691+3e-7*d)*Math.sin(M)+.623*Math.sin(2*M)+.05*Math.sin(3*M)+.005*Math.sin(4*M),l=(270.3871+.524038496*d+c)*rad,eot=(2.861*Math.sin(2*l)-.071*Math.sin(4*l)+.002*Math.sin(6*l)-c)/15,de=Math.asin(Math.sin(25.1919*rad)*Math.sin(l)),H=((s%1)*24+eot-12-.3466/15)*15*rad,p=4.5024*rad;
+ return[-Math.cos(de)*Math.sin(H),Math.sin(p)*Math.sin(de)+Math.cos(p)*Math.cos(de)*Math.cos(H),-(Math.cos(p)*Math.sin(de)-Math.sin(p)*Math.cos(de)*Math.cos(H))]};// x east, y up, z south
+const alt=v=>Math.asin(v[1])/rad,SD=D.map(d=>sun(d[0])),AL=SD.map(alt),AZS=SD.map(sunAz),sa=[...AL].sort((a,b)=>a-b),qt=p=>Math.round(sa[F(p*(sa.length-1))]),up=AL.filter(a=>a>0).length;
+/* ---- Martian sky: precomputed dust scattering (viz/verify_dusk/sky/sky.py) ---- */
+const K=window.SKY,ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),KO=ub(K.o),KM=ub(K.m),NE=K.el,NA_=K.az,NP=NE*NA_;
+const tauAt=s=>{const a=K.ta;let i=1;while(i<a.length-1&&a[i][0]<s)i++;const f=Math.max(0,Math.min(1,(s-a[i-1][0])/(a[i][0]-a[i-1][0])));return a[i-1][1]*(1-f)+a[i][1]*f};
+const airm=al=>{const x=(al+1)*2,i=Math.max(0,Math.min(K.am.length-2,F(x))),f=Math.max(0,Math.min(1,x-i));return al<-.3?1e3:K.am[i]*(1-f)+K.am[i+1]*f};
+const beamT=(al,t)=>K.ext.map(e=>Math.exp(-t*e*airm(al)));
+const skyTab=(al,tau)=>{const A=K.alt;let k=0;while(k<A.length-2&&A[k+1]<al)k++;const f=Math.max(0,Math.min(1,(al-A[k])/(A[k+1]-A[k]))),u=Math.max(0,Math.min(1.25,(tau-K.tau[0])/(K.tau[1]-K.tau[0]))),mk=(B,lo,hi)=>{const o=new Float32Array(NP*3);for(let c=0;c<3;c++){const q=[[0,k,(1-u)*(1-f)],[0,k+1,(1-u)*f],[1,k,u*(1-f)],[1,k+1,u*f]].map(([t,a,w])=>{const i=(t*A.length+a)*3+c;return[i*NP,lo[i],(hi[i]-lo[i])/255,w]});for(let p=0;p<NP;p++){let s=0;for(const[b,l,d,w]of q)s+=w*(l+d*B[b+p]);o[p*3+c]=Math.exp(s)}}return o};return{one:mk(KO,K.olo,K.ohi),mul:mk(KM,K.mlo,K.mhi)}};
+const bil=(T,el,da,c)=>{const x=Math.sqrt(Math.max(0,Math.min(90,el))/90)*(NE-1),y=Math.pow(Math.min(180,da)/180,.625)*(NA_-1),i=Math.min(NE-2,F(x)),j=Math.min(NA_-2,F(y)),u=x-i,v=y-j,g=(a,b)=>T[(a*NA_+b)*3+c];return(g(i,j)*(1-v)+g(i,j+1)*v)*(1-u)+(g(i+1,j)*(1-v)+g(i+1,j+1)*v)*u};
+const phs=(deg_,c)=>{const x=Math.sqrt(deg_/180)*255,i=Math.min(254,F(x)),f=x-i;return K.P[c*256+i]*(1-f)+K.P[c*256+i+1]*f};
+const skyRad=(T,el,da,al)=>{const c=Math.sin(el*rad)*Math.sin(al*rad)+Math.cos(el*rad)*Math.cos(al*rad)*Math.cos(da*rad),g=Math.acos(Math.max(-1,Math.min(1,c)))/rad;return[0,1,2].map(k=>bil(T.one,el,da,k)*phs(g,k)+bil(T.mul,el,da,k))};
+/* everything the scenes need for one Sun position: patches of sky that cast soft shadows, the rest as smooth fill */
+const SH=(x,y,z)=>[.282095,.488603*y,.488603*z,.488603*x,1.092548*x*y,1.092548*y*z,.315392*(3*z*z-1),1.092548*x*z,.546274*(x*x-y*y)];
+function light(v,tau){const al=alt(v),az=sunAz(v),T=skyTab(al,tau),sh=Array.from({length:9},()=>[0,0,0]),pt=[0,1,2,3].map(()=>({d:[0,0,0],e:[0,0,0]})),E=[0,0,0],EB=[0,.6,1.5,3,5,8,12,17,23,30,38,47,57,68,79,90],AB=[-180,-150,-120,-95,-75,-58,-44,-32,-22,-14,-8,-3,3,8,14,22,32,44,58,75,95,120,150,180];
+ for(let i=0;i<EB.length-1;i++)for(let j=0;j<AB.length-1;j++){const e=(EB[i]+EB[i+1])/2,a=(AB[j]+AB[j+1])/2,w=(Math.sin(EB[i+1]*rad)-Math.sin(EB[i]*rad))*(AB[j+1]-AB[j])*rad,L=skyRad(T,e,Math.abs(a),al),A=(a+az)*rad,ce=Math.cos(e*rad),d=[Math.sin(A)*ce,Math.sin(e*rad),-Math.cos(A)*ce],near=Math.max(0,al),q=Math.abs(a)<12&&e<near+22?0:e<34&&a<=-12&&a>-46?1:e<34&&a>=12&&a<46?2:e>52?3:-1,m=(L[0]+L[1]+L[2])/3*w;
+  for(let c=0;c<3;c++)E[c]+=L[c]*w*d[1];
+  if(q>=0){for(let c=0;c<3;c++){pt[q].d[c]+=d[c]*m;pt[q].e[c]+=L[c]*w}}else{const Y=SH(...d);for(let b=0;b<9;b++)for(let c=0;c<3;c++)sh[b][c]+=L[c]*w*Y[b]}}
+ const B=beamT(al,tau),sn=Math.max(0,v[1]),tot=E.map((x,c)=>x+B[c]*sn),gr=[.33,.175,.09].map((k,c)=>k*tot[c]/Math.PI);
+ // light bounced up from the ground
+ for(let i=0;i<4;i++)for(let j=0;j<12;j++){const e=-(i+.5)*22.5*rad,a=j*30*rad,w=(Math.sin((i+1)*22.5*rad)-Math.sin(i*22.5*rad))*30*rad,Y=SH(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));for(let b=0;b<9;b++)for(let c=0;c<3;c++)sh[b][c]+=gr[c]*w*Y[b]}
+ let view=0,nv=0;for(const e of[3,8,14,22])for(const a of[6,18,32,46]){const L=skyRad(T,e,a,al);view+=Math.log(.3*L[0]+.6*L[1]+.1*L[2]);nv++}view=Math.exp(view/nv);
+ // the eye adapts, but not completely: dusk still looks darker than day
+ const ex=.17*Math.pow(Math.min(1,view/.06),.23)/view;
+ return{al,az,T,sh,pt,E,B,tot,view,ex,direct:B[1]*sn/(B[1]*sn+E[1])}}
+const MARS_R=s=>{const L_=Ls(s)*rad;return 1.52368*(1-.0934*.0934)/(1+.0934*Math.cos(L_-251*rad))},sunRad=s=>Math.asin(.00465047/MARS_R(s))/rad;// true angular radius, degrees
+/* J2000 sky to local horizon: IAU pole and rotation of Mars */
+const toLocal=s=>{const t=S0+s*SOL+69.184,d=t/86400+2440587.5-2451545,Tc=d/36525,a=(317.68143-.1061*Tc)*rad,q=(52.8865-.0609*Tc)*rad,w=((176.63+350.89198226*d)%360)*rad,P=[Math.cos(q)*Math.cos(a),Math.cos(q)*Math.sin(a),Math.sin(q)],Q=[-Math.sin(a),Math.cos(a),0],X=(m,n)=>[m[1]*n[2]-m[2]*n[1],m[2]*n[0]-m[0]*n[2],m[0]*n[1]-m[1]*n[0]],Y=X(P,Q),x=Q.map((k,i)=>k*Math.cos(w)+Y[i]*Math.sin(w)),y=X(P,x),lo=135.6234*rad,la=4.5024*rad,mer=x.map((k,i)=>k*Math.cos(lo)+y[i]*Math.sin(lo)),ea=x.map((k,i)=>-k*Math.sin(lo)+y[i]*Math.cos(lo)),up_=mer.map((k,i)=>k*Math.cos(la)+P[i]*Math.sin(la)),so=mer.map((k,i)=>k*Math.sin(la)-P[i]*Math.cos(la)),dt=(m,n)=>m[0]*n[0]+m[1]*n[1]+m[2]*n[2];return v=>[dt(v,ea),dt(v,up_),dt(v,so)]};
+const planet=(n_,s)=>{const p=K.pl[n_],x=Math.max(0,Math.min(p.length/3-1.001,(s-72)/8)),i=F(x),f=x-i,v=[0,1,2].map(c=>p[i*3+c]*(1-f)+p[i*3+3+c]*f),m=Math.hypot(...v);return v.map(c=>c/m)};
+{const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[F(b.length/2)]},BA=C.site.kb.map(s=>alt(sun(s))),m=med(AL),i=AL.indexOf(m),lm=light(SD[i],tauAt(D[i][0])),deg1=x=>(x<0?'−':'')+Math.abs(x).toFixed(0)+'°';
+$('sunGeoP').textContent=`On the clock, both sources slope downhill. That slope is the Sun's own path: it sinks about 15° an hour, so anything that happens later sits lower. Measure from sunset instead and the slope disappears. What is left belongs to each source: the main one bends with the season, the second one doesn't.`;
+$('k_a').textContent=deg1(m);$('k_at').textContent=`Middle Sun height for the main source. Half of its events fall between ${deg1(sa[F(.25*(sa.length-1))])} and ${deg1(sa[F(.75*(sa.length-1))])}, and ${AL.filter(a=>a>0).length} of ${AL.length} came before the Sun set.`;
+$('k_b').textContent=deg1(med(BA));$('k_bt').textContent=`Middle Sun height for the second source. We also searched every hour of the four-year recording and found it 234 times, never with the Sun above the horizon. From about 6:00 to 15:00 the wind is too loud to hear it, but between 17:00 and 18:00 it would usually have been heard.`;
+$('k_c').textContent=(lm.direct*100<1?lm.direct*100:Math.round(lm.direct*100)).toString().slice(0,3)+'%';$('k_ct').textContent=`Share of the light on the ground that comes straight from the Sun at the main source's middle Sun height, calculated from the dust InSight measured. The rest comes from the sky.`}
+{const box=$('baBox'),top=$('baTop'),ln=$('baLine'),kn=$('baKnob'),rg_=$('baRng');const setBA=p=>{p=Math.max(0,Math.min(100,p));top.style.clipPath=`inset(0 ${100-p}% 0 0)`;ln.style.left=kn.style.left=p+'%';rg_.value=Math.round(p)};let dn=false;const mv=e=>{const r=box.getBoundingClientRect();setBA((e.clientX-r.left)/r.width*100)};box.onpointerdown=e=>{dn=true;box.setPointerCapture(e.pointerId);mv(e)};box.onpointermove=e=>dn&&mv(e);box.onpointerup=box.onpointercancel=()=>dn=false;rg_.oninput=()=>setBA(+rg_.value)}
+const setH=s=>{let a=16,b=20;for(let i=0;i<22;i++){const c=(a+b)/2;alt(sun(F(s)+c/24))>0?a=c:b=c}return a};
+const med_=a=>[...a].sort((p,q)=>p-q)[F(a.length/2)],SCH=[{id:'schM',P:D.map((d,i)=>[d[0],i]),L:[30,130],T:[14.4,19.2],R:[-3.6,1]},{id:'schG',P:SI.kb.map((s,i)=>[s,i]),L:[108,190],T:[16.4,21.2],R:[-1.3,3.3]}];
+SCH.forEach((c,g)=>{c.P=c.P.map(([s,i])=>{const t=s%1*24;return{s,i,t,a:alt(sun(s)),l:Ls(s)%360,d:t-setH(s),c:g?1:s<600?0:2}});
+ c.cv=(g?[[1,c.P]]:[[0,c.P.filter(p=>p.c===0)],[2,c.P.filter(p=>p.c===2)]]).map(([k,P])=>{const o=[];for(let l=c.L[0];l<=c.L[1];l+=2){let w=0,v=0;P.forEach(p=>{const q=Math.exp(-.5*((p.l-l)/5)**2);w+=q;v+=q*p.d});o.push(w>2.5?[l,v/w]:null)}return[k,o]});
+ c.row=[];for(let l=c.L[0]+10;l<c.L[1];l+=20){const p=c.P.reduce((a,b)=>Math.abs(b.l-l)<Math.abs(a.l-l)?b:a);c.row.push([F(p.s),setH(p.s),l])}});
+let sk=0,skT=0,sch0=0,hv_=null;
+function sunGeoChart(){const e=sk*sk*(3-2*sk);SCH.forEach((c,gi)=>{const[g,w,H]=fit($(c.id)),l=46,r=8,t=10,b=44,X=(v,D_)=>l+(v-D_[0])/(D_[1]-D_[0])*(w-l-r),yA=a=>t+(38-a)/72*(H-t-b),yB=q=>t+(q-c.L[0])/(c.L[1]-c.L[0])*(H-t-b),mix=(p,q)=>p*(1-e)+q*e;c.pos=p=>[mix(X(p.t,c.T),X(p.d,c.R)),mix(yA(p.a),yB(p.l))];
+ g.save();g.beginPath();g.rect(l,t,w-l-r,H-t-b);g.clip();
+ // night, bounded by the horizon on the clock and by sunset once straightened
+ g.fillStyle='#17130f';g.fillRect(l,t,w,H);g.fillStyle='#07080c';g.globalAlpha=1-e;g.fillRect(l,yA(0),w,H);g.globalAlpha=e;g.fillRect(X(0,c.R),t,w,H);g.globalAlpha=1;
+ c.row.forEach(([S,ss,q])=>{g.strokeStyle='#ffffff2e';g.lineWidth=1.2;g.beginPath();for(let h_=13.8;h_<21.6;h_+=.15)g.lineTo(mix(X(h_,c.T),X(h_-ss,c.R)),mix(yA(alt(sun(S+h_/24))),yB(q)));g.stroke()});
+ c.P.forEach(p=>{const[x,y]=c.pos(p),on=hv_===p;g.fillStyle=COL[p.c];g.globalAlpha=on?1:.72;g.beginPath();g.arc(x,y,on?6:3.4,0,7);g.fill();if(on){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}});
+ g.globalAlpha=Math.max(0,e*2-1);c.cv.forEach(([k,o])=>{[['#07080c',7],[k===1?'#9df0dc':k?'#c4ddff':'#ffe2a0',3]].forEach(([s_,lw])=>{g.strokeStyle=s_;g.lineWidth=lw;g.lineJoin='round';g.beginPath();let pen=false;o.forEach(q=>{if(!q){pen=false;return}const x=X(q[1],c.R),y=yB(q[0]);pen?g.lineTo(x,y):g.moveTo(x,y);pen=true});g.stroke()})});g.globalAlpha=1;g.restore();
+ g.textBaseline='middle';const tx=(s_,x,y,al,o,cl)=>{g.globalAlpha=o;g.fillStyle=cl||'#b3a8a1';g.textAlign=al;g.fillText(s_,x,y);g.globalAlpha=1},A=Math.max(0,1-2*e),B_=Math.max(0,2*e-1);
+ if(A){g.globalAlpha=A;g.fillStyle='#ffffff80';g.fillRect(l,yA(0),w-l-r,1);[30,15,0,-15,-30].forEach(a=>tx(a>0?'+'+a+'°':a<0?'−'+-a+'°':'0°',l-8,yA(a),'right',A));for(let q=Math.ceil(c.T[0]);q<=c.T[1];q++)tx(q+':00',Math.min(w-20,X(q,c.T)),H-b+14,'center',A);tx('Horizon',w-r-6,yA(0)-10,'right',A,'#f6f1ec');tx('Height of the Sun, by local time',l,H-9,'left',A)}
+ if(B_){g.globalAlpha=B_;g.fillStyle='#ffffff80';g.fillRect(X(0,c.R),t,1.5,H-t-b);for(let q=c.L[0]+(gi?12:10);q<c.L[1];q+=20)tx(q+'°',l-8,yB(q),'right',B_);(gi?[-1,0,1,2,3]:[-3,-2,-1,0]).forEach(q=>tx(q?w<440?`${q<0?'−':'+'}${Math.abs(q)} h`:`${Math.abs(q)} h ${q<0?'before':'after'}`:'Sunset',X(q,c.R),H-b+14,'center',B_,q?null:'#f6f1ec'));tx('Season (solar longitude), by time from sunset',l,H-9,'left',B_);
+  g.globalAlpha=1}
+  if(!gi){const Y=H-b-38;tx('2019',l+22,Y,'left',1-e,'#f6f1ec');tx('2021',l+22,Y+20,'left',1-e,'#f6f1ec');tx('2019',l+22,t+16,'left',e,'#f6f1ec');tx('2021',l+22,t+36,'left',e,'#f6f1ec');[[0,Y,1-e],[2,Y+20,1-e],[0,t+16,e],[2,t+36,e]].forEach(([k,y,o])=>{g.globalAlpha=o;g.fillStyle=COL[k];g.beginPath();g.arc(l+12,y,4.5,0,7);g.fill()});g.globalAlpha=1}
+ })}
+const schGo=v=>{skT=v;$('sc0').setAttribute('aria-pressed',!v);$('sc1').setAttribute('aria-pressed',!!v);if(still){sk=v;sunGeoChart();return}const f=sk,t0=performance.now();cancelAnimationFrame(sch0);const st=t=>{const q=Math.max(0,Math.min(1,(t-t0)/1500));sk=f+(v-f)*q;sunGeoChart();if(q<1)sch0=requestAnimationFrame(st)};sch0=requestAnimationFrame(st)};
+let schU=false;$('sc0').onclick=()=>{schU=true;schGo(0)};$('sc1').onclick=()=>{schU=true;schGo(1)};
+new IntersectionObserver((e,o)=>{if(e.some(q=>q.isIntersecting)){o.disconnect();setTimeout(()=>{if(!schU)schGo(1)},1800)}},{threshold:.7}).observe($('schM'));
+SCH.forEach((c,gi)=>{const v=$(c.id),at=e=>{const q=v.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;let b=null,d=14;c.P.forEach(p=>{const[a,b_]=c.pos(p),z=Math.hypot(a-x,b_-y);if(z<d){d=z;b=p}});return b};
+ v.onpointermove=e=>{const p=at(e);if(p!==hv_){hv_=p;sunGeoChart()}v.style.cursor=p?'pointer':'';if(p){const m=Math.round(Math.abs(p.d)*60);hov(e,`${date(p.s)}, ${hm(p.t)}. ${m} minutes ${p.d<0?'before':'after'} sunset. Click to play it.`)}else hov(e)};
+ v.onpointerleave=e=>{hv_=null;hov(e);sunGeoChart()};
+ v.onclick=e=>{const p=at(e);if(!p)return;hov(e);jump([p.s,gi,p.i]);$('stage').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}});
+{const o=(c,a,b)=>Math.round(-60*med_(c.P.filter(p=>p.l>=a&&p.l<b).map(p=>p.d))),M_=SCH[0],q=SCH[1].P.map(p=>p.d*60).sort((a,b)=>a-b),z=f=>Math.round(q[F(f*(q.length-1))]);
+ $('schA').textContent=`Bends with the season: typically ${o(M_,30,40)} minutes before sunset at first, ${o(M_,60,70)} minutes in the middle, ${o(M_,110,120)} near the end. The same bend came back in 2021.`;
+ $('schC').textContent=`No clear bend: typically ${z(.5)} minutes after sunset all season, with half of its events between ${z(.25)} and ${z(.75)} minutes.`;
+ $('schP').textContent='Changing wind does not explain the bend. From an hour before sunset onward, a typical event could be heard at least 94% of the time in every part of the season. What does cause it is still open. Hover over a dot to see its evening, or click to play it.'}
+let wxH=null,wyH=null;
+const deg_=v=>`${v<0?'−':''}${Math.abs(v)}°`;
+function wxYear(){const[g,w,H]=fit($('wxY')),l=46,r=8,t=8,bh=96,b=H-bh-30,x=v=>l+v/360*(w-l-r),y=v=>t+(24-v)/36*(b-t),span=P=>[P[0],P[P.length-1]].map(s=>Ls(s)%360),B=[['Main, 2019',D.filter(d=>d[0]<600).map(d=>d[0]),0],['Main, 2021',D.filter(d=>d[0]>600).map(d=>d[0]),2],['Second, 2019–20',DB.filter(s=>s<668),1],['Second, 2021–22',DB.filter(s=>s>668),1]].map(([n,P,c])=>[n,span(P),c]);
+ g.fillStyle='#0d0b0a';g.fillRect(l,t,w-l-r,b-t);const m0=Math.min(B[0][1][0],B[1][1][0]),m1=Math.max(B[0][1][1],B[1][1][1]);g.fillStyle='#ffbe4617';g.fillRect(x(m0),t,x(m1)-x(m0),b-t);
+ g.textBaseline='middle';[-10,0,10,20].forEach(v=>{g.fillStyle='#ffffff14';g.fillRect(l,y(v),w-l-r,1);g.fillStyle='#b3a8a1';g.textAlign='right';g.fillText(deg_(v),l-8,y(v))});
+ WX.yr.forEach(([s,q,v])=>{g.fillStyle=s<668?'#e8ddd4':'#a79b94';g.globalAlpha=.5;g.beginPath();g.arc(x(q),y(v),2.3,0,7);g.fill()});g.globalAlpha=1;
+ g.strokeStyle='#fff';g.lineWidth=2.5;g.lineJoin='round';g.beginPath();WX.cv.forEach((v,i)=>g.lineTo(x(i),y(v)));g.stroke();
+ const c=WX.cv.indexOf(Math.min(...WX.cv));g.strokeStyle='#ffffff8c';g.lineWidth=1;g.setLineDash([3,4]);g.beginPath();g.moveTo(x(c),y(WX.cv[c]));g.lineTo(x(c),b+bh-6);g.stroke();g.setLineDash([]);g.fillStyle='#f6f1ec';g.textAlign='left';g.fillText('Coldest',x(c)+7,y(-9.6));
+ g.fillText('Midday ground temperature, °C',l+8,t+14);
+ B.forEach(([n,[p,q],k],i)=>{const Y=b+10+i*20;g.fillStyle=COL[k];g.beginPath();g.roundRect(x(p),Y,x(q)-x(p),14,4);g.fill();g.fillStyle='#f6f1ec';g.textAlign='left';g.fillText(n,x(q)+8,Y+8)});
+ g.fillStyle='#b3a8a1';g.textAlign='center';[0,90,180,270].forEach(v=>g.fillText(v+'°',x(v)+(v?0:8),H-27));g.textAlign='right';g.fillText('Season (solar longitude)',w-r,H-10);
+ if(wyH!==null){g.fillStyle='#ffffff66';g.fillRect(x(wyH),t,1,b-t);g.fillStyle='#fff';g.beginPath();g.arc(x(wyH),y(WX.cv[F(wyH)]),5,0,7);g.fill()}g.textAlign='left'}
+const RT_=WX.a.rate,HB=[0,1].map(k=>{const o=Array(WX.mid.length).fill(0);[...(k?WX.g:WX.m).ev].forEach(m=>{const j=F((m+210)/10);if(j>=0&&j<o.length)o[j]++});return o});
+function wxEve(){const[g,w,H]=fit($('wxE')),l=8,r=8,b=26,x=m=>l+(m+210)/400*(w-l-r),R=(H-b)/4,row=(i,n)=>{const y0=i*R;g.fillStyle='#0d0b0a';g.fillRect(l,y0+3,w-l-r,R-6);g.fillStyle='#f6f1ec';g.textBaseline='middle';g.textAlign='left';g.fillText(n,l+8,y0+17);return y0};
+ const line_=(V,y0,lo,hi,c,lab)=>{const y=v=>y0+R-9-(v-lo)/(hi-lo)*(R-34);g.strokeStyle=c;g.lineWidth=2.5;g.lineJoin='round';g.beginPath();let p=false;V.forEach((v,i)=>{if(v===null||v!==v){p=false;return}p?g.lineTo(x(WX.mid[i]),y(v)):g.moveTo(x(WX.mid[i]),y(v));p=true});g.stroke();return y};
+ const y1=row(0,'Air temperature'),Ya=line_(WX.a.air.map(v=>v&&v[1]),y1,-85,-18,'#fff'),y2=row(1,'Cooling speed'),Yc=line_(RT_,y2,0,24,'#ff9d7a'),y3=row(2,'Wind'),Yw=line_(WX.a.wind.map(v=>v&&v[1]),y3,0,9,'#b9b0f2'),y4=row(3,'Events');
+ const mx=Math.max(...HB[0],...HB[1]),bw=(w-l-r)/40-1.5;HB.forEach((o,k)=>o.forEach((v,i)=>{if(!v)return;const q=v/mx*(R-34);g.fillStyle=COL[k?1:0];g.globalAlpha=.88;g.fillRect(x(WX.mid[i])-bw/2,y4+R-6-q,bw,q)}));g.globalAlpha=1;
+ g.fillStyle='#ffffff80';g.fillRect(x(0),3,1.5,H-b-6);g.fillStyle='#b3a8a1';g.textAlign='center';const nar=w<600;[-180,-120,-60,0,60,120].forEach(m=>{g.fillStyle=m?'#b3a8a1':'#f6f1ec';g.fillText(m?nar?`${m<0?'−':'+'}${Math.abs(m)/60} h`:`${Math.abs(m)/60} h ${m<0?'before':'after'}`:'Sunset',Math.min(w-32,x(m)),H-10)});g.textAlign='left';
+ g.textAlign='right';g.fillStyle='#b3a8a1';const j=wxH===null?null:wxH,f=(v,u,d)=>v===null||v===undefined||v!==v?'':`${v<0?'−':''}${Math.abs(v).toFixed(d)} ${u}`;
+ if(j!==null){g.fillStyle='#ffffff66';g.fillRect(x(WX.mid[j]),3,1,H-b-6);g.fillStyle='#f6f1ec';g.fillText(f(WX.a.air[j]&&WX.a.air[j][1],'°C',0),w-r-8,y1+17);g.fillText(f(RT_[j],'°C per hour',0),w-r-8,y2+17);g.fillText(f(WX.a.wind[j]&&WX.a.wind[j][1],'m/s',1),w-r-8,y3+17);g.fillText(`${HB[0][j]} main, ${HB[1][j]} second`,w-r-8,y4+17)}
+ else{const A_=WX.a.air.map(v=>v&&v[1]).filter(v=>v!==null),W_=WX.a.wind.map(v=>v&&v[1]).filter(v=>v!==null);g.fillText(`${f(Math.max(...A_),'',0).trim()} to ${f(Math.min(...A_),'°C',0)}`,w-r-8,y1+17);g.fillText(`peaks at ${Math.round(Math.max(...RT_.filter(v=>v===v)))} °C per hour`,w-r-8,y2+17);g.fillText(`${f(Math.max(...W_),'',0).trim()} to ${f(Math.min(...W_),'m/s',0)}`,w-r-8,y3+17);g.fillText('gold main, green second',w-r-8,y4+17)}g.textAlign='left'}
+$('wxA').textContent='Main-source seasons center on 82° and 80°; the ground is coldest at 84°. It starts and stops when midday ground is near +2 to +3 °C. The second source takes over as the ground warms.';
+$('wxB').textContent='On average the air cools fastest 25 minutes before sunset. The typical main event in 2019 came 28 minutes before. The second source comes about an hour and a half later, once cooling has slowed.';
+$('wxE').onpointermove=e=>{const q=$('wxE').getBoundingClientRect(),j=F((e.clientX-q.left-8)/(q.width-16)*40);wxH=j>=0&&j<WX.mid.length?j:null;wxEve()};$('wxE').onpointerleave=()=>{wxH=null;wxEve()};
+$('wxY').onpointermove=e=>{const q=$('wxY').getBoundingClientRect(),v=(e.clientX-q.left-46)/(q.width-54)*360;wyH=v>=0&&v<360?v:null;wxYear();hov(e,wyH===null?'':`Season ${Math.round(v)}°: midday ground ${deg_(Math.round(WX.cv[F(v)]))}C`)};$('wxY').onpointerleave=e=>{wyH=null;hov(e);wxYear()};
+const WK={"m":[[0,40.0,0.0,0.0],[0,46.4,8.5,1.0],[0,52.4,16.8,1.1],[0,58.2,22.5,0.8],[0,64.1,26.8,1.0],[0,71.7,34.6,1.5],[0,110.9,49.0,0.6],[0,117.5,48.9,0.7],[1,40.4,31.0,2.2],[1,52.8,3.9,2.2],[1,60.4,12.7,1.0],[1,69.4,22.4,0.8],[1,82.2,31.4,0.8],[1,98.6,43.2,0.9],[1,109.0,45.5,0.7],[1,118.0,48.1,0.7]],"g":[[0,116.1,0.0,0.0],[0,124.8,13.0,1.9],[0,132.2,22.3,1.4],[0,141.2,39.7,1.5],[0,166.2,59.1,1.1],[0,176.7,62.5,0.9],[1,117.0,6.3,4.2],[1,122.3,9.6,5.1],[1,127.9,17.7,1.8],[1,136.6,29.6,1.4],[1,144.5,47.0,2.3],[1,179.5,61.4,1.6]]};let wkH=null;
+function walk(){[['wkM',WK.m,[30,130],[0,2],['2019','2021']],['wkG',WK.g,[108,190],[1,3],['2019–20','2021–22']]].forEach(([id,P,L_,cs_,nm])=>{const[g,w,H]=fit($(id)),l=46,r=10,t=10,b=44,x=v=>l+(v-L_[0])/(L_[1]-L_[0])*(w-l-r),y=v=>t+(74-v)/78*(H-t-b),co=['#ffbe46','#35c4a4','#78b7ff','#c9f5ea'];
+ g.fillStyle='#0d0b0a';g.fillRect(l,t,w-l-r,H-t-b);g.textBaseline='middle';[0,20,40,60].forEach(v=>{g.fillStyle='#ffffff14';g.fillRect(l,y(v),w-l-r,1);g.fillStyle='#b3a8a1';g.textAlign='right';g.fillText(v+' m',l-8,y(v))});
+ for(let q=Math.ceil(L_[0]/20)*20;q<L_[1];q+=20){g.textAlign='center';g.fillText(q+'°',x(q),H-b+14)}g.textAlign='left';g.fillText('Season (solar longitude)',l,H-9);
+ [0,1].forEach(k=>{const Q=P.filter(p=>p[0]===k),c=co[cs_[k]];g.strokeStyle=c;g.lineWidth=2;g.lineJoin='round';g.globalAlpha=.85;g.beginPath();Q.forEach((p,i)=>{if(id==='wkM'&&k===1&&i===0)return;g.lineTo(x(p[1]),y(p[2]))});g.stroke();g.globalAlpha=1;
+  Q.forEach(p=>{const X=x(p[1]),Y=y(p[2]),on=wkH===p;g.fillStyle=c;g.fillRect(X-1,y(p[2]+p[3]),2,y(p[2]-p[3])-y(p[2]+p[3]));g.beginPath();g.arc(X,Y,on?7:5,0,7);g.fill();g.strokeStyle='#0d0b0a';g.lineWidth=2;g.stroke();p.xy=[X,Y]});
+  g.fillStyle=c;g.beginPath();g.arc(l+16,t+20+k*22,5,0,7);g.fill();g.fillStyle='#f6f1ec';g.fillText(nm[k],l+28,t+20+k*22)})})}
+[['wkM',WK.m],['wkG',WK.g]].forEach(([id,P])=>{const v=$(id);v.onpointermove=e=>{const q=v.getBoundingClientRect(),a=e.clientX-q.left,b=e.clientY-q.top;let m=null,d=22;P.forEach(p=>{const z=Math.hypot(p.xy[0]-a,p.xy[1]-b);if(z<d){d=z;m=p}});if(m!==wkH){wkH=m;walk()}hov(e,m?`Around ${Math.round(m[1])}° in ${m[0]?'the second':'the first'} year: ${m[2]?`${Math.round(m[2])} m from the first evenings`:'the starting point'}`:'')};v.onpointerleave=e=>{wkH=null;hov(e);walk()}});
+const PDx=[0.66,0.75];const EXH=`Real orbiter imagery around InSight, 14 km across, looking toward the sunset. The gap between the P and S waves sets how far away each source is, and the push of the P wave sets the direction. Each bright patch is where the P wave points, not a confirmed location. The faint patch opposite is where it would be if the P wave pulled instead of pushed (from the P wave alone, a ${Math.round(100-PDx[0]*100)}% chance for the main source and ${Math.round(100-PDx[1]*100)}% for the second). The patches assume the P wave points straight at its source. On six impacts with known craters it often did not, missing by 36° on average, so the source could be elsewhere on its ring. The rolling motion of later waves, corrected using impacts, points west-southwest for both sources, give or take about 50°. That favors the faint patch for the second source.`;
+const EXO=`Real orbiter imagery around InSight, 14 km across, looking toward the sunset. The recordings tell us how far away each source is, but not in which direction, so each one is somewhere on its ring. The line marks the most likely distance and the glow shows the range. During an event, two waves close in on the lander: the faster one first, then the slower one. Heights are drawn four times too tall.`,EXG=`What you would see standing next to InSight. The Sun's disk is its true size, about two-thirds as wide as from Earth, with a halo added so it stands out on a screen. Dust scatters blue light forward, so the glow around the Sun is blue while the rest of the sky stays tan. The main source is about ${LO.q[0][1]} km away. Its P wave points northwest. A second, rougher method points west-southwest.`;$('expl').textContent=EXH;
+const bySol=new Map(D.map((d,i)=>[F(d[0]),i])),heard=new Map(C.hear);const DB=SI.kb,rb=atob(SI.wb),WB=DB.map((_,i)=>Float32Array.from({length:n},(_,k)=>(rb.charCodeAt(i*n+k)<<24>>24)/127)),byB=new Map(DB.map((s,i)=>[F(s),i])),EV=[...D.map((d,i)=>[d[0],0,i]),...DB.map((s,i)=>[s,1,i])].sort((a,b)=>a[0]-b[0]),e1=EV.filter(a=>a[0]<668).length;let nb=-1,shs=1e9;const cur=()=>now>=0?W[now]:WB[nb];let now=bySol.get(361)??best[0],nsol=F(D[now][0]),amp=0,prog=1,anim=null,clk=null;const curSol=()=>clk!==null?nsol+clk/24:now>=0?D[now][0]:nb>=0?DB[nb]:nsol+17.6/24;
+const G=W[best[0]];let gm=0;for(let k=40;k<440;k++)gm=Math.max(gm,Math.abs(G[k]));
+function trace(){const[g,w,h]=fit($('trace')),mid=h/2,ln=(a,c,l,to)=>{let m=0;for(let k=40;k<440;k++)m=Math.max(m,Math.abs(a[k]));g.strokeStyle=c;g.lineWidth=l;g.beginPath();for(let k=0;k<to;k++)g.lineTo(k/n*w,mid-a[k]/m*mid*.92);g.stroke()};
+ if(now>=0||nb>=0){{const q=cur();if(prog<1)ln(q,'#ffffff30',1.2,n);}ln(cur(),nb>=0?'#46e0bf':D[now][0]<600?'#ffbe46':'#78b7ff',1.6,Math.max(2,F(n*prog)));if(prog<1){g.fillStyle='#fff';g.fillRect(prog*w,0,1,h)}}}
+const DOT=[...D.map((d,i)=>[d[0]%1*24,AL[i],d[0]<600?0:2]),...DB.map(s=>[s%1*24,alt(sun(s)),1])],COL=['#ffbe46','#35c4a4','#78b7ff'],H0=14.4,H1=20.8,evOf=s=>EV.filter(v=>F(v[0])===s),kind=v=>v[1]?1:v[0]<600?0:2,dX=(t,w)=>6+(t-H0)/(H1-H0)*(w-12);let hovD=null,hovT=null,dragD=false,dragT=false;
+const bub=(g,t,x,y,w,c,ink)=>{g.font='600 13px Figtree,Avenir,sans-serif';const q=g.measureText(t).width+14,X=Math.max(0,Math.min(w-q,x-q/2));g.fillStyle=c;g.beginPath();g.roundRect(X,y,q,21,6);g.fill();g.fillStyle=ink||'#15100e';g.textAlign='left';g.textBaseline='middle';g.fillText(t,X+7,y+11);g.font='14px Figtree,Avenir,sans-serif';return[X,X+q]};
+function dial(){const[g,w,H]=fit($('dial')),b=22,x=t=>dX(t,w),y=a=>30+(1-(a+33)/62)*(H-b-34),s0=curSol(),sl=F(s0),v=sun(s0),al=alt(v),t0=s0%1*24,q=g.createLinearGradient(0,0,0,H-b);
+ const st=a=>Math.max(0,Math.min(1,y(a)/(H-b)));[[29,'#5d4a35'],[12,'#57493a'],[3,'#4a5060'],[0,'#39404f'],[-6,'#221f24'],[-14,'#100d0d'],[-33,'#0a0807']].forEach(([a,c])=>q.addColorStop(st(a),c));g.fillStyle=q;g.fillRect(0,0,w,H-b);
+ g.save();g.beginPath();g.rect(0,0,w,H-b);g.clip();
+ DOT.forEach(([t,a,k])=>{if((k===1)!==(nb>=0))return;g.fillStyle=COL[k];g.globalAlpha=.5;g.beginPath();g.arc(x(t),y(a),1.8,0,7);g.fill()});g.globalAlpha=1;
+ g.strokeStyle='#ffffff8c';g.lineWidth=1.5;g.beginPath();for(let t=H0-.1;t<H1+.1;t+=.1)g.lineTo(x(t),y(alt(sun(sl+t/24))));g.stroke();
+ g.strokeStyle='#ffffff70';g.lineWidth=1;g.setLineDash([3,4]);g.beginPath();g.moveTo(0,y(0));g.lineTo(w,y(0));g.stroke();g.setLineDash([]);
+ g.textBaseline='middle';g.fillStyle='#f6f1ecd0';g.textAlign='left';g.fillText('Day',8,y(0)-11);g.fillText('Night',8,y(0)+12);
+ let end=-99,row=0;evOf(sl).forEach(e=>{const t=e[0]%1*24,X=x(t),Y=y(alt(sun(e[0]))),c=COL[kind(e)],T=hm(t);const lft=Math.max(0,X-26);row=lft<end+4?row?0:1:0;g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(X,Math.min(Y,20+row*24));g.lineTo(X,Y);g.stroke();g.fillStyle=c;g.beginPath();g.arc(X,Y,4.5,0,7);g.fill();end=bub(g,T,X,5+row*24,w,c)[1]});
+ if(hovD!==null&&!dragD){g.fillStyle='#ffffff66';g.fillRect(x(hovD),0,1,H-b)}
+ const X=x(t0),Y=y(al);if(al>-1){const R=g.createRadialGradient(X,Y,4,X,Y,34);R.addColorStop(0,'#f2f8ff');R.addColorStop(.3,'#cfe4ff77');R.addColorStop(1,'#cfe4ff00');g.fillStyle=R;g.fillRect(X-34,Y-34,68,68)}
+ g.fillStyle=al>0?'#fff':'#0b0909';g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(X,Y,dragD?11:9,0,7);g.fill();g.stroke();g.restore();
+ g.fillStyle='#b3a8a1';g.textAlign='center';[15,16,17,18,19,20].forEach(t=>g.fillText(t+':00',x(t),H-8));g.textAlign='left';$('hr').value=t0;$('hr').setAttribute('aria-valuetext',hm(t0)+', '+upd(al))}
+const upd=a=>a>=0?`Sun ${Math.round(a)}° up`:`Sun ${Math.round(-a)}° below horizon`;
+function info(){dial();const s=curSol(),a=alt(sun(s)),e=now>=0?D[now][0]:nb>=0?DB[nb]:null;
+ $('ck').textContent=hm(s%1*24);{const x=WX.ev[F(s)],q=(s%1*24-43/3)*3,k=F(q);let t='';if(x&&q>=0&&q<x[0].length-1){const v=Math.round(x[0][k]+(x[0][k+1]-x[0][k])*(q-k));t=`Air ${v<0?'−':''}${Math.abs(v)} °C`}$('ckS').textContent=upd(a);$('ckT').textContent=t}$('now').textContent=date(e===null?nsol+.73:e);
+ const o=$('now2');o.textContent='';if(e!==null){const i=document.createElement('i');i.style.background=COL[nb>=0?1:e<600?0:2];o.append(i,`${nb>=0?'Second':'Main'} source at ${hm(e%1*24)}, sol ${F(e)}`)}else{const f=heard.get(nsol);o.textContent=f===undefined?`Sol ${nsol}. Too little was recorded to tell.`:f>.5?`Sol ${nsol}. Calm and quiet: no event.`:`Sol ${nsol}. Too windy to hear an event.`}
+ $('trace').style.visibility=e===null?'hidden':'';$('tkW').style.opacity=e===null?.35:1;const j=e===null?-1:EV.findIndex(v=>v[0]===e);$('pv').disabled=j===0;$('nx').disabled=j===EV.length-1}
+const tl=$('tl'),rg=$('sol'),QT=quiet.filter(q=>!byB.has(q[0])),shortD=s=>new Date((S0+s*SOL)*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),gut=w=>w<720?0:124,tX=(s,w)=>gut(w)+4+(s-76)/1364*(w-gut(w)-8);
+function line(){const[g,w,h]=fit(tl),x=s=>tX(s,w),nar=!gut(w),top=27,lh=nar?25:18,lanes=[['Main source',D.map(d=>d[0]),16],['Second source',DB,16],['Quiet evenings',QT.map(q=>q[0]),8]];
+ lanes.forEach(([t,S,bh],k)=>{const y0=top+k*lh+(nar?11:0);g.fillStyle='#ffffff0d';g.fillRect(x(76),y0,x(1440)-x(76),nar?12:15);S.forEach(s=>{g.fillStyle=k===2?'#6d625c':k?COL[1]:s<600?COL[0]:COL[2];g.globalAlpha=s<=shs?1:.22;g.fillRect(x(s)-1,y0+(k===2?4:0),k===2?1.2:2,k===2?(nar?5:7):(nar?12:15))});g.globalAlpha=1;g.textBaseline='middle';g.textAlign='left';g.fillStyle=k===2?'#b3a8a1':'#f6f1ec';if(nar){g.font='12px Figtree,Avenir,sans-serif';g.fillText(t,x(76),y0-6);g.font='14px Figtree,Avenir,sans-serif'}else g.fillText(t,0,y0+8)});
+ g.fillStyle='#b3a8a1';g.textAlign='left';[[2019,76],[2020,390],[2021,746],[2022,1101]].forEach(([t,s],i)=>{if(i){g.fillStyle='#ffffff2e';g.fillRect(x(s),top,1,h-top-2)}g.fillStyle='#b3a8a1';g.fillText(t,x(s)+(i?6:0),h-8)});
+ if(hovT!==null&&!dragT){g.fillStyle='#ffffff66';g.fillRect(x(hovT),top,1,h-top-20);if(Math.abs(x(hovT)-x(nsol))>110)bub(g,shortD(hovT+.73),x(hovT),2,w,'#2a211e','#f6f1ec')}
+ g.fillStyle='#fff';g.fillRect(x(nsol+.7)-1,20,2,h-38);bub(g,shortD(nsol+.73),x(nsol+.7),2,w,'#f6f1ec');rg.setAttribute('aria-valuetext',date(nsol+.73))}
+let paint=()=>{};
+function show(s,i,quick,b){now=i===undefined?(bySol.has(s)?bySol.get(s):-1):i;nb=b!==undefined?b:i===undefined&&now<0&&byB.has(s)?byB.get(s):-1;nsol=now>=0?F(D[now][0]):nb>=0?F(DB[nb]):s;rg.value=nsol;if(!quick&&now>=0)pick(now);info();trace();line();paint()}
+let mode='sun',held=null,sel_=-1;
+const PLAY='M8 5l12 7-12 7z',PAUSE='M8 5v14M16 5v14';
+const ui=()=>{const on=!!anim;$('playI').setAttribute('d',on?PAUSE:PLAY);$('playI').setAttribute('stroke-width',on?4:1.8);$('play').setAttribute('aria-label',on?'Pause':mode==='sun'?'Play this evening':'Play every evening');$('play').title=on?'Pause':'Play';$('mE').setAttribute('aria-pressed',mode==='sun');$('mA').setAttribute('aria-pressed',mode==='all')};
+const stop=()=>{anim=held=null;amp=0;prog=1;shs=1e9;if(clk!==null){clk=null;info()}ui();trace();line();paint()};
+const hold=()=>{held={a:anim,e:performance.now()-anim.t};anim=null;amp=0;ui();paint()};
+const go=(a,e)=>{held=null;anim=a;anim.t=performance.now()-(e||0)*1000;ui()};
+const eNow=()=>{const s=now>=0?D[now][0]:nb>=0?DB[nb]:nsol+.73;return EV.findIndex(v=>v[0]>=s)};
+const HO=3.4,playSun=()=>{const set=(()=>{for(let c=16;c<20;c+=.02)if(alt(sun(nsol+c/24))<0)return c;return 18.2})(),evs=evOf(nsol).map(v=>[v[0]%1*24,v[1],v[2]]),k0=clk;let a=Math.max(H0,Math.min(set-1.25,evs.length?evs[0][0]-.4:99)),b=Math.min(H1,Math.max(set+1.35,evs.length?evs[evs.length-1][0]+.4:0)),e=0;
+ if(k0!==null&&k0<b-.05){a=Math.min(a,k0);const sp=(b-a)/13;e=(k0-a)/sp+evs.filter(v=>v[0]<k0-1e-6).length*HO}prog=1;go({k:'sun',evs,a,b,i:-1},e)};
+const playAll=()=>{let i=eNow();if(i<0||i>=EV.length-1)i=0;clk=null;prog=1;go({k:'all',i:-1},i<e1?i/RT:T1+GAP+(i-e1)/RT)};
+const playOne=()=>{clk=null;go({k:'one'},0)};
+$('play').onclick=()=>{if(anim)return hold();if(held&&(held.a.k==='one'||held.a.k===mode))return go(held.a,held.e/1000);shs=1e9;mode==='sun'?playSun():playAll()};
+const setMode=m=>{if(m===mode)return;const run=anim&&anim.k!=='one';if(anim||held)stop();mode=m;ui();if(run)$('play').click()};$('mE').onclick=()=>setMode('sun');$('mA').onclick=()=>setMode('all');
+const jump=v=>{stop();v[1]?show(0,-1,true,v[2]):show(0,v[2]);playOne()};
+const near=d=>{const s=curSol(),has=now>=0||nb>=0,e=now>=0?D[now][0]:nb>=0?DB[nb]:s;return d>0?EV.find(v=>v[0]>e+1e-6):[...EV].reverse().find(v=>v[0]<e-1e-6)};
+$('nx').onclick=()=>{const v=near(1);v&&jump(v)};$('pv').onclick=()=>{const v=near(-1);v&&jump(v)};
+$('player').addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'){e.preventDefault();$('nx').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('pv').click()}});
+// drag the Sun: any time of this evening, gently catching on its events
+const setT=(t,px)=>{if(anim||held)stop();t=Math.max(H0,Math.min(H1-.01,t));const v=px&&evOf(nsol).find(v=>Math.abs(v[0]%1*24-t)<px);if(v){t=v[0]%1*24;const N=v[1]?-1:v[2],B_=v[1]?v[2]:-1;if(N!==now||B_!==nb){now=N;nb=B_;trace()}}clk=t;info();paint()};
+$('hr').oninput=()=>setT(+$('hr').value,0);
+const drag=(c,at,mv,on,hov)=>{let id=null;c.onpointerdown=e=>{if(e.button)return;id=e.pointerId;c.setPointerCapture(id);on(true);mv(at(e))};c.onpointermove=e=>{if(id===e.pointerId)mv(at(e));else if(e.pointerType==='mouse')hov(at(e))};c.onpointerup=c.onpointercancel=e=>{if(id===e.pointerId){id=null;on(false)}};c.onpointerleave=()=>hov(null)};
+drag($('dial'),e=>{const q=$('dial').getBoundingClientRect();return[H0+(e.clientX-q.left-6)/(q.width-12)*(H1-H0),(H1-H0)/(q.width-12)]},([t,p])=>setT(t,p*8),v=>{dragD=v;dial()},v=>{hovD=v&&v[0]>H0&&v[0]<H1?v[0]:null;dial()});
+rg.oninput=()=>{stop();show(+rg.value)};
+drag(tl,e=>{const q=tl.getBoundingClientRect(),g0=gut(q.width);return[76+(e.clientX-q.left-g0-4)/(q.width-g0-8)*1364,1364/(q.width-g0-8)]},([s,p])=>{s=Math.max(76,Math.min(1440,s));let b=null,d=p*5;EV.forEach(v=>{const q=Math.abs(v[0]-s);if(q<d){d=q;b=v}});const k=b?b[0]:F(s);if(k===sel_&&!anim&&!held&&clk===null)return;sel_=k;stop();b?b[1]?show(0,-1,true,b[2]):show(0,b[2],true):show(F(s))},v=>{dragT=v;if(!v){sel_=-1;if(now>=0)pick(now)}line()},v=>{hovT=v&&v[0]>=76&&v[0]<=1440?v[0]:null;line()});
+$('trace').onclick=e=>{if(now<0&&nb<0)return;const q=$('trace').getBoundingClientRect(),c=clk;stop();go({k:'one'},Math.max(0,Math.min(.95,(e.clientX-q.left)/q.width))*12)};
+const RT=7,T1=e1/RT,GAP=4.5;function step(t){if(!anim)return;const e=(t-anim.t)/1000;
+ if(anim.k==='one'){prog=Math.min(1,e/12);const k=F(prog*(n-1)),q=cur();let m=0;for(let j=Math.max(0,k-6);j<=k;j++)m=Math.max(m,Math.abs(q[j]));amp=m;trace();if(prog>=1)stop();return}
+ if(anim.k==='sun'){const{evs,a,b}=anim,sp=(b-a)/13;let k=a+e*sp,on=-1;amp=0;evs.forEach((v,j)=>{const te=(v[0]-a)/sp+j*HO;if(e>=te+HO)k=a+(e-(j+1)*HO)*sp;else if(e>=te){k=v[0];on=j;prog=(e-te)/HO}});
+  anim.on=on;if(on>=0){const v=evs[on];if(anim.i!==on){anim.i=on;now=v[1]?-1:v[2];nb=v[1]?v[2]:-1}const j0=F(prog*(n-1)),q=cur();let m=0;for(let j=Math.max(0,j0-6);j<=j0;j++)m=Math.max(m,Math.abs(q[j]));amp=Math.max(.25,m);trace()}else if(prog<1){prog=1;trace()}
+  clk=Math.min(b,k);info();paint();if(k>=b+sp*.8){anim=null;amp=0;ui();paint()}return}
+ let i;if(e<T1)i=F(e*RT);else if(e<T1+GAP){const a=EV[e1-1][0],s=Math.round(a+(EV[e1][0]-a)*(e-T1)/GAP);amp=0;shs=s;if(!bySol.has(s)&&!byB.has(s))show(s,-1,true);return}else i=e1+F((e-T1-GAP)*RT);
+ if(i>=EV.length){stop();show(0,D.length-1);return}amp=.55;if(i!==anim.i){anim.i=i;const v=EV[i];shs=v[0];v[1]?show(0,-1,true,v[2]):show(0,v[2],true)}}
+[['First heard',0],['Last before the silence',n1-1],['Back again',n1],['Closest twin across years',best[1]]].forEach(([t,i])=>{const d=document.createElement('div'),b=document.createElement('button');d.innerHTML='<b></b><em></em><span></span><br>';d.children[0].textContent=t;d.children[1].textContent=date(D[i][0])+', '+hm(D[i][0]%1*24)+' on Mars';d.children[2].textContent=i===best[1]?`Sol ${F(D[i][0])} matches sol ${F(D[best[0]][0])}, correlation ${best[2].toFixed(2)}`:`Sol ${F(D[i][0])}, solar longitude ${deg(D[i][1])}`;b.textContent='Show this evening';b.onclick=()=>{stop();show(0,i);playOne();$('stage').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})};d.append(b);$('cards').append(d)});
+addEventListener('resize',()=>{dial();trace();line();sunGeoChart();walk();wxYear();wxEve()});sunGeoChart();walk();wxYear();wxEve();ui();document.fonts&&document.fonts.ready.then(()=>{dial();line();sunGeoChart();walk();wxYear();wxEve()});
+
+if(window.THREE){const T=THREE,st=$('stage'),rn=new T.WebGLRenderer({antialias:true}),sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.15,14000);rn.setPixelRatio(Math.min(devicePixelRatio||1,2));rn.outputEncoding=T.sRGBEncoding;T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; float y = dot( color, vec3( .25, .6, .15 ) ) + 1e-9; float t = y * ( 1. + y / 380. ) / ( .66 + 1.04 * y ) ; vec3 k = color * ( t / y ); return mix( k, vec3( t ), clamp( ( t - .8 ) * 1.6, 0., 1. ) ); }');rn.toneMapping=T.CustomToneMapping;rn.physicallyCorrectLights=true;rn.shadowMap.enabled=true;rn.shadowMap.type=T.PCFShadowMap;rn.shadowMap.autoUpdate=false;
+ const dem=new Int16Array(Uint8Array.from(atob(SI.dem),c=>c.charCodeAt(0)).buffer),dn=SI.dn,demAt=(x,z)=>{const a=Math.max(0,Math.min(dn-1.001,(x+7)/14*(dn-1))),b=Math.max(0,Math.min(dn-1.001,(z+7)/14*(dn-1))),i=F(a),j=F(b),u=a-i,v=b-j;return((dem[j*dn+i]*(1-u)+dem[j*dn+i+1]*u)*(1-v)+(dem[j*dn+dn+i]*(1-u)+dem[j*dn+dn+i+1]*u)*v)/100},dem0=demAt(0,0);st.prepend(rn.domElement);
+ let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-F(s)},vn=(x,y)=>{const i=F(x),j=F(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v);return(hash(i,j)*(1-a)+hash(i+1,j)*a)*(1-b)+(hash(i,j+1)*(1-a)+hash(i+1,j+1)*a)*b},fb=(x,y)=>vn(x,y)*.5+vn(x*2.1,y*2.1)*.27+vn(x*4.3,y*4.3)*.14+vn(x*8.7,y*8.7)*.09;
+ const crater=[[-13,-3,3.2],[-24,-16,6],[-19,9,2.4],[-6,8.5,1.3],[-40,-6,7]],hgt=(x,z)=>{const r=Math.hypot(x,z-1),f=Math.min(1,Math.max(0,(r-3)/7));let y=(fb(x*.16+9,z*.16+4)-.5)*.9*f+(fb(x*1.7,z*1.7)-.5)*.05;crater.forEach(([a,b,c])=>{const q=Math.hypot(x-a,z-b)/c;if(q<1.7)y+=c*.11*(q<1?q*q*1.5-1:.5*(1-(q-1)/.7)**2)});const g=Math.max(0,Math.min(1,(r-60)/240));return y*(1-.5*g)+(demAt(x/1000,z/1000)-dem0)*g-r*r/6.79e6}; // beyond 60 m: the measured terrain, true scale
+ // ground: fine near the lander, stretched toward the horizon
+ const N=290,gp=[],gc=[],gi=[],w3=t=>{const a=Math.abs(t);return Math.sign(t)*(a*13+a**5*260+a**9*6500)};for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=w3(i/N*2-1),z=w3(j/N*2-1),y=hgt(x,z),k=.72+.5*fb(x*.7+30,z*.7)+.16*(hash(i,j)-.5);gp.push(x,y,z);gc.push(.40*k,.212*k,.112*k)}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;gi.push(a,b,a+1,b,b+1,a+1)}
+ const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(gp,3));gg.setAttribute('color',new T.Float32BufferAttribute(gc,3));gg.setIndex(gi);gg.computeVertexNormals();
+ const gx=document.createElement('canvas');gx.width=gx.height=256;{const c=gx.getContext('2d'),m=c.createImageData(256,256);for(let i=0;i<65536;i++){const v=120+R()*90+(R()<.03?-70:0);m.data.set([v,v,v,255],i*4)}c.putImageData(m,0,0)}
+ const gt=new T.CanvasTexture(gx);gt.wrapS=gt.wrapT=T.RepeatWrapping;gt.anisotropy=8;const uv=[];for(let i=0;i<gp.length;i+=3)uv.push(gp[i]*.5,gp[i+2]*.5);gg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ const ground=new T.Mesh(gg,new T.MeshStandardMaterial({vertexColors:true,roughness:1,bumpMap:gt,bumpScale:.012}));ground.receiveShadow=true;sc.add(ground);
+ const rg0=new T.IcosahedronGeometry(1,1),rp=rg0.attributes.position;for(let i=0;i<rp.count;i++){const k=.78+.4*hash(F(rp.getX(i)*50),F(rp.getY(i)*50+rp.getZ(i)*70));rp.setXYZ(i,rp.getX(i)*k,rp.getY(i)*k*.7,rp.getZ(i)*k)}rg0.computeVertexNormals();
+ const NR=1700,rocks=new T.InstancedMesh(rg0,new T.MeshStandardMaterial({color:0x7d5140,roughness:1,flatShading:true}),NR),o3=new T.Object3D();for(let i=0;i<NR;i++){let x,z;do{const a=R()*6.283,r=2.2+R()**1.6*46;x=Math.cos(a)*r;z=1+Math.sin(a)*r}while((Math.abs(x)<3.4&&Math.abs(z)<1.5)||Math.hypot(x,z-2.5)<.9||Math.hypot(x-6.5,z-3.6)<1.6);const s=.018+.16*R()**7+.05*R()**3;o3.position.set(x,hgt(x,z)+s*.2,z);o3.rotation.set(R(),R()*6,R());o3.scale.set(s*(1+R()*.6),s,s);o3.updateMatrix();rocks.setMatrixAt(i,o3.matrix)}rocks.castShadow=rocks.receiveShadow=true;sc.add(rocks);
+ // lander and seismometer, to published dimensions
+ const M=(c,r=.7,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m}),gold=M(0xb58a4a,.45,.5),wht=M(0xcfc6bb),dark=M(0x1d2028,.35,.4),grey=M(0x77706a,.6,.3),add=(g,m,x,y,z,p)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;(p||sc).add(q);return q},rod=(a,b,r,m)=>{const A3=new T.Vector3(...a),B3=new T.Vector3(...b),q=add(new T.CylinderGeometry(r,r,A3.distanceTo(B3),8),m,0,0,0);q.position.copy(A3).add(B3).multiplyScalar(.5);q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B3.sub(A3).normalize());return q};
+ add(new T.CylinderGeometry(.78,.78,.1,6),wht,0,.95,0);add(new T.CylinderGeometry(.66,.5,.32,6),gold,0,.74,0);add(new T.BoxGeometry(.5,.24,.42),gold,-.2,1.12,-.15);add(new T.CylinderGeometry(.16,.2,.14,20),wht,.42,1.07,.1);rod([.3,1,-.4],[.3,1.42,-.4],.02,grey);add(new T.SphereGeometry(.07,16,12),wht,.3,1.45,-.4);
+ [[0,-1.25],[1.08,.62],[-1.08,.62]].forEach(([x,z])=>{rod([x*.5,.68,z*.5],[x,.06,z],.035,grey);rod([x*.62,.9,z*.62],[x,.1,z],.022,grey);add(new T.CylinderGeometry(.14,.16,.04,20),grey,x,hgt(x,z)+.03,z)});
+ [-1,1].forEach(s=>{const c=1.92*s;rod([.7*s,.95,0],[c,1,0],.03,grey);add(new T.CylinderGeometry(1.08,1.08,.025,40),dark,c,1.01,0);add(new T.TorusGeometry(1.08,.018,6,48),grey,c,1.025,0).rotation.x=Math.PI/2;for(let k=0;k<10;k++){const a=k*.6283;rod([c,1.028,0],[c+1.07*Math.cos(a),1.028,1.07*Math.sin(a)],.007,grey)}});
+ rod([.35,1.02,.5],[.5,1.5,1.05],.028,grey);rod([.5,1.5,1.05],[.35,1.12,1.75],.024,grey);rod([.35,1.12,1.75],[.35,.95,1.75],.018,grey);
+ const sx=0,sz=2.5,sy=hgt(sx,sz),dome=new T.Group();dome.position.set(sx,sy,sz);sc.add(dome);add(new T.SphereGeometry(.34,40,20,0,6.3,0,Math.PI/2),wht,0,.06,0,dome).scale.y=.95;add(new T.CylinderGeometry(.4,.47,.09,40),gold,0,.045,0,dome);
+ rod([0,.62,.6],[0,.05,1.05],.014,wht);rod([0,sy+.05,1.05],[0,sy+.03,2.05],.018,wht);
+ const beam=(o,al)=>{const p=[],q=[],ix=[],NA=16,NR2=150;for(let i=0;i<=NR2;i++){const r=.62*Math.pow(500,i/NR2);for(let k=0;k<=NA;k++){const a=(AZ[0]+(AZ[1]-AZ[0])*k/NA+o)*rad,x=sx+Math.sin(a)*r,z=sz-Math.cos(a)*r;p.push(x,hgt(x,z)+.05+.012*Math.min(r,40),z);q.push(r,k/NA)}}for(let i=0;i<NR2;i++)for(let k=0;k<NA;k++){const a=i*(NA+1)+k,b=a+NA+1;ix.push(a,b,a+1,b,b+1,a+1)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('q',new T.Float32BufferAttribute(q,2));g.setIndex(ix);const m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{ph:{value:0},am:{value:0},al:{value:al},c:{value:new T.Color(0xffd27a)},b0:{value:new T.Color(1,.78,.40)}},vertexShader:'attribute vec2 q;varying vec2 u;void main(){u=q;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float ph,am,al;uniform vec3 c,b0;varying vec2 u;void main(){float e=smoothstep(0.,.12,u.y)*smoothstep(1.,.88,u.y),w=fract(log(u.x)*1.15+ph),a=smoothstep(.72,.95,w)*smoothstep(1.,.96,w);gl_FragColor=vec4(mix(b0,c,a*am),e*(al+a*am*.75)*(1.-.85*smoothstep(12.,220.,u.x)));}'});const s=new T.Mesh(g,m);s.frustumCulled=false;s.visible=false;sc.add(s);return m},bm=beam(0,.42),bm2=beam(180,.13),bg1=beam(SI.az[1]-314,0),bg2=beam(SI.az[1]-134,0);[bg1,bg2].forEach(m=>{m.uniforms.b0.value.set(0x46e0bf);m.uniforms.c.value.set(0x8dffe4)});
+ // light: the Sun's disk plus four patches of glowing sky, each with shadows; the rest of the sky as smooth fill
+ const mkL=(sz,rd,bx)=>{if(innerWidth<720)sz/=2;const l=new T.DirectionalLight(0xffffff,1);l.castShadow=true;l.shadow.mapSize.set(sz,sz);Object.assign(l.shadow.camera,{left:-bx,right:bx,top:bx,bottom:-bx,near:1,far:120});l.shadow.radius=rd;l.shadow.bias=-.0007;l.shadow.normalBias=.03;sc.add(l,l.target);return l},key=mkL(2048,1,10),pls=[mkL(1024,5,10),mkL(1024,7,10),mkL(1024,7,10),mkL(1024,9,10)],probe=new T.LightProbe();sc.add(probe);sc.fog=new T.FogExp2(0x000000,.00009);
+ const hf=T.DataUtils.toHalfFloat,tex=(w,h)=>{const t=new T.DataTexture(new Uint16Array(w*h*4),w,h,T.RGBAFormat,T.HalfFloatType);t.magFilter=t.minFilter=T.LinearFilter;return t},tO=tex(NA_,NE),tM=tex(NA_,NE),tP=tex(256,1);for(let i=0;i<256;i++)for(let c=0;c<3;c++)tP.image.data[i*4+c]=hf(K.P[c*256+i]);tP.needsUpdate=true;
+ const SU={tO:{value:tO},tM:{value:tM},tP:{value:tP},s:{value:new T.Vector3(0,1,0)},Ts:{value:new T.Vector3()},rs:{value:.17},hz:{value:0},nt:{value:0}},SKYF=`uniform sampler2D tO,tM,tP;uniform vec3 s,Ts;uniform float rs,hz,nt;
+  vec3 skyL(vec3 v){float el=clamp(degrees(asin(clamp(v.y,-1.,1.))),0.,90.),da=degrees(acos(clamp(dot(normalize(v.xz+1e-6),normalize(s.xz+1e-6)),-1.,1.))),a=degrees(acos(clamp(dot(v,s),-1.,1.)));vec2 q=vec2((pow(da/180.,.625)*15.+.5)/16.,(sqrt(el/90.)*31.+.5)/32.);return texture2D(tO,q).rgb*texture2D(tP,vec2((sqrt(a/180.)*255.+.5)/256.,.5)).rgb+texture2D(tM,q).rgb;}`;
+ const skyMat=()=>new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,fog:false,extensions:{derivatives:true},uniforms:SU,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:SKYF+`varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){vec3 v=normalize(d),L=skyL(v);float a=degrees(2.*asin(min(1.,length(v-s)*.5))),w=max(fwidth(a),.004),m=1.-smoothstep(rs-w*.6,rs+w*.6,a),x=min(1.,a/rs),om=3.14159*pow(radians(rs),2.);
+  L+=Ts/om*m*(.4+.6*sqrt(max(0.,1.-x*x)))*1.25;            // the disk at its true size, darker at the edge
+  L+=Ts*10./pow(max(a,.45),2.)*.0318;                       // glare inside the eye (Vos 1984: 10/angle^2)
+  gl_FragColor=vec4(L,1.);
+  #include <tonemapping_fragment>
+  #include <encodings_fragment>
+  gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(dot(gl_FragColor.rgb,vec3(.3,.55,.15)))*vec3(.92,.98,1.14),nt); // night vision loses colour
+  gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.),hz*step(0.,v.y+.06)*clamp(exp(-pow(a/.62,2.))+.42*exp(-a/1.5),0.,1.)); // screen halo
+  gl_FragColor.rgb+=(h(gl_FragCoord.xy)-.5)/190.;}`});
+ const skm=new T.Mesh(new T.SphereGeometry(9000,64,40),skyMat());skm.renderOrder=-5;skm.frustumCulled=false;sc.add(skm);
+ // real stars and planets, brightness relative to the Sun
+ const SV=K.stars.map(([a,d,m])=>[[Math.cos(d*rad)*Math.cos(a*15*rad),Math.cos(d*rad)*Math.sin(a*15*rad),Math.sin(d*rad)],m]),PL=[['earth',-2.2],['venus',-3.4],['jupiter',-2.6]],nS=SV.length+3,stg=new T.BufferGeometry(),spA=new Float32Array(nS*3),slA=new Float32Array(nS);stg.setAttribute('position',new T.BufferAttribute(spA,3));stg.setAttribute('l',new T.BufferAttribute(slA,1));
+ const stm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{e:{value:1},z:{value:2}},vertexShader:'attribute float l;uniform float z,e;varying float k;void main(){k=l*e;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=z*(1.+min(1.6,k*.5));}',fragmentShader:'varying float k;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.,.97,.93)*(1.-exp(-k))*smoothstep(1.,.2,r),1.);}'}),stars=new T.Points(stg,stm);stars.frustumCulled=false;stars.renderOrder=-4;sc.add(stars);
+ const eye=new T.Vector3(6.6,1.75,3.75);skm.position.copy(eye);
+ const lab=(t,p)=>{const e=Object.assign(document.createElement('span'),{className:'lab',textContent:t});st.append(e);return{e,p:new T.Vector3(...p)}},L=[lab('Seismometer',[sx,sy+.62,sz]),lab('InSight lander',[0,1.62,-.3]),lab('West',[eye.x-300,eye.y+2,eye.z]),lab('Source, about 3 km away',[sx+Math.sin(314*rad)*300,eye.y+16,sz-Math.cos(314*rad)*300]),lab('Sun',[0,-9,0]),lab('Earth',[0,-9,0]),lab('Second source, 2.4 km (67%)',[sx+Math.sin(SI.az[1]*rad)*300,eye.y+16,sz-Math.cos(SI.az[1]*rad)*300])];
+ let yaw=0,pit=0,need=true,cs=SD[now].slice(),V=new T.Vector3(),ph=0,lt=0;
+ paint=()=>{need=true};
+let LT=null,lk='',GL={};const tone3=(c,k)=>{const a=c.map(q=>q*k),y=.25*a[0]+.6*a[1]+.15*a[2]+1e-9,t=y*(1+y/380)/(.66+1.04*y);return a.map(q=>q*t/y)},srgb=x=>x<.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055;
+ // recompute the light whenever the Sun moves
+ const relight=()=>{const s=curSol(),tau=tauAt(s),k=cs.map(x=>x.toFixed(5)).join()+tau.toFixed(3);if(k===lk)return;lk=k;const v=new T.Vector3(...cs).normalize();LT=light([v.x,v.y,v.z],tau);const x=LT.ex;
+  for(const[t,a]of[[tO,LT.T.one],[tM,LT.T.mul]]){const d=t.image.data;for(let p=0;p<NP;p++)for(let c=0;c<3;c++)d[p*4+c]=hf(Math.min(6e4,a[p*3+c]*x));t.needsUpdate=true}
+  SU.s.value.copy(v);SU.rs.value=sunRad(s);SU.hz.value=Math.max(0,Math.min(1,(Math.log10(LT.B[1]+1e-12)+6.5)/3.2));SU.nt.value=Math.max(0,Math.min(.85,(-LT.al-7)/9));SU.Ts.value.set(...LT.B.map(b=>Math.min(4e3,b*x*(LT.al>-.2?1:0))));
+  const G=x*2.9;/* eyes also adapt locally: ground shown 2.9x brighter than a single exposure would */const set=(l,d,e)=>{const m=Math.max(1e-9,...e);l.color.setRGB(e[0]/m,e[1]/m,e[2]/m);l.intensity=m*G;V.set(...d).normalize();if(V.y<.02)V.y=.02;l.position.copy(V).multiplyScalar(60)};
+  set(key,cs,LT.B);key.visible=true;if(LT.al<=0)key.intensity=0;LT.pt.forEach((p,i)=>set(pls[i],p.d[1]||p.d[0]?p.d:[0,1,0],p.e));probe.sh.coefficients.forEach((c,i)=>c.set(...LT.sh[i].map(q=>q*G)));
+  rn.shadowMap.needsUpdate=true;
+  const hc=skyRad(LT.T,1.2,14,LT.al);sc.fog.color.setRGB(...tone3(hc,x).map(srgb));
+  const L2l=toLocal(s),fx=3.2e-11,om=5e-6;for(let i=0;i<nS;i++){const v3=L2l(i<SV.length?SV[i][0]:planet(PL[i-SV.length][0],s)),mg=i<SV.length?SV[i][1]:PL[i-SV.length][1],al=Math.asin(v3[1])/rad;for(let c=0;c<3;c++)spA[i*3+c]=v3[c]*8500;slA[i]=al<.3?0:fx*4*Math.pow(10,-.4*mg)/om*Math.exp(-tau*airm(al))}
+  stg.attributes.position.needsUpdate=stg.attributes.l.needsUpdate=true;stm.uniforms.e.value=x;const e3=L2l(planet('earth',s));L[5].d=e3;L[5].on=Math.asin(e3[1])/rad>1.5&&LT.al<-7&&slA[SV.length]*x>.12};
+ const dimB=()=>{const f=LT?Math.max(.35,Math.min(1,(LT.al+14)/18)):1;const gr_=nb>=0;bm.uniforms.al.value=(gr_?.05:.26)*f;bm2.uniforms.al.value=(gr_?.02:.08)*f;bg1.uniforms.al.value=gr_?.42:0;bg2.uniforms.al.value=gr_?.2:0;L[6].e.hidden=!gr_;L[3].e.hidden=gr_};
+ /* view from orbit: real imagery and elevation, volumetric sun, compass arc, range rings */
+ const sc2=new T.Scene(),cam2=new T.PerspectiveCamera(46,1,.02,300),EX=4/1000,hk=(x,z)=>{const i=Math.max(0,Math.min(dn-1,Math.round((x+7)/14*(dn-1)))),j=Math.max(0,Math.min(dn-1,Math.round((z+7)/14*(dn-1))));return dem[j*dn+i]/100*EX},pk=(a,d)=>[Math.sin(a*rad)*d,-Math.cos(a*rad)*d];
+ sc2.background=new T.Color(0x040305);const PD=[[310,12,0.66],[71,14,0.75]],P1=pk(286,SI.d[0][1]),P2=pk(104,SI.d[1][1]),P3=pk(SI.az[1]+180,SI.d[1][1]),CA_=pk(316.4,3.61);
+ const skm2=new T.Mesh(new T.SphereGeometry(240,48,28),skyMat());skm2.renderOrder=-5;sc2.add(skm2);
+ // Continuous 220 km Elysium Planitia planetary surface stretching to the Martian horizon (no floating island!)
+const LU={Lb:{value:new T.Vector3()},Lg:{value:new T.Vector3()},gd:{value:new T.Vector3(-1,.2,0)},Lf:{value:new T.Vector3()},sr:{value:new T.Vector3(-1,.2,0)}};
+ const plainMat=new T.ShaderMaterial({depthWrite:false,uniforms:{...SU,...LU},
+  vertexShader:'varying vec3 p;varying vec3 w;void main(){vec3 q=position;float r2=dot(q.xz,q.xz);q.y-=r2/6792.;p=q;w=(modelMatrix*vec4(q,1.)).xyz-cameraPosition;gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}',
+  fragmentShader:SKYF+`uniform vec3 Lb,Lg,Lf;varying vec3 p,w;
+  float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+  float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  void main(){float n=vn(p.xz*.35)*.5+vn(p.xz*.9)*.3+vn(p.xz*2.3)*.2;vec3 L=vec3(.080,.042,.026)*(.86+.28*n)*(Lb*max(s.y,0.)+Lg*.25+Lf);
+  float far=length(w);vec3 v=normalize(w);vec3 hz_=skyL(normalize(vec3(v.x,.03,v.z)));L=mix(L,hz_,1.-exp(-max(0.,far-9.)*.03));
+  gl_FragColor=vec4(L,1.);
+  #include <tonemapping_fragment>
+  #include <encodings_fragment>
+  }`});
+ const plainGeo=new T.PlaneGeometry(420,420,96,96);plainGeo.rotateX(-Math.PI/2);
+ const marsPlain=new T.Mesh(plainGeo,plainMat);marsPlain.position.y=-.10;marsPlain.renderOrder=-3;sc2.add(marsPlain);
+ const pa=Uint8Array.from(atob(SI.main),c=>c.charCodeAt(0)),pb=Uint8Array.from(atob(SI.B),c=>c.charCodeAt(0)),pq=new Uint8Array(SI.n*SI.n*4);for(let i=0;i<SI.n*SI.n;i++)pq.set([pa[i],pb[i],0,255],i*4);const pt_=new T.DataTexture(pq,SI.n,SI.n,T.RGBAFormat);pt_.magFilter=pt_.minFilter=T.LinearFilter;pt_.needsUpdate=true;
+ const ph_=new T.TextureLoader().load('data/site/insight_site.jpg',()=>{need=true});ph_.flipY=false;ph_.anisotropy=8;ph_.generateMipmaps=true;
+ let demS;const tv=[],tu=[],ti_=[];for(let j=0;j<dn;j++)for(let i=0;i<dn;i++){tv.push(-7+14*i/(dn-1),dem[j*dn+i]/100*EX,-7+14*j/(dn-1));tu.push(i/(dn-1),j/(dn-1))}for(let j=0;j<dn-1;j++)for(let i=0;i<dn-1;i++){const a=j*dn+i,b=a+dn;ti_.push(a,b,a+1,b,b+1,a+1)}
+ const tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(tv,3));tg.setAttribute('uv',new T.Float32BufferAttribute(tu,2));tg.setIndex(ti_);{const p=tg.attributes.position,y0=tv.filter((_,i)=>i%3===1),bl=a=>a.map((v,q)=>{const i=q%dn,j=F(q/dn);let s=0,n_=0;for(let b=-1;b<2;b++)for(let c=-1;c<2;c++){const x=i+c,y=j+b;if(x>=0&&y>=0&&x<dn&&y<dn){const w=(2-Math.abs(b))*(2-Math.abs(c));s+=a[y*dn+x]*w;n_+=w}}return s/n_});const sm=bl(bl(y0));demS=bl(y0).map(v=>v/EX);sm.forEach((v,i)=>p.setY(i,v));tg.computeVertexNormals();y0.forEach((v,i)=>p.setY(i,v))}
+ const V2=a=>new T.Vector2(...a),om=new T.ShaderMaterial({transparent:true,extensions:{derivatives:true},uniforms:{im:{value:ph_},pr:{value:pt_},s1:{value:V2(P1)},s2:{value:V2(P2)},s3:{value:V2(P3)},ca:{value:V2(CA_)},hi:{value:1},e1:{value:new T.Vector2(PD[0][0],PD[0][1])},e2:{value:new T.Vector2(PD[1][0],PD[1][1])},d1:{value:new T.Vector3(...SI.d[0])},d2:{value:new T.Vector3(...SI.d[1])},who:{value:0},r:{value:new T.Vector2(-1,-1)},fl:{value:0},am:{value:0},...LU,s:SU.s,dm:{value:null},ov:{value:1}},vertexShader:'varying vec2 u;varying vec3 p,wn;void main(){u=uv;p=position;wn=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`uniform sampler2D im,pr;uniform vec2 s1,s2,s3,ca,r;uniform float who,fl,am,ov;uniform vec3 d1,d2;uniform float hi;uniform vec2 e1,e2;uniform vec3 s,Lb,Lg,Lf,gd,sr;uniform sampler2D dm;varying vec2 u;varying vec3 p,wn;
+  const vec3 A=vec3(1.,.78,.36),B=vec3(.24,.90,.76);
+  float ln(float l,float at,float w){return 1.-smoothstep(w*.5,w*1.4,abs(l-at)/max(fwidth(l),1e-4));}
+  // chance of the true distance: split normal through the 16, 50 and 84% points
+  float bd(float x,vec3 d){float w=x<d.y?d.y-d.x:d.z-d.y;return exp(-.5*(x-d.y)*(x-d.y)/(w*w));}
+  float wv(float x,float q,float w){return q<=0.?0.:exp(-pow((x-q)/w,2.));}
+  // 68% patch: distance from the P-S gap, direction from the P wave
+  float pq(float x,float a,vec3 d,vec2 e,float o){float w=x<d.y?d.y-d.x:d.z-d.y,t=(x-d.y)/w,b=mod(a-e.x-o+540.,360.)-180.;b/=e.y;return t*t+b*b;}
+  vec2 pt(vec2 e,float d,float o){float a=radians(e.x+o);return vec2(sin(a),-cos(a))*d;}
+  float hm(vec2 q){return texture2D(dm,(q+7.)/14.*(210./211.)+.5/211.).r;}
+  // march over the measured elevations toward the light, at true scale; soft = angular size of the light
+  float shd(vec2 q,vec3 l,float soft){float h0=hm(q)+.003,t=tan(asin(clamp(l.y,-.2,.99))),m=1.;vec2 d=normalize(l.xz+1e-6);float x=.05;for(int i=0;i<34;i++){vec2 r_=q+d*x;if(abs(r_.x)>7.||abs(r_.y)>7.)break;m=min(m,smoothstep(-soft,soft,t-(hm(r_)-h0)/x));x*=1.13;x+=.015;}return m;}
+  void main(){float g=texture2D(im,u).r;vec3 N=normalize(wn);vec3 alb=pow(mix(vec3(.11,.055,.035),vec3(.92,.69,.51),pow(g,.95)),vec3(2.2))*.62;
+  float sh1=s.y>0.?shd(p.xz,s,.008):0.,sh2=shd(p.xz,gd,.10);
+  vec3 L=alb*(Lb*max(dot(N,s),0.)*sh1+Lg*max(dot(N,gd),0.)*mix(.25,1.,sh2)+Lf*(.72+.28*N.y));
+  vec3 c=pow(1.-exp(-L),vec3(1./2.2));
+  float dist=length(p.xz);
+  float az=mod(degrees(atan(p.x,-p.z))+360.,360.);
+  float corr=exp(-pow((az-sr.x)/1.1,2.))*smoothstep(.5,1.5,dist)*(1.-smoothstep(3.3,3.5,dist))*.5*ov;
+  c=mix(c,vec3(1.,.95,.82),corr);
+  // Crisp InSight ground reticle & Crater A pinpoint ring
+  float insR=ln(dist,.16,1.5)*.9*ov+exp(-dist*dist/.003)*.95*ov;
+  c=mix(c,vec3(1.),clamp(insR,0.,1.));
+  // where each source can be: a band of distances all the way around
+  float b1=bd(dist,d1),b2=bd(dist,d2),oa=(who<1.5?1.:.12)*ov,ob=((who<.5||who>1.5)?1.:.12)*ov;
+  oa*=mix(1.,.38,hi);ob*=mix(1.,.38,hi);
+  c=mix(c,A,b1*b1*(.30+.22*fl*step(who,1.5)*step(.5,who))*oa);
+  c=mix(c,B,b2*b2*(.30+.22*fl*step(1.5,who))*ob);
+  c=mix(c,A,ln(dist,d1.y,2.2)*.95*oa);c=mix(c,B,ln(dist,d2.y,2.2)*.95*ob);
+  c=mix(c,A,(ln(dist,d1.x,1.)+ln(dist,d1.z,1.))*.45*oa*step(.5,who));c=mix(c,B,(ln(dist,d2.x,1.)+ln(dist,d2.z,1.))*.45*ob*step(.5,who));
+  oa=(who<1.5?1.:.2)*ov*hi;ob=((who<.5||who>1.5)?1.:.2)*ov*hi;
+  float m1=pq(dist,az,d1,e1,0.),m2=pq(dist,az,d1,e1,180.),g1=pq(dist,az,d2,e2,0.),g2=pq(dist,az,d2,e2,180.);
+  c=mix(c,A,(exp(-.5*m1)*.62+exp(-.5*m2)*.16)*oa);c=mix(c,B,(exp(-.5*g1)*.62+exp(-.5*g2)*.16)*ob);
+  c=mix(c,A,(ln(m1,2.28,2.4)+ln(m2,2.28,1.)*.6)*oa);c=mix(c,B,(ln(g1,2.28,2.4)+ln(g2,2.28,1.)*.6)*ob);
+  // waves: outward from the likelier spot, or closing in from the whole ring when the direction is left open
+  if(who>.5){vec3 K=who<1.5?A:B;float d0=who<1.5?d1.y:d2.y;vec2 e=who<1.5?e1:e2;float x=mix(dist,length(p.xz-pt(e,d0,0.)),hi),ra=mix(r.x,d0-r.x,hi),rb=mix(r.y,d0-r.y,hi),on=step(-.5,r.x),of=step(-.5,r.y);
+   ra=r.x<-.999&&r.x>-1.001?-1.:ra;rb=r.y<-.999&&r.y>-1.001?-1.:rb;c+=K*am*ov*(wv(x,ra,.07)*.9*exp(-ra*.08)+wv(x,rb,.13)*1.3*exp(-rb*.08));}
+  // Organic circular + edge alpha fade directly into the Martian horizon sky
+  float edgeSq=min(min(u.x,1.-u.x),min(u.y,1.-u.y));
+  float mask=smoothstep(0.,.09,edgeSq)*(1.-smoothstep(4.7,6.95,dist));
+  gl_FragColor=vec4(c,mask);}`});sc2.add(new T.Mesh(tg,om));
+ {const t=new T.DataTexture(new Uint16Array(dn*dn*4),dn,dn,T.RGBAFormat,T.HalfFloatType);for(let i=0;i<dn*dn;i++)t.image.data[i*4]=hf(demS[i]/1000);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;om.uniforms.dm.value=t}
+ // Minimal vertical light needle for InSight (no clunky ball-on-a-stick pins!)
+ const insNeedleMat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85}),insNeedle=new T.Mesh(new T.CylinderGeometry(.006,.006,.34,8),insNeedleMat);insNeedle.position.set(0,hk(0,0)+.17,0);sc2.add(insNeedle);
+ const km=x=>x.toFixed(1),L2=[lab('InSight',[0,hk(0,0)+.44,0]),lab('',[P1[0],hk(...P1)+.28,P1[1]]),lab('',[P2[0],hk(...P2)+.28,P2[1]]),lab('',[P3[0],hk(...P3)+.28,P3[1]]),lab('North',[0,.15,-6.25]),lab('Sun',[-6,1,0])];
+ L2.push(lab('',[0,0,0]));L2[0].e.classList.add('pill','click');L2[0].e.title='Click to fly down to InSight';L2[4].e.classList.add('dim');L2[5].e.classList.add('sun');L[4].e.classList.add('sun');L[3].e.style.display=L[6].e.style.display='none';
+ $('hint').onclick=()=>{const v=om.uniforms.hi.value?0:1;om.uniforms.hi.value=v;$('hint').setAttribute('aria-pressed',!!v);need=true;names(st.clientWidth);$('expl').textContent=orb?(v?EXH:EXO):EXG};
+ const names=w=>{const n=w<720,hi=om.uniforms.hi.value>0,put=(P,a,d)=>{const q=pk(a,d);P[0]=q[0];P[1]=q[1]},a=SI.d[0][1],b=SI.d[1][1];
+  put(P1,hi?PD[0][0]+(n?0:14):286,a+(hi?.5:0));put(P2,hi?PD[1][0]:n?205:104,b);put(P3,PD[1][0]+180,b);L2[3].e.hidden=L2[6].e.hidden=!hi;{const q=pk(PD[0][0]+180,a);L2[6].p.set(q[0],hk(...q)+.05,q[1])}
+  L2[1].e.textContent=hi?(n?`Main, ${km(a)} km, NW?`:`Main source, ${km(a)} km, northwest?`):n?`Main, ${km(a)} km out`:`Main source, about ${km(a)} km out`;L2[2].e.textContent=hi?(n?`2nd, ${km(b)} km, E/W?`:`Second source, ${km(b)} km, east or west?`):n?`Second, ${km(b)} km out`:`Second source, about ${km(b)} km out`;L2[3].e.textContent=L2[6].e.textContent='or here';L2[3].e.classList.add('dim');L2[6].e.classList.add('dim')};
+ const defOz=()=>st.clientWidth<720?14.5:11.2,U_ORB=.22,U_B0=.70,U_B1=.84,U_MID=.77,U_GND=.88,GND_YAW=1.414;
+ const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+ let orb=true,oy=1.27,op=0,zu=U_ORB,zuT=U_ORB,fly=null;const rP=new T.Vector2(-1,-1),cv=rn.domElement,bl=$('blend'),bg=bl.getContext('2d');
+ const ozAt=u=>{const d0=defOz(),dMax=d0*1.65,dEnd=.045;return u<=U_ORB?dMax*Math.pow(d0/dMax,u/U_ORB):d0*Math.pow(dEnd/d0,Math.min(1,(u-U_ORB)/(U_B1-U_ORB)))};
+ const gdAt=u=>u<U_GND?Math.pow(3.6,(U_GND-u)/(U_GND-U_B0)):Math.pow(.42,(u-U_GND)/(1-U_GND));
+ 
+ const syncUI=()=>{const o=zu<U_MID;if(o!==orb){orb=o;$('vO').setAttribute('aria-pressed',o);$('vG').setAttribute('aria-pressed',!o);$('stage').classList.toggle('orb',o);$('expl').textContent=o?(om.uniforms.hi.value?EXH:EXO):EXG;$('hintS').hidden=!o}
+  $('zOut').disabled=zuT<=.002;};
+ const place=(Q,c,w,h,al,isO)=>Q.forEach(o=>{if(al<=.01){o.e.style.opacity=0;return}V.copy(o.p).project(c);const vis=V.z<1&&Math.abs(V.x)<(o===L[3]?1.5:1.05)&&(!isO||Math.abs(V.y)<1.02),ew=o.e.offsetWidth/2+8;o.e.style.opacity=vis?al:0;o.e.style.transform=`translate(${Math.max(ew,Math.min(w-ew,(V.x+1)*w/2))}px,${Math.max(26,Math.min(h-8,(1-V.y)*h/2))}px) translate(-50%,-100%)`});
+ const litOrb=(oz,ov)=>{relight();om.uniforms.ov.value=ov;const E=LT.tot[1],k=1.55*Math.PI*Math.pow(Math.min(1,E/.12),.2)/E/1.0,near=ss(.45,U_B0,zu),kk=k*(1-near)+LT.ex*2.9*near,q=LT.pt,ge=[0,1,2].map(c=>q[0].e[c]+q[1].e[c]+q[2].e[c]),gv=[0,1,2].map(c=>q[0].d[c]+q[1].d[c]+q[2].d[c]),gm=Math.hypot(...gv)||1,gs=gv.map(c=>c/gm);
+  LU.Lb.value.set(...LT.B.map(b=>b*kk/Math.PI));LU.Lg.value.set(...ge.map(b=>b*kk/Math.PI));LU.gd.value.set(...gs);LU.Lf.value.set(...LT.E.map((e,c)=>Math.max(0,e-ge[c]*gs[1])*kk/Math.PI));LU.sr.value.x=LT.al>-1?LT.az:-99;
+  const w=LT.az*rad;L2[5].p.set(cam2.position.x+cs[0]*200,cam2.position.y+cs[1]*200+5,cam2.position.z+cs[2]*200);L2[5].e.textContent=`Sun, ${Math.max(0,Math.round(LT.al))}° up`;L2[5].e.hidden=LT.al<-.3};
+ const renderOrb=(w,h,al)=>{const wide=w>=1000,oz=ozAt(zu),se=ss(U_ORB,U_B1,zu),sw=ss(.32,U_B0,zu),ov=1-ss(.56,.74,zu);
+  const baseEl=(w<720?31:25)*rad,el=Math.max(.09,Math.min(1.42,baseEl*(1-se)+7*rad*se+op*(1-sw)));
+  const cy=oy*(1-sw)+GND_YAW*sw,tx=1.1*(1-se),ty=hk(0,0)*se,tz=(wide?-.35:-.5)*(1-se);
+  cam2.aspect=w/h;cam2.near=Math.max(.004,oz*.01);if(wide&&se<.99)cam2.setViewOffset(w,h,-w*.12*(1-se),0,w,h);else cam2.clearViewOffset();
+  cam2.position.set(tx+Math.sin(cy)*Math.cos(el)*oz,ty+Math.sin(el)*oz,tz+Math.cos(cy)*Math.cos(el)*oz+.0005);
+  {const pt_e=el-(w<720?.255:.185)*(1-se),q=cam2.position;cam2.lookAt(q.x-Math.sin(cy)*Math.cos(pt_e),q.y-Math.sin(pt_e),q.z-Math.cos(cy)*Math.cos(pt_e))}cam2.fov=46-10*se;cam2.updateProjectionMatrix();skm2.position.copy(cam2.position);
+  const ps=Math.min(1,Math.max(.12,oz/9));insNeedle.scale.set(1,ps,1);insNeedle.position.y=hk(0,0)+.17*ps;insNeedleMat.opacity=.85*Math.min(1,ov*1.4);
+  L2[0].p.set(0,hk(0,0)+.44*ps,0);L2[1].p.set(P1[0],hk(...P1)+.2*ps,P1[1]);L2[2].p.set(P2[0],hk(...P2)+.06*ps,P2[1]);L2[3].p.set(P3[0],hk(...P3)+.28*ps,P3[1]);
+  litOrb(oz,ov);rn.render(sc2,cam2);place(L2,cam2,w,h,al*ov,true)};
+ const gTgt=new T.Vector3(0,1.05,.65),gOff=eye.clone().sub(gTgt);
+ const renderGnd=(w,h,al)=>{const nar=w<720,gd=gdAt(zu),pull=Math.max(0,(U_GND-zu)/(U_GND-U_B0)),az=((w<1000?287:279)*rad)+yaw*(1-pull),el=(nar?-3:2.5)*rad+pit*(1-pull)-pull*.14;
+  const ce=gTgt.clone().addScaledVector(gOff,gd);ce.y=Math.max(hgt(ce.x,ce.z)+.65,ce.y+pull*3.8);skm.position.copy(ce);
+  cam.position.copy(ce);cam.lookAt(ce.x+Math.sin(az)*Math.cos(el),ce.y+Math.sin(el),ce.z-Math.cos(az)*Math.cos(el));relight();dimB();stars.position.copy(ce);stm.uniforms.z.value=3.4*rn.getPixelRatio();rn.toneMappingExposure=1;rn.render(sc,cam);
+  const a=alt(cs);L[4].p.set(ce.x+cs[0]*300,ce.y+cs[1]*300+7,ce.z+cs[2]*300);L[4].e.textContent=`Sun, ${Math.max(0,Math.round(a))}° up`;L[4].e.hidden=a<-.3;if(L[5].d)L[5].p.set(ce.x+L[5].d[0]*300,ce.y+L[5].d[1]*300+5,ce.z+L[5].d[2]*300);L[5].e.hidden=!L[5].on;place(L,cam,w,h,al,false)};
+ const flyTo=target=>{if(still){fly=null;zu=zuT=target;syncUI();need=true;return}if(fly&&Math.abs(fly.to-target)<1e-3)return;fly={from:zu,to:target,t:performance.now(),dur:Math.max(420,Math.abs(target-zu)*1650)};zuT=target;need=true};
+ $('vO').onclick=()=>flyTo(U_ORB);$('vG').onclick=()=>flyTo(U_GND);L2[0].e.onclick=()=>flyTo(U_GND);
+ $('zIn').onclick=()=>{if(zu<U_GND-.02)flyTo(U_GND);else{fly=null;zuT=Math.min(1,zuT+.12);need=true}};
+ $('zOut').onclick=()=>{if(zu>U_GND+.03){fly=null;zuT=Math.max(U_GND,zuT-.12);need=true}else if(zu>U_ORB+.03)flyTo(U_ORB);else{fly=null;zuT=Math.max(0,zuT-.14);need=true}};
+ const size=()=>{names(st.clientWidth);const w=st.clientWidth,h=st.clientHeight;rn.setSize(w,h);bl.width=cv.width;bl.height=cv.height;cam.aspect=w/h;cam.fov=w<720?58:44;L[3].e.textContent=w<720?`Main source, ${km(SI.d[0][1])} km`:`Main source, about ${km(SI.d[0][1])} km northwest`;L[3].p.y=eye.y+(w<720?32:16);cam.updateProjectionMatrix();syncUI();need=true};
+ const draw=()=>{const w=st.clientWidth,h=st.clientHeight;syncUI();
+  if(zu<=U_B0){bl.style.display='none';renderOrb(w,h,1);place(L,cam,w,h,0,false)}
+  else if(zu>=U_B1){bl.style.display='none';renderGnd(w,h,1);place(L2,cam2,w,h,0,true)}
+  else{const a=ss(U_B0,U_B1,zu);renderOrb(w,h,1-a);if(bl.width!==cv.width||bl.height!==cv.height){bl.width=cv.width;bl.height=cv.height}bg.drawImage(cv,0,0);renderGnd(w,h,a);bl.style.display='block';bl.style.opacity=(1-a).toFixed(3)}};
+ let zDir=0,snapAt=0;
+ function tick(t){const dt=Math.min(.05,(t-lt)/1000);lt=t;step(t);const goal=sun(curSol()),sm=still||clk!==null?1:Math.min(1,dt*(anim&&anim.k==='all'?2.5:6));let mv=0;for(let i=0;i<3;i++){const q=(goal[i]-cs[i])*sm;cs[i]+=q;mv+=Math.abs(q)}if(mv>1e-5)need=true;
+  if(!fly&&snapAt&&t>=snapAt){snapAt=0;if(zu>.31&&zu<U_GND-.02)flyTo(zDir>=0?U_GND:U_ORB)}
+  if(fly){const p=Math.min(1,(t-fly.t)/fly.dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;zu=fly.from+(fly.to-fly.from)*e;if(p>=1){zu=zuT=fly.to;fly=null}need=true}
+  else if(Math.abs(zuT-zu)>5e-4){zu+=(zuT-zu)*(still?1:Math.min(1,dt*8.5));need=true}
+  if(anim||amp>0||bm.uniforms.am.value>.01||bg1.uniforms.am.value>.01){ph+=dt*.8;const gg_=still||nb<0?0:Math.min(1,amp*1.6);for(const m of[bg1,bg2]){m.uniforms.am.value+=(gg_-m.uniforms.am.value)*Math.min(1,dt*5);m.uniforms.ph.value=ph%1}const u=bm.uniforms,g=still?0:Math.min(1,amp*1.6);u.am.value+=((nb>=0?0:g)-u.am.value)*Math.min(1,dt*5);u.ph.value=ph%1;u.c.value.set(now>=0&&D[now][0]>600?0x5fa8ff:0xffb52e);dome.position.x=sx+(still?0:amp*.012*Math.sin(t*.06));need=true}
+  {const u=om.uniforms,a=anim&&(anim.k!=='sun'||anim.on>=0)?1:0,j=nb>=0?1:0;if(anim||u.am.value>.01){const dl=LO.dl[j],tp=dl/.8,d=SI.d[j][1];u.who.value=now>=0?1:nb>=0?2:0;if(anim){if(anim.k!=='all'){const s=prog*18-(2.5-tp);u.r.value.set(s>0?d*(1-s/tp):-1,s>0?d*(1-s/(tp+dl)):-1)}else{const q=(t/900)%1;u.r.value.set(d*(1-q*1.8),d*(1-q))}}u.am.value+=((still&&!anim?0:a)-u.am.value)*Math.min(1,dt*8);u.fl.value=u.am.value*Math.min(1,anim&&anim.k==='all'?.8:amp*.6);need=true}else if(u.who.value){u.who.value=0;u.fl.value=0;need=true}}
+  if(need){need=false;draw()}requestAnimationFrame(tick)}
+ const nudgeZoom=delta=>{const dir=delta>0?1:-1;zDir=dir;
+  if(fly){const fdir=fly.to>fly.from?1:-1;if(dir===fdir)return;flyTo(dir>0?U_GND:U_ORB);return}
+  zuT=Math.max(0,Math.min(1,zuT+delta));
+  if(dir>0&&zuT>.30&&zu<U_GND-.02){snapAt=0;flyTo(U_GND);return}
+  if(dir<0&&zuT<U_GND-.025&&zu>U_ORB+.03){snapAt=0;flyTo(U_ORB);return}
+  if(zuT>.30&&zuT<U_GND-.02)snapAt=performance.now()+140;else snapAt=0;need=true};
+ const pts=new Map();let dr=null,pinch0=0;
+ cv.onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);if(pts.size===1)dr=[e.clientX,e.clientY];else{dr=null;const a=[...pts.values()];pinch0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}};
+ cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch0>10)nudgeZoom((d-pinch0)*.0024);pinch0=d;return}
+  if(dr){const x=e.clientX-dr[0],y=e.clientY-dr[1];if(zu<U_MID){oy-=x*.005;op=Math.max(-.5,Math.min(.65,op+y*.004))}else{yaw-=x*.0022;pit=Math.max(-.25,Math.min(.6,pit+y*.0022))}dr[0]=e.clientX;dr[1]=e.clientY;need=true}};
+ const endP=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(pts.size===1){const p=[...pts.values()][0];dr=[p[0],p[1]]}else dr=null};
+ cv.onpointerup=cv.onpointercancel=endP;
+ cv.addEventListener('wheel',e=>{const dy=e.deltaY*(e.deltaMode===1?16:1);if(!dy)return;if(dy>0&&zuT<=.002&&!fly&&!e.ctrlKey)return;e.preventDefault();nudgeZoom(-dy*(e.ctrlKey?.0026:.0006))},{passive:false});
+ cv.ondblclick=()=>flyTo(zu<U_MID?U_GND:U_ORB);
+ $('stage').classList.add('orb');syncUI();new ResizeObserver(size).observe(st);size();show(0,now);requestAnimationFrame(tick)}else show(0,now);
+}</script><aside class="reading-tools no-print" lang="en" aria-label="Follow and share"
+  data-reading-tools="https://crimeacs.github.io/writing/mars-sunset-crack/" data-post-title="The same Martian crack, heard again a Mars year later">
+  <div class="reading-row">
+    <div>
+      <strong>Follow Artemii</strong>
+      <div class="reading-links">
+        <a href="/feed.xml" data-feed>RSS feed</a>
+        <button type="button" hidden data-copy-feed aria-label="Copy feed address" title="Copy feed address">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+        </button>
+        <a href="https://t.me/nn_for_science">Telegram in Russian</a>
+      </div>
+    </div>
+    <div class="reading-actions" hidden>
+      <button type="button" data-share hidden>Share</button>
+      <button type="button" data-copy>Copy article link</button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true"></div>
+  <input type="text" readonly hidden aria-label="Link to copy">
+</aside></body></html>
