@@ -54,10 +54,10 @@
 
   // 5. subtract one photo from the other
   { const f = $('#fig-sub'); if (f) {
-    const s = $('.sub', f), [a, b] = $$('img', s), r = $('input', f), o = $('output', f), ks = $$('[data-k]', f), tn = $('[data-turn]', f), bk = $('.backs', f); let k = 0;
-    const set = v => { r.value = v = Math.max(0, Math.min(100, v)); if (v > 96) v = 100; const p = v / 100, z = 1 + .45 * Math.max(0, (p - .8) / .2); a.style.left = 19 * p + '%'; b.style.left = 38 - 19 * p + '%'; a.style.transform = b.style.transform = `scale(${z})`; s.style.filter = `brightness(${1 + 1.6 * Math.max(0, (p - .6) / .4)})`; const end = p === 1;
-      o.textContent = !end ? (p < .35 ? 'Slide one photo over the other' : 'Keep going…') : k ? 'Nothing is left. It is one photo, used twice.' : 'Scratches and rims remain. Two coins, two photos.'; tn.hidden = !(end && k); };
-    const pick = q => { k = q; a.src = url(k ? 'subP' : 'subA'); b.src = url(k ? 'subP' : 'subB'); ks.forEach(e => e.setAttribute('aria-pressed', +e.dataset.k === k)); s.hidden = r.hidden = false; bk.hidden = true; set(0); };
+    const s = $('.sub', f), [a, b] = $$('img', s), [A, C] = $$('span', s), r = $('input', f), o = $('output', f), ks = $$('[data-k]', f), tn = $('[data-turn]', f), bk = $('.backs', f); let k = 0;
+    const set = v => { r.value = v = Math.max(0, Math.min(100, v)); if (v > 96) v = 100; const p = v / 100, z = 1 + .7 * Math.max(0, (p - .8) / .2); A.style.left = 24 * p + '%'; C.style.left = 48 - 24 * p + '%'; A.style.transform = C.style.transform = `scale(${z})`; const end = p === 1;
+      o.textContent = !end ? (p < .35 ? 'Slide the two photos together' : 'Keep going…') : k ? 'No colour left. It is one photo, used twice.' : 'Red and blue show. Two coins, two photos.'; tn.hidden = !(end && k); };
+    const pick = q => { k = q; a.src = url(k ? 'mixP' : 'mixA'); b.src = url(k ? 'mixP' : 'mixB'); ks.forEach(e => e.setAttribute('aria-pressed', +e.dataset.k === k)); s.hidden = r.hidden = false; bk.hidden = true; set(0); };
     ks.forEach(e => e.addEventListener('click', () => pick(+e.dataset.k))); r.addEventListener('input', () => set(+r.value));
     let x0 = null, v0 = 0; s.addEventListener('pointerdown', e => { x0 = e.clientX; v0 = +r.value; s.setPointerCapture(e.pointerId); }); s.addEventListener('pointermove', e => { if (x0 !== null) set(v0 + (x0 - e.clientX) / s.clientWidth * 170); }); for (const n of ['pointerup', 'pointercancel']) s.addEventListener(n, () => x0 = null);
     tn.addEventListener('click', () => { s.hidden = r.hidden = tn.hidden = true; bk.hidden = false; o.textContent = 'Two different backs, two different weights. Two coins, one front photo.'; }); pick(1);
