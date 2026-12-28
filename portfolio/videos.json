@@ -42,5 +42,9 @@
   "read-the-coin": {
     "uploadDate": "2026-12-28",
     "duration": "PT1M1S"
+  },
+  "harvard-shorthand": {
+    "uploadDate": "2026-12-28",
+    "duration": "PT1M0.46S"
   }
 }

@@ -7,6 +7,53 @@
   ],
   "articles": [
     {
+      "slug": "harvard-shorthand",
+      "title": "Did Harvard vote to keep this out of its records? Its President left a note in shorthand",
+      "date": "2026-12-28",
+      "topic": "Research",
+      "summary": "A 1749 promise to an angry father, on a page that has sat at Harvard for more than 270 years. An AI read it. Now we need a human who can check it.",
+      "credit": "Artemii Novoselov",
+      "links": [
+        [
+          "Watch the film",
+          "#film-harvard-shorthand"
+        ],
+        [
+          "Write your name in it",
+          "#fig-name"
+        ]
+      ],
+      "sources": [
+        [
+          "Harvard Faculty minutes, 1725–1752 (the page is image 11)",
+          "https://nrs.harvard.edu/URN-3:HUL.ARCH:10988781"
+        ],
+        [
+          "The Holyoke diaries at Harvard",
+          "https://hollisarchives.lib.harvard.edu/catalog/hua26010"
+        ],
+        [
+          "Metcalfe’s Short-Writing, 1698",
+          "https://archive.org/details/bim_early-english-books-1641-1700_short-writing-_metcalfe-theophilus_1698"
+        ],
+        [
+          "Harvard Library Notes, January 1921, with Huckins’s article",
+          "https://archive.org/details/harvard-library-bulletin_1921-01_3"
+        ],
+        [
+          "The Holyoke Diaries (Dow, 1911)",
+          "https://archive.org/details/holyokediaries00dowg"
+        ],
+        [
+          "Ebenezer Parkman’s diary, 1746",
+          "https://www.colonialsociety.org/documents/ebenezer-parkman-world-diary-1746"
+        ]
+      ],
+      "keywords": "Harvard Edward Holyoke shorthand Metcalfe Short-Writing 1749 Benjamin Marston Nathan Prince decipherment AI Claude archive diary Stuart Huckins colonial history film",
+      "social": "/assets/journal/harvard-shorthand/cover.jpg",
+      "words": 750
+    },
+    {
       "slug": "read-the-coin",
       "title": "The emperor’s wife was filed under his mother",
       "date": "2026-12-28",
