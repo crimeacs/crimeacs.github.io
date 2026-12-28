@@ -7,6 +7,65 @@
   ],
   "articles": [
     {
+      "slug": "read-the-coin",
+      "title": "The emperor’s wife was filed under his mother",
+      "date": "2026-12-28",
+      "topic": "Research",
+      "summary": "We compared 41,849 museum coins to find twins, and caught one photograph doing two jobs.",
+      "credit": "Artemii Novoselov",
+      "links": [
+        [
+          "Watch the film",
+          "#film-read-the-coin"
+        ],
+        [
+          "Strike a coin",
+          "#fig-strike"
+        ],
+        [
+          "Find the twin",
+          "#fig-find"
+        ]
+      ],
+      "sources": [
+        [
+          "Interactive catalogue, Münzkabinett Berlin",
+          "https://ikmk.smb.museum/"
+        ],
+        [
+          "Coin collection of Bonn University",
+          "https://mk-bonn.ikmk.net/"
+        ],
+        [
+          "Coin collection of Freiburg University",
+          "https://ikmk.uni-freiburg.de/"
+        ],
+        [
+          "Münzkabinett Winterthur",
+          "https://ikmk-win.ch/"
+        ],
+        [
+          "Corpus Nummorum",
+          "https://www.corpus-nummorum.eu/"
+        ],
+        [
+          "Cornet and others 2024, Automatic Die Studies for Ancient Numismatics",
+          "https://arxiv.org/abs/2407.20876"
+        ],
+        [
+          "Automatic Die Studies Benchmark, 2026",
+          "https://arxiv.org/abs/2612.30691"
+        ],
+        [
+          "Potje and others 2024, XFeat: Accelerated Features for Lightweight Image Matching",
+          "https://arxiv.org/abs/2404.19174"
+        ]
+      ],
+      "keywords": "Roman coins die study die link numismatics Julia Paula Julia Soaemias Elagabalus Berlin Bonn Freiburg Winterthur museum catalogue image matching XFeat AI Claude film",
+      "social": "/assets/journal/read-the-coin/cover.jpg",
+      "words": 966
+    },
+    {
       "slug": "whale-says-diving",
       "title": "Did the whale just say “I’m diving”?",
       "date": "2026-12-27",

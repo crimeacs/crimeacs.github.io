@@ -38,5 +38,9 @@
   "hn-predictor": {
     "uploadDate": "2026-05-10",
     "duration": "PT1M29.866667S"
+  },
+  "read-the-coin": {
+    "uploadDate": "2026-12-28",
+    "duration": "PT1M1S"
   }
 }
