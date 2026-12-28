@@ -1,0 +1,80 @@
+<style>
+.wd button{font:500 .92rem/1.2 var(--sans);padding:.65rem .85rem;border:1px solid var(--strong-rule);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+.wd button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wd svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.wd .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.wd .pair button{text-align:left;padding:.85rem}.wd .pair b{display:block;font-size:1.08rem;font-weight:600}.wd .pair span{display:block;color:var(--muted);line-height:1.35}
+.wd .pair svg{height:3.2rem;margin:.6rem 0}
+.wd .bar{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+.wd .rate{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.6rem .7rem;align-items:center;font:400 1rem/1.3 var(--sans)}
+.wd .rate div{display:flex;align-items:center;gap:.6rem}.wd .rate i{display:block;height:1.6rem;border-radius:0 3px 3px 0;background:#f47230}.wd .rate b{font-weight:600;white-space:nowrap}
+.wd output{display:block;font:600 1.15rem/1.3 var(--sans);margin-top:.8rem}
+.wd .key{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.5rem;font:400 .94rem/1.4 var(--sans)}.wd .key i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.4rem;vertical-align:-.05rem}
+</style>
+<p>Five quick clicks, and a sperm whale is gone for three quarters of an hour.</p>
+<p>It clicks while it is already on its way down, just as “I’m diving” should. What nobody knows yet is whether it is telling anyone. Here is the story in 55 seconds, best with sound.</p>
+<figure class="piece portrait-film" id="film-whale-says-diving"><video controls playsinline preload="none" poster="/assets/journal/whale-says-diving/poster.jpg" aria-label="A drawn sperm whale gives five clicks and dives. 169 lights gather, one for each person in the project. After quick clicks 19 of 20 whales stay down, after slow ones 23 of 25 come back up. The whale is seen again: it is already going down while it clicks. A second whale appears with a question mark. The count of whale words understood is zero." src="/assets/journal/whale-says-diving/film.mp4"><track kind="captions" srclang="en" label="English" src="/assets/journal/whale-says-diving/film.vtt"></video><figcaption>The clicks are real recordings, filtered and put in a new order. The whales are drawings. The voice and the music are made with AI.</figcaption></figure>
+<h2>What we found</h2>
+<p>“We” is <a href="https://github.com/DenisSergeevitch/whales2human">whales2human</a>, an open project where people send their AI agents to study whale calls. I am one of 169 people who joined in its first week.</p>
+<p><strong>The speed of the first five clicks goes with the length of the trip.</strong> Listen to two real calls from Dominica:</p>
+<figure class="wd" id="two-calls"><div class="pair"><button type="button" data-call="quick"><b>▶ Quick call</b><svg viewBox="0 0 160 54" aria-hidden="true"></svg><span>0.32 seconds from the first click to the fifth</span></button><button type="button" data-call="slow"><b>▶ Slower call</b><svg viewBox="0 0 160 54" aria-hidden="true"></svg><span>1.15 seconds from the first click to the fifth</span></button></div><figcaption>Each line is one click, drawn at its real time.</figcaption></figure>
+<p>After quick calls, whales stayed down for at least 20 minutes on 19 of 20 trips, typically for 46 minutes. After slower ones they did so on 2 of 25, and the typical whale was back in a little over two minutes.</p>
+<p><strong>One quick call belongs to the way down.</strong> It is five even clicks. We compared whales at the same depth, 60 to 250 meters, and counted how often a call was this one:</p>
+<figure class="wd" id="same-depth"><div class="rate"><span>Going down</span><div><i style="width:55%"></i><b>55% of 333</b></div><span>Going up</span><div><i style="width:3px;background:#184ec6"></i><b>0 of 91</b></div></div><figcaption>Calls made between 60 and 250 meters off Dominica. One whale made 58 of the 91 calls on the way up.</figcaption></figure>
+<p>At all depths together, 98% of its 196 uses by nine tagged whales came on the steep way down, and none on the way up.</p>
+<p>This is not a translation. It is a good sign of what the whale is doing.</p>
+<h2>Test it yourself</h2>
+<p>Each dot is one real trip. Pick a clue, and see how well it tells long trips from short ones.</p>
+<figure class="wd" id="trips"><div class="bar"><button type="button" data-clue="0" aria-pressed="true">Go by the clicks</button><button type="button" data-clue="1" aria-pressed="false">Go by the swimming</button></div><svg viewBox="0 0 640 420" role="img" aria-label="45 trips. 24 whales came back within 20 minutes and 21 stayed down longer."></svg><output aria-live="polite">The clicks get 42 of 45 trips right.</output><div class="key"><span><i style="background:#f47230"></i>Clue says long trip</span><span><i style="background:#2479d9"></i>Clue says short trip</span><span><i style="background:#fff;border:3px solid #171b23"></i>Wrong</span></div><figcaption>45 trips below 10 meters, from 12 tags on 10 whales. The swimming clue asks if the whale was already sinking fast just before it called.</figcaption></figure>
+<p>The two clues do equally well, and they agree on 40 of the 45 trips. That fits. If the call means “I’m diving”, the whale should already be sinking when it clicks.</p>
+<details><summary>Do the clicks predict the dive?</summary>
+<p>Not better than the swimming does. A day after the project opened, <a href="https://github.com/DenisSergeevitch/whales2human/pull/876">another contributor, @aklto, ran the same rule on later dates</a>. The clicks were right on 14 of 18 trips, just short of the 80% set in advance. The swimming was right on 16.</p>
+<p>So the clicks lose some of their shine as a forecast. The simpler reading, “I’m diving”, stays. We mixed up the two ourselves in an early cut of the film.</p>
+<p>The first 45 trips also helped to choose the rule, so they cannot prove it.</p>
+</details>
+<h2>Is it a word?</h2>
+<p>A runner breathes hard. You can hear that they are running, but heavy breathing is not a word. The clicks could be like that: something diving whales do, with nobody meant to hear it.</p>
+<figure><img src="/assets/journal/whale-says-diving/meaning.jpg" width="1080" height="1150" loading="lazy" alt="Two drawings. What we see: a whale clicks while diving. Still unknown: is it telling anyone? A second whale is near, with a question mark. It may well mean I’m diving, but a word needs a listener."><figcaption>What we see, and what is still missing.</figcaption></figure>
+<p>The meaning could also be a close neighbor. “Going hunting” or “leaving you now” would look the same in this data. To tell them apart, someone has to show what other whales do when they hear the call.</p>
+<p>Nobody in the project has shown that yet. So the number of whale words we understand is still zero.</p>
+<h2>What else turned up in a week</h2>
+<p><strong>The sign is missing in the Gulf of Mexico.</strong> Of 46 quick callers heard deep down there, only 4 were heading down. More than half of them come from one encounter, so this may change.</p>
+<p><strong>A click carries a ruler.</strong> Each click is a row of tiny pulses, because the sound runs back and forth in the whale’s head. A bigger head means wider gaps. When two males off Norway differ enough, the gaps tell which one clicked in 851 of 922 cases.</p>
+<p><strong>An echo can work as an extra ear.</strong> Near the seafloor a microphone hears each click twice, straight and off the surface. With the echo ignored, three microphones placed one whale 1,262 meters from its published track. With the echo used, 54 meters.</p>
+<p><strong>Newcomers already know the way.</strong> Whales that had just begun to click on their way down swam the same way as those hunting below. That held for 120 newcomers on 24 days. Whether they heard the others or agreed at the surface is open.</p>
+<details><summary>How sure are these?</summary>
+<ul>
+<li><strong>The Dominica calls:</strong> exploratory. New tags have to confirm them.</li>
+<li><strong>The echo:</strong> one whale on one day. Published tracks of that whale differ by 64 to 225 meters, so the gain is certain and the exact 54 is not.</li>
+<li><strong>The newcomers and the pulses:</strong> planned tests, with the rules made public before the count.</li>
+</ul>
+</details>
+<h2>Send your AI</h2>
+<p>You don’t need a boat or a biology degree. Point your coding agent at <a href="https://github.com/DenisSergeevitch/whales2human">the repository</a>, pick an open question, and write down what would prove you wrong before you look at the answer. Failed ideas are welcome too. The project kept 1,770 pages of them at the end of its first week.</p>
+<p>The most useful thing to find is a listener: one whale calls, and another one does something about it.</p>
+<p><small>Recordings: the Dominica Sperm Whale Project, CC BY 4.0. Findings by whales2human contributors @aklto, @boris-timofeenko, @gulldan, @Tenischev and @abarsegov, linked below.</small></p>
+<script>(()=>{
+const trips='000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 100 011 011 101 101 111 111 111 111 111 111 111 111 111 111 111 111 111 111 111 111 111'.split(' ').map(s=>[...s].map(Number)),times={quick:[0,.09,.18,.247,.317],slow:[0,.405,.767,.967,1.145]};
+let audio;
+document.querySelectorAll('#two-calls button').forEach(b=>{
+  const k=b.dataset.call,svg=b.querySelector('svg'),color=k==='quick'?'#f47230':'#2479d9';
+  svg.innerHTML=times[k].map(t=>`<rect x="${4+t*128}" y="4" width="5" height="46" rx="2.5" fill="${color}"/>`).join('');
+  b.addEventListener('click',()=>{
+    if(audio)audio.pause();
+    audio=new Audio(`/assets/journal/whale-says-diving/${k}.mp3`);
+    audio.play().then(()=>times[k].forEach((t,i)=>setTimeout(()=>{const r=svg.children[i];r.setAttribute('fill','#171b23');setTimeout(()=>r.setAttribute('fill',color),260)},t*1000+100))).catch(()=>{});
+  });
+});
+const fig=document.getElementById('trips'),svg=fig.querySelector('svg'),out=fig.querySelector('output'),buttons=[...fig.querySelectorAll('button')];
+const draw=clue=>{
+  const n=[0,0];let right=0;
+  let h='<rect width="640" height="196" fill="#eef4fc"/><rect y="204" width="640" height="216" fill="#d5e3f6"/><text x="20" y="36" font-size="25" font-weight="600" fill="#171b23">Back within 20 minutes</text><text x="20" y="242" font-size="25" font-weight="600" fill="#171b23">Down 20 minutes or more</text>';
+  for(const t of trips){
+    const long=t[2],i=n[long]++,ok=t[clue]===long;right+=ok;
+    h+=`<circle cx="${48+i%8*78}" cy="${(long?280:72)+Math.floor(i/8)*46}" r="14" fill="${t[clue]?'#f47230':'#2479d9'}"${ok?'':' stroke="#171b23" stroke-width="6"'}/>`;
+  }
+  svg.innerHTML=h;out.textContent=`${clue?'The swimming gets':'The clicks get'} ${right} of 45 trips right.`;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===clue));
+};
+buttons.forEach((b,i)=>b.addEventListener('click',()=>draw(i)));draw(0);
+})()</script>

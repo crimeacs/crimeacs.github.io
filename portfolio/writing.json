@@ -7,6 +7,57 @@
   ],
   "articles": [
     {
+      "slug": "whale-says-diving",
+      "title": "Did the whale just say “I’m diving”?",
+      "date": "2026-12-27",
+      "topic": "Research",
+      "summary": "Sperm whales click five times quickly while they dive. It may well mean “I’m diving”, but nobody has shown that another whale listens. Watch the film and test the clue on 45 real trips.",
+      "credit": "Artemii Novoselov",
+      "links": [
+        [
+          "Watch the film",
+          "#film-whale-says-diving"
+        ],
+        [
+          "whales2human on GitHub",
+          "https://github.com/DenisSergeevitch/whales2human"
+        ],
+        [
+          "Open the 45 trips",
+          "https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/dive-events.csv"
+        ]
+      ],
+      "sources": [
+        [
+          "Five clicks and a long dive, with the later test and the Gulf of Mexico (whales2human)",
+          "https://github.com/DenisSergeevitch/whales2human/blob/main/discoveries/dive.md"
+        ],
+        [
+          "A type of call for the way down (@boris-timofeenko)",
+          "https://github.com/DenisSergeevitch/whales2human/blob/main/theories/current/way-down.md"
+        ],
+        [
+          "Who clicks, told by the pulses inside a click (@gulldan)",
+          "https://github.com/DenisSergeevitch/whales2human/blob/main/discoveries/who-clicks.md"
+        ],
+        [
+          "Echoes as extra ears (@Tenischev)",
+          "https://github.com/DenisSergeevitch/whales2human/blob/main/discoveries/echo-ears.md"
+        ],
+        [
+          "The newcomer’s course (@abarsegov)",
+          "https://github.com/DenisSergeevitch/whales2human/blob/main/discoveries/newcomer-course.md"
+        ],
+        [
+          "Contextual and combinatorial structure in sperm whale vocalisations (Sharma et al., 2024)",
+          "https://doi.org/10.1038/s41467-024-47221-8"
+        ]
+      ],
+      "keywords": "sperm whale codas clicks diving call 5R1 meaning whales2human AI agents open science Dominica Gulf of Mexico film bioacoustics",
+      "social": "/assets/journal/whale-says-diving/cover.jpg",
+      "words": 947
+    },
+    {
       "slug": "found-twice",
       "title": "One search found a repeating crack on Mars and 507 misplaced abstracts",
       "date": "2026-12-23",
