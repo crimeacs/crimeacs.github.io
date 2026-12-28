@@ -7,6 +7,49 @@
   ],
   "articles": [
     {
+      "slug": "asteroid-spun-apart",
+      "title": "We rewound the solar system 3,000 years and caught an asteroid coming apart",
+      "date": "2026-12-28",
+      "topic": "Research",
+      "summary": "Two asteroids on one orbit, a thousand copies of each sent back in time, and a test with one orbit turned aside. Five candidate pairs. No specialist has checked them yet.",
+      "credit": "Artemii Novoselov",
+      "links": [
+        [
+          "Watch the film",
+          "#film-asteroid-spun-apart"
+        ],
+        [
+          "Run the clock backwards",
+          "#fig-rewind"
+        ]
+      ],
+      "sources": [
+        [
+          "Minor Planet Center orbit list (MPCORB)",
+          "https://www.minorplanetcenter.net/iau/MPCORB.html"
+        ],
+        [
+          "JPL Small-Body Database",
+          "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html"
+        ],
+        [
+          "Vokrouhlický and Nesvorný 2008, Pairs of asteroids probably of a common origin",
+          "https://doi.org/10.1088/0004-6256/136/1/280"
+        ],
+        [
+          "Pravec and others 2010, Formation of asteroid pairs by rotational fission",
+          "https://doi.org/10.1038/nature09315"
+        ],
+        [
+          "REBOUND, the N-body code",
+          "https://rebound.readthedocs.io"
+        ]
+      ],
+      "keywords": "asteroid pairs rotational fission YORP rubble pile 250288 2024 QQ8 backward integration REBOUND Minor Planet Center Babylon AI Claude film",
+      "social": "/assets/journal/asteroid-spun-apart/cover.jpg",
+      "words": 760
+    },
+    {
       "slug": "harvard-shorthand",
       "title": "Did Harvard vote to keep this out of its records? Its President left a note in shorthand",
       "date": "2026-12-28",

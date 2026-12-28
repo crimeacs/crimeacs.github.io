@@ -1,0 +1,74 @@
+<style>
+.as img{display:block;width:100%;height:auto;border-radius:6px}
+.as-film video{max-width:24rem;margin-inline:auto;display:block;width:100%;aspect-ratio:9/16;height:auto;border-radius:6px}
+.as .row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.as .rw{background:#0d1240;border-radius:8px;padding:1rem;color:#f6f8ff;font:500 1rem/1.3 var(--sans)}
+.as .rw canvas{display:block;width:100%;height:auto;border-radius:6px;touch-action:pan-y}
+.as .rw .bt{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0 .2rem}
+.as .rw button{font:600 1rem/1.2 var(--sans);padding:.7rem .95rem;border:1px solid #8fa0e8;background:transparent;color:#f6f8ff;border-radius:6px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.as .rw button[aria-pressed=true],.as .rw button.hot{background:#ffd27a;color:#0d1240;border-color:#ffd27a}
+.as .rw input{width:100%;margin:.6rem 0 .2rem;accent-color:#ffd27a}
+.as .rw output{display:block;font:700 1.35rem/1.25 var(--sans);color:#ffd27a;min-height:2.6em}
+.as .rw small{color:#c9d3ff}
+.as table{border-collapse:collapse;width:100%;font:400 .98rem/1.35 var(--sans)}
+.as td,.as th{padding:.45rem .3rem;border-bottom:1px solid var(--rule,#ddd);text-align:left}
+.as td:nth-child(n+2),.as th:nth-child(n+2){text-align:right;white-space:nowrap}
+</style>
+
+<p>About three thousand years ago, a kilometre-wide asteroid between Mars and Jupiter let go of a piece of itself. Nobody saw it. It was hundreds of times too faint for any eye, and the telescope was 2,600 years away.</p>
+<p>We think we found it anyway, by running the solar system backwards.</p>
+<p><strong>One warning first.</strong> No asteroid specialist has checked this. Treat everything below as a candidate, and see the end for how to prove us wrong.</p>
+<figure id="film-asteroid-spun-apart" class="as-film"><video controls playsinline preload="metadata" width="720" height="1280" poster="/assets/journal/asteroid-spun-apart/poster.jpg" aria-label="A 67-second film. A rubble-pile asteroid sheds a piece. Two rocks share one orbit, time runs backwards for 860 laps and they meet. A test with one orbit turned aside finds no meeting in a million tries. Sunlight spins the asteroid until a piece drifts free, a watcher in Babylon stands under the same sky, and five candidate pairs are listed. A narrator tells the story." src="/assets/journal/asteroid-spun-apart/film.mp4"></video><figcaption>67 seconds, best with sound. Every picture is drawn; the numbers on screen come from our runs. The voice and music were made with AI.</figcaption></figure>
+
+<h2>Two rocks on one road</h2>
+<p>The Minor Planet Center publishes the orbit of every known asteroid. We took the 1,374,749 with well-observed orbits between Mars and Jupiter and measured, for each one, how far its orbit lies from its nearest neighbours.</p>
+<p><strong>How we chose.</strong> 1,540 pairs sit on almost one path: a push of 10 metres a second or less would move one orbit onto the other. When we shuffled the orbits’ angles, only 1 to 4 such pairs were left, so these are not accidents. Then we set aside pairs that are one asteroid filed under two names, and pairs and families already published, and ran the tightest of the rest back in time.</p>
+<p>The clearest of them is asteroid 250288 and a small companion, 2024 QQ8. One is about 1.1 km wide, the other about 370 m. Today they are six million km apart on the same road.</p>
+<p>Were they once one body?</p>
+
+<h2>A thousand copies of each</h2>
+<p>We let the Sun and eight planets pull on both rocks and stepped time backwards, about 860 laps around the Sun. The best-fit orbits come together about 2,750 years back.</p>
+<p>One run proves little, because no orbit is known exactly. So we made 1,000 copies of each asteroid, every one shifted a little within what the observations allow, with a slow random drift from sunlight added. Then we sent all of them back and compared every copy of one with every copy of the other.</p>
+
+<h2>Your turn: send them back</h2>
+<p>Press play, or drag the slider. Each pair of dots is one copy of the big rock and one copy of the small one. When two meet, they turn gold and drop into the chart.</p>
+<figure class="as" id="fig-rewind"><div class="rw"><canvas width="800" height="860" role="img" aria-label="Orange and blue dots circle the Sun on one orbit. Going back in time, pairs of dots merge and fall into a chart of meeting dates that peaks near 1000 BC."></canvas><input type="range" min="0" max="4600" value="0" step="5" aria-label="Years back in time"><output aria-live="polite"></output><div class="bt"><button type="button" data-play>▶ Rewind</button><button type="button" data-turn aria-pressed="false">Turn one orbit aside</button></div><small>300 pairs of dots stand in for the million pairs of copies in our run. Their meeting dates are drawn to match that run’s results; the motion is a sketch, and the gap is drawn far larger than life.</small></div><figcaption>In the run, 43% of the pairs met. The middle meeting is 2,983 years back, and nine in ten fall between 2,400 and 4,100.</figcaption></figure>
+<p>They don’t crash. They drift together at about 0.2 metres a second, slower than a walk. That is what a gentle separation looks like played in reverse.</p>
+<p><strong>Now press “Turn one orbit aside” and rewind again.</strong> That is our test for luck: the same orbit, same size and shape, pointed a little differently. In a million tries, not one meeting.</p>
+<figure class="as"><div class="row"><img src="/assets/journal/asteroid-spun-apart/scale.jpg" width="540" height="960" loading="lazy" alt="Film frame: the two rocks, 1.1 km and 370 m, above a city skyline with the tallest tower on Earth, 828 m, drawn to the same scale."><img src="/assets/journal/asteroid-spun-apart/test.jpg" width="540" height="960" loading="lazy" alt="Film frame: real orbits, 43% meet. Turned orbit, 0 in a million."><img src="/assets/journal/asteroid-spun-apart/sunlight.jpg" width="540" height="960" loading="lazy" alt="Film frame: sunlight streams onto a spinning rubble-pile asteroid as a piece drifts free. One turn every 2.2 hours."></div><figcaption>From the film: the two rocks next to the tallest tower on Earth, the test, and the likely cause.</figcaption></figure>
+<p>We checked the method on pairs others have dated. One published as about 19,000 years old meets at 20,200 years in our run.</p>
+
+<h2>What pulled it apart? Probably sunlight</h2>
+<p>Many small asteroids are not solid rock. They are loose piles of rubble, held together by very weak gravity. Sunlight warms them, and the heat they give back pushes ever so slightly. Over millions of years that push can spin a pile faster and faster.</p>
+<p>Somewhere near one turn every two hours, the equator can no longer hold on, and a piece floats away. Astronomers worked this out years ago and have found dozens of such pairs. Ours fits the pattern: the small piece is a few percent of the mass, as the theory expects.</p>
+<h2>Your turn: be the Sun</h2>
+<p>Hold the button and keep the sunlight on.</p>
+<figure class="as" id="fig-spin"><div class="rw"><canvas width="560" height="560" role="img" aria-label="A lumpy rubble-pile asteroid seen from above its pole. Holding the button makes it spin faster until a small piece drifts away."></canvas><output aria-live="polite"></output><div class="bt"><button type="button" data-shine>☀ Hold to shine</button><button type="button" data-again>Start over</button></div><small>A toy model of the theory. Every second you hold stands for a very long stretch of real sunlight.</small></div></figure>
+<p>But nobody has measured how fast 250288 spins, or what it is made of. For now the cause is the textbook explanation, not something we observed.</p>
+
+<h2>Babylon was watching that strip of sky</h2>
+<p>Around 1000 BC, scholars in Babylon were already collecting omens from the band of sky where the planets move. Could they have seen a new speck?</p>
+<p>No. We modelled it. Even if the break-up threw off as much dust as the handful of break-ups telescopes have caught since 2009, it stayed a few hundred times too faint for the naked eye.</p>
+<figure class="as"><img src="/assets/journal/asteroid-spun-apart/babylon.jpg" width="540" height="960" loading="lazy" style="max-width:20rem;margin-inline:auto" alt="Film frame: a watcher beside a stepped temple points at a band of sky with a dashed circle where the asteroid would be."></figure>
+
+<h2>Five pairs</h2>
+<figure class="as"><table><thead><tr><th>Pair</th><th>Copies that meet</th><th>Years ago</th></tr></thead><tbody>
+<tr><td>250288 and 2024 QQ8</td><td>43%</td><td>3,000</td></tr>
+<tr><td>2010 MA151 and 2017 BD92</td><td>11%</td><td>3,500</td></tr>
+<tr><td>206673 and 2018 BM33</td><td>47%</td><td>6,700</td></tr>
+<tr><td>124272 and 2015 HN345</td><td>14%</td><td>8,200</td></tr>
+<tr><td>101298 and 2009 UR125</td><td>25%</td><td>13,200</td></tr>
+</tbody></table><figcaption>The first two were run with 1,000 copies of each asteroid, the others with 300. With one orbit turned aside, the meetings fall to between 0 and 0.07%. Our limit, set beforehand, was 1%.</figcaption></figure>
+
+<h2>Now prove us wrong</h2>
+<p>Here is what could sink this:</p>
+<ul>
+<li><strong>They may already be known.</strong> We did not find these five in the main published lists of pairs. But a 2025 paper counts more than a hundred young families without printing their members, and ours could be among them. A sixth candidate of ours turned out to be exactly that: already published.</li>
+<li><strong>We chose the pairs after looking at the data.</strong> The pass rule and the test were fixed beforehand. The choice was not.</li>
+<li><strong>Nothing has been measured at a telescope.</strong> No spin, no colour. Two halves of one body should look alike.</li>
+<li><strong>The ages are young, not record-breaking.</strong> Pairs a few decades old are already known.</li>
+</ul>
+<p>I did this with an AI, Claude, which wrote and ran the code. That is one more reason to want a human expert.</p>
+<p>Do you study asteroid pairs, or know someone who does? <a href="https://t.me/crimeacs">Write to me</a>.</p>
+<p><small>Orbits: Minor Planet Center and the JPL Small-Body Database. Backward runs: REBOUND, with the Sun and eight planets. “Meet” means the two come within five times the distance at which the larger body’s gravity holds, at under four times its escape speed. Sizes assume a typical surface brightness.</small></p>
+<script src="/assets/lab/asteroid-spun-apart/figures.js" defer></script>
