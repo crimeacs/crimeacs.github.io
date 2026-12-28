@@ -30,20 +30,24 @@
     show(0);
   }
 
-  // 2. Seven places down
+  // 2. Dinner by rank, then seven places down
   const C = $('fig-class');
   if (C) {
-    const ol = C.querySelector('ol'), go = C.querySelector('button'), out = C.querySelector('output'), names = ['Sever', 'Cotton', 'Tufts', 'Paine', 'Green', 'Brooks', 'Tidmarsh', 'Richardson'];
-    const li = ['Marston', ...names].map((n, i) => { const e = document.createElement('li'); e.textContent = n === 'Marston' ? 'Ben Marston' : n; if (!i) e.className = 'ben'; ol.append(e); return e; });
-    let pos = 0, busy = 0;
-    const draw = () => { li[0].style.top = pos * 2.8 + 'rem'; for (let i = 1; i < li.length; i++) li[i].style.top = (i <= pos ? i - 1 : i) * 2.8 + 'rem'; };
+    const ol = C.querySelector('ol'), go = C.querySelector('button'), out = C.querySelector('output'), names = ['Ben Marston', 'Sever', 'Cotton', 'Tufts', 'Paine', 'Green', 'Brooks', 'Tidmarsh', 'Richardson'];
+    const li = names.map((n, i) => { const e = document.createElement('li'); e.innerHTML = '<em></em><span></span><u aria-hidden="true">🥧</u>'; e.children[1].textContent = n; if (!i) e.className = 'ben'; ol.append(e); return e; });
+    const wait = (ms) => new Promise(r => setTimeout(r, still ? 0 : ms));
+    let pos = 0, busy = 0, stage = 0;
+    const at = (i) => i ? (i <= pos ? i - 1 : i) : pos;
+    const draw = () => li.forEach((e, i) => { e.style.top = at(i) * 2.8 + 'rem'; e.children[0].textContent = at(i) + 5; e.children[2].style.fontSize = 2.1 - at(i) * .17 + 'rem'; });
+    const serve = async () => { for (let k = 0; k < li.length; k++) { li[li.findIndex((e, i) => at(i) === k)].classList.add('fed'); await wait(260); } };
+    const clear = () => li.forEach(e => e.classList.remove('fed'));
     draw();
-    go.addEventListener('click', () => {
-      if (busy) return;
-      if (pos === 7) { pos = 0; draw(); out.textContent = ''; go.textContent = 'Punish Ben'; return; }
-      busy = 1; out.textContent = '';
-      const t = () => { pos++; draw(); if (pos < 7) setTimeout(t, still ? 0 : 330); else { busy = 0; out.textContent = 'Seven places down. The next step was expulsion.'; go.textContent = 'Give it back'; } };
-      t();
+    go.addEventListener('click', async () => {
+      if (busy) return; busy = 1; out.textContent = '';
+      if (stage === 0) { await serve(); out.textContent = 'Only four classmates eat before Ben.'; go.textContent = 'Now punish Ben'; stage = 1; }
+      else if (stage === 1) { clear(); await wait(300); while (pos < 7) { pos++; draw(); await wait(300); } await wait(500); await serve(); out.textContent = 'Now Ben waits for eleven. And everyone can see why.'; go.textContent = 'Give it back'; stage = 2; }
+      else { clear(); pos = 0; draw(); go.textContent = 'Serve dinner'; stage = 0; }
+      busy = 0;
     });
   }
 
