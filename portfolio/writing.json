@@ -7,6 +7,45 @@
   ],
   "articles": [
     {
+      "slug": "misplaced-ocean",
+      "title": "Who put the sea in Maine?",
+      "date": "2026-12-28",
+      "topic": "Research",
+      "summary": "According to the world’s ocean records, there is sea on dry land in Maine. Somebody even took its temperature.",
+      "credit": "Artemii Novoselov",
+      "links": [
+        [
+          "Watch the film",
+          "#film-misplaced-ocean"
+        ],
+        [
+          "Sort the cards",
+          "#fig-cards"
+        ],
+        [
+          "Move the ocean",
+          "#fig-digit"
+        ]
+      ],
+      "sources": [
+        [
+          "World Ocean Database, NOAA",
+          "https://www.ncei.noaa.gov/products/world-ocean-database"
+        ],
+        [
+          "Song, Tan and others 2024, DC_OCEAN: an open-source algorithm for identification of duplicates in ocean databases",
+          "https://doi.org/10.3389/fmars.2024.1403175"
+        ],
+        [
+          "fastscan, the search program",
+          "https://github.com/crimeacs/fastscan"
+        ]
+      ],
+      "keywords": "ocean temperature profiles duplicates World Ocean Database NOAA misplaced records Maine Nova Scotia Shoyo Maru fastscan similarity search data quality Dot cow AI Claude film",
+      "social": "/assets/journal/misplaced-ocean/cover.jpg",
+      "words": 716
+    },
+    {
       "slug": "asteroid-spun-apart",
       "title": "We rewound the solar system 3,000 years and caught an asteroid coming apart",
       "date": "2026-12-28",
