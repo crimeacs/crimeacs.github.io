@@ -28,6 +28,7 @@
 
 ## Writing
 
+- [Can you find a whale by its echoes?](https://crimeacs.github.io/writing/whale-by-echo/)
 - [Who put the sea in Maine?](https://crimeacs.github.io/writing/misplaced-ocean/)
 - [We rewound the solar system 3,000 years and caught an asteroid coming apart](https://crimeacs.github.io/writing/asteroid-spun-apart/)
 - [Did Harvard vote to keep this out of its records? Its President left a note in shorthand](https://crimeacs.github.io/writing/harvard-shorthand/)
