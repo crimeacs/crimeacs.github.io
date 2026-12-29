@@ -183,6 +183,12 @@ def project_row(slug, title, text, target, actions):
 {links(actions)}
 </article>"""
 
+def contribution_rows(items):
+    return '<ul class="ledger">' + "\n".join(f"""<li>
+<span class="meta">{item["year"]}</span>
+<div><h3>{link(item["project"], item["url"])}</h3><strong>{escape(item["what"])}</strong><p>{escape(item["summary"])}</p>
+{links([(item["label"], item["url"])])}</div></li>""" for item in items) + "</ul>"
+
 def role_rows(items):
     rows = []
     for item in items:
@@ -668,7 +674,8 @@ def main():
     ]
     notes = "".join(project_row(slug, name, desc, url, [(label, more)]) for slug, name, desc, url, label, more in lab_notes)
     work += section("Models and sensors", '<div class="gallery compact">' + notes + '</div>', anchor="models-and-sensors")
-    work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>', anchor="open-source") + '</div>'
+    work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>', anchor="open-source")
+    work += section("Contributions to other projects", contribution_rows(load("contributions.json")), anchor="contributions") + '</div>'
     page("Projects", "/work/", work_desc, work, image="/assets/starling-board.webp")
 
 

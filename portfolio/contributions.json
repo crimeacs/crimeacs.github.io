@@ -1,0 +1,42 @@
+[
+  {
+    "project": "tmux",
+    "url": "https://github.com/tmux/tmux/commit/07712e32f381525291114ebf7d295089bd8b10bd",
+    "label": "The commit",
+    "year": 2026,
+    "what": "Correct text widths after broken UTF-8",
+    "summary": "After an invalid byte, tmux could skip up to three valid ones when it measured the width of a status line. The maintainers took the fix through OpenBSD."
+  },
+  {
+    "project": "OpenClaw",
+    "url": "https://github.com/openclaw/openclaw/pull/18303",
+    "label": "Pull request",
+    "year": 2026,
+    "what": "Agents can see who sent a message",
+    "summary": "I added the sender’s ID to the trusted message details. An agent that watches a group chat for spam needs it to remove a message or ban its sender."
+  },
+  {
+    "project": "whales2human",
+    "url": "https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Amerged+author%3Acrimeacs",
+    "label": "Merged pull requests",
+    "year": 2026,
+    "what": "Open research on sperm whale calls",
+    "summary": "Tools, tables and tests for a shared project, including echo-forensics, which tells whale clicks from their echoes. The tests that failed are there too."
+  },
+  {
+    "project": "Evalica",
+    "url": "https://github.com/dustalov/evalica/pull/236",
+    "label": "Pull request",
+    "year": 2026,
+    "what": "Finding related questions in a benchmark",
+    "summary": "A worked example for a library that ranks models. It shows that 5,000 test questions made from 100 originals give a much less certain score than their number suggests."
+  },
+  {
+    "project": "LOC-FLOW",
+    "url": "https://github.com/Dal-mzhang/LOC-FLOW/pull/6",
+    "label": "Pull request",
+    "year": 2024,
+    "what": "Clear errors in an earthquake location workflow",
+    "summary": "The main script now stops where a step fails and says which one it was."
+  }
+]
