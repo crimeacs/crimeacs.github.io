@@ -7,6 +7,45 @@
   ],
   "articles": [
     {
+      "slug": "whale-by-echo",
+      "title": "Can you find a whale by its echoes?",
+      "date": "2026-12-29",
+      "topic": "Research",
+      "summary": "A sperm whale clicks in the dark, and a few microphones hear it. Add the echoes, and you can draw its dive in 3D. Turn the real one around yourself.",
+      "credit": "Artemii Novoselov",
+      "links": [
+        [
+          "Watch the film",
+          "#film-whale-by-echo"
+        ],
+        [
+          "Turn the dive",
+          "#fig-dive"
+        ],
+        [
+          "Get the program",
+          "https://github.com/DenisSergeevitch/whales2human/pull/4997"
+        ]
+      ],
+      "sources": [
+        [
+          "WhaleSonic, the Norwegian recordings (Rychen and others, ETH Zurich)",
+          "https://doi.org/10.3929/ethz-b-000722140"
+        ],
+        [
+          "Three-dimensional localization of sperm whales using a single hydrophone (Tiemann and others, 2006)",
+          "https://doi.org/10.1121/1.2335577"
+        ],
+        [
+          "The program and its tests (whales2human)",
+          "https://github.com/DenisSergeevitch/whales2human/pull/4997"
+        ]
+      ],
+      "keywords": "sperm whale clicks echoes localization 3D dive track hydrophone Norway Skjervøy WhaleSonic seabed map acoustics whales2human film",
+      "social": "/assets/journal/whale-by-echo/cover.jpg",
+      "words": 857
+    },
+    {
       "slug": "misplaced-ocean",
       "title": "Who put the sea in Maine?",
       "date": "2026-12-28",
