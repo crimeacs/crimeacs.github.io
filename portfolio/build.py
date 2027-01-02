@@ -591,6 +591,7 @@ def homepage(articles):
         ("PhaseHunter", "A model for timing seismic waves and measuring uncertainty.", "PhaseHunter", "/writing/phasehunter/"),
     ]
     tools = "".join(f'<li><h3>{link(name,story)}</h3><span>{escape(blurb)}</span>{link("GitHub", GITHUB+"/"+repo)}</li>' for name,blurb,repo,story in projects)
+    accepted = "".join(f'<li><h3>{link(item["project"], item["url"])}</h3><span>{escape(item["what"])}</span>{link(item["label"], item["url"])}</li>' for item in load("contributions.json"))
     return f"""<div class="wrap front-page">
     <section class="identity" aria-labelledby="person">
     {img(thumb(PORTRAIT), "Artemii Novoselov", 'class="headshot" width="560" height="560" fetchpriority="high"')}
@@ -598,12 +599,14 @@ def homepage(articles):
     <h1 id="person">{NAME}</h1>
     <p>I work on <a href="/about/#models">foundation models</a>, from pre-training to post-training. At Stripe, I contributed to <a href="/writing/fine-tuning-for-risk-assessment/">risk assessment</a> and <a href="/writing/stripe-compliance-agents/">compliance reviews</a>. I co-founded <a href="https://getsweat.ai/">Sweat AI</a> and built <a href="/writing/swarm-riding-for-dummies/">Starling</a> to run teams of AI agents. I call it <span style="white-space:nowrap">swarm riding</span>.</p>
     <p class="second-line">I’m also a geophysicist. I used seismology to <a href="/writing/beat2bit/">play my MacBook like a drum</a>.</p>
-    {links([("GitHub",GITHUB),("LinkedIn",LINKEDIN),("Telegram",TELEGRAM),("CV","/cv/")])}
+    {links([("GitHub",GITHUB),("LinkedIn",LINKEDIN),("Telegram",TELEGRAM),("CV","/cv/"),("Open-source contributions","/work/#contributions")])}
     </div></section>
     {signals()}
     <section class="reading"><div class="section-heading"><h2>Latest writing</h2>{link("All writing","/writing/")}</div><ul>{readings}</ul></section>
     <section class="home-projects"><div class="section-heading"><h2>Open source</h2>{link("All projects","/work/")}</div>
     <ul>{tools}</ul></section>
+    <section class="home-projects" id="contributions"><div class="section-heading"><h2>Contributions to other projects</h2>{link("Details","/work/#contributions")}</div>
+    <ul>{accepted}</ul></section>
     {guide_links()}
     </div>"""
 
@@ -665,6 +668,7 @@ def main():
         tiles.append(tile.replace('class="gallery-card"', f'class="gallery-card" id="{item["slug"]}"', 1))
     others = [project_row(item["slug"], item["name"], item["description"], item["links"][0][1], item["links"]) for item in other_projects]
     work = '<div class="wrap">' + intro("Projects", work_desc, links([("Film write-ups", "/writing/?topic=Film"), ("GitHub", GITHUB)]))
+    work += '<nav class="research-nav" style="margin-bottom:1.6rem" aria-label="On this page">' + links([("Contributions to other projects", "#contributions"), ("Models and sensors", "#models-and-sensors"), ("More open-source work", "#open-source")]) + "</nav>"
     work += '<section class="gallery" aria-label="Featured projects">' + "".join(tiles) + '</section>'
     lab_notes = [
         ("risk-reviews", "Learning from risk reviews", "What did Stripe’s study find when a language model trained on past review decisions?", "/writing/fine-tuning-for-risk-assessment/", "Stripe study", "https://stripe.dev/blog/training-llms-for-risk-assessment"),
@@ -672,10 +676,11 @@ def main():
         ("finding-a-tap", "Finding a tap", "I pre-trained a model on simulated vibrations and fine-tuned it with taps on a stone countertop.", "/writing/localizing-a-tap/", "Play Hidden tap", "/play/tap/"),
         ("dog-steps", "Counting a dog’s steps", "I developed a step counter in Python and used Codex to test the firmware that reads a collar’s accelerometer.", "https://t.me/nn_for_science/2614", "Original post · Русский", "https://t.me/nn_for_science/2614"),
     ]
+    work += section("Contributions to other projects", contribution_rows(load("contributions.json")), anchor="contributions")
     notes = "".join(project_row(slug, name, desc, url, [(label, more)]) for slug, name, desc, url, label, more in lab_notes)
     work += section("Models and sensors", '<div class="gallery compact">' + notes + '</div>', anchor="models-and-sensors")
     work += section("More open-source work", '<div class="gallery compact">' + "".join(others) + '</div>', anchor="open-source")
-    work += section("Contributions to other projects", contribution_rows(load("contributions.json")), anchor="contributions") + '</div>'
+    work += '</div>'
     page("Projects", "/work/", work_desc, work, image="/assets/starling-board.webp")
 
 
